@@ -1,0 +1,591 @@
+{
+  "changed_only_planning_scenarios": [
+    {
+      "effect": 0.1,
+      "empirical_sd": 0.22980973976727984,
+      "n_power80_six_comparisons": 64,
+      "n_power80_six_comparisons_1_5x_sd": 144
+    },
+    {
+      "effect": 0.05,
+      "empirical_sd": 0.22980973976727984,
+      "n_power80_six_comparisons": 256,
+      "n_power80_six_comparisons_1_5x_sd": 576
+    },
+    {
+      "effect": 0.03,
+      "empirical_sd": 0.22980973976727984,
+      "n_power80_six_comparisons": 711,
+      "n_power80_six_comparisons_1_5x_sd": 1599
+    }
+  ],
+  "dev_subset_sensitivity": {
+    "min1024_all_pairs": {
+      "difference_mean": 0.17419073689242215,
+      "difference_sd": 0.21123523223845284,
+      "n_documents": 75,
+      "n_power80_six_comparisons_effect005": 217,
+      "n_power80_six_comparisons_effect010": 55,
+      "n_transitions": 113
+    },
+    "min1024_changed_only": {
+      "difference_mean": 0.21393366494274688,
+      "difference_sd": 0.22980973976727984,
+      "n_documents": 65,
+      "n_power80_six_comparisons_effect005": 256,
+      "n_power80_six_comparisons_effect010": 64,
+      "n_transitions": 97
+    },
+    "min2048_all_pairs": {
+      "difference_mean": 0.17978101482485367,
+      "difference_sd": 0.21133230712098364,
+      "n_documents": 70,
+      "n_power80_six_comparisons_effect005": 217,
+      "n_power80_six_comparisons_effect010": 55,
+      "n_transitions": 107
+    },
+    "min2048_changed_only": {
+      "difference_mean": 0.21656340621079193,
+      "difference_sd": 0.22952711256643926,
+      "n_documents": 62,
+      "n_power80_six_comparisons_effect005": 256,
+      "n_power80_six_comparisons_effect010": 64,
+      "n_transitions": 94
+    },
+    "min4096_all_pairs": {
+      "difference_mean": 0.2231824045396673,
+      "difference_sd": 0.2221049313975227,
+      "n_documents": 52,
+      "n_power80_six_comparisons_effect005": 239,
+      "n_power80_six_comparisons_effect010": 60,
+      "n_transitions": 81
+    },
+    "min4096_changed_only": {
+      "difference_mean": 0.25618123656286307,
+      "difference_sd": 0.23606037497862142,
+      "n_documents": 48,
+      "n_power80_six_comparisons_effect005": 270,
+      "n_power80_six_comparisons_effect010": 68,
+      "n_transitions": 73
+    }
+  },
+  "dev_workload_failures": [],
+  "duplicates": {
+    "document_ids_across_splits": {},
+    "identical_versions_across_documents": [],
+    "near_duplicate_check": "not performed"
+  },
+  "export": {
+    "inventory_details": "local only",
+    "omitted": [
+      "dev_workload_rows",
+      "power_planning.document_rows"
+    ],
+    "source_run": "runs/data_sufficiency_001",
+    "source_summary_sha256": "e6717cfd26dccf1f2007229cde4899bd8f772727e4e45ae8b22c41727e5ae447"
+  },
+  "inventory": {
+    "all": {
+      "consecutive_pairs": 1039,
+      "documents": 751,
+      "documents_ge10_versions": 0,
+      "documents_ge3_versions": 200,
+      "documents_ge5_versions": 18,
+      "eligibility_both_versions_minimum_tokens": {
+        "1024": {
+          "consecutive_pairs": 1016,
+          "documents_with_at_least_one_pair": 739,
+          "documents_with_text_changed_pair": 653,
+          "text_changed_pairs": 873
+        },
+        "2048": {
+          "consecutive_pairs": 964,
+          "documents_with_at_least_one_pair": 705,
+          "documents_with_text_changed_pair": 629,
+          "text_changed_pairs": 839
+        },
+        "4096": {
+          "consecutive_pairs": 724,
+          "documents_with_at_least_one_pair": 533,
+          "documents_with_text_changed_pair": 485,
+          "text_changed_pairs": 640
+        }
+      },
+      "identical_text_pairs": 146,
+      "nonconsecutive_gaps": 0,
+      "nonempty_reconstructed_pairs": 1039,
+      "placeholder_char_fraction": {
+        "max": 0.4289544235924933,
+        "median": 0.07262456422838107,
+        "min": 0.0007053222441002733,
+        "n": 1790,
+        "p10": 0.034367624005751926,
+        "p90": 0.137826630445324
+      },
+      "reconstructed_versions": 1790,
+      "token_metrics_available_pairs": 1039,
+      "version_source_tokens": {
+        "max": 40162,
+        "median": 5650.0,
+        "min": 292,
+        "n": 1790,
+        "p10": 2679.7000000000003,
+        "p90": 12212.100000000008
+      },
+      "versions": 1790,
+      "versions_histogram": {
+        "2": 551,
+        "3": 134,
+        "4": 48,
+        "5": 15,
+        "6": 2,
+        "7": 1
+      },
+      "versions_invalid_offsets": 0,
+      "versions_missing_license": 0
+    },
+    "dev": {
+      "consecutive_pairs": 113,
+      "documents": 75,
+      "documents_ge10_versions": 0,
+      "documents_ge3_versions": 24,
+      "documents_ge5_versions": 1,
+      "eligibility_both_versions_minimum_tokens": {
+        "1024": {
+          "consecutive_pairs": 113,
+          "documents_with_at_least_one_pair": 75,
+          "documents_with_text_changed_pair": 65,
+          "text_changed_pairs": 97
+        },
+        "2048": {
+          "consecutive_pairs": 107,
+          "documents_with_at_least_one_pair": 70,
+          "documents_with_text_changed_pair": 62,
+          "text_changed_pairs": 94
+        },
+        "4096": {
+          "consecutive_pairs": 81,
+          "documents_with_at_least_one_pair": 52,
+          "documents_with_text_changed_pair": 48,
+          "text_changed_pairs": 73
+        }
+      },
+      "identical_text_pairs": 16,
+      "nonconsecutive_gaps": 0,
+      "nonempty_reconstructed_pairs": 113,
+      "placeholder_char_fraction": {
+        "max": 0.22401416068443308,
+        "median": 0.07278651294082225,
+        "min": 0.009849119865884326,
+        "n": 188,
+        "p10": 0.028488351677723935,
+        "p90": 0.14687661516971895
+      },
+      "reconstructed_versions": 188,
+      "token_metrics_available_pairs": 113,
+      "version_source_tokens": {
+        "max": 14279,
+        "median": 5978.5,
+        "min": 1092,
+        "n": 188,
+        "p10": 2639.0,
+        "p90": 10435.0
+      },
+      "versions": 188,
+      "versions_histogram": {
+        "2": 51,
+        "3": 11,
+        "4": 12,
+        "5": 1
+      },
+      "versions_invalid_offsets": 0,
+      "versions_missing_license": 0
+    },
+    "test": {
+      "consecutive_pairs": 208,
+      "documents": 150,
+      "documents_ge10_versions": 0,
+      "documents_ge3_versions": 38,
+      "documents_ge5_versions": 5,
+      "eligibility_both_versions_minimum_tokens": {
+        "1024": {
+          "consecutive_pairs": 205,
+          "documents_with_at_least_one_pair": 149,
+          "documents_with_text_changed_pair": 130,
+          "text_changed_pairs": 172
+        },
+        "2048": {
+          "consecutive_pairs": 189,
+          "documents_with_at_least_one_pair": 140,
+          "documents_with_text_changed_pair": 124,
+          "text_changed_pairs": 160
+        },
+        "4096": {
+          "consecutive_pairs": 143,
+          "documents_with_at_least_one_pair": 106,
+          "documents_with_text_changed_pair": 98,
+          "text_changed_pairs": 127
+        }
+      },
+      "identical_text_pairs": 33,
+      "nonconsecutive_gaps": 0,
+      "nonempty_reconstructed_pairs": 208,
+      "placeholder_char_fraction": {
+        "max": 0.4289544235924933,
+        "median": 0.07516116523874541,
+        "min": 0.01596688350088705,
+        "n": 358,
+        "p10": 0.03341454800176868,
+        "p90": 0.14654553590673258
+      },
+      "reconstructed_versions": 358,
+      "token_metrics_available_pairs": 208,
+      "version_source_tokens": {
+        "max": 40162,
+        "median": 5516.0,
+        "min": 784,
+        "n": 358,
+        "p10": 2571.7,
+        "p90": 12258.300000000001
+      },
+      "versions": 358,
+      "versions_histogram": {
+        "2": 112,
+        "3": 24,
+        "4": 9,
+        "5": 4,
+        "6": 1
+      },
+      "versions_invalid_offsets": 0,
+      "versions_missing_license": 0
+    },
+    "train": {
+      "consecutive_pairs": 718,
+      "documents": 526,
+      "documents_ge10_versions": 0,
+      "documents_ge3_versions": 138,
+      "documents_ge5_versions": 12,
+      "eligibility_both_versions_minimum_tokens": {
+        "1024": {
+          "consecutive_pairs": 698,
+          "documents_with_at_least_one_pair": 515,
+          "documents_with_text_changed_pair": 458,
+          "text_changed_pairs": 604
+        },
+        "2048": {
+          "consecutive_pairs": 668,
+          "documents_with_at_least_one_pair": 495,
+          "documents_with_text_changed_pair": 443,
+          "text_changed_pairs": 585
+        },
+        "4096": {
+          "consecutive_pairs": 500,
+          "documents_with_at_least_one_pair": 375,
+          "documents_with_text_changed_pair": 339,
+          "text_changed_pairs": 440
+        }
+      },
+      "identical_text_pairs": 97,
+      "nonconsecutive_gaps": 0,
+      "nonempty_reconstructed_pairs": 718,
+      "placeholder_char_fraction": {
+        "max": 0.41705721312236094,
+        "median": 0.07181948447474024,
+        "min": 0.0007053222441002733,
+        "n": 1244,
+        "p10": 0.03564172028445649,
+        "p90": 0.1339145234015395
+      },
+      "reconstructed_versions": 1244,
+      "token_metrics_available_pairs": 718,
+      "version_source_tokens": {
+        "max": 32086,
+        "median": 5631.0,
+        "min": 292,
+        "n": 1244,
+        "p10": 2751.2000000000003,
+        "p90": 12557.2
+      },
+      "versions": 1244,
+      "versions_histogram": {
+        "2": 388,
+        "3": 99,
+        "4": 27,
+        "5": 10,
+        "6": 1,
+        "7": 1
+      },
+      "versions_invalid_offsets": 0,
+      "versions_missing_license": 0
+    }
+  },
+  "inventory_errors": [],
+  "power_planning": {
+    "development_only": true,
+    "difference_mean": 0.17419073689242215,
+    "difference_sd": 0.21123523223845284,
+    "draws": 5000,
+    "fixed_mean": 0.7667874860525292,
+    "mean_ci95_percentile": [
+      0.12859315581055225,
+      0.2219816293175213
+    ],
+    "monte_carlo": [
+      {
+        "alpha": 0.05,
+        "centered_null_rejection_rate": 0.03866666666666667,
+        "draws": 3000,
+        "effect": 0.1,
+        "monte_carlo_se": 0.0017555836847254148,
+        "n_documents": 75,
+        "power": 0.9906666666666667,
+        "test": "two-sided z with calibration SD; not a final inference procedure"
+      },
+      {
+        "alpha": 0.008333333333333333,
+        "centered_null_rejection_rate": 0.004333333333333333,
+        "draws": 3000,
+        "effect": 0.1,
+        "monte_carlo_se": 0.004709230494661718,
+        "n_documents": 75,
+        "power": 0.9283333333333333,
+        "test": "two-sided z with calibration SD; not a final inference procedure"
+      },
+      {
+        "alpha": 0.05,
+        "centered_null_rejection_rate": 0.03866666666666667,
+        "draws": 3000,
+        "effect": 0.05,
+        "monte_carlo_se": 0.009127897814859592,
+        "n_documents": 75,
+        "power": 0.5066666666666667,
+        "test": "two-sided z with calibration SD; not a final inference procedure"
+      },
+      {
+        "alpha": 0.008333333333333333,
+        "centered_null_rejection_rate": 0.004333333333333333,
+        "draws": 3000,
+        "effect": 0.05,
+        "monte_carlo_se": 0.00812748195709858,
+        "n_documents": 75,
+        "power": 0.2723333333333333,
+        "test": "two-sided z with calibration SD; not a final inference procedure"
+      },
+      {
+        "alpha": 0.05,
+        "centered_null_rejection_rate": 0.05,
+        "draws": 3000,
+        "effect": 0.1,
+        "monte_carlo_se": 0.0,
+        "n_documents": 150,
+        "power": 1.0,
+        "test": "two-sided z with calibration SD; not a final inference procedure"
+      },
+      {
+        "alpha": 0.008333333333333333,
+        "centered_null_rejection_rate": 0.008666666666666666,
+        "draws": 3000,
+        "effect": 0.1,
+        "monte_carlo_se": 0.0004712473597529079,
+        "n_documents": 150,
+        "power": 0.9993333333333333,
+        "test": "two-sided z with calibration SD; not a final inference procedure"
+      },
+      {
+        "alpha": 0.05,
+        "centered_null_rejection_rate": 0.05,
+        "draws": 3000,
+        "effect": 0.05,
+        "monte_carlo_se": 0.007069493669333097,
+        "n_documents": 150,
+        "power": 0.8163333333333334,
+        "test": "two-sided z with calibration SD; not a final inference procedure"
+      },
+      {
+        "alpha": 0.008333333333333333,
+        "centered_null_rejection_rate": 0.008666666666666666,
+        "draws": 3000,
+        "effect": 0.05,
+        "monte_carlo_se": 0.008936740643732106,
+        "n_documents": 150,
+        "power": 0.602,
+        "test": "two-sided z with calibration SD; not a final inference procedure"
+      },
+      {
+        "alpha": 0.05,
+        "centered_null_rejection_rate": 0.050333333333333334,
+        "draws": 3000,
+        "effect": 0.1,
+        "monte_carlo_se": 0.0,
+        "n_documents": 300,
+        "power": 1.0,
+        "test": "two-sided z with calibration SD; not a final inference procedure"
+      },
+      {
+        "alpha": 0.008333333333333333,
+        "centered_null_rejection_rate": 0.010666666666666666,
+        "draws": 3000,
+        "effect": 0.1,
+        "monte_carlo_se": 0.0,
+        "n_documents": 300,
+        "power": 1.0,
+        "test": "two-sided z with calibration SD; not a final inference procedure"
+      },
+      {
+        "alpha": 0.05,
+        "centered_null_rejection_rate": 0.050333333333333334,
+        "draws": 3000,
+        "effect": 0.05,
+        "monte_carlo_se": 0.0021197396765396245,
+        "n_documents": 300,
+        "power": 0.9863333333333333,
+        "test": "two-sided z with calibration SD; not a final inference procedure"
+      },
+      {
+        "alpha": 0.008333333333333333,
+        "centered_null_rejection_rate": 0.010666666666666666,
+        "draws": 3000,
+        "effect": 0.05,
+        "monte_carlo_se": 0.004617053734275266,
+        "n_documents": 300,
+        "power": 0.9313333333333333,
+        "test": "two-sided z with calibration SD; not a final inference procedure"
+      }
+    ],
+    "n_documents": 75,
+    "n_successful_transitions": 113,
+    "normal_95ci_half_width_by_n": {
+      "100": 0.04140134474533217,
+      "150": 0.03380405643037379,
+      "200": 0.02927517161966641,
+      "300": 0.023903077533530024,
+      "50": 0.05855034323933282,
+      "500": 0.01851524424209329,
+      "75": 0.04780615506706005
+    },
+    "planning_scenarios": [
+      {
+        "effect": 0.1,
+        "n_power80_single_comparison": 36,
+        "n_power80_six_comparisons": 55,
+        "n_power90_six_comparisons": 69,
+        "sd": 0.21123523223845284,
+        "variance_assumption": "empirical_sd"
+      },
+      {
+        "effect": 0.05,
+        "n_power80_single_comparison": 141,
+        "n_power80_six_comparisons": 217,
+        "n_power90_six_comparisons": 275,
+        "sd": 0.21123523223845284,
+        "variance_assumption": "empirical_sd"
+      },
+      {
+        "effect": 0.03,
+        "n_power80_single_comparison": 390,
+        "n_power80_six_comparisons": 601,
+        "n_power90_six_comparisons": 762,
+        "sd": 0.21123523223845284,
+        "variance_assumption": "empirical_sd"
+      },
+      {
+        "effect": 0.1,
+        "n_power80_single_comparison": 47,
+        "n_power80_six_comparisons": 72,
+        "n_power90_six_comparisons": 91,
+        "sd": 0.24301813219750634,
+        "variance_assumption": "bootstrap_sd_upper95"
+      },
+      {
+        "effect": 0.05,
+        "n_power80_single_comparison": 186,
+        "n_power80_six_comparisons": 287,
+        "n_power90_six_comparisons": 363,
+        "sd": 0.24301813219750634,
+        "variance_assumption": "bootstrap_sd_upper95"
+      },
+      {
+        "effect": 0.03,
+        "n_power80_single_comparison": 516,
+        "n_power80_six_comparisons": 795,
+        "n_power90_six_comparisons": 1009,
+        "sd": 0.24301813219750634,
+        "variance_assumption": "bootstrap_sd_upper95"
+      },
+      {
+        "effect": 0.1,
+        "n_power80_single_comparison": 79,
+        "n_power80_six_comparisons": 122,
+        "n_power90_six_comparisons": 155,
+        "sd": 0.31685284835767924,
+        "variance_assumption": "1.5x_empirical_sd"
+      },
+      {
+        "effect": 0.05,
+        "n_power80_single_comparison": 316,
+        "n_power80_six_comparisons": 487,
+        "n_power90_six_comparisons": 618,
+        "sd": 0.31685284835767924,
+        "variance_assumption": "1.5x_empirical_sd"
+      },
+      {
+        "effect": 0.03,
+        "n_power80_single_comparison": 876,
+        "n_power80_six_comparisons": 1351,
+        "n_power90_six_comparisons": 1714,
+        "sd": 0.31685284835767924,
+        "variance_assumption": "1.5x_empirical_sd"
+      }
+    ],
+    "primary_difference": "fixed minus recursive RER_compute",
+    "quality_noninferiority_scenarios_NOT_measurements": [
+      {
+        "alpha_one_sided": 0.05,
+        "assumed_document_sd": 0.1,
+        "assumed_true_quality_difference": 0,
+        "n_power80": 69,
+        "n_power80_six_comparisons": 117,
+        "noninferiority_margin": 0.03
+      },
+      {
+        "alpha_one_sided": 0.05,
+        "assumed_document_sd": 0.15,
+        "assumed_true_quality_difference": 0,
+        "n_power80": 155,
+        "n_power80_six_comparisons": 262,
+        "noninferiority_margin": 0.03
+      },
+      {
+        "alpha_one_sided": 0.05,
+        "assumed_document_sd": 0.2,
+        "assumed_true_quality_difference": 0,
+        "n_power80": 275,
+        "n_power80_six_comparisons": 466,
+        "noninferiority_margin": 0.03
+      },
+      {
+        "alpha_one_sided": 0.05,
+        "assumed_document_sd": 0.3,
+        "assumed_true_quality_difference": 0,
+        "n_power80": 619,
+        "n_power80_six_comparisons": 1047,
+        "noninferiority_margin": 0.03
+      }
+    ],
+    "recursive_mean": 0.5925967491601071,
+    "resampling_unit": "document",
+    "sd_ci95_percentile": [
+      0.1711162056116111,
+      0.24301813219750634
+    ],
+    "seed": 170906
+  },
+  "schema": "data_sufficiency_v1",
+  "scope": {
+    "actual_embedding_requests": 0,
+    "alignment_labels_used_for_workload": false,
+    "held_out_access": "integrity/length/hash metadata only; no method outcomes",
+    "human_audited_transitions": 0,
+    "retrieval_questions": 0
+  }
+}

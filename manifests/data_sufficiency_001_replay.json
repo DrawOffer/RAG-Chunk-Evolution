@@ -1,0 +1,102 @@
+{
+  "config": {
+    "assets": [
+      {
+        "bytes": 55989445,
+        "git_blob_sha1": "90158de4694cacccaabcb798709611aece3537ce",
+        "path": "data/raw/arxivedits/train.json",
+        "sha256": "6ee44429681edb7eab39a90d9272aa28e79473458d8d5b94cb99394c173ad184",
+        "split": "train",
+        "url": "https://raw.githubusercontent.com/chaojiang06/arXivEdits/113913d68522c1c8428d8e191d5c9bed633da6ce/data/sentence_alignment/train.json"
+      },
+      {
+        "bytes": 7992738,
+        "git_blob_sha1": "5a4005885f3b17bcec71d88ee975cc49f7370fbe",
+        "path": "data/raw/arxivedits/dev.json",
+        "sha256": "2252147b738a52133f7617b352c7e77639b0efe951adeacb3e371a4cd6dbfadf",
+        "split": "dev",
+        "url": "https://raw.githubusercontent.com/chaojiang06/arXivEdits/113913d68522c1c8428d8e191d5c9bed633da6ce/data/sentence_alignment/dev.json"
+      },
+      {
+        "bytes": 16157482,
+        "git_blob_sha1": "d9af4c3e389d7b698c79bb97ab11b8d3e2a41c3d",
+        "path": "data/raw/arxivedits/test.json",
+        "sha256": "995f042d44e87c2d891429e2d30bf22c9f97a4dd9c3799854944325b31a18eb0",
+        "split": "test",
+        "url": "https://raw.githubusercontent.com/chaojiang06/arXivEdits/113913d68522c1c8428d8e191d5c9bed633da6ce/data/sentence_alignment/test.json"
+      }
+    ],
+    "inventory_scope": [
+      "train",
+      "dev",
+      "test"
+    ],
+    "minimum_token_thresholds": [
+      1024,
+      2048,
+      4096
+    ],
+    "overlap": 0,
+    "primary_cost_effect": 0.1,
+    "quality_margin_scenario": 0.03,
+    "revision": "113913d68522c1c8428d8e191d5c9bed633da6ce",
+    "schema": "data_sufficiency_config_v1",
+    "seed": 170906,
+    "source": "https://github.com/chaojiang06/arXivEdits",
+    "target": 512,
+    "workload_scope": [
+      "dev"
+    ]
+  },
+  "environment": {
+    "platform": "macOS-26.5-arm64-arm-64bit",
+    "python": "3.12.13 (main, Mar  3 2026, 12:39:30) [Clang 17.0.0 (clang-1700.6.3.2)]",
+    "tokenizers": "0.22.2"
+  },
+  "finished_at": "2026-09-06T14:40:47.201082+00:00",
+  "git": {
+    "branch": "research/data-sufficiency",
+    "dirty": false,
+    "sha": "b52ec175425d0b382b5b3b8a4325f5294210931c",
+    "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "implementation_files": {
+    ".python-version": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d",
+    "configs/data_sufficiency_001.json": "7ad2ff55639a3bc4e4f387a707ae4b18d8503208b08a8197968560895226614e",
+    "configs/diagnostic_001.json": "3566f730342903debde2e3bad1e8d2c2cb95c29762b1e0f44e5c2fde288bf4e9",
+    "pyproject.toml": "5724a91747de18d726e014b8f9816559a47e16238309f64d808729b812f559da",
+    "scripts/assess_data_sufficiency.py": "15bde6acf3ee04d5ec6aadb4fda33d70e8d79b0ddda465ee2fabcf2bc001054d",
+    "scripts/inspect_arxivedits.py": "dbbdf27fd4ebbcaeecd1c427c98e727143fb996caa705b5f2c543461fca50992",
+    "src/chunkevo/__init__.py": "777d25ed95714d260e3808ab48aad08c4650a8b8cf75d73f8257f7f207d02865",
+    "src/chunkevo/alignment.py": "c8b3fe805016f61d346a364eea113765a0c2dd2f7b3c94c06524163aa82a6279",
+    "src/chunkevo/chunking.py": "c01c582098a433c83997d4f146d014e11d4057d360931e84ea8d5968bd943ba0",
+    "src/chunkevo/cli.py": "a8a9a7c1084d243276e218c716c079acb0aae42110c12c032bfd0beb5b49a1c9",
+    "src/chunkevo/dataset.py": "7e0810f83c1b34359839552f81784dda24555c2b968374f3e62b728af6a33290",
+    "src/chunkevo/metrics.py": "8d40926d79533b982bc76faae821b4e784542b786d83edc772caabc41d27ed59",
+    "src/chunkevo/model.py": "a07f4960179eac206f9fa4ad81d0d738296a2998c748ca17abbae74b86dc9d5b",
+    "src/chunkevo/reporting.py": "ffe4cafa8c2a59dea94bb62800d3aee11510373ae84b24a209698d54bc915e81",
+    "src/chunkevo/tokenization.py": "4413c5f1062f4a74b2142577a0583ec0f8604b2b9ae726f46a74d16327fd12df",
+    "tests/conftest.py": "3f20ec45c8bf88deda72eb2dbe8b64b4deca738bcd22eedfabc50db7dab1ffea",
+    "tests/test_alignment.py": "15fdaa26ca47f6842cec11a8152432cf58d888bba83dd96bd1f98e5d067beff5",
+    "tests/test_data_sufficiency.py": "d1dab1c004174d2249ee334f2ac0aaecf2a0955c29176f83a8cb3353cb40a99b",
+    "tests/test_dataset.py": "1f18979d8b11cc28ef7d4fb0791ed8d125985109e09cec02d9022af3b04a0b77",
+    "tests/test_metrics.py": "7e9f2b7ab0914162e1805ee94d21e3c056074c846ed2a3df62916ccbf7a16f20",
+    "tests/test_runner.py": "17719a14bf5c7e978ed07aaef0546d0ba580c44fb19230455ade917f1ec34268",
+    "tests/test_tokenization.py": "dae4f6fdc994bc8a29c9211db740be5947910d63b66809f296963431f3f53491",
+    "uv.lock": "c78d1f91b333c07ec522da3b2da8e10178dc9ee8921e0547aa1864e1f65b6284"
+  },
+  "implementation_sha256": "023f649bbc73614d3b8b714c6468e04c96af2400e01a671901436b61d0aa72b4",
+  "output_sha256": {
+    "inventory.json": "f4056c1066d02175b0b0fa991989f5f36d803dbfc12dcb3117bbe481fde8ae41",
+    "summary.json": "e6717cfd26dccf1f2007229cde4899bd8f772727e4e45ae8b22c41727e5ae447"
+  },
+  "started_at": "2026-09-06T14:40:23.280324+00:00",
+  "status": "success",
+  "tokenizer": {
+    "path": ".cache/tokenizers/bge-m3.json",
+    "repository": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "sha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+    "url": "https://huggingface.co/BAAI/bge-m3/resolve/5617a9f61b028005a4858fdac845db406aefb181/tokenizer.json"
+  }
+}
