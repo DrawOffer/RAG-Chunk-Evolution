@@ -1,0 +1,92 @@
+schema_version: chunkevo-run-v0.2
+research:
+  id: CHUNKEVO-P0-EXAMPLE
+  phase: planned_p0
+  confirmatory: false
+  readiness: not_ready
+  protocol: docs/research_protocol.md
+  protocol_sha256: null # Fill at run creation.
+dataset:
+  name: arxivedits
+  revision: 113913d68522c1c8428d8e191d5c9bed633da6ce
+  inspected_file: data/sentence_alignment/dev.json
+  inspected_file_sha256: 2252147b738a52133f7617b352c7e77639b0efe951adeacb3e371a4cd6dbfadf
+  cohort: natural_revision
+  reconstruction: released_sentence_reconstruction_v1
+  selected_manifest_sha256: null
+  split_manifest_sha256: null
+  sample_policy: document_grouped_at_least_one_valid_pair
+  target_documents: [20, 50]
+  use_and_release_review: pending
+alignment:
+  version: planned_v0.2
+  coordinates: unicode_codepoint_half_open
+  anchor_units: [paragraph, sentence, protected_block]
+  unchanged_mapping: exact_one_to_one_character_spans
+  moves: exact_unambiguous_blocks_separate
+  fuzzy_matching: candidate_only_disabled_in_primary
+  human_audit_manifest_sha256: null
+chunkers:
+  primary_candidates: [fixed, recursive, semantic_local, cdc_token_gear, linkrag_source_projection]
+  native_case_study: [linkrag_native]
+  p1_required: [kara, document_aware]
+  adapter_revisions: null
+  target_tokens: 512
+  overlap_tokens: 0
+  sensitivity_targets: [256, 1024]
+  sensitivity_overlap_tokens: 64
+  kara_audit_sha: 99a568de361ba5c35f1d52fae0edf2f11947264e
+  linkrag_audit_sha: be58c20757814b0b72377f8ba20eba9c56026932
+  linkrag_stage_one: candidate_boundary
+  linkrag_stage_two: noop
+embedding:
+  regime: independent_chunk
+  status: candidate_not_runtime_validated
+  model: BAAI/bge-m3
+  revision: 5617a9f61b028005a4858fdac845db406aefb181
+  tokenizer_revision: 5617a9f61b028005a4858fdac845db406aefb181
+  output: dense_only
+  normalize: true
+  query_instruction: ""
+  payload_template: canonical_source_only
+  max_input_tokens_including_special: 8192
+  truncation: reject
+  runtime_library_lock_sha256: null
+  precision: null
+  batch_size: null
+  hardware: null
+cache:
+  scope: same_document_previous_version
+  deduplicate_payloads_within_version: true
+  namespace: method_and_config
+  key_schema: sha256_full_payload_and_embedding_config_v1
+  history_state_input_sha256: null
+  history_state_output_sha256: null
+metrics:
+  version: planned_v0.2
+  primary: [urbc_char, rer_compute, uaf_source_union, evidence_recall_at_2048]
+  diagnostics: [bcr, rer_coverage, pr_boundary, pr_recompute, source_coverage, logical_index_writes]
+  zero_denominator: null_with_reason
+retrieval:
+  search: exact_dense
+  corpus_manifest_sha256: null
+  qrels_manifest_sha256: null
+  k: [5, 10, 20]
+  context_token_budgets: [2048, 4096]
+  budget_unit: full_payload_tokens_including_overlap
+  packing: ranked_whole_chunks_skip_if_not_fitting
+  candidate_cap: 100
+statistics:
+  cluster: original_document_id
+  primary_aggregation: transition_mean_within_document_then_document_mean
+  bootstrap_replicates: 2000
+  confidence_level: 0.95
+  main_primary_contrasts: null
+reproducibility:
+  git_sha: null
+  dirty: null
+  dirty_diff_sha256: null
+  environment_lock_sha256: null
+  seeds: [17, 29, 43]
+  output_hashes: null
+  measurement_mode: estimated_workload # Change only when operations were executed.

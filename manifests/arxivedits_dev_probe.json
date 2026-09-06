@@ -1,0 +1,186 @@
+{
+  "schema_version": "arxivedits-probe-v1",
+  "source_repository": "https://github.com/chaojiang06/arXivEdits",
+  "source_revision": "113913d68522c1c8428d8e191d5c9bed633da6ce",
+  "source_filename": "dev.json",
+  "source_sha256": "2252147b738a52133f7617b352c7e77639b0efe951adeacb3e371a4cd6dbfadf",
+  "source_bytes": 7992738,
+  "documents": 75,
+  "text_versions": 188,
+  "numerically_consecutive_version_pairs": 113,
+  "text_version_count_histogram": {
+    "2": 51,
+    "3": 11,
+    "4": 12,
+    "5": 1
+  },
+  "license_version_count_histogram": {
+    "2": 51,
+    "3": 11,
+    "4": 12,
+    "5": 1
+  },
+  "license_url_counts": {
+    "http://arxiv.org/licenses/assumed-1991-2003/": 43,
+    "http://arxiv.org/licenses/nonexclusive-distrib/1.0/": 145
+  },
+  "length_unit": "whitespace-separated words; not embedding tokens",
+  "version_length_summary": {
+    "min": 545,
+    "median": 3434.0,
+    "max": 8526
+  },
+  "sample_seed": 17,
+  "sample": [
+    {
+      "document_id": "hep-th-0308084",
+      "text_versions": [
+        "1",
+        "2"
+      ],
+      "license_versions": [
+        "1",
+        "2"
+      ],
+      "sentences": [
+        116,
+        121
+      ],
+      "words": [
+        2403,
+        2562
+      ],
+      "alignment_edges": 112,
+      "heading_sentence_count": 6,
+      "placeholder_counts": {
+        "[MATH]": 403,
+        "[EQUATION]": 65,
+        "[REF]": 38,
+        "[CITATION]": 26
+      }
+    },
+    {
+      "document_id": "1906.06378",
+      "text_versions": [
+        "1",
+        "2",
+        "3"
+      ],
+      "license_versions": [
+        "1",
+        "2",
+        "3"
+      ],
+      "sentences": [
+        103,
+        113,
+        120
+      ],
+      "words": [
+        2656,
+        2778,
+        2957
+      ],
+      "alignment_edges": 199,
+      "heading_sentence_count": 18,
+      "placeholder_counts": {
+        "[MATH]": 278,
+        "[EQUATION]": 3,
+        "[REF]": 28,
+        "[CITATION]": 64
+      }
+    },
+    {
+      "document_id": "1608.00709",
+      "text_versions": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "license_versions": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "sentences": [
+        71,
+        77,
+        77,
+        77
+      ],
+      "words": [
+        1374,
+        1397,
+        1397,
+        1402
+      ],
+      "alignment_edges": 192,
+      "heading_sentence_count": 12,
+      "placeholder_counts": {
+        "[MATH]": 496,
+        "[EQUATION]": 20,
+        "[REF]": 84,
+        "[CITATION]": 190
+      }
+    },
+    {
+      "document_id": "1805.06408",
+      "text_versions": [
+        "1",
+        "2"
+      ],
+      "license_versions": [
+        "1",
+        "2"
+      ],
+      "sentences": [
+        126,
+        134
+      ],
+      "words": [
+        2886,
+        3249
+      ],
+      "alignment_edges": 114,
+      "heading_sentence_count": 14,
+      "placeholder_counts": {
+        "[MATH]": 481,
+        "[EQUATION]": 55,
+        "[REF]": 81,
+        "[CITATION]": 30
+      }
+    },
+    {
+      "document_id": "1606.06490",
+      "text_versions": [
+        "1",
+        "2"
+      ],
+      "license_versions": [
+        "1",
+        "2"
+      ],
+      "sentences": [
+        257,
+        292
+      ],
+      "words": [
+        4884,
+        5772
+      ],
+      "alignment_edges": 94,
+      "heading_sentence_count": 32,
+      "placeholder_counts": {
+        "[MATH]": 479,
+        "[EQUATION]": 32,
+        "[REF]": 68,
+        "[CITATION]": 48
+      }
+    }
+  ],
+  "full_text_completeness_audited": false,
+  "alignment_accuracy_audited": false,
+  "pair_usability_audited": false
+}
