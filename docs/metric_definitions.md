@@ -1,6 +1,8 @@
-# 指标定义 v0.2
+# 指标定义 v0.3-diagnostic
 
-状态：规格已补齐，实现与数值验证尚待完成。以下为本项目的操作性定义。v0.2 改变了原交接稿的 URBC 粒度、ER 分母与 RER 拆分，不能与 v0 结果直接合并。
+状态：核心字符指标、缓存与逻辑成本已实现并通过合成测试，已完成 5 篇文档的诊断；人工对齐审计仍待完成。v0.3 明确重叠 offset 权重、传播距离端点和确定性对齐规则；[实现范围](diagnostic_harness.md)列出已实现与预留功能。下文的 URBC_atomic、CMC、historical-cache 和 deduplicated-index 敏感性仍为规格，不能视为已实现。
+
+以下为本项目的操作性定义。v0.2 曾改变原交接稿的 URBC 粒度、ER 分母与 RER 拆分，不能与 v0 结果直接合并。
 
 ## 1. 原文坐标与内容对齐
 
@@ -8,7 +10,7 @@
 
 所有 span 使用 canonical 文本的 Unicode code point 半开区间 `[start,end)`。UTF-8 byte offset、token offset 和行号显式转换，不混用。chunk 输出至少有 source spans、core spans（不含后加 overlap）、payload 字节、角色与附加内容来源。
 
-先利用数据对齐关系和段落 / 句子作候选锚点，再在候选区域内进行确定性的字符编辑对齐。对重复候选保留歧义，不以模糊相似度直接判“未变”。无歧义的精确移动块可以非单调匹配。匹配顺序和 tie-break（最大匹配长度、邻域一致性、再取较早来源位置）必须版本化。
+先利用数据对齐关系和段落 / 句子作候选锚点，再在候选区域内进行确定性的字符编辑对齐。对重复候选保留歧义，不以模糊相似度直接判“未变”。精确移动候选可非单调匹配，但自然数据仍需人工确认。v0.3 使用最大覆盖长度、候选来源优先级、较早旧新位置，以及最大覆盖的单调主顺序；没有另行实现邻域一致性评分。具体规则见 `exact_anchors_v1` 实现说明。
 
 输出为旧新字符的一对一精确映射、修改/插入/删除区间、移动块、歧义区间和 unmatched 区间。many-to-many 句子标签只定位候选区域，不直接视为一对一原子单元；句子内部的未变片段也可保留。
 
@@ -22,7 +24,7 @@
 
 `W_D(S) = Σ_j |span_j ∩ S| / |span_j|`
 
-因此编辑跨过一个子词 token 的部分字符时按比例归因，而不是将整段判为已改。重叠 offset 必须先验证并使用明确的权重分配，不能静默重复计数；零长度特殊 token 排除。offset 不完整时该指标标 NA 并报告字符计数，不能伪造 token 结果。
+因此编辑跨过一个子词 token 的部分字符时按比例归因，而不是将整段判为已改。v0.3 为每个非空 source token 均分质量 1；重叠 offset 的字符接受各 token 贡献之和，总质量仍等于 source token 数，同时报告重叠数。source 计量不添加特殊 token；发现零长度 source offset、越界或未覆盖非空白字符时，相关 token 指标标 NA，并保留字符计数。
 
 `N_D = W_D(all mapped source characters)` 为原文 token 数。tokenizer 未覆盖的空白保留在字符对齐和 payload 身份中；如果一次编辑仅改变这些字符，token 编辑量可以为零，使用 format-only 标记并报告字符编辑量。W 是项目的分数 token 归因，不能声称它就是 API 账单 token。
 
@@ -88,13 +90,15 @@ changed_tokens=0 时 UAF=NA，分类为 noop / pure-move / format-only / config-
 
 分别定义边界传播 `PR_boundary` 和重计算传播 `PR_recompute`。影响集分别为 G 内状态改变的 gap、`F_new ∩ U_new`。编辑集使用本版本真实编辑区间；另一侧的纯插入/删除映射为 gap 锚点。移动将源删除接缝、目标插入接缝和目标移动块列为编辑区域，避免把移动距离误当传播。
 
-每个受影响点取到**最近编辑区间或 gap**的距离，再对所有受影响点取最大值。主值在新版本坐标报告；旧版本值另列，特别用于纯删除。距离为区间内 0、区间外沿文本的长度；报告 code points、沿途 token 质量 W、原子单元数与占文档长度比例。多编辑不使用覆盖首尾编辑的单个凸包，以免吞掉中间未变区域。
+每个受影响点取到**最近编辑区间或 gap**的距离，再对所有受影响点取最大值。主值在新版本坐标报告；旧版本值另列，特别用于纯删除。v0.3 边界用 gap 点，受影响字符用其半开区间的两端取上确界。距离为区间内 0、区间外沿文本的长度；报告 code points、沿途 token 质量 W、跨过的句子起点数与占文档长度比例。无句子单元时该 atomic 距离为 NA。多编辑不使用覆盖首尾编辑的单个凸包，以免吞掉中间未变区域。
 
 有编辑但无额外影响 PR=0；无编辑却出现变化时 PR=NA，记入随机性/配置噪声；未变区域不可测时 NA。boundary 无可比较 gap 时不能误报 PR_boundary=0。没有对应坐标的附加 payload 变化单报。
 
 ## 8. 索引工作量与累计成本
 
 区分两种对象：唯一 vector payload 与带来源的 index occurrence。固定 occurrence 匹配规则：优先原文精确对应，再以 payload identity 配对，重复 occurrence 按原顺序一对一配对；记录策略版本。
+
+v0.3 诊断将两阶段配对都限制在相同向量身份内，再做 exact-source 优先、payload FIFO；向量身份改变的记录计为旧删除/新插入。该约定可复现，但不模拟具体索引能否将两者合成一次 upsert。
 
 在“每 occurrence 一条索引记录”的逻辑模型下，未匹配旧记录记 delete，未匹配新记录记 insert/upsert；配对记录 payload 未变而来源位置变更记 metadata_update。向量可以取缓存，但新 occurrence 仍需索引写入。metadata schema 固定；若每条记录存 version_id，则该字段变化必须计写入，不能忽略。另报按唯一 payload 存储的 deduplicated-index 敏感性；不可混用二者分母。
 

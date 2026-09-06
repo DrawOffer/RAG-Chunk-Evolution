@@ -1,6 +1,10 @@
 # 指标验证计划
 
-状态：验收规格，**指标实现尚不存在，以下案例尚未作为代码测试执行**。数据结构探查脚本的成功不等于指标验证通过。
+状态：核心实现已有 55 项自动测试通过（包括实际固定 revision tokenizer）；5 篇文档 × 2 方法的诊断已跑通。下面同时保留完整验收目标，其中随机方法、historical-cache/回滚、派生块完整计量尚未实现。自然数据没有完成双人对齐审计，不能把合成测试通过当成对齐准确率结论。
+
+测试入口：`uv run pytest -q`。对应实现与范围见 [diagnostic_harness](diagnostic_harness.md)。真实 tokenizer 文件缺失时该集成测试显式 skip；正式诊断前必须下载并通过。
+
+当前 `tests/test_metrics.py` 验证手算分子/分母、NA、缓存与逻辑索引；`test_alignment.py` 验证精确/单射约束、移动、重复和候选组；`test_tokenization.py` 验证 Unicode、offset、源覆盖与拒绝有损输出；`test_dataset.py` 验证重建与输入异常；`test_runner.py` 验证确定性、失败留存、hash 与不覆盖。派生块和截断目前为显式拒绝，并非已实现其完整成本计量。
 
 ## 手算合同
 

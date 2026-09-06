@@ -14,7 +14,7 @@
 
 研究发生在 ingestion / index-time。下游检索器作为固定的质量测量工具。第一阶段开展实证研究；是否有必要提出新算法，取决于强基线之后是否仍有可复现的问题。
 
-**当前状态（2026-09-06）：实验规划与资料核查阶段。** 已补充协议、指标定义、基线接入要求和数据结构检查；分块适配器、指标实现、检索评测与正式 pilot 尚未完成。本仓库没有已验证的性能结论。
+**当前状态（2026-09-06）：最小诊断链路已跑通。** 已实现数据重建、精确字符对齐、fixed/recursive、缓存与核心指标；55 项测试通过，并完成 5 篇真实文档 × 2 方法的工作量诊断。尚未完成双人对齐审计、检索评测或正式 P0/P1，不能据此判断方法优劣。[诊断报告](./reports/diagnostic_001.md)
 
 ## 研究内容
 
@@ -34,7 +34,7 @@
 3. **P1 pilot**：100–300 次版本变化，加入 KARA 和文档感知分块；建立 60–100 个证据标注问题的质量子集。
 4. **主研究冻结**：通过准备检查和可行性判断后，冻结数据划分、模型、配置与主要检验。
 
-这些是规划规模，尚非已完成实验。进入条件和任务验收见[实验协议](./docs/research_protocol.md)与[准备报告](./docs/pilot_readiness_report.md)。
+这些是协议规定的后续规模；当前 5 篇诊断尚未达到 P0。进入条件和任务验收见[实验协议](./docs/research_protocol.md)与[准备报告](./docs/pilot_readiness_report.md)。
 
 ## 工程与关联项目
 
@@ -51,8 +51,10 @@
 
 | 文档 | 内容 |
 | --- | --- |
+| [最小框架与复现](./docs/diagnostic_harness.md) | 实际实现、固定配置、trace、指标范围与运行方法 |
+| [首轮诊断报告](./reports/diagnostic_001.md) | 五篇文档的描述统计、失败/不确定性、块长与复现记录 |
 | [实验协议](./docs/research_protocol.md) | 阶段、控制变量、检索、统计和 go/no-go 条件 |
-| [指标定义 v0.2](./docs/metric_definitions.md) | 字符边界对齐、token 计量、复用、传播半径与异常情况 |
+| [指标定义 v0.3](./docs/metric_definitions.md) | 字符边界对齐、token 计量、复用、传播半径与异常情况 |
 | [指标验证清单](./docs/metric_validation.md) | 实现前需要通过的手算案例 |
 | [数据可行性](./docs/arxivedits_feasibility.md) | arXivEdits 实际结构检查、限制和后续数据工作 |
 | [文献审计](./docs/literature_audit.md) | 一手来源、发表状态、代码、许可证和研究重叠 |
@@ -65,7 +67,18 @@
 
 ## 可运行内容
 
-目前只有一个无需第三方包的数据结构检查脚本，**不是实验 runner**：
+Python 3.12+，依赖由 `uv.lock` 固定。从仓库根目录运行：
+
+```bash
+uv sync --locked
+uv run chunkevo fetch-assets --config configs/diagnostic_001.json
+uv run pytest -q
+uv run chunkevo diagnose --config configs/diagnostic_001.json
+```
+
+下载与核验固定版本数据和 tokenizer，**不下载 embedding 权重、不调用模型**。输出保存到唯一 `runs/<id>/`，包含汇总、逐块缓存 trace 和可打开的 `diagnostic.html`。真实 tokenizer 测试在缺文件时会显式 skip，因此请先执行 fetch-assets。[详细说明](./docs/diagnostic_harness.md)
+
+原有标准库数据结构探查工具仍可独立使用：
 
 ```bash
 python3 scripts/inspect_arxivedits.py /path/to/sentence_alignment/dev.json --output /path/to/probe.json
@@ -75,6 +88,6 @@ python3 scripts/inspect_arxivedits.py /path/to/sentence_alignment/dev.json --out
 
 ## 许可证与贡献
 
-本项目尚未选定项目许可证。外部论文、代码、权重与数据各自的许可记录在文献审计中；公开仓库目前只发布原创规划、来源链接和汇总元数据，不包含第三方语料全文或代码副本。
+本项目尚未选定项目许可证，仓库当前为私有。外部论文、代码、权重与数据各自的许可记录在文献审计中；仓库保存原创实现、规划、来源链接和汇总结果，第三方语料全文、tokenizer 与完整原文 trace 留在本地忽略目录。
 
 请通过独立分支和 PR 提交变更。指标口径变更必须更新版本和决策日志，保留失败运行与负面结果；已有报告不覆盖。

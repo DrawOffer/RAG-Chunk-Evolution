@@ -14,7 +14,7 @@ A small edit can shift downstream chunk boundaries and force unchanged content t
 
 The study concerns ingestion and indexing. A frozen retriever measures downstream quality. The first phase is empirical; a new algorithm will be considered only if a reproducible failure remains after strong existing baselines.
 
-**Status as of 2026-09-06: protocol preparation and source audit.** The repository contains an expanded protocol, metric specifications, adapter requirements, and a dataset schema probe. Chunker adapters, metric implementations, retrieval evaluation, and the pilot are not complete. No performance claim has been validated here.
+**Status as of 2026-09-06: the minimal diagnostic harness runs end to end.** Reconstruction, exact character alignment, fixed/recursive chunking, caching, and core metrics are implemented. All 55 tests pass, including the pinned tokenizer integration test; a five-document, two-method workload diagnostic is available. Human alignment auditing, retrieval evaluation, and the protocol's P0/P1 remain incomplete. These results do not establish method superiority. [Diagnostic report](./reports/diagnostic_001.md)
 
 ## Research questions
 
@@ -34,7 +34,7 @@ The primary regime uses independent chunk embeddings. Reuse requires an identica
 3. **P1 pilot**: 100–300 transitions; add KARA and document-aware segmentation, with a 60–100-question evidence-grounded quality subset.
 4. **Main study freeze**: freeze splits, models, configurations, and primary tests after readiness and feasibility checks.
 
-These are planned sample sizes, not completed runs. Acceptance criteria are in the [protocol](./docs/research_protocol.md) and [readiness report](./docs/pilot_readiness_report.md).
+These are planned protocol sample sizes; the current five-document diagnostic does not satisfy P0. Acceptance criteria are in the [protocol](./docs/research_protocol.md) and [readiness report](./docs/pilot_readiness_report.md).
 
 ## Architecture and related projects
 
@@ -53,8 +53,10 @@ The detailed working documents are currently in Chinese.
 
 | Document | Contents |
 | --- | --- |
+| [Implemented harness](./docs/diagnostic_harness.md) | Reproduction commands, frozen inputs, traces, implementation details, and limitations |
+| [First diagnostic report](./reports/diagnostic_001.md) | Five-document descriptive results, uncertainty, chunk sizes, and provenance |
 | [Research protocol](./docs/research_protocol.md) | Phases, controls, retrieval, statistics, and go/no-go criteria |
-| [Metric definitions v0.2](./docs/metric_definitions.md) | Character-gap alignment, token accounting, reuse, propagation, and edge cases |
+| [Metric definitions v0.3](./docs/metric_definitions.md) | Character-gap alignment, token accounting, reuse, propagation, and edge cases |
 | [Metric validation plan](./docs/metric_validation.md) | Hand-computable acceptance cases |
 | [Dataset feasibility](./docs/arxivedits_feasibility.md) | arXivEdits schema inspection, limitations, and follow-up work |
 | [Literature audit](./docs/literature_audit.md) | Primary sources, publication status, code, licenses, and overlap |
@@ -67,7 +69,18 @@ The [original handoff](./docs/handoff/INDEX.md) is retained for provenance. Curr
 
 ## Runnable material
 
-The only runnable utility is a standard-library dataset schema probe, **not an experiment runner**:
+Use Python 3.12+ and the locked dependencies. From the repository root:
+
+```bash
+uv sync --locked
+uv run chunkevo fetch-assets --config configs/diagnostic_001.json
+uv run pytest -q
+uv run chunkevo diagnose --config configs/diagnostic_001.json
+```
+
+This verifies pinned data and tokenizer assets. **It does not download embedding weights or call a model.** Each unique `runs/<id>/` contains summaries, alignment and cache traces, and a local `diagnostic.html`. The real tokenizer test explicitly skips when its asset is absent, so fetch assets before testing a diagnostic run. See the [implementation guide](./docs/diagnostic_harness.md).
+
+The original standard-library schema probe also remains available:
 
 ```bash
 python3 scripts/inspect_arxivedits.py /path/to/sentence_alignment/dev.json --output /path/to/probe.json
@@ -77,6 +90,6 @@ It outputs document/version counts, word-length summaries, license fields, and s
 
 ## Licensing and contributions
 
-A project license has not been selected. External papers, code, model weights, and datasets retain their own licensing records. This public repository currently publishes original planning material, source links, and aggregate metadata, without third-party corpus text or copied code.
+A project license has not been selected; the repository is currently private. External papers, code, model weights, and datasets retain their own licensing records. The repository contains original implementation, plans, source links, and aggregate results. Corpus text, tokenizer assets, and complete text traces stay in ignored local directories.
 
 Submit changes through a separate branch and pull request. Version metric changes, update the decision log, preserve failures and negative results, and never overwrite historical reports.

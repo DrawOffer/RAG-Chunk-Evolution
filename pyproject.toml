@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "chunkevo"
+version = "0.1.0"
+description = "Diagnostic harness for chunking under document revisions"
+requires-python = ">=3.12"
+dependencies = ["tokenizers>=0.22,<0.23"]
+
+[project.scripts]
+chunkevo = "chunkevo.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.4,<9", "ruff>=0.12,<0.13"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["tokenizer: requires the separately downloaded pinned BGE-M3 tokenizer"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

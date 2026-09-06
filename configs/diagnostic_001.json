@@ -1,0 +1,46 @@
+{
+  "schema": "diagnostic_config_v1",
+  "cohort": "arxivedits_dev_diagnostic_5",
+  "selection": {
+    "seed": 17,
+    "rule": "random.Random(17).sample(sorted(release.keys()), 5); first consecutive pair v1-v2",
+    "excluded_from_final_held_out": true,
+    "transitions": [
+      {"document_id": "hep-th-0308084", "old_version": 1, "new_version": 2},
+      {"document_id": "1906.06378", "old_version": 1, "new_version": 2},
+      {"document_id": "1608.00709", "old_version": 1, "new_version": 2},
+      {"document_id": "1805.06408", "old_version": 1, "new_version": 2},
+      {"document_id": "1606.06490", "old_version": 1, "new_version": 2}
+    ]
+  },
+  "dataset": {
+    "repository": "https://github.com/chaojiang06/arXivEdits",
+    "revision": "113913d68522c1c8428d8e191d5c9bed633da6ce",
+    "url": "https://raw.githubusercontent.com/chaojiang06/arXivEdits/113913d68522c1c8428d8e191d5c9bed633da6ce/data/sentence_alignment/dev.json",
+    "path": "data/raw/arxivedits/dev.json",
+    "sha256": "2252147b738a52133f7617b352c7e77639b0efe951adeacb3e371a4cd6dbfadf"
+  },
+  "tokenizer": {
+    "repository": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "url": "https://huggingface.co/BAAI/bge-m3/resolve/5617a9f61b028005a4858fdac845db406aefb181/tokenizer.json",
+    "path": ".cache/tokenizers/bge-m3.json",
+    "sha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08"
+  },
+  "embedding_identity": {
+    "model": "BAAI/bge-m3",
+    "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "tokenizer_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "pooling": "planned_cls_dense",
+    "normalization": "planned_l2",
+    "precision_policy": "unexecuted",
+    "truncation": "forbidden",
+    "instruction_template_version": "raw_chunk_v1",
+    "max_input_tokens": 8192
+  },
+  "chunking": {"methods": ["fixed", "recursive"], "target": 512, "overlap": 0},
+  "alignment": {"version": "exact_anchors_v1", "released_hints": true, "no_hints_sensitivity": true},
+  "cache_scope": "same_document_previous_version",
+  "measurement": "estimated_workload",
+  "human_alignment_audit": false
+}
