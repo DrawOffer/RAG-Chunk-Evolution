@@ -1,0 +1,49 @@
+{
+  "revision": "113913d68522c1c8428d8e191d5c9bed633da6ce",
+  "assets": [
+    {
+      "split": "train",
+      "path": "data/raw/arxivedits/train.json",
+      "url": "https://raw.githubusercontent.com/chaojiang06/arXivEdits/113913d68522c1c8428d8e191d5c9bed633da6ce/data/sentence_alignment/train.json",
+      "bytes": 55989445,
+      "git_blob_sha1": "90158de4694cacccaabcb798709611aece3537ce",
+      "sha256": "6ee44429681edb7eab39a90d9272aa28e79473458d8d5b94cb99394c173ad184"
+    },
+    {
+      "split": "dev",
+      "path": "data/raw/arxivedits/dev.json",
+      "url": "https://raw.githubusercontent.com/chaojiang06/arXivEdits/113913d68522c1c8428d8e191d5c9bed633da6ce/data/sentence_alignment/dev.json",
+      "bytes": 7992738,
+      "git_blob_sha1": "5a4005885f3b17bcec71d88ee975cc49f7370fbe",
+      "sha256": "2252147b738a52133f7617b352c7e77639b0efe951adeacb3e371a4cd6dbfadf"
+    },
+    {
+      "split": "test",
+      "path": "data/raw/arxivedits/test.json",
+      "url": "https://raw.githubusercontent.com/chaojiang06/arXivEdits/113913d68522c1c8428d8e191d5c9bed633da6ce/data/sentence_alignment/test.json",
+      "bytes": 16157482,
+      "git_blob_sha1": "d9af4c3e389d7b698c79bb97ab11b8d3e2a41c3d",
+      "sha256": "995f042d44e87c2d891429e2d30bf22c9f97a4dd9c3799854944325b31a18eb0"
+    }
+  ],
+  "schema": "data_sufficiency_config_v1",
+  "source": "https://github.com/chaojiang06/arXivEdits",
+  "inventory_scope": [
+    "train",
+    "dev",
+    "test"
+  ],
+  "workload_scope": [
+    "dev"
+  ],
+  "target": 512,
+  "overlap": 0,
+  "minimum_token_thresholds": [
+    1024,
+    2048,
+    4096
+  ],
+  "seed": 170906,
+  "primary_cost_effect": 0.1,
+  "quality_margin_scenario": 0.03
+}
