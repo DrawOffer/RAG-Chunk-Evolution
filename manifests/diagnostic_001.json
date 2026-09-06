@@ -1,0 +1,170 @@
+{
+  "alignment_version": "exact_anchors_v1",
+  "config": {
+    "alignment": {
+      "no_hints_sensitivity": true,
+      "released_hints": true,
+      "version": "exact_anchors_v1"
+    },
+    "cache_scope": "same_document_previous_version",
+    "chunking": {
+      "methods": [
+        "fixed",
+        "recursive"
+      ],
+      "overlap": 0,
+      "target": 512
+    },
+    "cohort": "arxivedits_dev_diagnostic_5",
+    "dataset": {
+      "path": "data/raw/arxivedits/dev.json",
+      "repository": "https://github.com/chaojiang06/arXivEdits",
+      "revision": "113913d68522c1c8428d8e191d5c9bed633da6ce",
+      "sha256": "2252147b738a52133f7617b352c7e77639b0efe951adeacb3e371a4cd6dbfadf",
+      "url": "https://raw.githubusercontent.com/chaojiang06/arXivEdits/113913d68522c1c8428d8e191d5c9bed633da6ce/data/sentence_alignment/dev.json"
+    },
+    "embedding_identity": {
+      "instruction_template_version": "raw_chunk_v1",
+      "max_input_tokens": 8192,
+      "model": "BAAI/bge-m3",
+      "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "normalization": "planned_l2",
+      "pooling": "planned_cls_dense",
+      "precision_policy": "unexecuted",
+      "tokenizer_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "truncation": "forbidden"
+    },
+    "human_alignment_audit": false,
+    "measurement": "estimated_workload",
+    "schema": "diagnostic_config_v1",
+    "selection": {
+      "excluded_from_final_held_out": true,
+      "rule": "random.Random(17).sample(sorted(release.keys()), 5); first consecutive pair v1-v2",
+      "seed": 17,
+      "transitions": [
+        {
+          "document_id": "hep-th-0308084",
+          "new_version": 2,
+          "old_version": 1
+        },
+        {
+          "document_id": "1906.06378",
+          "new_version": 2,
+          "old_version": 1
+        },
+        {
+          "document_id": "1608.00709",
+          "new_version": 2,
+          "old_version": 1
+        },
+        {
+          "document_id": "1805.06408",
+          "new_version": 2,
+          "old_version": 1
+        },
+        {
+          "document_id": "1606.06490",
+          "new_version": 2,
+          "old_version": 1
+        }
+      ]
+    },
+    "tokenizer": {
+      "path": ".cache/tokenizers/bge-m3.json",
+      "repository": "BAAI/bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "sha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+      "url": "https://huggingface.co/BAAI/bge-m3/resolve/5617a9f61b028005a4858fdac845db406aefb181/tokenizer.json"
+    }
+  },
+  "config_sha256": "3566f730342903debde2e3bad1e8d2c2cb95c29762b1e0f44e5c2fde288bf4e9",
+  "elapsed_seconds": 3.048287250014255,
+  "environment": {
+    "platform": "macOS-26.5-arm64-arm-64bit",
+    "python": "3.12.13 (main, Mar  3 2026, 12:39:30) [Clang 17.0.0 (clang-1700.6.3.2)]",
+    "tokenizers": "0.22.2"
+  },
+  "failures": [],
+  "finished_at": "2026-09-06T13:22:42.530687+00:00",
+  "git": {
+    "branch": "feat/diagnostic-smoke",
+    "dirty": false,
+    "sha": "e289f7009a43f2256aeb753dcab9d47bfd081631",
+    "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "implementation_files": {
+    ".python-version": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d",
+    "configs/diagnostic_001.json": "3566f730342903debde2e3bad1e8d2c2cb95c29762b1e0f44e5c2fde288bf4e9",
+    "pyproject.toml": "5724a91747de18d726e014b8f9816559a47e16238309f64d808729b812f559da",
+    "scripts/inspect_arxivedits.py": "dbbdf27fd4ebbcaeecd1c427c98e727143fb996caa705b5f2c543461fca50992",
+    "src/chunkevo/__init__.py": "777d25ed95714d260e3808ab48aad08c4650a8b8cf75d73f8257f7f207d02865",
+    "src/chunkevo/alignment.py": "c8b3fe805016f61d346a364eea113765a0c2dd2f7b3c94c06524163aa82a6279",
+    "src/chunkevo/chunking.py": "c01c582098a433c83997d4f146d014e11d4057d360931e84ea8d5968bd943ba0",
+    "src/chunkevo/cli.py": "a8a9a7c1084d243276e218c716c079acb0aae42110c12c032bfd0beb5b49a1c9",
+    "src/chunkevo/dataset.py": "7e0810f83c1b34359839552f81784dda24555c2b968374f3e62b728af6a33290",
+    "src/chunkevo/metrics.py": "8d40926d79533b982bc76faae821b4e784542b786d83edc772caabc41d27ed59",
+    "src/chunkevo/model.py": "a07f4960179eac206f9fa4ad81d0d738296a2998c748ca17abbae74b86dc9d5b",
+    "src/chunkevo/reporting.py": "ffe4cafa8c2a59dea94bb62800d3aee11510373ae84b24a209698d54bc915e81",
+    "src/chunkevo/tokenization.py": "4413c5f1062f4a74b2142577a0583ec0f8604b2b9ae726f46a74d16327fd12df",
+    "tests/conftest.py": "3f20ec45c8bf88deda72eb2dbe8b64b4deca738bcd22eedfabc50db7dab1ffea",
+    "tests/test_alignment.py": "15fdaa26ca47f6842cec11a8152432cf58d888bba83dd96bd1f98e5d067beff5",
+    "tests/test_dataset.py": "1f18979d8b11cc28ef7d4fb0791ed8d125985109e09cec02d9022af3b04a0b77",
+    "tests/test_metrics.py": "7e9f2b7ab0914162e1805ee94d21e3c056074c846ed2a3df62916ccbf7a16f20",
+    "tests/test_runner.py": "17719a14bf5c7e978ed07aaef0546d0ba580c44fb19230455ade917f1ec34268",
+    "tests/test_tokenization.py": "dae4f6fdc994bc8a29c9211db740be5947910d63b66809f296963431f3f53491",
+    "uv.lock": "c78d1f91b333c07ec522da3b2da8e10178dc9ee8921e0547aa1864e1f65b6284"
+  },
+  "implementation_sha256": "db2c6d6352309dff37990ea40b7fb0eb42a8be385b24e2eb0d77469f8a5306f6",
+  "metric_version": "0.3-diagnostic",
+  "output_sha256": {
+    "1606.06490-v1-v2/alignment.json": "9d8176b96e83cc153d6d4085d0c8436d9734b9ad4f769f7b73096ef69ac8f60e",
+    "1606.06490-v1-v2/alignment_no_hints.json": "1e4ae0b9badaae5930f6768cb6712488a439b4ce0b9717ec51498a66afacf0f6",
+    "1606.06490-v1-v2/fixed.json": "8adbc442b11b20ab791c862eab1f9df4c2f23ad3e056127b431ed53e2b680734",
+    "1606.06490-v1-v2/fixed_no_hints.json": "330736cf9d1928e5477cc86bbab456c6c85e5380d131bb973eb7819a492d28f8",
+    "1606.06490-v1-v2/new_source.json": "eb0130421c7f804e6217cdd49a5adfcf729e67f5f1d883b4cbd58d1301584752",
+    "1606.06490-v1-v2/old_source.json": "3c466694818a9444dbed56299cc4301a1a7994de11d3410046fb361a298b4ceb",
+    "1606.06490-v1-v2/recursive.json": "849df3212e3d9d9bba770f01e5ff266e91844a6a4f9845196197994fc63fce5d",
+    "1606.06490-v1-v2/recursive_no_hints.json": "c341af74deeb58e95b3f268906e71b0e133f4640c022ac0c441ec5f9f71e9d35",
+    "1608.00709-v1-v2/alignment.json": "7a8ffa2dfb2df5e52890ca4b36286e6727d50f61c48906469dc04934f0cad022",
+    "1608.00709-v1-v2/alignment_no_hints.json": "62312eec0ebb10fc23f807b9be62ac820949ff4b73124a714e26cee3f3aa8533",
+    "1608.00709-v1-v2/fixed.json": "38ec0f438bc133c0d4d99951ebe19bd6048a878191fa7b80942702b2c0276a28",
+    "1608.00709-v1-v2/fixed_no_hints.json": "35fef83b2d28db1d907543d25da80fd3987891a34ca99bfd4318ea25542c2e29",
+    "1608.00709-v1-v2/new_source.json": "fbf72006cfe8999134f3f153c0cd52c679163bb49e5efd1bee20fab540e5ac4c",
+    "1608.00709-v1-v2/old_source.json": "b8170a47d3d1b33487ef0bf7f7597324540920d0f94075c995a4d80a68b3c3af",
+    "1608.00709-v1-v2/recursive.json": "05a34002968ff378c538092d5211b0a418ec16086be9f0d3461088dae3dd3286",
+    "1608.00709-v1-v2/recursive_no_hints.json": "b01c1ad1bc55d8e8e5155ae38acb95b34804ea572f6992eb8f233f6b8d7ab250",
+    "1805.06408-v1-v2/alignment.json": "dec9127ac4d365f03795c265baa1ffec4d1abef245638f04fb80a703c0834e40",
+    "1805.06408-v1-v2/alignment_no_hints.json": "0d097e069946265e7ef215ee55ddac0a31a87ef5d71470cbb8653dde14b5c98e",
+    "1805.06408-v1-v2/fixed.json": "160ee2683419abb0e1cd85f0035e3fb20d23aa4546b0c8d13354d31e36d91809",
+    "1805.06408-v1-v2/fixed_no_hints.json": "48e65987af5e2ec81182751afeb7b1f5c64f3c1b2b7e5092fcf535c364b669e4",
+    "1805.06408-v1-v2/new_source.json": "c87390ab603b2e91ca3bfa252785abf464b5822b66c44f7b4438407f8ae0d8e3",
+    "1805.06408-v1-v2/old_source.json": "cc73308508aabddaaa20cb06421112bd90ff1c8f70aa98495af673f8d85eabf5",
+    "1805.06408-v1-v2/recursive.json": "7a2badf3d3cdef3587e43835db15b65a6ccd5ddc1ecd7a2f6d8ab504e5830989",
+    "1805.06408-v1-v2/recursive_no_hints.json": "78fa1754e316999bbd68386ca72bb448699b520d2dfa9744bba533749fa390ed",
+    "1906.06378-v1-v2/alignment.json": "5085eef099752329555bd9b8e84dafaf8537eb67f6dd8d19d7b94f44c041c040",
+    "1906.06378-v1-v2/alignment_no_hints.json": "7598ebaa0b341a41d4b6412ef54bfcb969440c3cfa9b9ce429c0c3607b142bfe",
+    "1906.06378-v1-v2/fixed.json": "5dbc98900157f25bad54c159b6abdb027100a595e166d880f506ddd2f3843d4d",
+    "1906.06378-v1-v2/fixed_no_hints.json": "22712684cb1e7db651265f52a0066b4b934db209b3f14a540d03a9bf684ec8ac",
+    "1906.06378-v1-v2/new_source.json": "04d49993bd7d5afe545a2c7663e8cba046535aff68e1d0d79cff74dc7095f3e7",
+    "1906.06378-v1-v2/old_source.json": "e5013d5121d1c2da0491cd20d812fb039125abc80941e7268b523e7f84adde8c",
+    "1906.06378-v1-v2/recursive.json": "61e346c500476e9c59ea8744883764920f43a621a4e3d82a349e6c86f2c2313c",
+    "1906.06378-v1-v2/recursive_no_hints.json": "36a64362e84074f98e2086ef397c5ca89d89491d533b5971265f25f6a516a912",
+    "diagnostic.html": "43ec78e657535b38db5ff504ef02eb714c602cc771a9d8efd54c36922bc49813",
+    "hep-th-0308084-v1-v2/alignment.json": "290d00e9a3e5a0213ef458df9b13f81422ea974318112c2de561014a511fb998",
+    "hep-th-0308084-v1-v2/alignment_no_hints.json": "ba4e6906eb7a02341f5c707f0080f30eb2d4b9f0ca804444fa3a7a19a9c8b7f3",
+    "hep-th-0308084-v1-v2/fixed.json": "0658c3f79fa84411b4fdb5322f59b337b45dd4cbccb0ac4b81844796a3747896",
+    "hep-th-0308084-v1-v2/fixed_no_hints.json": "ba2e354a7838d48ee711fdeebadc83aba8a5736e7a0f628c55c67d43764c90d8",
+    "hep-th-0308084-v1-v2/new_source.json": "c1a90a589fc776947ee2be1a8720876ce030425bd477426c46a3d6c8d73e9727",
+    "hep-th-0308084-v1-v2/old_source.json": "cd31942dc5e1a9d98af7bd1a4683337e51223c03ac7382f6339771d5a9f453f4",
+    "hep-th-0308084-v1-v2/recursive.json": "eba00d0809626ccc9c8176c05b23ca21c2f2d93328b05bbfa9acd91bcf42813b",
+    "hep-th-0308084-v1-v2/recursive_no_hints.json": "56f159f6eb80dce4350adaf4b79e9f7a79056238ba14c496b3532146b86038f8",
+    "summary.json": "6a41f531460db71d9ca79a93cff68ff5d70b449be7ff84b36e37121492f50a3a",
+    "summary.md": "4940ec1eeeb3766bc421e151532723ea472ee10f6a88a3e8942180d1180be1b3"
+  },
+  "reconstruction_version": "released_sentence_reconstruction_v1",
+  "run_id": "diagnostic_001",
+  "schema": "diagnostic_run_v1",
+  "selection_sha256": "c71c605a28e0d75cf900e5fa069b8d16116e2e079b2894801f5ad9871155fc6f",
+  "started_at": "2026-09-06T13:22:39.388746+00:00",
+  "status": "success"
+}

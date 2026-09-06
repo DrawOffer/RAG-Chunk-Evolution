@@ -1,0 +1,3 @@
+# Generated experiment summaries remain accessible but collapse in GitHub diffs.
+reports/*.json linguist-generated=true
+manifests/diagnostic_*.json linguist-generated=true
