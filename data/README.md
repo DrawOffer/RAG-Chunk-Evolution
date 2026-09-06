@@ -1,0 +1,20 @@
+# 数据保存约定
+
+公开仓库仅保存来源链接、ID、hash、抽样配置和汇总元数据。`raw/`、`interim/`、`processed/` 下的原文和批量数据均不提交 Git。许可证核查针对原始文本、数据包、注释分别记录。
+
+本轮探查来源：
+
+- 仓库：[chaojiang06/arXivEdits](https://github.com/chaojiang06/arXivEdits)
+- revision：`113913d68522c1c8428d8e191d5c9bed633da6ce`
+- 文件：[data/sentence_alignment/dev.json](https://github.com/chaojiang06/arXivEdits/blob/113913d68522c1c8428d8e191d5c9bed633da6ce/data/sentence_alignment/dev.json)
+- SHA-256：`2252147b738a52133f7617b352c7e77639b0efe951adeacb3e371a4cd6dbfadf`
+
+读取前先查看来源的逐版本 license 字段。获取该 JSON 并保存在本地后可运行：
+
+```bash
+python3 scripts/inspect_arxivedits.py /path/to/dev.json \
+  --source-revision 113913d68522c1c8428d8e191d5c9bed633da6ce \
+  --output /path/to/new-probe.json
+```
+
+工具不联网、不执行数据中的内容，也不输出句子原文。结果只证明该分片的字段和数量，不证明对齐正确、全文完整或数据可自由重分发。重复运行需使用新的输出路径。

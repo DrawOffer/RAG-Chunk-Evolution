@@ -1,0 +1,39 @@
+research:
+  id: CHUNKEVO-PILOT-001
+  title: Dynamic document stability of RAG chunking
+  phase: pilot
+  confirmatory: false
+
+dataset:
+  name: arxivedits
+  revision: TODO
+  manifest_sha256: TODO
+  sample_policy: TODO
+
+alignment:
+  atomic_unit: paragraph
+  exact_match_first: true
+  fuzzy_match_enabled: false
+  version: v0
+
+chunkers:
+  - name: fixed
+  - name: recursive
+  - name: semantic
+  - name: cdc
+  - name: linkrag
+
+embedding:
+  regime: independent_chunk
+  model: TODO
+  revision: TODO
+
+metrics:
+  version: v0
+  primary: [urbc, rer, uaf, propagation_radius]
+  secondary: [retrieval_recall_at_10, retrieval_mrr_at_10]
+
+reproducibility:
+  git_sha: TODO
+  dirty: false
+  seeds: [17, 29, 43]

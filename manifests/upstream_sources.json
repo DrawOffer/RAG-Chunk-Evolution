@@ -1,0 +1,154 @@
+{
+  "checked_on": "2026-09-06",
+  "status": "audit_snapshots_not_experiment_lock",
+  "repositories": [
+    {
+      "repo": "SPFresh/SPFresh",
+      "url": "https://github.com/SPFresh/SPFresh",
+      "default_branch": "main",
+      "sha": "5893eb61ee3b18610b6b00f1939be7dae1af8904",
+      "commit_date": "2025-05-31T11:57:02Z",
+      "license_api": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "license_path": "LICENSE",
+      "readme_path": "README.md"
+    },
+    {
+      "repo": "TencentCloudADP/hichunk",
+      "url": "https://github.com/TencentCloudADP/hichunk",
+      "default_branch": "main",
+      "sha": "8d17d18931123bb4ea7b06cd394e4336085c7471",
+      "commit_date": "2025-11-18T13:05:27Z",
+      "license_api": {
+        "key": "other",
+        "name": "Other",
+        "spdx_id": "NOASSERTION",
+        "url": null,
+        "node_id": "MDc6TGljZW5zZTA="
+      },
+      "license_path": "LICENSE",
+      "readme_path": "README.md"
+    },
+    {
+      "repo": "allenai/aries",
+      "url": "https://github.com/allenai/aries",
+      "default_branch": "master",
+      "sha": "5691bae71a101225ed345d0ffc42e47609f03bbb",
+      "commit_date": "2023-07-05T17:58:12Z",
+      "license_api": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0",
+        "node_id": "MDc6TGljZW5zZTI="
+      },
+      "license_path": "LICENSE",
+      "readme_path": "README.md"
+    },
+    {
+      "repo": "chaojiang06/arXivEdits",
+      "url": "https://github.com/chaojiang06/arXivEdits",
+      "default_branch": "main",
+      "sha": "113913d68522c1c8428d8e191d5c9bed633da6ce",
+      "commit_date": "2023-09-30T22:30:47Z",
+      "license_api": null,
+      "license_path": null,
+      "readme_path": "README.md"
+    },
+    {
+      "repo": "ekimetrics/adaptive-chunking",
+      "url": "https://github.com/ekimetrics/adaptive-chunking",
+      "default_branch": "main",
+      "sha": "ea87ce8e1a97888f3f179e7f1359ff7f43fb179d",
+      "commit_date": "2026-07-06T18:07:59Z",
+      "license_api": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "license_path": "LICENSE",
+      "readme_path": "README.md"
+    },
+    {
+      "repo": "jina-ai/late-chunking",
+      "url": "https://github.com/jina-ai/late-chunking",
+      "default_branch": "main",
+      "sha": "1d3bb02bf091becd0771455e4e7959463935e26c",
+      "commit_date": "2024-12-23T13:38:22Z",
+      "license_api": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0",
+        "node_id": "MDc6TGljZW5zZTI="
+      },
+      "license_path": "LICENSE",
+      "readme_path": "README.md"
+    },
+    {
+      "repo": "microsoft/DiskANN",
+      "url": "https://github.com/microsoft/DiskANN",
+      "default_branch": "main",
+      "sha": "600c2b95d8eea274c7e40fef19690f673a2926e7",
+      "commit_date": "2026-09-02T22:55:23Z",
+      "license_api": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "license_path": "LICENSE.txt",
+      "readme_path": "README.md"
+    },
+    {
+      "repo": "mzakizadeh/kara",
+      "url": "https://github.com/mzakizadeh/kara",
+      "default_branch": "main",
+      "sha": "99a568de361ba5c35f1d52fae0edf2f11947264e",
+      "commit_date": "2026-07-08T05:46:37Z",
+      "license_api": {
+        "key": "other",
+        "name": "Other",
+        "spdx_id": "NOASSERTION",
+        "url": null,
+        "node_id": "MDc6TGljZW5zZTA="
+      },
+      "license_path": "LICENSE",
+      "readme_path": "README.md"
+    },
+    {
+      "repo": "ql-link/LinkRag",
+      "url": "https://github.com/ql-link/LinkRag",
+      "default_branch": "master",
+      "sha": "be58c20757814b0b72377f8ba20eba9c56026932",
+      "commit_date": "2026-08-27T16:50:23Z",
+      "license_api": null,
+      "license_path": null,
+      "readme_path": "README.md"
+    },
+    {
+      "repo": "vipulraheja/IteraTeR",
+      "url": "https://github.com/vipulraheja/iterater",
+      "default_branch": "main",
+      "sha": "41adc0818356f78b362a9382a3732e0529f3fe35",
+      "commit_date": "2023-11-15T21:54:49Z",
+      "license_api": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0",
+        "node_id": "MDc6TGljZW5zZTI="
+      },
+      "license_path": "LICENSE",
+      "readme_path": "README.md"
+    }
+  ]
+}
