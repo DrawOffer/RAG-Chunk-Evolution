@@ -4,6 +4,8 @@
 
 2026-09-07 实现进度：新的五篇分块试水已测试其中部分基础合同（无编辑、前缀插入、单字符替换、纯移动、尾块删除、重复 payload、空白、空输入、Unicode 和来源覆盖）。这些测试验证分块与预计输入计数，没有实现下表完整的 ER/URBC/UAF/PR 数值合同；其余指标与自然对齐审计仍待完成。[本轮范围](chunking_pilot_001.md)
 
+PR #5 后续增加了 [更新放大自动诊断](../reports/update_amplification_pilot_001.md)，以及相同文本匹配、无编辑无重算、前缀插入牵连未改字符的 3 项测试。2026-09-07 在主分支 `6974513` 执行 `uv run --locked pytest -q`，共 36 项通过。新增测试覆盖诊断逻辑，尚未验证大变化区、重复文本和移动等自然对齐误差；字符诊断也不等于下表的正式 token 指标或 G2 审计通过。
+
 ## 手算合同
 
 先使用 toy tokenizer（每个 ASCII 字符一个 token，无特殊 token），精确字符对齐及 previous-version cache，验证数学定义；再用真实 tokenizer 检查 offset、特殊 token、中文、Unicode 和空白。
