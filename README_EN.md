@@ -14,11 +14,13 @@ A small edit can shift downstream chunk boundaries and force unchanged content t
 
 The study concerns ingestion and indexing. A frozen retriever measures downstream quality. The first phase is empirical; a new algorithm will be considered only if a reproducible failure remains after strong existing baselines.
 
-**Status as of 2026-09-07: small-scale dataset preparation and basic chunking are runnable; formal P0 has not started.** A ten-document, twenty-version development pack has been reconstructed, with preliminary checks against original PDFs. Three documents are quarantined for extraction-scope problems; five are prose smoke candidates, with one stress sample and one identical-text control. Five draft questions have ten version-specific evidence records; human review and formal evaluation remain incomplete. [Dataset card](./docs/dataset_pilot_001.md) · [Data findings](./reports/dataset_pilot_001.md)
+**Status as of 2026-09-07, including merged PR #5: small-scale data preparation, basic chunking, and an automatic update-amplification diagnostic are runnable. Measurement validation remains incomplete; formal P0 has not started.** A ten-document, twenty-version development pack has been reconstructed, with preliminary checks against original PDFs. Three documents are quarantined for extraction-scope problems; five are prose smoke candidates, with one stress sample and one identical-text control. Five draft questions have ten version-specific evidence records; human review and formal evaluation remain incomplete. [Dataset card](./docs/dataset_pilot_001.md) · [Data findings](./reports/dataset_pilot_001.md)
 
-Both versions of those five papers have now been split with fixed and recursive baselines. The new versions contain 77 and 95 chunks respectively, with 0 and 28 exact old-payload matches. All supplied source characters are preserved. Embeddings, retrieval, and audited natural-edit alignment remain unrun; these results do not establish method superiority. [Chunking specification](./docs/chunking_pilot_001.md) · [Run report](./reports/chunking_pilot_001.md)
+Both versions of those five papers have been split with fixed and recursive baselines. The new versions contain 77 and 95 chunks respectively, with 0 and 28 exact old-payload matches. All supplied source characters are preserved. [Chunking specification](./docs/chunking_pilot_001.md) · [Run report](./reports/chunking_pilot_001.md)
 
-Next, review sources and evidence for these five papers, then establish auditable examples of actual edits and chunk changes. Expand to 20–30 documents after source checks pass. Completed work, remaining gates, and acceptance criteria are maintained in the [current work overview](./docs/pilot_readiness_report.md).
+The latest automatic diagnostic estimates edit fractions of 0.69% and 4.54% for two papers. All new-version characters fall in cache-miss chunks under fixed chunking, versus 65.50% and 26.61% under recursive chunking. These are character-based diagnostic estimates without human alignment review, not measured costs or formal metrics. Actual chunk lengths remain unmatched, and embeddings and retrieval have not been run; the results do not establish method superiority. [Update-amplification diagnostic](./reports/update_amplification_pilot_001.md)
+
+Next, review sources and evidence for the five papers, prioritizing auditable edit and boundary cases for `1309.7626`, `hep-lat-0108006`, and `hep-ph-9812485`. Continue measurement validation and expand to 20–30 development documents after source checks pass. See the [current research direction](./docs/current_direction.md) for research decisions and the [current work overview](./docs/pilot_readiness_report.md) for progress and acceptance criteria.
 
 ## Research questions
 
@@ -57,9 +59,11 @@ The detailed working documents are currently in Chinese.
 
 | Document | Contents |
 | --- | --- |
+| [Current research direction](./docs/current_direction.md) | Core questions, sequence of work, and criteria for considering a new algorithm |
 | [Dataset pilot 001](./docs/dataset_pilot_001.md) | Source checks, five-document smoke input, quarantine reasons, evidence format, and reproduction |
 | [Basic chunking pilot 001](./docs/chunking_pilot_001.md) | Actual fixed/recursive rules, reuse assumptions, outputs, and reproduction |
-| [Run report index](./reports/README.md) | Executed data preparation and chunking results, separate from formal evaluation |
+| [Update-amplification diagnostic 001](./reports/update_amplification_pilot_001.md) | Automatic edit and recomputation estimates for five papers, limitations, and three cases awaiting review |
+| [Run report index](./reports/README.md) | Executed data preparation, chunking, and automatic diagnostics, separate from formal evaluation |
 | [Research protocol](./docs/research_protocol.md) | Phases, controls, retrieval, statistics, and go/no-go criteria |
 | [Metric definitions v0.2](./docs/metric_definitions.md) | Character-gap alignment, token accounting, reuse, propagation, and edge cases |
 | [Metric validation plan](./docs/metric_validation.md) | Hand-computable acceptance cases |
@@ -89,6 +93,12 @@ Run the two basic chunkers on the reconstructed pack, then open review.html in t
     uv run python scripts/chunking_pilot.py --pack data/processed/pilot_local_001 --output runs/chunking_local_001
 
 This uses the frozen five-paper smoke inputs and measures potential exact-payload reuse without executing a model. [Configuration and output fields](./docs/chunking_pilot_001.md)
+
+Run the automatic update-amplification diagnostic on the same pack:
+
+    uv run python scripts/update_amplification_pilot.py --pack data/processed/pilot_local_001 --output runs/update_amplification_local_001
+
+Use a new output directory each time and inspect `summary.json` and `report.md`. The script reruns both basic chunkers and estimates edit and recomputation coverage using hierarchical text matching. It calls neither an embedding model nor an external LLM. Automatic alignment has not been human-audited and does not replace formal ER/UAF metrics. [Diagnostic scope and results](./reports/update_amplification_pilot_001.md)
 
 The original standard-library schema probe remains available:
 

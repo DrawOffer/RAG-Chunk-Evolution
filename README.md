@@ -14,11 +14,13 @@
 
 研究发生在 ingestion / index-time。下游检索器作为固定的质量测量工具。第一阶段开展实证研究；是否有必要提出新算法，取决于强基线之后是否仍有可复现的问题。
 
-**当前状态（2026-09-07）：小批数据准备与基础分块已跑通，正式 P0 尚未开始。** 已准备 10 篇 / 20 版本的开发试水包并初查对应原 PDF；3 篇因抽取范围问题隔离，5 篇作为正文试水候选，另留压力与文本相同对照各 1 篇。已提供 5 个问答草稿和 10 条版本证据，尚未完成人工审核或正式评测。[数据集说明](./docs/dataset_pilot_001.md) · [数据问题记录](./reports/dataset_pilot_001.md)
+**当前状态（2026-09-07，已合入 PR #5）：小批数据、基础分块和更新放大自动诊断已跑通，正在验证测量是否可信，正式 P0 尚未开始。** 已准备 10 篇 / 20 版本的开发试水包并初查对应原 PDF；3 篇因抽取范围问题隔离，5 篇作为正文试水候选，另留压力与文本相同对照各 1 篇。已提供 5 个问答草稿和 10 条版本证据，尚未完成人工审核或正式评测。[数据集说明](./docs/dataset_pilot_001.md) · [数据问题记录](./reports/dataset_pilot_001.md)
 
-这 5 篇的新旧版本现已完成 fixed / recursive 分块试水：新版分别得到 77 / 95 个块，其中 0 / 28 个与各自旧版块完整相同。完整覆盖输入正文；尚未生成向量、运行检索或完成自然修订对齐，不能据此判断方法优劣。[分块说明](./docs/chunking_pilot_001.md) · [实际结果](./reports/chunking_pilot_001.md)
+这 5 篇的新旧版本已完成 fixed / recursive 分块试水：新版分别得到 77 / 95 个块，其中 0 / 28 个与各自旧版块完整相同，完整覆盖输入正文。[分块说明](./docs/chunking_pilot_001.md) · [实际结果](./reports/chunking_pilot_001.md)
 
-接下来先核对这 5 篇的来源和证据，再建立可审核的真实修改与分块变化案例；来源检查通过后扩大到 20–30 篇。已完成事项、未通过的门槛和后续验收统一维护在[当前工作总览](./docs/pilot_readiness_report.md)。
+最新自动诊断估计，两篇文档的修改比例约为 0.69% / 4.54%，固定长度方法的新版文字全部落入需重算块，递归方法对应范围为 65.50% / 26.61%。这是未经人工对齐审核的字符统计，不是实测费用或正式指标；实际块长尚未校准，也未生成向量或运行检索，不能据此判断方法优劣。[更新放大诊断](./reports/update_amplification_pilot_001.md)
+
+接下来核对这 5 篇的来源和证据，优先完成 `1309.7626`、`hep-lat-0108006`、`hep-ph-9812485` 三篇的真实修改与分块变化案例，再推进测量验证和 20–30 篇开发扩样。研究取舍见[当前研究方向](./docs/current_direction.md)，已完成事项和后续验收统一维护在[当前工作总览](./docs/pilot_readiness_report.md)。
 
 ## 研究内容
 
@@ -55,9 +57,11 @@
 
 | 文档 | 内容 |
 | --- | --- |
+| [当前研究方向](./docs/current_direction.md) | 核心问题、推进顺序，以及是否进入新算法设计的判断条件 |
 | [数据集试水 001](./docs/dataset_pilot_001.md) | 十篇来源核查、五篇试水入口、隔离原因、版本证据与复现方法 |
 | [基础分块试水 001](./docs/chunking_pilot_001.md) | fixed / recursive 实际规则、复用条件、输出和复现方法 |
-| [执行报告索引](./reports/README.md) | 已运行的数据准备和分块结果；与正式评测区分 |
+| [更新放大诊断 001](./reports/update_amplification_pilot_001.md) | 五篇自动修改与重算诊断、结果限制和三个待核查案例 |
+| [执行报告索引](./reports/README.md) | 已运行的数据准备、分块和自动诊断；与正式评测区分 |
 | [实验协议](./docs/research_protocol.md) | 阶段、控制变量、检索、统计和 go/no-go 条件 |
 | [指标定义 v0.2](./docs/metric_definitions.md) | 字符边界对齐、token 计量、复用、传播半径与异常情况 |
 | [指标验证清单](./docs/metric_validation.md) | 实现前需要通过的手算案例 |
@@ -87,6 +91,12 @@
     uv run python scripts/chunking_pilot.py --pack data/processed/pilot_local_001 --output runs/chunking_local_001
 
 该步骤使用固定的 5 篇 smoke 输入，估算相同完整文本的复用；不执行模型。[参数和结果字段](./docs/chunking_pilot_001.md)
+
+在同一数据包上运行更新放大自动诊断：
+
+    uv run python scripts/update_amplification_pilot.py --pack data/processed/pilot_local_001 --output runs/update_amplification_local_001
+
+每次使用新输出目录，查看生成的 `summary.json` 和 `report.md`。脚本重新运行两种基础分块，并用分层文本匹配估算修改与重算范围，不调用 embedding 或外部 LLM。自动匹配尚未经人工审核，不替代正式 ER/UAF 指标。[诊断范围与结果](./reports/update_amplification_pilot_001.md)
 
 原有标准库结构探查脚本仍可使用：
 
