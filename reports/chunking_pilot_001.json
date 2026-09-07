@@ -1,0 +1,269 @@
+{
+  "all_successful_partitions_preserve_every_character": true,
+  "cache_scope": "previous_version; same_document_and_method; exact_utf8_payload",
+  "comparisons": [
+    {
+      "cache_miss_occurrences": 10,
+      "document_id": "1210.1859",
+      "full_new_input_tokens_estimated": 4903,
+      "initial_input_tokens_estimated": 4003,
+      "method": "fixed",
+      "miss_input_tokens_estimated": 4903,
+      "new_chunk_tokens": {
+        "p10": 488.3,
+        "p50": 512.0,
+        "p90": 512.0
+      },
+      "new_chunks": 10,
+      "new_unique_payloads": 10,
+      "old_chunks": 8,
+      "old_unique_payloads": 8,
+      "reusable_new_occurrences": 0,
+      "saved_input_fraction": 0.0,
+      "saved_input_fraction_na_reason": null,
+      "status": "success",
+      "unique_miss_payloads": 10
+    },
+    {
+      "cache_miss_occurrences": 13,
+      "document_id": "1210.1859",
+      "full_new_input_tokens_estimated": 4921,
+      "initial_input_tokens_estimated": 4013,
+      "method": "recursive",
+      "miss_input_tokens_estimated": 4921,
+      "new_chunk_tokens": {
+        "p10": 299.0,
+        "p50": 374.0,
+        "p90": 489.8
+      },
+      "new_chunks": 13,
+      "new_unique_payloads": 13,
+      "old_chunks": 10,
+      "old_unique_payloads": 10,
+      "reusable_new_occurrences": 0,
+      "saved_input_fraction": 0.0,
+      "saved_input_fraction_na_reason": null,
+      "status": "success",
+      "unique_miss_payloads": 13
+    },
+    {
+      "cache_miss_occurrences": 7,
+      "document_id": "0907.1345",
+      "full_new_input_tokens_estimated": 3284,
+      "initial_input_tokens_estimated": 3372,
+      "method": "fixed",
+      "miss_input_tokens_estimated": 3284,
+      "new_chunk_tokens": {
+        "p10": 386.40000000000003,
+        "p50": 512.0,
+        "p90": 512.0
+      },
+      "new_chunks": 7,
+      "new_unique_payloads": 7,
+      "old_chunks": 7,
+      "old_unique_payloads": 7,
+      "reusable_new_occurrences": 0,
+      "saved_input_fraction": 0.0,
+      "saved_input_fraction_na_reason": null,
+      "status": "success",
+      "unique_miss_payloads": 7
+    },
+    {
+      "cache_miss_occurrences": 9,
+      "document_id": "0907.1345",
+      "full_new_input_tokens_estimated": 3295,
+      "initial_input_tokens_estimated": 3386,
+      "method": "recursive",
+      "miss_input_tokens_estimated": 3295,
+      "new_chunk_tokens": {
+        "p10": 285.4,
+        "p50": 372.0,
+        "p90": 450.40000000000003
+      },
+      "new_chunks": 9,
+      "new_unique_payloads": 9,
+      "old_chunks": 10,
+      "old_unique_payloads": 10,
+      "reusable_new_occurrences": 0,
+      "saved_input_fraction": 0.0,
+      "saved_input_fraction_na_reason": null,
+      "status": "success",
+      "unique_miss_payloads": 9
+    },
+    {
+      "cache_miss_occurrences": 15,
+      "document_id": "hep-ph-9812485",
+      "full_new_input_tokens_estimated": 7508,
+      "initial_input_tokens_estimated": 7030,
+      "method": "fixed",
+      "miss_input_tokens_estimated": 7508,
+      "new_chunk_tokens": {
+        "p10": 512.0,
+        "p50": 512.0,
+        "p90": 512.0
+      },
+      "new_chunks": 15,
+      "new_unique_payloads": 15,
+      "old_chunks": 14,
+      "old_unique_payloads": 14,
+      "reusable_new_occurrences": 0,
+      "saved_input_fraction": 0.0,
+      "saved_input_fraction_na_reason": null,
+      "status": "success",
+      "unique_miss_payloads": 15
+    },
+    {
+      "cache_miss_occurrences": 18,
+      "document_id": "hep-ph-9812485",
+      "full_new_input_tokens_estimated": 7531,
+      "initial_input_tokens_estimated": 7047,
+      "method": "recursive",
+      "miss_input_tokens_estimated": 7531,
+      "new_chunk_tokens": {
+        "p10": 304.2,
+        "p50": 451.5,
+        "p90": 509.3
+      },
+      "new_chunks": 18,
+      "new_unique_payloads": 18,
+      "old_chunks": 16,
+      "old_unique_payloads": 16,
+      "reusable_new_occurrences": 0,
+      "saved_input_fraction": 0.0,
+      "saved_input_fraction_na_reason": null,
+      "status": "success",
+      "unique_miss_payloads": 18
+    },
+    {
+      "cache_miss_occurrences": 24,
+      "document_id": "1309.7626",
+      "full_new_input_tokens_estimated": 12308,
+      "initial_input_tokens_estimated": 12186,
+      "method": "fixed",
+      "miss_input_tokens_estimated": 12308,
+      "new_chunk_tokens": {
+        "p10": 512.0,
+        "p50": 512.0,
+        "p90": 512.0
+      },
+      "new_chunks": 24,
+      "new_unique_payloads": 24,
+      "old_chunks": 24,
+      "old_unique_payloads": 24,
+      "reusable_new_occurrences": 0,
+      "saved_input_fraction": 0.0,
+      "saved_input_fraction_na_reason": null,
+      "status": "success",
+      "unique_miss_payloads": 24
+    },
+    {
+      "cache_miss_occurrences": 20,
+      "document_id": "1309.7626",
+      "full_new_input_tokens_estimated": 12347,
+      "initial_input_tokens_estimated": 12223,
+      "method": "recursive",
+      "miss_input_tokens_estimated": 8173,
+      "new_chunk_tokens": {
+        "p10": 317.3,
+        "p50": 417.0,
+        "p90": 501.3
+      },
+      "new_chunks": 30,
+      "new_unique_payloads": 30,
+      "old_chunks": 30,
+      "old_unique_payloads": 30,
+      "reusable_new_occurrences": 10,
+      "saved_input_fraction": 0.33805782781242405,
+      "saved_input_fraction_na_reason": null,
+      "status": "success",
+      "unique_miss_payloads": 20
+    },
+    {
+      "cache_miss_occurrences": 21,
+      "document_id": "hep-lat-0108006",
+      "full_new_input_tokens_estimated": 10401,
+      "initial_input_tokens_estimated": 9982,
+      "method": "fixed",
+      "miss_input_tokens_estimated": 10401,
+      "new_chunk_tokens": {
+        "p10": 512.0,
+        "p50": 512.0,
+        "p90": 512.0
+      },
+      "new_chunks": 21,
+      "new_unique_payloads": 21,
+      "old_chunks": 20,
+      "old_unique_payloads": 20,
+      "reusable_new_occurrences": 0,
+      "saved_input_fraction": 0.0,
+      "saved_input_fraction_na_reason": null,
+      "status": "success",
+      "unique_miss_payloads": 21
+    },
+    {
+      "cache_miss_occurrences": 7,
+      "document_id": "hep-lat-0108006",
+      "full_new_input_tokens_estimated": 10428,
+      "initial_input_tokens_estimated": 10014,
+      "method": "recursive",
+      "miss_input_tokens_estimated": 2801,
+      "new_chunk_tokens": {
+        "p10": 299.0,
+        "p50": 428.0,
+        "p90": 496.8
+      },
+      "new_chunks": 25,
+      "new_unique_payloads": 25,
+      "old_chunks": 25,
+      "old_unique_payloads": 25,
+      "reusable_new_occurrences": 18,
+      "saved_input_fraction": 0.7313962408899117,
+      "saved_input_fraction_na_reason": null,
+      "status": "success",
+      "unique_miss_payloads": 7
+    }
+  ],
+  "documents": 5,
+  "failed_comparisons": 0,
+  "failures": [],
+  "human_approved_documents": 0,
+  "interpretation": "cache miss is not evidence that every character in a chunk was edited",
+  "methods": {
+    "fixed": {
+      "cache_miss_occurrences": 77,
+      "full_new_input_tokens_estimated": 38404,
+      "macro_saved_input_fraction": 0.0,
+      "miss_input_tokens_estimated": 38404,
+      "new_chunks": 77,
+      "old_chunks": 73,
+      "reusable_new_occurrences": 0,
+      "successful_documents": 5,
+      "unique_miss_payloads": 77
+    },
+    "recursive": {
+      "cache_miss_occurrences": 67,
+      "full_new_input_tokens_estimated": 38522,
+      "macro_saved_input_fraction": 0.21389081374046715,
+      "miss_input_tokens_estimated": 26721,
+      "new_chunks": 95,
+      "old_chunks": 91,
+      "reusable_new_occurrences": 28,
+      "successful_documents": 5,
+      "unique_miss_payloads": 67
+    }
+  },
+  "model_calls": 0,
+  "not_measured": {
+    "ER_URBC_UAF_PR": "natural character alignment not audited or executed in this pilot",
+    "physical_cost_and_index_writes": "no model or index execution",
+    "retrieval_quality": "no embeddings or retrieval; questions remain unreviewed drafts"
+  },
+  "retrieval_executed": false,
+  "reuse_assumption": "future embedding configuration and complete payload stay identical",
+  "schema": "chunking_pilot_summary_v1",
+  "source_versions": 10,
+  "status": "success",
+  "study_split": "development",
+  "successful_partitions": 20,
+  "vectors_created": 0
+}

@@ -16,6 +16,8 @@
 
 **当前状态（2026-09-07）：先打好数据基础。** 已准备 10 篇 / 20 版本的开发试水包并检查对应原 PDF；3 篇因抽取范围问题隔离，5 篇进入正文试水，另留压力与文本相同对照各 1 篇。已提供 5 个问答草稿和 10 条版本证据，尚未完成人工审核或正式评测。[数据集说明](./docs/dataset_pilot_001.md) · [本轮问题记录](./reports/dataset_pilot_001.md)
 
+这 5 篇的新旧版本现已完成 fixed / recursive 分块试水：新版分别得到 77 / 95 个块，其中 0 / 28 个与各自旧版块完整相同。完整覆盖输入正文；尚未生成向量、运行检索或完成自然修订对齐，不能据此判断方法优劣。[分块说明](./docs/chunking_pilot_001.md) · [实际结果](./reports/chunking_pilot_001.md)
+
 ## 研究内容
 
 | 问题 | 计划测量的内容 |
@@ -75,6 +77,12 @@
     uv run pytest -q
 
 打开生成目录中的 review.html 检查样本。每次生成使用新目录；正文、PDF 与网页留在本地。原 PDF 获取、来源审计和文件字段见[数据集说明](./docs/dataset_pilot_001.md)。这个流程不调用模型，也不运行分块方法比较。
+
+在重建的数据包上继续运行基础分块，打开新运行目录中的 review.html 查看每个块：
+
+    uv run python scripts/chunking_pilot.py --pack data/processed/pilot_local_001 --output runs/chunking_local_001
+
+该步骤使用固定的 5 篇 smoke 输入，估算相同完整文本的复用；不执行模型。[参数和结果字段](./docs/chunking_pilot_001.md)
 
 原有标准库结构探查脚本仍可使用：
 

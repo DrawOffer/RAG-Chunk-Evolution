@@ -16,6 +16,8 @@ The study concerns ingestion and indexing. A frozen retriever measures downstrea
 
 **Status as of 2026-09-07: establishing the dataset foundation.** A ten-document, twenty-version development pack has been reconstructed and checked against original PDFs. Three documents are quarantined for extraction-scope problems; five are prose smoke candidates, with one stress sample and one identical-text control. Five draft questions have ten version-specific evidence records; human review and formal evaluation remain incomplete. [Dataset card](./docs/dataset_pilot_001.md) · [Findings](./reports/dataset_pilot_001.md)
 
+Both versions of those five papers have now been split with fixed and recursive baselines. The new versions contain 77 and 95 chunks respectively, with 0 and 28 exact old-payload matches. All supplied source characters are preserved. Embeddings, retrieval, and audited natural-edit alignment remain unrun; these results do not establish method superiority. [Chunking specification](./docs/chunking_pilot_001.md) · [Run report](./reports/chunking_pilot_001.md)
+
 ## Research questions
 
 | Question | Planned measurement |
@@ -77,6 +79,12 @@ The dataset pilot fetches pinned development assets, reconstructs source coordin
     uv run pytest -q
 
 Open review.html in the output directory. Use a new output directory for each build. PDF retrieval and source-audit instructions are in the [dataset card](./docs/dataset_pilot_001.md). This does not run models or compare chunkers.
+
+Run the two basic chunkers on the reconstructed pack, then open review.html in the new run directory:
+
+    uv run python scripts/chunking_pilot.py --pack data/processed/pilot_local_001 --output runs/chunking_local_001
+
+This uses the frozen five-paper smoke inputs and measures potential exact-payload reuse without executing a model. [Configuration and output fields](./docs/chunking_pilot_001.md)
 
 The original standard-library schema probe remains available:
 
