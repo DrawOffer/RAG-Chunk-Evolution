@@ -1,28 +1,103 @@
 """Diagnose how small document edits propagate into chunk recomputation.
 
-This is a development-only diagnostic. Character alignment uses difflib and is not a
-replacement for the audited alignment required by research protocol G2.
+This is a development-only diagnostic. Alignment is deterministic and conservative, but
+is not a replacement for the audited alignment required by research protocol G2.
 """
 
 import argparse
 import difflib
 import json
+import re
 from pathlib import Path
 
 from chunking_pilot import chunk_text, compare_payloads, load_inputs
 from dataset_pilot import read_json, write_json
 
+SMALL_DIFF_LIMIT = 20_000
+ATOM_RE = re.compile(r"\S+|\s+")
+
+
+def _atoms(text):
+    result = []
+    for match in ATOM_RE.finditer(text):
+        result.append((match.group(), match.start(), match.end()))
+    return result
+
+
+def _char_equal_intervals(old_text, new_text, new_offset=0):
+    matcher = difflib.SequenceMatcher(None, old_text, new_text, autojunk=False)
+    return [
+        (new_offset + j1, new_offset + j2)
+        for tag, _i1, _i2, j1, j2 in matcher.get_opcodes()
+        if tag == "equal" and j2 > j1
+    ]
+
+
+def _token_equal_intervals(old_text, new_text, new_offset=0):
+    """Conservative exact-token alignment for large changed regions."""
+    old_atoms = _atoms(old_text)
+    new_atoms = _atoms(new_text)
+    matcher = difflib.SequenceMatcher(
+        None,
+        [value for value, _a, _b in old_atoms],
+        [value for value, _a, _b in new_atoms],
+        autojunk=True,
+    )
+    intervals = []
+    for tag, _i1, _i2, j1, j2 in matcher.get_opcodes():
+        if tag != "equal" or j2 <= j1:
+            continue
+        intervals.append((new_offset + new_atoms[j1][1], new_offset + new_atoms[j2 - 1][2]))
+    return intervals
+
+
+def _merge(intervals):
+    merged = []
+    for start, end in sorted(intervals):
+        if not merged or start > merged[-1][1]:
+            merged.append([start, end])
+        else:
+            merged[-1][1] = max(merged[-1][1], end)
+    return [(a, b) for a, b in merged]
+
 
 def equal_intervals(old_text, new_text):
-    """Return exact-equal spans in the new text from a deterministic character diff."""
-    matcher = difflib.SequenceMatcher(None, old_text, new_text, autojunk=False)
+    """Return exact-equal spans in new text using hierarchical deterministic alignment.
+
+    Paragraph-level matching quickly anchors unchanged regions. Small unmatched regions get
+    character-level alignment; large unmatched regions use exact whitespace/non-whitespace
+    atoms. The latter is conservative and may under-count unchanged characters, which is why
+    this remains a development diagnostic rather than formal alignment truth.
+    """
+    old_parts = old_text.splitlines(keepends=True)
+    new_parts = new_text.splitlines(keepends=True)
+    old_offsets = [0]
+    new_offsets = [0]
+    for value in old_parts:
+        old_offsets.append(old_offsets[-1] + len(value))
+    for value in new_parts:
+        new_offsets.append(new_offsets[-1] + len(value))
+
+    matcher = difflib.SequenceMatcher(None, old_parts, new_parts, autojunk=False)
     intervals = []
-    equal_chars = 0
-    for tag, _i1, _i2, j1, j2 in matcher.get_opcodes():
-        if tag == "equal" and j2 > j1:
-            intervals.append((j1, j2))
-            equal_chars += j2 - j1
-    return intervals, equal_chars
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        old_start, old_end = old_offsets[i1], old_offsets[i2]
+        new_start, new_end = new_offsets[j1], new_offsets[j2]
+        if tag == "equal":
+            if new_end > new_start:
+                intervals.append((new_start, new_end))
+            continue
+        old_region = old_text[old_start:old_end]
+        new_region = new_text[new_start:new_end]
+        if not old_region or not new_region:
+            continue
+        if len(old_region) + len(new_region) <= SMALL_DIFF_LIMIT:
+            intervals.extend(_char_equal_intervals(old_region, new_region, new_start))
+        else:
+            intervals.extend(_token_equal_intervals(old_region, new_region, new_start))
+
+    merged = _merge(intervals)
+    return merged, sum(end - start for start, end in merged)
 
 
 def overlap_length(start, end, intervals):
@@ -74,8 +149,9 @@ def render_markdown(rows):
     lines = [
         "# 更新放大诊断 001",
         "",
-        "本报告使用 `difflib.SequenceMatcher(autojunk=False)` 对新旧 canonical 文本做字符级精确相同片段对齐。",
-        "它用于解释开发样本，不是协议 G2 的人工审计真值，也不替代正式 ER/UAF 指标。",
+        "本报告对 canonical 文本做分层确定性对齐：先匹配完整行，再在小变化区逐字符匹配，",
+        "大变化区只匹配完全相同的空白/非空白 token。它用于解释开发样本，不是协议 G2 的人工审计真值，",
+        "也不替代正式 ER/UAF 指标。",
         "",
         "| 文档 | 方法 | 实际改动比例* | 新版需重算字符 | 未改字符落入重算块 | 未改/新改放大倍数 |",
         "| --- | --- | ---: | ---: | ---: | ---: |",
@@ -96,11 +172,11 @@ def render_markdown(rows):
     lines.extend(
         [
             "",
-            "\* 实际改动比例是诊断性字符 diff：旧版未匹配字符 + 新版未匹配字符，占新旧字符总量的比例。",
-            "`未改字符落入重算块` 表示新版中被 diff 判定为未改的字符，有多少仍位于无法完整复用的 chunk 中。",
+            "\* 实际改动比例是诊断性对齐：旧版未匹配字符 + 新版未匹配字符，占新旧字符总量的比例。",
+            "`未改字符落入重算块` 表示新版中被自动对齐判定为未改的字符，有多少仍位于无法完整复用的 chunk 中。",
             "`未改/新改放大倍数` 表示这些被牵连的未改字符，相对于新版真正新增/替换字符的倍数。",
             "",
-            "这些数值只能用于发现和解释现象。重复文本、多处移动和抽取错误会让自动字符对齐产生歧义；正式结论必须先通过 G2。",
+            "大变化区的 token 对齐有意保守，可能低估未改字符。重复文本、多处移动和抽取错误也会产生歧义；正式结论必须先通过 G2。",
         ]
     )
     return "\n".join(lines) + "\n"
@@ -129,7 +205,7 @@ def run(root, config_path, pack, output):
     result = {
         "schema": "update_amplification_diagnostic_v1",
         "status": "development_diagnostic_not_g2_validated",
-        "alignment": "difflib_sequence_matcher_character_equal_spans_autojunk_false",
+        "alignment": "hierarchical_exact_line_then_char_or_token_v1",
         "rows": rows,
     }
     write_json(output / "summary.json", result)
