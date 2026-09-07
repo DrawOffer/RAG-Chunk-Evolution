@@ -14,9 +14,11 @@
 
 研究发生在 ingestion / index-time。下游检索器作为固定的质量测量工具。第一阶段开展实证研究；是否有必要提出新算法，取决于强基线之后是否仍有可复现的问题。
 
-**当前状态（2026-09-07）：先打好数据基础。** 已准备 10 篇 / 20 版本的开发试水包并检查对应原 PDF；3 篇因抽取范围问题隔离，5 篇进入正文试水，另留压力与文本相同对照各 1 篇。已提供 5 个问答草稿和 10 条版本证据，尚未完成人工审核或正式评测。[数据集说明](./docs/dataset_pilot_001.md) · [本轮问题记录](./reports/dataset_pilot_001.md)
+**当前状态（2026-09-07）：小批数据准备与基础分块已跑通，正式 P0 尚未开始。** 已准备 10 篇 / 20 版本的开发试水包并初查对应原 PDF；3 篇因抽取范围问题隔离，5 篇作为正文试水候选，另留压力与文本相同对照各 1 篇。已提供 5 个问答草稿和 10 条版本证据，尚未完成人工审核或正式评测。[数据集说明](./docs/dataset_pilot_001.md) · [数据问题记录](./reports/dataset_pilot_001.md)
 
 这 5 篇的新旧版本现已完成 fixed / recursive 分块试水：新版分别得到 77 / 95 个块，其中 0 / 28 个与各自旧版块完整相同。完整覆盖输入正文；尚未生成向量、运行检索或完成自然修订对齐，不能据此判断方法优劣。[分块说明](./docs/chunking_pilot_001.md) · [实际结果](./reports/chunking_pilot_001.md)
+
+接下来先核对这 5 篇的来源和证据，再建立可审核的真实修改与分块变化案例；来源检查通过后扩大到 20–30 篇。已完成事项、未通过的门槛和后续验收统一维护在[当前工作总览](./docs/pilot_readiness_report.md)。
 
 ## 研究内容
 
@@ -54,12 +56,14 @@
 | 文档 | 内容 |
 | --- | --- |
 | [数据集试水 001](./docs/dataset_pilot_001.md) | 十篇来源核查、五篇试水入口、隔离原因、版本证据与复现方法 |
+| [基础分块试水 001](./docs/chunking_pilot_001.md) | fixed / recursive 实际规则、复用条件、输出和复现方法 |
+| [执行报告索引](./reports/README.md) | 已运行的数据准备和分块结果；与正式评测区分 |
 | [实验协议](./docs/research_protocol.md) | 阶段、控制变量、检索、统计和 go/no-go 条件 |
 | [指标定义 v0.2](./docs/metric_definitions.md) | 字符边界对齐、token 计量、复用、传播半径与异常情况 |
 | [指标验证清单](./docs/metric_validation.md) | 实现前需要通过的手算案例 |
 | [数据可行性](./docs/arxivedits_feasibility.md) | arXivEdits 实际结构检查、限制和后续数据工作 |
 | [文献审计](./docs/literature_audit.md) | 一手来源、发表状态、代码、许可证和研究重叠 |
-| [准备报告](./docs/pilot_readiness_report.md) | 已完成事项、尚未完成的门槛 |
+| [当前工作总览](./docs/pilot_readiness_report.md) | 研究目的、已完成事项、剩余门槛和下一批验收 |
 | [决策日志](./docs/decision_log.md) | 本轮口径调整及待定项 |
 | [配置示例](./research_manifest.example.yaml) | 规划配置；含待填字段，不能作为已冻结运行记录 |
 | [参考文献](./references.bib) | 可导入文献管理器的 BibTeX；本轮未同步到 Zotero |

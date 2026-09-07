@@ -14,9 +14,11 @@ A small edit can shift downstream chunk boundaries and force unchanged content t
 
 The study concerns ingestion and indexing. A frozen retriever measures downstream quality. The first phase is empirical; a new algorithm will be considered only if a reproducible failure remains after strong existing baselines.
 
-**Status as of 2026-09-07: establishing the dataset foundation.** A ten-document, twenty-version development pack has been reconstructed and checked against original PDFs. Three documents are quarantined for extraction-scope problems; five are prose smoke candidates, with one stress sample and one identical-text control. Five draft questions have ten version-specific evidence records; human review and formal evaluation remain incomplete. [Dataset card](./docs/dataset_pilot_001.md) · [Findings](./reports/dataset_pilot_001.md)
+**Status as of 2026-09-07: small-scale dataset preparation and basic chunking are runnable; formal P0 has not started.** A ten-document, twenty-version development pack has been reconstructed, with preliminary checks against original PDFs. Three documents are quarantined for extraction-scope problems; five are prose smoke candidates, with one stress sample and one identical-text control. Five draft questions have ten version-specific evidence records; human review and formal evaluation remain incomplete. [Dataset card](./docs/dataset_pilot_001.md) · [Data findings](./reports/dataset_pilot_001.md)
 
 Both versions of those five papers have now been split with fixed and recursive baselines. The new versions contain 77 and 95 chunks respectively, with 0 and 28 exact old-payload matches. All supplied source characters are preserved. Embeddings, retrieval, and audited natural-edit alignment remain unrun; these results do not establish method superiority. [Chunking specification](./docs/chunking_pilot_001.md) · [Run report](./reports/chunking_pilot_001.md)
+
+Next, review sources and evidence for these five papers, then establish auditable examples of actual edits and chunk changes. Expand to 20–30 documents after source checks pass. Completed work, remaining gates, and acceptance criteria are maintained in the [current work overview](./docs/pilot_readiness_report.md).
 
 ## Research questions
 
@@ -56,12 +58,14 @@ The detailed working documents are currently in Chinese.
 | Document | Contents |
 | --- | --- |
 | [Dataset pilot 001](./docs/dataset_pilot_001.md) | Source checks, five-document smoke input, quarantine reasons, evidence format, and reproduction |
+| [Basic chunking pilot 001](./docs/chunking_pilot_001.md) | Actual fixed/recursive rules, reuse assumptions, outputs, and reproduction |
+| [Run report index](./reports/README.md) | Executed data preparation and chunking results, separate from formal evaluation |
 | [Research protocol](./docs/research_protocol.md) | Phases, controls, retrieval, statistics, and go/no-go criteria |
 | [Metric definitions v0.2](./docs/metric_definitions.md) | Character-gap alignment, token accounting, reuse, propagation, and edge cases |
 | [Metric validation plan](./docs/metric_validation.md) | Hand-computable acceptance cases |
 | [Dataset feasibility](./docs/arxivedits_feasibility.md) | arXivEdits schema inspection, limitations, and follow-up work |
 | [Literature audit](./docs/literature_audit.md) | Primary sources, publication status, code, licenses, and overlap |
-| [Readiness report](./docs/pilot_readiness_report.md) | Completed preparation and remaining gates |
+| [Current work overview](./docs/pilot_readiness_report.md) | Research purpose, completed work, remaining gates, and next acceptance criteria |
 | [Decision log](./docs/decision_log.md) | Protocol changes and unresolved decisions |
 | [Example manifest](./research_manifest.example.yaml) | Planning configuration with unresolved fields; not a frozen run |
 | [References](./references.bib) | Importable BibTeX; not synchronized with Zotero in this pass |
