@@ -1,0 +1,36 @@
+{
+  "cache_policy": "potential reuse under unchanged future embedding configuration; previous version of same document and method; exact UTF-8 payload",
+  "cohort": "arxivedits_dev_pilot_001_five_smoke_candidates",
+  "document_ids": [
+    "1210.1859",
+    "0907.1345",
+    "hep-ph-9812485",
+    "1309.7626",
+    "hep-lat-0108006"
+  ],
+  "fixed_policy": "greedy token-offset windows; retain all Unicode characters; recount literal slice and retreat if oversized",
+  "implementation_version": "source_preserving_chunkers_v1",
+  "input_sha256": {
+    "smoke_documents.jsonl": "e64c6a5d5c1236e68592c29c27fab7f3142a8da130cb6637602e9b35b6c02cd8",
+    "smoke_transitions.jsonl": "672c1a372c402a8abdb3b5d223c0785a91b9aa9b6f3526af7e43ff3470cb4e2f"
+  },
+  "methods": [
+    "fixed",
+    "recursive"
+  ],
+  "overlap_tokens": 0,
+  "payload_template": "exact canonical source slice; no title, instruction, metadata or generated text",
+  "recursive_policy": "paragraph, newline, punctuation-plus-whitespace sentence heuristic, fixed fallback; retain separators on left; greedy adjacent packing",
+  "schema": "chunking_pilot_config_v1",
+  "source_pack_manifest_sha256": "c4d6956069d9cb7d14b2baae7d1ba00545353aca3b576efdc9802e4cb125dcbd",
+  "statistics": "per-document descriptions; equal-weight document macro mean; no significance claims",
+  "target_content_tokens": 512,
+  "tokenizer": {
+    "path": ".cache/tokenizers/bge-m3.json",
+    "repository": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "sha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+    "url": "https://huggingface.co/BAAI/bge-m3/resolve/5617a9f61b028005a4858fdac845db406aefb181/tokenizer.json"
+  },
+  "workload_counting": "unique miss payloads, tokenize literal payload with special tokens; no padding or truncation; no model execution"
+}

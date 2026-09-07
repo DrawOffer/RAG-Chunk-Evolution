@@ -1,6 +1,8 @@
 # 实验协议 v0.2
 
-更新：2026-09-06。状态：探索性规划，尚未预注册或执行 pilot。以下阈值是项目的工程起点，不能写成领域共识或已有发现。
+协议版本：v0.2（2026-09-06）；执行状态更新：2026-09-07。已完成十篇数据准备和五篇 fixed / recursive 开发试水，尚未预注册或达到正式 P0 / P1 验收条件。以下阈值仍是项目的工程起点，不能写成领域共识或已有发现。
+
+当前分块只测完整文本的潜在复用和预计输入量，未执行自然字符对齐、embedding 或检索。执行范围、剩余门槛与最近待办见 [当前工作总览](pilot_readiness_report.md)；本次状态更新不修改协议的指标、样本量起点或通过条件。
 
 ## 1. 研究问题与边界
 
@@ -110,3 +112,5 @@ P1 后逐条回答：
 每次 run 保存 Git SHA/dirty diff hash、数据与划分 hash、原文和解析 hash、adapter/upstream SHA、payload 模板、模型/tokenizer/library revision、seed、硬件、cache policy、指标版本、旧新状态 hash 及输出 hash。原文按许可约定本地保存。历史 run 使用唯一 ID，不覆盖。
 
 顺序：数据重建与审计 → canonical/source-span 合同 → 合成指标测试 → fixed/recursive 端到端 → semantic/CDC/LinkRag → 小质量集 → KARA/PIC 与 P1。每步产物可被下一步独立读取。[准备报告](pilot_readiness_report.md)
+
+已完成其中的小批数据重建、source-span 合同及基础分块复用试水；人工来源审核、完整指标与对齐仍待完成。最近一批先补来源/证据审核和可解释的真实修改案例，不能把两种分块器已运行视作整个流程通过。

@@ -1,6 +1,8 @@
 # 基线与接口接入计划
 
-更新：2026-09-06。状态：源码 / 文档核查及接口设计，尚未实现适配器。审计时的完整 SHA 见 [upstream_sources.json](../manifests/upstream_sources.json)，它是来源快照，不是已验证的依赖锁。
+更新：2026-09-07。状态：fixed / recursive 简易实现已在五篇开发文档上运行；其余方法与通用适配器仍为计划。审计时的完整 SHA 见 [upstream_sources.json](../manifests/upstream_sources.json)，它是来源快照，不是已验证的依赖锁；本次没有重新审计上游。
+
+已执行规则为 `source_preserving_chunkers_v1`，具体分隔符、原文切片和 token 上限处理见 [分块说明](chunking_pilot_001.md)。仅用当前文本切块并估算完整文本复用，尚未实现下面的通用 Protocol、有状态更新、完整模型配置缓存或检索。五类 P0 基线仍未齐备。
 
 ## 1. 基线范围
 

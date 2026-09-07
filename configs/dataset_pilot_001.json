@@ -1,0 +1,173 @@
+{
+  "schema": "dataset_pilot_config_v1",
+  "cohort": "arxivedits_dev_pilot_001",
+  "purpose": "dataset_foundation_only",
+  "source_split": "dev",
+  "study_split": "development",
+  "dataset": {
+    "repository": "https://github.com/chaojiang06/arXivEdits",
+    "revision": "113913d68522c1c8428d8e191d5c9bed633da6ce",
+    "url": "https://raw.githubusercontent.com/chaojiang06/arXivEdits/113913d68522c1c8428d8e191d5c9bed633da6ce/data/sentence_alignment/dev.json",
+    "path": "data/raw/arxivedits/dev.json",
+    "sha256": "2252147b738a52133f7617b352c7e77639b0efe951adeacb3e371a4cd6dbfadf"
+  },
+  "tokenizer": {
+    "repository": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "url": "https://huggingface.co/BAAI/bge-m3/resolve/5617a9f61b028005a4858fdac845db406aefb181/tokenizer.json",
+    "path": ".cache/tokenizers/bge-m3.json",
+    "sha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08"
+  },
+  "selection": {
+    "algorithm": "sha256(seed + colon + document_id), ascending within each stratum, first two",
+    "seed": "20260907",
+    "version_pair": [
+      1,
+      2
+    ],
+    "minimum_source_tokens": 1024,
+    "length_boundaries": [
+      4096,
+      8192
+    ],
+    "placeholder_risk_threshold": 0.15,
+    "priority": [
+      "identical_control",
+      "placeholder_risk",
+      "changed_by_length"
+    ],
+    "strata_counts": {
+      "changed_short": 2,
+      "changed_medium": 2,
+      "changed_long": 2,
+      "placeholder_risk": 2,
+      "identical_control": 2
+    }
+  },
+  "transitions": [
+    {
+      "document_id": "1210.1859",
+      "old_version": 1,
+      "new_version": 2,
+      "stratum": "changed_short",
+      "source_url": "https://arxiv.org/abs/1210.1859",
+      "expected_canonical_sha256": {
+        "1": "297aa18e83da7917acd6fa02c08287a0ea40ca04ba1515997637d4a6ae7ad0ce",
+        "2": "d14d682e71ba91806b9d54643f37eac325fcd80a0ade585018db47ae3eb149cb"
+      }
+    },
+    {
+      "document_id": "0907.1345",
+      "old_version": 1,
+      "new_version": 2,
+      "stratum": "changed_short",
+      "source_url": "https://arxiv.org/abs/0907.1345",
+      "expected_canonical_sha256": {
+        "1": "6577aa50d0e2a9ddcda06b40c35429266f05016ec7afcf3fa67c50cd5b4413c9",
+        "2": "4307cca5e15b3be2ac01a78cd74863e0665e23f6669fe6f0ddb063ea7c0b9856"
+      }
+    },
+    {
+      "document_id": "hep-ph-9812485",
+      "old_version": 1,
+      "new_version": 2,
+      "stratum": "changed_medium",
+      "source_url": "https://arxiv.org/abs/hep-ph/9812485",
+      "expected_canonical_sha256": {
+        "1": "6d6043159ec3d59b56c08efe6721233b5f49df5c8477972fbb8cd01345e1d22f",
+        "2": "c5620f1c1e0f9bac408bf8a593ec00a20040feafc16c7158a320f4f571672904"
+      }
+    },
+    {
+      "document_id": "1208.4493",
+      "old_version": 1,
+      "new_version": 2,
+      "stratum": "changed_medium",
+      "source_url": "https://arxiv.org/abs/1208.4493",
+      "expected_canonical_sha256": {
+        "1": "1fcd00a7a04ddc6f5b9bf4290c2b3a69c2413402b29f5468b80aaa7fc44b4481",
+        "2": "ff68947a6467eb81e6c46f03678852aeb4356b738201da079bb401577a36752f"
+      }
+    },
+    {
+      "document_id": "1309.7626",
+      "old_version": 1,
+      "new_version": 2,
+      "stratum": "changed_long",
+      "source_url": "https://arxiv.org/abs/1309.7626",
+      "expected_canonical_sha256": {
+        "1": "ea7a3c6f524475d1e20f67081fa331f0b938e91dc3a86ea3c4dc16bc8a43e3e3",
+        "2": "b7b7f3bd408140aeb9437d3aa17aea2e52376380f19614ccb676dbdace53157a"
+      }
+    },
+    {
+      "document_id": "hep-lat-0108006",
+      "old_version": 1,
+      "new_version": 2,
+      "stratum": "changed_long",
+      "source_url": "https://arxiv.org/abs/hep-lat/0108006",
+      "expected_canonical_sha256": {
+        "1": "e309e8cbd39d5ce1ed9aa000c490e59677007a1d15015b08fd910daceb6d03e1",
+        "2": "e4d7c2d6e36bab71351ce5eb955a3124ff92195403f717ff938e94d6c3eccd0b"
+      }
+    },
+    {
+      "document_id": "0812.4765",
+      "old_version": 1,
+      "new_version": 2,
+      "stratum": "placeholder_risk",
+      "source_url": "https://arxiv.org/abs/0812.4765",
+      "expected_canonical_sha256": {
+        "1": "81508c2ed1693b6eae8de6984f1be983277a0e25eddad5ec76da698cb68b9b57",
+        "2": "edc597882fbda918c8f78e73509ba974449cca5e179160389cca1196181484d5"
+      }
+    },
+    {
+      "document_id": "1310.5834",
+      "old_version": 1,
+      "new_version": 2,
+      "stratum": "placeholder_risk",
+      "source_url": "https://arxiv.org/abs/1310.5834",
+      "expected_canonical_sha256": {
+        "1": "27dd48bae928cb648c57207b78bff4e1971efa53fe5a320f6e8ae151fe4f7050",
+        "2": "9d9d4a2a538b282497e9e6efdcbd11108204aa89a89f6b0769740eef1243fa1b"
+      }
+    },
+    {
+      "document_id": "1012.3738",
+      "old_version": 1,
+      "new_version": 2,
+      "stratum": "identical_control",
+      "source_url": "https://arxiv.org/abs/1012.3738",
+      "expected_canonical_sha256": {
+        "1": "abcb6bec8ca4177fed560e7f450a4c9e2aa8c6d1b50945eb3db23bd93942cc3c",
+        "2": "abcb6bec8ca4177fed560e7f450a4c9e2aa8c6d1b50945eb3db23bd93942cc3c"
+      }
+    },
+    {
+      "document_id": "math-0510432",
+      "old_version": 1,
+      "new_version": 2,
+      "stratum": "identical_control",
+      "source_url": "https://arxiv.org/abs/math/0510432",
+      "expected_canonical_sha256": {
+        "1": "58fd4ed0f0d660f5f98af64cda33d585db03fc2f6339e656dc547c29d2551968",
+        "2": "58fd4ed0f0d660f5f98af64cda33d585db03fc2f6339e656dc547c29d2551968"
+      }
+    }
+  ],
+  "reserved_scope": {
+    "all_original_dev": "development_only",
+    "train": "not_read_by_pilot",
+    "test": "not_read_by_pilot"
+  },
+  "human_audit_required": true,
+  "curation": {
+    "path": "configs/pilot_curation_001.json",
+    "sha256": "d214aea0836d8fa2548e0d7f26469ef68a7cf8fd017e614ce2a10b99c961d1a5"
+  },
+  "question_seeds": {
+    "path": "configs/pilot_questions_001.json",
+    "sha256": "5b7c3c4f09bc301251c049249e140afdd45f446571bb3b158da825805b827240"
+  }
+}

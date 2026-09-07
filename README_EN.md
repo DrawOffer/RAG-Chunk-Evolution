@@ -14,7 +14,11 @@ A small edit can shift downstream chunk boundaries and force unchanged content t
 
 The study concerns ingestion and indexing. A frozen retriever measures downstream quality. The first phase is empirical; a new algorithm will be considered only if a reproducible failure remains after strong existing baselines.
 
-**Status as of 2026-09-06: protocol preparation and source audit.** The repository contains an expanded protocol, metric specifications, adapter requirements, and a dataset schema probe. Chunker adapters, metric implementations, retrieval evaluation, and the pilot are not complete. No performance claim has been validated here.
+**Status as of 2026-09-07: small-scale dataset preparation and basic chunking are runnable; formal P0 has not started.** A ten-document, twenty-version development pack has been reconstructed, with preliminary checks against original PDFs. Three documents are quarantined for extraction-scope problems; five are prose smoke candidates, with one stress sample and one identical-text control. Five draft questions have ten version-specific evidence records; human review and formal evaluation remain incomplete. [Dataset card](./docs/dataset_pilot_001.md) · [Data findings](./reports/dataset_pilot_001.md)
+
+Both versions of those five papers have now been split with fixed and recursive baselines. The new versions contain 77 and 95 chunks respectively, with 0 and 28 exact old-payload matches. All supplied source characters are preserved. Embeddings, retrieval, and audited natural-edit alignment remain unrun; these results do not establish method superiority. [Chunking specification](./docs/chunking_pilot_001.md) · [Run report](./reports/chunking_pilot_001.md)
+
+Next, review sources and evidence for these five papers, then establish auditable examples of actual edits and chunk changes. Expand to 20–30 documents after source checks pass. Completed work, remaining gates, and acceptance criteria are maintained in the [current work overview](./docs/pilot_readiness_report.md).
 
 ## Research questions
 
@@ -53,12 +57,15 @@ The detailed working documents are currently in Chinese.
 
 | Document | Contents |
 | --- | --- |
+| [Dataset pilot 001](./docs/dataset_pilot_001.md) | Source checks, five-document smoke input, quarantine reasons, evidence format, and reproduction |
+| [Basic chunking pilot 001](./docs/chunking_pilot_001.md) | Actual fixed/recursive rules, reuse assumptions, outputs, and reproduction |
+| [Run report index](./reports/README.md) | Executed data preparation and chunking results, separate from formal evaluation |
 | [Research protocol](./docs/research_protocol.md) | Phases, controls, retrieval, statistics, and go/no-go criteria |
 | [Metric definitions v0.2](./docs/metric_definitions.md) | Character-gap alignment, token accounting, reuse, propagation, and edge cases |
 | [Metric validation plan](./docs/metric_validation.md) | Hand-computable acceptance cases |
 | [Dataset feasibility](./docs/arxivedits_feasibility.md) | arXivEdits schema inspection, limitations, and follow-up work |
 | [Literature audit](./docs/literature_audit.md) | Primary sources, publication status, code, licenses, and overlap |
-| [Readiness report](./docs/pilot_readiness_report.md) | Completed preparation and remaining gates |
+| [Current work overview](./docs/pilot_readiness_report.md) | Research purpose, completed work, remaining gates, and next acceptance criteria |
 | [Decision log](./docs/decision_log.md) | Protocol changes and unresolved decisions |
 | [Example manifest](./research_manifest.example.yaml) | Planning configuration with unresolved fields; not a frozen run |
 | [References](./references.bib) | Importable BibTeX; not synchronized with Zotero in this pass |
@@ -67,7 +74,23 @@ The [original handoff](./docs/handoff/INDEX.md) is retained for provenance. Curr
 
 ## Runnable material
 
-The only runnable utility is a standard-library dataset schema probe, **not an experiment runner**:
+The dataset pilot fetches pinned development assets, reconstructs source coordinates, and validates a small pack. Use Python 3.12+ and uv from the repository root:
+
+    uv sync --locked
+    uv run python scripts/dataset_pilot.py fetch
+    uv run python scripts/dataset_pilot.py build --output data/processed/pilot_local_001
+    uv run python scripts/dataset_pilot.py validate --output data/processed/pilot_local_001
+    uv run pytest -q
+
+Open review.html in the output directory. Use a new output directory for each build. PDF retrieval and source-audit instructions are in the [dataset card](./docs/dataset_pilot_001.md). This does not run models or compare chunkers.
+
+Run the two basic chunkers on the reconstructed pack, then open review.html in the new run directory:
+
+    uv run python scripts/chunking_pilot.py --pack data/processed/pilot_local_001 --output runs/chunking_local_001
+
+This uses the frozen five-paper smoke inputs and measures potential exact-payload reuse without executing a model. [Configuration and output fields](./docs/chunking_pilot_001.md)
+
+The original standard-library schema probe remains available:
 
 ```bash
 python3 scripts/inspect_arxivedits.py /path/to/sentence_alignment/dev.json --output /path/to/probe.json
@@ -77,6 +100,6 @@ It outputs document/version counts, word-length summaries, license fields, and s
 
 ## Licensing and contributions
 
-A project license has not been selected. External papers, code, model weights, and datasets retain their own licensing records. This public repository currently publishes original planning material, source links, and aggregate metadata, without third-party corpus text or copied code.
+A project license has not been selected. The repository is private. External papers, code, model weights, and datasets retain their own licensing records. Original tooling, configurations, source links, and aggregate metadata are tracked; corpus text, PDFs, tokenizer files, and the local review page remain in ignored directories.
 
 Submit changes through a separate branch and pull request. Version metric changes, update the decision log, preserve failures and negative results, and never overwrite historical reports.

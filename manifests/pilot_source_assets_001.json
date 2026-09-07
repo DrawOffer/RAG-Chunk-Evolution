@@ -1,0 +1,225 @@
+{
+  "schema": "pilot_source_assets_v1",
+  "assets": [
+    {
+      "document_id": "1210.1859",
+      "version": 1,
+      "url": "https://arxiv.org/pdf/1210.1859v1",
+      "status": "downloaded",
+      "resolved_url": "https://arxiv.org/pdf/1210.1859v1",
+      "path": "data/raw/pilot_sources_001/1210.1859_v1.pdf",
+      "sha256": "467e2afebf2e76828ba913301c87e11b1bd9ba90d7df47869fc92b3c2947f2fc",
+      "bytes": 406068,
+      "expected_arxiv_id": "1210.1859v1"
+    },
+    {
+      "document_id": "1210.1859",
+      "version": 2,
+      "url": "https://arxiv.org/pdf/1210.1859v2",
+      "status": "downloaded",
+      "resolved_url": "https://arxiv.org/pdf/1210.1859v2",
+      "path": "data/raw/pilot_sources_001/1210.1859_v2.pdf",
+      "sha256": "35768ad535f448d721919307e489b70de0520dc691b3fa66375af40cd3c1c04c",
+      "bytes": 435862,
+      "expected_arxiv_id": "1210.1859v2"
+    },
+    {
+      "document_id": "0907.1345",
+      "version": 1,
+      "url": "https://arxiv.org/pdf/0907.1345v1",
+      "status": "downloaded",
+      "resolved_url": "https://arxiv.org/pdf/0907.1345v1",
+      "path": "data/raw/pilot_sources_001/0907.1345_v1.pdf",
+      "sha256": "48d8d33ce50b8933a58fb5ff8c340edda005f43f26fc6c3d39fa81c24014f75d",
+      "bytes": 141926,
+      "expected_arxiv_id": "0907.1345v1"
+    },
+    {
+      "document_id": "0907.1345",
+      "version": 2,
+      "url": "https://arxiv.org/pdf/0907.1345v2",
+      "status": "downloaded",
+      "resolved_url": "https://arxiv.org/pdf/0907.1345v2",
+      "path": "data/raw/pilot_sources_001/0907.1345_v2.pdf",
+      "sha256": "f5ba641d3df999e3fefb06de28707935da4f8bbda8f5a094a61fcdbce649bde6",
+      "bytes": 169800,
+      "expected_arxiv_id": "0907.1345v2"
+    },
+    {
+      "document_id": "hep-ph-9812485",
+      "version": 1,
+      "url": "https://arxiv.org/pdf/hep-ph/9812485v1",
+      "status": "downloaded",
+      "resolved_url": "https://arxiv.org/pdf/hep-ph/9812485v1",
+      "path": "data/raw/pilot_sources_001/hep-ph-9812485_v1.pdf",
+      "sha256": "bb4f0690f7cdd2666eea9f562f730af28fee16ccc5e656dd9daf09713f236633",
+      "bytes": 232138,
+      "expected_arxiv_id": "hep-ph/9812485v1"
+    },
+    {
+      "document_id": "hep-ph-9812485",
+      "version": 2,
+      "url": "https://arxiv.org/pdf/hep-ph/9812485v2",
+      "status": "downloaded",
+      "resolved_url": "https://arxiv.org/pdf/hep-ph/9812485v2",
+      "path": "data/raw/pilot_sources_001/hep-ph-9812485_v2.pdf",
+      "sha256": "bd0a155a3d2eb791ed8f39501af18160ab76f26e6162def54e283e8fcddb46a0",
+      "bytes": 238995,
+      "expected_arxiv_id": "hep-ph/9812485v2"
+    },
+    {
+      "document_id": "1208.4493",
+      "version": 1,
+      "url": "https://arxiv.org/pdf/1208.4493v1",
+      "status": "downloaded",
+      "resolved_url": "https://arxiv.org/pdf/1208.4493v1",
+      "path": "data/raw/pilot_sources_001/1208.4493_v1.pdf",
+      "sha256": "ad163178c06a076d5dff467be14af44a89fa132761a77223ce0ad5a847267c93",
+      "bytes": 210790,
+      "expected_arxiv_id": "1208.4493v1"
+    },
+    {
+      "document_id": "1208.4493",
+      "version": 2,
+      "url": "https://arxiv.org/pdf/1208.4493v2",
+      "status": "downloaded",
+      "resolved_url": "https://arxiv.org/pdf/1208.4493v2",
+      "path": "data/raw/pilot_sources_001/1208.4493_v2.pdf",
+      "sha256": "7a6a8630ea46bce399570c71cc2abb078fd675973ba26addf1930dab3aea55f2",
+      "bytes": 249412,
+      "expected_arxiv_id": "1208.4493v2"
+    },
+    {
+      "document_id": "1309.7626",
+      "version": 1,
+      "url": "https://arxiv.org/pdf/1309.7626v1",
+      "status": "downloaded",
+      "resolved_url": "https://arxiv.org/pdf/1309.7626v1",
+      "path": "data/raw/pilot_sources_001/1309.7626_v1.pdf",
+      "sha256": "c2d20fe6c8b1582fbdfc52b28adfded7cacaa8240090a93673095a28767fadc6",
+      "bytes": 748962,
+      "expected_arxiv_id": "1309.7626v1"
+    },
+    {
+      "document_id": "1309.7626",
+      "version": 2,
+      "url": "https://arxiv.org/pdf/1309.7626v2",
+      "status": "downloaded",
+      "resolved_url": "https://arxiv.org/pdf/1309.7626v2",
+      "path": "data/raw/pilot_sources_001/1309.7626_v2.pdf",
+      "sha256": "f1aaa4841886fac788a73e45717ca2f07d717419a244917d7ab2776d13feb295",
+      "bytes": 753984,
+      "expected_arxiv_id": "1309.7626v2"
+    },
+    {
+      "document_id": "hep-lat-0108006",
+      "version": 1,
+      "url": "https://arxiv.org/pdf/hep-lat/0108006v1",
+      "status": "downloaded",
+      "resolved_url": "https://arxiv.org/pdf/hep-lat/0108006v1",
+      "path": "data/raw/pilot_sources_001/hep-lat-0108006_v1.pdf",
+      "sha256": "a7f4fe3c1d23052c63bb386871ff53cbee292c8a6c7fc7e1806af5e5fcf677df",
+      "bytes": 245619,
+      "expected_arxiv_id": "hep-lat/0108006v1"
+    },
+    {
+      "document_id": "hep-lat-0108006",
+      "version": 2,
+      "url": "https://arxiv.org/pdf/hep-lat/0108006v2",
+      "status": "downloaded",
+      "resolved_url": "https://arxiv.org/pdf/hep-lat/0108006v2",
+      "path": "data/raw/pilot_sources_001/hep-lat-0108006_v2.pdf",
+      "sha256": "8f8e76f64754c9c6116b72f347bb766aea3c39eb85fc253273c7acbafb89fc71",
+      "bytes": 251099,
+      "expected_arxiv_id": "hep-lat/0108006v2"
+    },
+    {
+      "document_id": "0812.4765",
+      "version": 1,
+      "url": "https://arxiv.org/pdf/0812.4765v1",
+      "status": "downloaded",
+      "resolved_url": "https://arxiv.org/pdf/0812.4765v1",
+      "path": "data/raw/pilot_sources_001/0812.4765_v1.pdf",
+      "sha256": "2e9d794b0e1e7f02ac53b83831703af93a1ae82c82383f488952bf859f00a446",
+      "bytes": 125000,
+      "expected_arxiv_id": "0812.4765v1"
+    },
+    {
+      "document_id": "0812.4765",
+      "version": 2,
+      "url": "https://arxiv.org/pdf/0812.4765v2",
+      "status": "downloaded",
+      "resolved_url": "https://arxiv.org/pdf/0812.4765v2",
+      "path": "data/raw/pilot_sources_001/0812.4765_v2.pdf",
+      "sha256": "3c9a433637ce44e863c9cdfc7555ab7e126b29fb5f9f709aa60e1ce13eda2faf",
+      "bytes": 166013,
+      "expected_arxiv_id": "0812.4765v2"
+    },
+    {
+      "document_id": "1310.5834",
+      "version": 1,
+      "url": "https://arxiv.org/pdf/1310.5834v1",
+      "status": "downloaded",
+      "resolved_url": "https://arxiv.org/pdf/1310.5834v1",
+      "path": "data/raw/pilot_sources_001/1310.5834_v1.pdf",
+      "sha256": "4408908ba75a58beba392d535ecdc10d28ef30742363eba92dce8c844028e18f",
+      "bytes": 400042,
+      "expected_arxiv_id": "1310.5834v1"
+    },
+    {
+      "document_id": "1310.5834",
+      "version": 2,
+      "url": "https://arxiv.org/pdf/1310.5834v2",
+      "status": "downloaded",
+      "resolved_url": "https://arxiv.org/pdf/1310.5834v2",
+      "path": "data/raw/pilot_sources_001/1310.5834_v2.pdf",
+      "sha256": "d547aff6ade4c016a6c884f3c70d67860c51d74e51c919b5c56589dcfc659528",
+      "bytes": 489681,
+      "expected_arxiv_id": "1310.5834v2"
+    },
+    {
+      "document_id": "1012.3738",
+      "version": 1,
+      "url": "https://arxiv.org/pdf/1012.3738v1",
+      "status": "downloaded",
+      "resolved_url": "https://arxiv.org/pdf/1012.3738v1",
+      "path": "data/raw/pilot_sources_001/1012.3738_v1.pdf",
+      "sha256": "a23ef427ca6560b5edd9021feab68b88e2fd4f1da18a66f14cdef2361cbf889e",
+      "bytes": 101480,
+      "expected_arxiv_id": "1012.3738v1"
+    },
+    {
+      "document_id": "1012.3738",
+      "version": 2,
+      "url": "https://arxiv.org/pdf/1012.3738v2",
+      "status": "downloaded",
+      "resolved_url": "https://arxiv.org/pdf/1012.3738v2",
+      "path": "data/raw/pilot_sources_001/1012.3738_v2.pdf",
+      "sha256": "fca9518e8df9b49639f45d9d6357fcb078c163ad6b04a0d7de290f937c1d1f09",
+      "bytes": 101481,
+      "expected_arxiv_id": "1012.3738v2"
+    },
+    {
+      "document_id": "math-0510432",
+      "version": 1,
+      "url": "https://arxiv.org/pdf/math/0510432v1",
+      "status": "downloaded",
+      "resolved_url": "https://arxiv.org/pdf/math/0510432v1",
+      "path": "data/raw/pilot_sources_001/math-0510432_v1.pdf",
+      "sha256": "2259e5513b5ff7ac494f9ab3d47c478254183c5461964b710039fc925c5147f9",
+      "bytes": 291358,
+      "expected_arxiv_id": "math/0510432v1"
+    },
+    {
+      "document_id": "math-0510432",
+      "version": 2,
+      "url": "https://arxiv.org/pdf/math/0510432v2",
+      "status": "downloaded",
+      "resolved_url": "https://arxiv.org/pdf/math/0510432v2",
+      "path": "data/raw/pilot_sources_001/math-0510432_v2.pdf",
+      "sha256": "1e84d4a641efd20e8cce6d32abf83c262d81157792143d7f3f57bf1ddde5e1cb",
+      "bytes": 293101,
+      "expected_arxiv_id": "math/0510432v2"
+    }
+  ]
+}
