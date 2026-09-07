@@ -1,0 +1,149 @@
+{
+  "schema": "pilot_curation_v1",
+  "reviewer_type": "AI_assistant",
+  "review_date": "2026-09-07",
+  "human_approved": 0,
+  "scope": "source identity, sampled prose anchors and observed section-scope issues; not full human audit",
+  "documents": [
+    {
+      "document_id": "1210.1859",
+      "disposition": "smoke_candidate",
+      "reason": "两版本各三个正文锚点均能定位；仅限可观察正文，公式仍为占位符。",
+      "source_versions": [
+        "https://arxiv.org/abs/1210.1859v1",
+        "https://arxiv.org/abs/1210.1859v2"
+      ],
+      "canonical_sha256": {
+        "1": "297aa18e83da7917acd6fa02c08287a0ea40ca04ba1515997637d4a6ae7ad0ce",
+        "2": "d14d682e71ba91806b9d54643f37eac325fcd80a0ade585018db47ae3eb149cb"
+      },
+      "human_review": "pending"
+    },
+    {
+      "document_id": "0907.1345",
+      "disposition": "smoke_candidate",
+      "reason": "v2 PDF 无可抽取的版本水印；固定 v2 URL、文件 hash、官方 v2 页面题名与摘要交叉核对。作者说明 v2 修正了 v1 的部分结论，问答必须逐版本标注。",
+      "source_versions": [
+        "https://arxiv.org/abs/0907.1345v1",
+        "https://arxiv.org/abs/0907.1345v2"
+      ],
+      "canonical_sha256": {
+        "1": "6577aa50d0e2a9ddcda06b40c35429266f05016ec7afcf3fa67c50cd5b4413c9",
+        "2": "4307cca5e15b3be2ac01a78cd74863e0665e23f6669fe6f0ddb063ea7c0b9856"
+      },
+      "human_review": "pending"
+    },
+    {
+      "document_id": "hep-ph-9812485",
+      "disposition": "smoke_candidate",
+      "reason": "两版本正文锚点均定位；尾部存在破碎参考文献串，不能将本轮视为全文清洗通过。",
+      "source_versions": [
+        "https://arxiv.org/abs/hep-ph/9812485v1",
+        "https://arxiv.org/abs/hep-ph/9812485v2"
+      ],
+      "canonical_sha256": {
+        "1": "6d6043159ec3d59b56c08efe6721233b5f49df5c8477972fbb8cd01345e1d22f",
+        "2": "c5620f1c1e0f9bac408bf8a593ec00a20040feafc16c7158a320f4f571672904"
+      },
+      "human_review": "pending"
+    },
+    {
+      "document_id": "1208.4493",
+      "disposition": "quarantine",
+      "reason": "v1 重建包含摘要；v2 重建从 Introduction 开始，但 v2 PDF 第 1 页仍包含摘要。抽取范围不一致，暂不进入真实编辑主试水。",
+      "source_versions": [
+        "https://arxiv.org/abs/1208.4493v1",
+        "https://arxiv.org/abs/1208.4493v2"
+      ],
+      "canonical_sha256": {
+        "1": "1fcd00a7a04ddc6f5b9bf4290c2b3a69c2413402b29f5468b80aaa7fc44b4481",
+        "2": "ff68947a6467eb81e6c46f03678852aeb4356b738201da079bb401577a36752f"
+      },
+      "human_review": "pending"
+    },
+    {
+      "document_id": "1309.7626",
+      "disposition": "smoke_candidate",
+      "reason": "v1 末段锚点被 PDF 第 12 页与第 14 页分开，中间为图页；跨页及双栏阅读顺序导致自动单页匹配失败，代理核对后保留此诊断。",
+      "source_versions": [
+        "https://arxiv.org/abs/1309.7626v1",
+        "https://arxiv.org/abs/1309.7626v2"
+      ],
+      "canonical_sha256": {
+        "1": "ea7a3c6f524475d1e20f67081fa331f0b938e91dc3a86ea3c4dc16bc8a43e3e3",
+        "2": "b7b7f3bd408140aeb9437d3aa17aea2e52376380f19614ccb676dbdace53157a"
+      },
+      "human_review": "pending"
+    },
+    {
+      "document_id": "hep-lat-0108006",
+      "disposition": "smoke_candidate",
+      "reason": "两版本各三个正文锚点均定位；保留公式/图表信息损失提示。",
+      "source_versions": [
+        "https://arxiv.org/abs/hep-lat/0108006v1",
+        "https://arxiv.org/abs/hep-lat/0108006v2"
+      ],
+      "canonical_sha256": {
+        "1": "e309e8cbd39d5ce1ed9aa000c490e59677007a1d15015b08fd910daceb6d03e1",
+        "2": "e4d7c2d6e36bab71351ce5eb955a3124ff92195403f717ff938e94d6c3eccd0b"
+      },
+      "human_review": "pending"
+    },
+    {
+      "document_id": "0812.4765",
+      "disposition": "stress_only",
+      "reason": "公式占位符较密集，仅用于数据异常与稳健性检查，不混入本批正文主试水。",
+      "source_versions": [
+        "https://arxiv.org/abs/0812.4765v1",
+        "https://arxiv.org/abs/0812.4765v2"
+      ],
+      "canonical_sha256": {
+        "1": "81508c2ed1693b6eae8de6984f1be983277a0e25eddad5ec76da698cb68b9b57",
+        "2": "edc597882fbda918c8f78e73509ba974449cca5e179160389cca1196181484d5"
+      },
+      "human_review": "pending"
+    },
+    {
+      "document_id": "1310.5834",
+      "disposition": "quarantine",
+      "reason": "v1 为 47 页 PDF，重建只含摘要和引言，止于论文结构介绍；第 6 页起有后续正文。v2 重建范围明显不同，不能将范围差异视为真实修订量。",
+      "source_versions": [
+        "https://arxiv.org/abs/1310.5834v1",
+        "https://arxiv.org/abs/1310.5834v2"
+      ],
+      "canonical_sha256": {
+        "1": "27dd48bae928cb648c57207b78bff4e1971efa53fe5a320f6e8ae151fe4f7050",
+        "2": "9d9d4a2a538b282497e9e6efdcbd11108204aa89a89f6b0769740eef1243fa1b"
+      },
+      "human_review": "pending"
+    },
+    {
+      "document_id": "1012.3738",
+      "disposition": "identical_control",
+      "reason": "抽取正文相同对照。两版本 PDF hash 不同，但这不能证明正文语义变化或未变。",
+      "source_versions": [
+        "https://arxiv.org/abs/1012.3738v1",
+        "https://arxiv.org/abs/1012.3738v2"
+      ],
+      "canonical_sha256": {
+        "1": "abcb6bec8ca4177fed560e7f450a4c9e2aa8c6d1b50945eb3db23bd93942cc3c",
+        "2": "abcb6bec8ca4177fed560e7f450a4c9e2aa8c6d1b50945eb3db23bd93942cc3c"
+      },
+      "human_review": "pending"
+    },
+    {
+      "document_id": "math-0510432",
+      "disposition": "quarantine",
+      "reason": "两个 25 页 PDF 的重建均仅含摘要和引言；第 2 页已经开始 Section 2，第 4 页含 Section 3，但重建在论文结构介绍处结束。",
+      "source_versions": [
+        "https://arxiv.org/abs/math/0510432v1",
+        "https://arxiv.org/abs/math/0510432v2"
+      ],
+      "canonical_sha256": {
+        "1": "58fd4ed0f0d660f5f98af64cda33d585db03fc2f6339e656dc547c29d2551968",
+        "2": "58fd4ed0f0d660f5f98af64cda33d585db03fc2f6339e656dc547c29d2551968"
+      },
+      "human_review": "pending"
+    }
+  ]
+}

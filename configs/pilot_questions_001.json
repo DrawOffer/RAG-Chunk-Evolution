@@ -1,0 +1,146 @@
+{
+  "schema": "pilot_question_seeds_v1",
+  "human_reviewed": false,
+  "questions": [
+    {
+      "query_id": "pilot-q001",
+      "query_text": "What physical system does the quantum ladder model describe?",
+      "query_language": "en",
+      "source_document_id": "1210.1859",
+      "question_kind": "stable_evidence",
+      "answers_by_version": {
+        "1": "Dipolar molecules or atoms in a double-well optical lattice, with dipole moments aligned by an external field.",
+        "2": "Dipolar molecules or atoms in a double-well optical lattice, with dipole moments aligned by an external field."
+      },
+      "annotation_status": "agent_draft",
+      "evidence_by_version": {
+        "1": {
+          "source_sentence_id": "1210.1859-1-0-1",
+          "start": 91,
+          "end": 234,
+          "span_text_sha256": "e26b4c0f775eeadc3c1e82486669bf12719326570405ba26c05f4b81dbc48749",
+          "canonical_sha256": "297aa18e83da7917acd6fa02c08287a0ea40ca04ba1515997637d4a6ae7ad0ce"
+        },
+        "2": {
+          "source_sentence_id": "1210.1859-2-0-1",
+          "start": 91,
+          "end": 234,
+          "span_text_sha256": "e26b4c0f775eeadc3c1e82486669bf12719326570405ba26c05f4b81dbc48749",
+          "canonical_sha256": "d14d682e71ba91806b9d54643f37eac325fcd80a0ade585018db47ae3eb149cb"
+        }
+      }
+    },
+    {
+      "query_id": "pilot-q002",
+      "query_text": "According to this version's abstract, under what coupling conditions does the ferro-nematic phase occur?",
+      "query_language": "en",
+      "source_document_id": "0907.1345",
+      "question_kind": "version_specific_answer",
+      "answers_by_version": {
+        "1": "For nonzero, arbitrarily small values of the dipolar coupling constant.",
+        "2": "For suitable values of the dipolar and short-range coupling constants."
+      },
+      "annotation_status": "agent_draft",
+      "evidence_by_version": {
+        "1": {
+          "source_sentence_id": "0907.1345-1-0-0",
+          "start": 0,
+          "end": 280,
+          "span_text_sha256": "568dad3ee050622d2e7053e08ab6072007f44f44dd7a72f10432561a0c0626f5",
+          "canonical_sha256": "6577aa50d0e2a9ddcda06b40c35429266f05016ec7afcf3fa67c50cd5b4413c9"
+        },
+        "2": {
+          "source_sentence_id": "0907.1345-2-0-0",
+          "start": 0,
+          "end": 216,
+          "span_text_sha256": "a7df3abb81295c8174e6b2638ca07d7b90df9bb307aa7ae1d21b5150a1f35ae7",
+          "canonical_sha256": "4307cca5e15b3be2ac01a78cd74863e0665e23f6669fe6f0ddb063ea7c0b9856"
+        }
+      }
+    },
+    {
+      "query_id": "pilot-q003",
+      "query_text": "Which two theoretical ingredients underpin the proposed search for physics beyond the Standard Model?",
+      "query_language": "en",
+      "source_document_id": "hep-ph-9812485",
+      "question_kind": "stable_evidence",
+      "answers_by_version": {
+        "1": "The renormalization group equation and the decoupling theorem.",
+        "2": "The renormalization group equation and the decoupling theorem."
+      },
+      "annotation_status": "agent_draft",
+      "evidence_by_version": {
+        "1": {
+          "source_sentence_id": "hep-ph-9812485-1-0-0",
+          "start": 0,
+          "end": 161,
+          "span_text_sha256": "448815a588b58817c1fae9f7fa85f66488c0ca37195531b3a39bd898611609b0",
+          "canonical_sha256": "6d6043159ec3d59b56c08efe6721233b5f49df5c8477972fbb8cd01345e1d22f"
+        },
+        "2": {
+          "source_sentence_id": "hep-ph-9812485-2-0-0",
+          "start": 0,
+          "end": 161,
+          "span_text_sha256": "448815a588b58817c1fae9f7fa85f66488c0ca37195531b3a39bd898611609b0",
+          "canonical_sha256": "c5620f1c1e0f9bac408bf8a593ec00a20040feafc16c7158a320f4f571672904"
+        }
+      }
+    },
+    {
+      "query_id": "pilot-q004",
+      "query_text": "Which sector is the target of the decarbonisation policy analysis?",
+      "query_language": "en",
+      "source_document_id": "1309.7626",
+      "question_kind": "stable_evidence",
+      "answers_by_version": {
+        "1": "The global electricity sector.",
+        "2": "The global electricity sector."
+      },
+      "annotation_status": "agent_draft",
+      "evidence_by_version": {
+        "1": {
+          "source_sentence_id": "1309.7626-1-0-0",
+          "start": 0,
+          "end": 214,
+          "span_text_sha256": "7058edf55999f1f2256b9e970848665a54822ea3ac38e2ce4db5a54cc4be0313",
+          "canonical_sha256": "ea7a3c6f524475d1e20f67081fa331f0b938e91dc3a86ea3c4dc16bc8a43e3e3"
+        },
+        "2": {
+          "source_sentence_id": "1309.7626-2-0-0",
+          "start": 0,
+          "end": 214,
+          "span_text_sha256": "7058edf55999f1f2256b9e970848665a54822ea3ac38e2ce4db5a54cc4be0313",
+          "canonical_sha256": "b7b7f3bd408140aeb9437d3aa17aea2e52376380f19614ccb676dbdace53157a"
+        }
+      }
+    },
+    {
+      "query_id": "pilot-q005",
+      "query_text": "How many quark flavours are included in the QCD system studied?",
+      "query_language": "en",
+      "source_document_id": "hep-lat-0108006",
+      "question_kind": "stable_evidence",
+      "answers_by_version": {
+        "1": "Two quark flavours.",
+        "2": "Two quark flavours."
+      },
+      "annotation_status": "agent_draft",
+      "evidence_by_version": {
+        "1": {
+          "source_sentence_id": "hep-lat-0108006-1-0-0",
+          "start": 52,
+          "end": 79,
+          "span_text_sha256": "60a775b5da04a4b5bb3a0ab29924694698b2cb673c27a3c8de8ca6e577a026c8",
+          "canonical_sha256": "e309e8cbd39d5ce1ed9aa000c490e59677007a1d15015b08fd910daceb6d03e1"
+        },
+        "2": {
+          "source_sentence_id": "hep-lat-0108006-2-0-0",
+          "start": 52,
+          "end": 79,
+          "span_text_sha256": "60a775b5da04a4b5bb3a0ab29924694698b2cb673c27a3c8de8ca6e577a026c8",
+          "canonical_sha256": "e4d7c2d6e36bab71351ce5eb955a3124ff92195403f717ff938e94d6c3eccd0b"
+        }
+      }
+    }
+  ]
+}
