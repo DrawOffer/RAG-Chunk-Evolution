@@ -1,5 +1,7 @@
 # 数据保存约定
 
+仓库当前为私有，第三方全文仍仅留本地。当前开发入口为 [数据集试水 001](../docs/dataset_pilot_001.md)：data/processed/pilot_001/ 保存完整候选与五篇正文试水，data/raw/pilot_sources_001/ 保存对应原 PDF，data/interim/pilot_source_audit_001/ 保存来源检查。三篇隔离样本仍留在原候选包中。
+
 公开仓库仅保存来源链接、ID、hash、抽样配置和汇总元数据。`raw/`、`interim/`、`processed/` 下的原文和批量数据均不提交 Git。许可证核查针对原始文本、数据包、注释分别记录。
 
 本轮探查来源：

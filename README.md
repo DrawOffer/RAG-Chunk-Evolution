@@ -14,7 +14,7 @@
 
 研究发生在 ingestion / index-time。下游检索器作为固定的质量测量工具。第一阶段开展实证研究；是否有必要提出新算法，取决于强基线之后是否仍有可复现的问题。
 
-**当前状态（2026-09-06）：实验规划与资料核查阶段。** 已补充协议、指标定义、基线接入要求和数据结构检查；分块适配器、指标实现、检索评测与正式 pilot 尚未完成。本仓库没有已验证的性能结论。
+**当前状态（2026-09-07）：先打好数据基础。** 已准备 10 篇 / 20 版本的开发试水包并检查对应原 PDF；3 篇因抽取范围问题隔离，5 篇进入正文试水，另留压力与文本相同对照各 1 篇。已提供 5 个问答草稿和 10 条版本证据，尚未完成人工审核或正式评测。[数据集说明](./docs/dataset_pilot_001.md) · [本轮问题记录](./reports/dataset_pilot_001.md)
 
 ## 研究内容
 
@@ -51,6 +51,7 @@
 
 | 文档 | 内容 |
 | --- | --- |
+| [数据集试水 001](./docs/dataset_pilot_001.md) | 十篇来源核查、五篇试水入口、隔离原因、版本证据与复现方法 |
 | [实验协议](./docs/research_protocol.md) | 阶段、控制变量、检索、统计和 go/no-go 条件 |
 | [指标定义 v0.2](./docs/metric_definitions.md) | 字符边界对齐、token 计量、复用、传播半径与异常情况 |
 | [指标验证清单](./docs/metric_validation.md) | 实现前需要通过的手算案例 |
@@ -65,7 +66,17 @@
 
 ## 可运行内容
 
-目前只有一个无需第三方包的数据结构检查脚本，**不是实验 runner**：
+数据试水工具可固定下载、重建和验证少量开发样本。Python 3.12+ 与 uv，在仓库根目录执行：
+
+    uv sync --locked
+    uv run python scripts/dataset_pilot.py fetch
+    uv run python scripts/dataset_pilot.py build --output data/processed/pilot_local_001
+    uv run python scripts/dataset_pilot.py validate --output data/processed/pilot_local_001
+    uv run pytest -q
+
+打开生成目录中的 review.html 检查样本。每次生成使用新目录；正文、PDF 与网页留在本地。原 PDF 获取、来源审计和文件字段见[数据集说明](./docs/dataset_pilot_001.md)。这个流程不调用模型，也不运行分块方法比较。
+
+原有标准库结构探查脚本仍可使用：
 
 ```bash
 python3 scripts/inspect_arxivedits.py /path/to/sentence_alignment/dev.json --output /path/to/probe.json
@@ -75,6 +86,6 @@ python3 scripts/inspect_arxivedits.py /path/to/sentence_alignment/dev.json --out
 
 ## 许可证与贡献
 
-本项目尚未选定项目许可证。外部论文、代码、权重与数据各自的许可记录在文献审计中；公开仓库目前只发布原创规划、来源链接和汇总元数据，不包含第三方语料全文或代码副本。
+本项目尚未选定项目许可证，仓库当前为私有。外部论文、代码、权重与数据各自的许可记录在文献审计中；仓库保存原创实现、配置、来源链接和汇总，第三方语料全文、PDF、tokenizer 与本地检查网页不提交 Git。
 
 请通过独立分支和 PR 提交变更。指标口径变更必须更新版本和决策日志，保留失败运行与负面结果；已有报告不覆盖。

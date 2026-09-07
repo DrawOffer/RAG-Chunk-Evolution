@@ -1,0 +1,1265 @@
+{
+  "human_approved": 0,
+  "prose_probe_method": "12 normalized contiguous words, three canonical-text positions",
+  "schema": "source_audit_checks_v1",
+  "source_scope": "PDF-derived text has independent extraction limitations",
+  "versions": [
+    {
+      "canonical_sha256": "297aa18e83da7917acd6fa02c08287a0ea40ca04ba1515997637d4a6ae7ad0ce",
+      "canonical_words": 2089,
+      "document_id": "1210.1859",
+      "expected_arxiv_id": "1210.1859v1",
+      "extracted_text_sha256": "bd1a993b58a9ea1ab598a432adb15e18ed546b1fbb1ecdce4fc93dfc8e02b8d4",
+      "first_page_arxiv_identifiers": [
+        "1210.1859v1"
+      ],
+      "human_review": "pending",
+      "matched_probes": 3,
+      "pdf_pages": 5,
+      "pdf_sha256": "467e2afebf2e76828ba913301c87e11b1bd9ba90d7df47869fc92b3c2947f2fc",
+      "pdf_url": "https://arxiv.org/pdf/1210.1859v1",
+      "pdf_words": 3979,
+      "probe_count": 3,
+      "prose_probes": [
+        {
+          "matched": true,
+          "matched_pages": [
+            1
+          ],
+          "sentence_id": "1210.1859-1-2-0",
+          "sentence_span": [
+            1427,
+            1533
+          ],
+          "source_fraction": 0.10467248587985037,
+          "target_fraction": 0.1
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            2
+          ],
+          "sentence_id": "1210.1859-1-5-6",
+          "sentence_span": [
+            6491,
+            6628
+          ],
+          "source_fraction": 0.47612411061395143,
+          "target_fraction": 0.5
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            4
+          ],
+          "sentence_id": "1210.1859-1-12-10",
+          "sentence_span": [
+            12194,
+            12343
+          ],
+          "source_fraction": 0.8944472969999266,
+          "target_fraction": 0.9
+        }
+      ],
+      "qualification": "limited automatic probes only; not a full-text completeness certificate",
+      "text_volume_ratio_NOT_completeness": 0.5250062829856748,
+      "version_id": "1",
+      "version_marker_found": true,
+      "volume_warning_below_025": false
+    },
+    {
+      "canonical_sha256": "d14d682e71ba91806b9d54643f37eac325fcd80a0ade585018db47ae3eb149cb",
+      "canonical_words": 2580,
+      "document_id": "1210.1859",
+      "expected_arxiv_id": "1210.1859v2",
+      "extracted_text_sha256": "4fd97a4e6101bc6245774fe45c26d4f682f7cd95951dbba3d78d6a7ba36a4610",
+      "first_page_arxiv_identifiers": [
+        "1210.1859v2"
+      ],
+      "human_review": "pending",
+      "matched_probes": 3,
+      "pdf_pages": 7,
+      "pdf_sha256": "35768ad535f448d721919307e489b70de0520dc691b3fa66375af40cd3c1c04c",
+      "pdf_url": "https://arxiv.org/pdf/1210.1859v2",
+      "pdf_words": 4756,
+      "probe_count": 3,
+      "prose_probes": [
+        {
+          "matched": true,
+          "matched_pages": [
+            1
+          ],
+          "sentence_id": "1210.1859-2-3-2",
+          "sentence_span": [
+            1731,
+            1914
+          ],
+          "source_fraction": 0.1022686990428926,
+          "target_fraction": 0.1
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            2
+          ],
+          "sentence_id": "1210.1859-2-10-2",
+          "sentence_span": [
+            7989,
+            8139
+          ],
+          "source_fraction": 0.4719957461892946,
+          "target_fraction": 0.5
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            5
+          ],
+          "sentence_id": "1210.1859-2-20-4",
+          "sentence_span": [
+            15310,
+            15503
+          ],
+          "source_fraction": 0.9069478908188585,
+          "target_fraction": 0.9
+        }
+      ],
+      "qualification": "limited automatic probes only; not a full-text completeness certificate",
+      "text_volume_ratio_NOT_completeness": 0.5424726661059714,
+      "version_id": "2",
+      "version_marker_found": true,
+      "volume_warning_below_025": false
+    },
+    {
+      "canonical_sha256": "6577aa50d0e2a9ddcda06b40c35429266f05016ec7afcf3fa67c50cd5b4413c9",
+      "canonical_words": 1987,
+      "document_id": "0907.1345",
+      "expected_arxiv_id": "0907.1345v1",
+      "extracted_text_sha256": "025828cafdd42ed0532d073975108a6e8c787a2083b5846041526b36a302e680",
+      "first_page_arxiv_identifiers": [
+        "0907.1345v1"
+      ],
+      "human_review": "pending",
+      "matched_probes": 3,
+      "pdf_pages": 4,
+      "pdf_sha256": "48d8d33ce50b8933a58fb5ff8c340edda005f43f26fc6c3d39fa81c24014f75d",
+      "pdf_url": "https://arxiv.org/pdf/0907.1345v1",
+      "pdf_words": 3096,
+      "probe_count": 3,
+      "prose_probes": [
+        {
+          "matched": true,
+          "matched_pages": [
+            1
+          ],
+          "sentence_id": "0907.1345-1-1-2",
+          "sentence_span": [
+            1070,
+            1329
+          ],
+          "source_fraction": 0.10005536660602705,
+          "target_fraction": 0.1
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            2
+          ],
+          "sentence_id": "0907.1345-1-6-8",
+          "sentence_span": [
+            6493,
+            6709
+          ],
+          "source_fraction": 0.5135648184766274,
+          "target_fraction": 0.5
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            4
+          ],
+          "sentence_id": "0907.1345-1-11-2",
+          "sentence_span": [
+            11402,
+            11570
+          ],
+          "source_fraction": 0.9018429170291861,
+          "target_fraction": 0.9
+        }
+      ],
+      "qualification": "limited automatic probes only; not a full-text completeness certificate",
+      "text_volume_ratio_NOT_completeness": 0.6417958656330749,
+      "version_id": "1",
+      "version_marker_found": true,
+      "volume_warning_below_025": false
+    },
+    {
+      "canonical_sha256": "4307cca5e15b3be2ac01a78cd74863e0665e23f6669fe6f0ddb063ea7c0b9856",
+      "canonical_words": 1943,
+      "document_id": "0907.1345",
+      "expected_arxiv_id": "0907.1345v2",
+      "extracted_text_sha256": "fc412a80b07c69d8a5d351e9a7f2eae1e9f6aa78784f4cb6dc3b3a141ecf2d1e",
+      "first_page_arxiv_identifiers": [],
+      "human_review": "pending",
+      "matched_probes": 3,
+      "pdf_pages": 4,
+      "pdf_sha256": "f5ba641d3df999e3fefb06de28707935da4f8bbda8f5a094a61fcdbce649bde6",
+      "pdf_url": "https://arxiv.org/pdf/0907.1345v2",
+      "pdf_words": 3192,
+      "probe_count": 3,
+      "prose_probes": [
+        {
+          "matched": true,
+          "matched_pages": [
+            1
+          ],
+          "sentence_id": "0907.1345-2-1-4",
+          "sentence_span": [
+            1237,
+            1454
+          ],
+          "source_fraction": 0.10131869932017364,
+          "target_fraction": 0.1
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            2
+          ],
+          "sentence_id": "0907.1345-2-7-0",
+          "sentence_span": [
+            6186,
+            6489
+          ],
+          "source_fraction": 0.5066754033909411,
+          "target_fraction": 0.5
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            4
+          ],
+          "sentence_id": "0907.1345-2-14-0",
+          "sentence_span": [
+            11065,
+            11296
+          ],
+          "source_fraction": 0.9062986321566058,
+          "target_fraction": 0.9
+        }
+      ],
+      "qualification": "limited automatic probes only; not a full-text completeness certificate",
+      "text_volume_ratio_NOT_completeness": 0.6087092731829574,
+      "version_id": "2",
+      "version_marker_found": false,
+      "volume_warning_below_025": false
+    },
+    {
+      "canonical_sha256": "6d6043159ec3d59b56c08efe6721233b5f49df5c8477972fbb8cd01345e1d22f",
+      "canonical_words": 3995,
+      "document_id": "hep-ph-9812485",
+      "expected_arxiv_id": "hep-ph/9812485v1",
+      "extracted_text_sha256": "1c08615353ffec0641c11a63864ad2359e05c3d34e5bbe44bb05608a6f4ff447",
+      "first_page_arxiv_identifiers": [
+        "hep-ph/9812485v1"
+      ],
+      "human_review": "pending",
+      "matched_probes": 3,
+      "pdf_pages": 8,
+      "pdf_sha256": "bb4f0690f7cdd2666eea9f562f730af28fee16ccc5e656dd9daf09713f236633",
+      "pdf_url": "https://arxiv.org/pdf/hep-ph/9812485v1",
+      "pdf_words": 5608,
+      "probe_count": 3,
+      "prose_probes": [
+        {
+          "matched": true,
+          "matched_pages": [
+            1
+          ],
+          "sentence_id": "hep-ph-9812485-1-3-5",
+          "sentence_span": [
+            2402,
+            2587
+          ],
+          "source_fraction": 0.09818701154441227,
+          "target_fraction": 0.1
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            4
+          ],
+          "sentence_id": "hep-ph-9812485-1-21-0",
+          "sentence_span": [
+            12586,
+            12709
+          ],
+          "source_fraction": 0.5001388503193558,
+          "target_fraction": 0.5
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            6
+          ],
+          "sentence_id": "hep-ph-9812485-1-40-5",
+          "sentence_span": [
+            22722,
+            22869
+          ],
+          "source_fraction": 0.9014162732574285,
+          "target_fraction": 0.9
+        }
+      ],
+      "qualification": "limited automatic probes only; not a full-text completeness certificate",
+      "text_volume_ratio_NOT_completeness": 0.7123751783166904,
+      "version_id": "1",
+      "version_marker_found": true,
+      "volume_warning_below_025": false
+    },
+    {
+      "canonical_sha256": "c5620f1c1e0f9bac408bf8a593ec00a20040feafc16c7158a320f4f571672904",
+      "canonical_words": 4226,
+      "document_id": "hep-ph-9812485",
+      "expected_arxiv_id": "hep-ph/9812485v2",
+      "extracted_text_sha256": "3dbe9eba82ebd5fb17578ce7751e237112328c8d3d2ebf0c8eab17a55f8e9c9c",
+      "first_page_arxiv_identifiers": [
+        "hep-ph/9812485v2"
+      ],
+      "human_review": "pending",
+      "matched_probes": 3,
+      "pdf_pages": 8,
+      "pdf_sha256": "bd0a155a3d2eb791ed8f39501af18160ab76f26e6162def54e283e8fcddb46a0",
+      "pdf_url": "https://arxiv.org/pdf/hep-ph/9812485v2",
+      "pdf_words": 5901,
+      "probe_count": 3,
+      "prose_probes": [
+        {
+          "matched": true,
+          "matched_pages": [
+            1
+          ],
+          "sentence_id": "hep-ph-9812485-2-3-7",
+          "sentence_span": [
+            2734,
+            3011
+          ],
+          "source_fraction": 0.10661668228678538,
+          "target_fraction": 0.1
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            4
+          ],
+          "sentence_id": "hep-ph-9812485-2-20-3",
+          "sentence_span": [
+            13269,
+            13496
+          ],
+          "source_fraction": 0.4997188378631678,
+          "target_fraction": 0.5
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            7
+          ],
+          "sentence_id": "hep-ph-9812485-2-41-2",
+          "sentence_span": [
+            24051,
+            24173
+          ],
+          "source_fraction": 0.901630740393627,
+          "target_fraction": 0.9
+        }
+      ],
+      "qualification": "limited automatic probes only; not a full-text completeness certificate",
+      "text_volume_ratio_NOT_completeness": 0.7161498051177766,
+      "version_id": "2",
+      "version_marker_found": true,
+      "volume_warning_below_025": false
+    },
+    {
+      "canonical_sha256": "1fcd00a7a04ddc6f5b9bf4290c2b3a69c2413402b29f5468b80aaa7fc44b4481",
+      "canonical_words": 4695,
+      "document_id": "1208.4493",
+      "expected_arxiv_id": "1208.4493v1",
+      "extracted_text_sha256": "cfac6cee179546acf8a8819e4a99dbaaa83a51ee0062ec9a91cde3ee9ff86845",
+      "first_page_arxiv_identifiers": [
+        "1208.4493v1"
+      ],
+      "human_review": "pending",
+      "matched_probes": 3,
+      "pdf_pages": 17,
+      "pdf_sha256": "ad163178c06a076d5dff467be14af44a89fa132761a77223ce0ad5a847267c93",
+      "pdf_url": "https://arxiv.org/pdf/1208.4493v1",
+      "pdf_words": 6851,
+      "probe_count": 3,
+      "prose_probes": [
+        {
+          "matched": true,
+          "matched_pages": [
+            3
+          ],
+          "sentence_id": "1208.4493-1-6-0",
+          "sentence_span": [
+            2771,
+            3010
+          ],
+          "source_fraction": 0.09769426032999577,
+          "target_fraction": 0.1
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            8
+          ],
+          "sentence_id": "1208.4493-1-22-2",
+          "sentence_span": [
+            13896,
+            14049
+          ],
+          "source_fraction": 0.4899167959385136,
+          "target_fraction": 0.5
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            14
+          ],
+          "sentence_id": "1208.4493-1-36-0",
+          "sentence_span": [
+            25461,
+            25648
+          ],
+          "source_fraction": 0.8976519531800874,
+          "target_fraction": 0.9
+        }
+      ],
+      "qualification": "limited automatic probes only; not a full-text completeness certificate",
+      "text_volume_ratio_NOT_completeness": 0.6853014158517005,
+      "version_id": "1",
+      "version_marker_found": true,
+      "volume_warning_below_025": false
+    },
+    {
+      "canonical_sha256": "ff68947a6467eb81e6c46f03678852aeb4356b738201da079bb401577a36752f",
+      "canonical_words": 5359,
+      "document_id": "1208.4493",
+      "expected_arxiv_id": "1208.4493v2",
+      "extracted_text_sha256": "1cd1cd48bb1cb024ea3f4279eb46c314b9da2fb135d398e29de4f0bf15ad2edc",
+      "first_page_arxiv_identifiers": [
+        "1208.4493v2"
+      ],
+      "human_review": "pending",
+      "matched_probes": 3,
+      "pdf_pages": 21,
+      "pdf_sha256": "7a6a8630ea46bce399570c71cc2abb078fd675973ba26addf1930dab3aea55f2",
+      "pdf_url": "https://arxiv.org/pdf/1208.4493v2",
+      "pdf_words": 8228,
+      "probe_count": 3,
+      "prose_probes": [
+        {
+          "matched": true,
+          "matched_pages": [
+            4
+          ],
+          "sentence_id": "1208.4493-2-6-0",
+          "sentence_span": [
+            3331,
+            3459
+          ],
+          "source_fraction": 0.10278009194976705,
+          "target_fraction": 0.1
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            11
+          ],
+          "sentence_id": "1208.4493-2-24-0",
+          "sentence_span": [
+            16085,
+            16283
+          ],
+          "source_fraction": 0.49631275263044217,
+          "target_fraction": 0.5
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            19
+          ],
+          "sentence_id": "1208.4493-2-42-1",
+          "sentence_span": [
+            29542,
+            29870
+          ],
+          "source_fraction": 0.9115369187571354,
+          "target_fraction": 0.9
+        }
+      ],
+      "qualification": "limited automatic probes only; not a full-text completeness certificate",
+      "text_volume_ratio_NOT_completeness": 0.6513125911521633,
+      "version_id": "2",
+      "version_marker_found": true,
+      "volume_warning_below_025": false
+    },
+    {
+      "canonical_sha256": "ea7a3c6f524475d1e20f67081fa331f0b938e91dc3a86ea3c4dc16bc8a43e3e3",
+      "canonical_words": 8334,
+      "document_id": "1309.7626",
+      "expected_arxiv_id": "1309.7626v1",
+      "extracted_text_sha256": "a9f35aeedd504e30c4067e869b0d13276c9d538a64abbbb43b857ec44659ff45",
+      "first_page_arxiv_identifiers": [
+        "1309.7626v1"
+      ],
+      "human_review": "pending",
+      "matched_probes": 2,
+      "pdf_pages": 16,
+      "pdf_sha256": "c2d20fe6c8b1582fbdfc52b28adfded7cacaa8240090a93673095a28767fadc6",
+      "pdf_url": "https://arxiv.org/pdf/1309.7626v1",
+      "pdf_words": 12391,
+      "probe_count": 3,
+      "prose_probes": [
+        {
+          "matched": true,
+          "matched_pages": [
+            2
+          ],
+          "sentence_id": "1309.7626-1-5-4",
+          "sentence_span": [
+            5509,
+            5684
+          ],
+          "source_fraction": 0.10013996691691054,
+          "target_fraction": 0.1
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            6
+          ],
+          "sentence_id": "1309.7626-1-39-5",
+          "sentence_span": [
+            27467,
+            27667
+          ],
+          "source_fraction": 0.49928198789377054,
+          "target_fraction": 0.5
+        },
+        {
+          "matched": false,
+          "matched_pages": [],
+          "sentence_id": "1309.7626-1-74-4",
+          "sentence_span": [
+            49486,
+            49690
+          ],
+          "source_fraction": 0.8995328376929089,
+          "target_fraction": 0.9
+        }
+      ],
+      "qualification": "limited automatic probes only; not a full-text completeness certificate",
+      "text_volume_ratio_NOT_completeness": 0.6725849406827537,
+      "version_id": "1",
+      "version_marker_found": true,
+      "volume_warning_below_025": false
+    },
+    {
+      "canonical_sha256": "b7b7f3bd408140aeb9437d3aa17aea2e52376380f19614ccb676dbdace53157a",
+      "canonical_words": 8403,
+      "document_id": "1309.7626",
+      "expected_arxiv_id": "1309.7626v2",
+      "extracted_text_sha256": "71e96e5426aa74baf5752d2c8b60d4716bf97d1c1cf1966fa9910dbbba5eca8e",
+      "first_page_arxiv_identifiers": [
+        "1309.7626v2"
+      ],
+      "human_review": "pending",
+      "matched_probes": 3,
+      "pdf_pages": 16,
+      "pdf_sha256": "f1aaa4841886fac788a73e45717ca2f07d717419a244917d7ab2776d13feb295",
+      "pdf_url": "https://arxiv.org/pdf/1309.7626v2",
+      "pdf_words": 12552,
+      "probe_count": 3,
+      "prose_probes": [
+        {
+          "matched": true,
+          "matched_pages": [
+            2
+          ],
+          "sentence_id": "1309.7626-2-5-4",
+          "sentence_span": [
+            5551,
+            5726
+          ],
+          "source_fraction": 0.09997658627955983,
+          "target_fraction": 0.1
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            6
+          ],
+          "sentence_id": "1309.7626-2-39-5",
+          "sentence_span": [
+            27757,
+            27958
+          ],
+          "source_fraction": 0.49991895250616863,
+          "target_fraction": 0.5
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            14
+          ],
+          "sentence_id": "1309.7626-2-74-4",
+          "sentence_span": [
+            49996,
+            50200
+          ],
+          "source_fraction": 0.9004556670208742,
+          "target_fraction": 0.9
+        }
+      ],
+      "qualification": "limited automatic probes only; not a full-text completeness certificate",
+      "text_volume_ratio_NOT_completeness": 0.6694550669216062,
+      "version_id": "2",
+      "version_marker_found": true,
+      "volume_warning_below_025": false
+    },
+    {
+      "canonical_sha256": "e309e8cbd39d5ce1ed9aa000c490e59677007a1d15015b08fd910daceb6d03e1",
+      "canonical_words": 6307,
+      "document_id": "hep-lat-0108006",
+      "expected_arxiv_id": "hep-lat/0108006v1",
+      "extracted_text_sha256": "29d0e6d6349f1ac0a7ad66f3fe8f3c80e74e2e8934d85807c9f919f060a782a8",
+      "first_page_arxiv_identifiers": [
+        "hep-lat/0108006v1"
+      ],
+      "human_review": "pending",
+      "matched_probes": 3,
+      "pdf_pages": 23,
+      "pdf_sha256": "a7f4fe3c1d23052c63bb386871ff53cbee292c8a6c7fc7e1806af5e5fcf677df",
+      "pdf_url": "https://arxiv.org/pdf/hep-lat/0108006v1",
+      "pdf_words": 8552,
+      "probe_count": 3,
+      "prose_probes": [
+        {
+          "matched": true,
+          "matched_pages": [
+            2
+          ],
+          "sentence_id": "hep-lat-0108006-1-7-2",
+          "sentence_span": [
+            3871,
+            3953
+          ],
+          "source_fraction": 0.1001993114694691,
+          "target_fraction": 0.1
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            8
+          ],
+          "sentence_id": "hep-lat-0108006-1-32-2",
+          "sentence_span": [
+            19102,
+            19288
+          ],
+          "source_fraction": 0.49558667460461264,
+          "target_fraction": 0.5
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            13
+          ],
+          "sentence_id": "hep-lat-0108006-1-53-6",
+          "sentence_span": [
+            34850,
+            35012
+          ],
+          "source_fraction": 0.9020785338958921,
+          "target_fraction": 0.9
+        }
+      ],
+      "qualification": "limited automatic probes only; not a full-text completeness certificate",
+      "text_volume_ratio_NOT_completeness": 0.737488306828812,
+      "version_id": "1",
+      "version_marker_found": true,
+      "volume_warning_below_025": false
+    },
+    {
+      "canonical_sha256": "e4d7c2d6e36bab71351ce5eb955a3124ff92195403f717ff938e94d6c3eccd0b",
+      "canonical_words": 6563,
+      "document_id": "hep-lat-0108006",
+      "expected_arxiv_id": "hep-lat/0108006v2",
+      "extracted_text_sha256": "fcba8bce5ceefd9b255ea2f6f811ae0e038d3f9aff12e28fa04c18fc10650242",
+      "first_page_arxiv_identifiers": [
+        "hep-lat/0108006v2"
+      ],
+      "human_review": "pending",
+      "matched_probes": 3,
+      "pdf_pages": 24,
+      "pdf_sha256": "8f8e76f64754c9c6116b72f347bb766aea3c39eb85fc253273c7acbafb89fc71",
+      "pdf_url": "https://arxiv.org/pdf/hep-lat/0108006v2",
+      "pdf_words": 8857,
+      "probe_count": 3,
+      "prose_probes": [
+        {
+          "matched": true,
+          "matched_pages": [
+            3
+          ],
+          "sentence_id": "hep-lat-0108006-2-9-0",
+          "sentence_span": [
+            4018,
+            4227
+          ],
+          "source_fraction": 0.10022949511075634,
+          "target_fraction": 0.1
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            8
+          ],
+          "sentence_id": "hep-lat-0108006-2-32-2",
+          "sentence_span": [
+            19872,
+            20187
+          ],
+          "source_fraction": 0.500199560965875,
+          "target_fraction": 0.5
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            14
+          ],
+          "sentence_id": "hep-lat-0108006-2-53-4",
+          "sentence_span": [
+            36068,
+            36217
+          ],
+          "source_fraction": 0.9005188585112752,
+          "target_fraction": 0.9
+        }
+      ],
+      "qualification": "limited automatic probes only; not a full-text completeness certificate",
+      "text_volume_ratio_NOT_completeness": 0.7409958225132663,
+      "version_id": "2",
+      "version_marker_found": true,
+      "volume_warning_below_025": false
+    },
+    {
+      "canonical_sha256": "81508c2ed1693b6eae8de6984f1be983277a0e25eddad5ec76da698cb68b9b57",
+      "canonical_words": 1697,
+      "document_id": "0812.4765",
+      "expected_arxiv_id": "0812.4765v1",
+      "extracted_text_sha256": "8fb0b008f29eaffede64def1f45a77d0a33a9d752a26d0b761973fa6fea12c8b",
+      "first_page_arxiv_identifiers": [
+        "0812.4765v1"
+      ],
+      "human_review": "pending",
+      "matched_probes": 3,
+      "pdf_pages": 10,
+      "pdf_sha256": "2e9d794b0e1e7f02ac53b83831703af93a1ae82c82383f488952bf859f00a446",
+      "pdf_url": "https://arxiv.org/pdf/0812.4765v1",
+      "pdf_words": 3849,
+      "probe_count": 3,
+      "prose_probes": [
+        {
+          "matched": true,
+          "matched_pages": [
+            1
+          ],
+          "sentence_id": "0812.4765-1-3-0",
+          "sentence_span": [
+            578,
+            973
+          ],
+          "source_fraction": 0.08280066869898711,
+          "target_fraction": 0.1
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            4
+          ],
+          "sentence_id": "0812.4765-1-15-0",
+          "sentence_span": [
+            4259,
+            4355
+          ],
+          "source_fraction": 0.41882190972563677,
+          "target_fraction": 0.5
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            9
+          ],
+          "sentence_id": "0812.4765-1-34-0",
+          "sentence_span": [
+            9446,
+            9588
+          ],
+          "source_fraction": 0.9289015635755729,
+          "target_fraction": 0.9
+        }
+      ],
+      "qualification": "limited automatic probes only; not a full-text completeness certificate",
+      "text_volume_ratio_NOT_completeness": 0.4408937386334113,
+      "version_id": "1",
+      "version_marker_found": true,
+      "volume_warning_below_025": false
+    },
+    {
+      "canonical_sha256": "edc597882fbda918c8f78e73509ba974449cca5e179160389cca1196181484d5",
+      "canonical_words": 1873,
+      "document_id": "0812.4765",
+      "expected_arxiv_id": "0812.4765v2",
+      "extracted_text_sha256": "2502d76a072630c71c4b273cf5e499b8ded424bde21f232fbb69416ee487760a",
+      "first_page_arxiv_identifiers": [
+        "0812.4765v2"
+      ],
+      "human_review": "pending",
+      "matched_probes": 3,
+      "pdf_pages": 11,
+      "pdf_sha256": "3c9a433637ce44e863c9cdfc7555ab7e126b29fb5f9f709aa60e1ce13eda2faf",
+      "pdf_url": "https://arxiv.org/pdf/0812.4765v2",
+      "pdf_words": 4183,
+      "probe_count": 3,
+      "prose_probes": [
+        {
+          "matched": true,
+          "matched_pages": [
+            1
+          ],
+          "sentence_id": "0812.4765-2-3-0",
+          "sentence_span": [
+            705,
+            1100
+          ],
+          "source_fraction": 0.08570670440474085,
+          "target_fraction": 0.1
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            5
+          ],
+          "sentence_id": "0812.4765-2-17-0",
+          "sentence_span": [
+            5395,
+            5491
+          ],
+          "source_fraction": 0.47718025826994515,
+          "target_fraction": 0.5
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            10
+          ],
+          "sentence_id": "0812.4765-2-37-0",
+          "sentence_span": [
+            10583,
+            10725
+          ],
+          "source_fraction": 0.9360516539890323,
+          "target_fraction": 0.9
+        }
+      ],
+      "qualification": "limited automatic probes only; not a full-text completeness certificate",
+      "text_volume_ratio_NOT_completeness": 0.4477647621324408,
+      "version_id": "2",
+      "version_marker_found": true,
+      "volume_warning_below_025": false
+    },
+    {
+      "canonical_sha256": "27dd48bae928cb648c57207b78bff4e1971efa53fe5a320f6e8ae151fe4f7050",
+      "canonical_words": 1222,
+      "document_id": "1310.5834",
+      "expected_arxiv_id": "1310.5834v1",
+      "extracted_text_sha256": "911ccae195d94f2b975c7adf4b47850492eac1fad35d4e0f0300e6df33b829b4",
+      "first_page_arxiv_identifiers": [
+        "1310.5834v1"
+      ],
+      "human_review": "pending",
+      "matched_probes": 3,
+      "pdf_pages": 47,
+      "pdf_sha256": "4408908ba75a58beba392d535ecdc10d28ef30742363eba92dce8c844028e18f",
+      "pdf_url": "https://arxiv.org/pdf/1310.5834v1",
+      "pdf_words": 14301,
+      "probe_count": 3,
+      "prose_probes": [
+        {
+          "matched": true,
+          "matched_pages": [
+            1
+          ],
+          "sentence_id": "1310.5834-1-2-2",
+          "sentence_span": [
+            832,
+            1042
+          ],
+          "source_fraction": 0.10300854277578309,
+          "target_fraction": 0.1
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            3
+          ],
+          "sentence_id": "1310.5834-1-8-2",
+          "sentence_span": [
+            3969,
+            4166
+          ],
+          "source_fraction": 0.491395320044571,
+          "target_fraction": 0.5
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            5
+          ],
+          "sentence_id": "1310.5834-1-19-4",
+          "sentence_span": [
+            7642,
+            7747
+          ],
+          "source_fraction": 0.9481243035780612,
+          "target_fraction": 0.9
+        }
+      ],
+      "qualification": "limited automatic probes only; not a full-text completeness certificate",
+      "text_volume_ratio_NOT_completeness": 0.08544857003006782,
+      "version_id": "1",
+      "version_marker_found": true,
+      "volume_warning_below_025": true
+    },
+    {
+      "canonical_sha256": "9d9d4a2a538b282497e9e6efdcbd11108204aa89a89f6b0769740eef1243fa1b",
+      "canonical_words": 7158,
+      "document_id": "1310.5834",
+      "expected_arxiv_id": "1310.5834v2",
+      "extracted_text_sha256": "63d7850ee204a44f466df38c98669c59591d55674d239984efc70bf864ae5537",
+      "first_page_arxiv_identifiers": [
+        "1310.5834v2"
+      ],
+      "human_review": "pending",
+      "matched_probes": 3,
+      "pdf_pages": 63,
+      "pdf_sha256": "d547aff6ade4c016a6c884f3c70d67860c51d74e51c919b5c56589dcfc659528",
+      "pdf_url": "https://arxiv.org/pdf/1310.5834v2",
+      "pdf_words": 16918,
+      "probe_count": 3,
+      "prose_probes": [
+        {
+          "matched": true,
+          "matched_pages": [
+            3
+          ],
+          "sentence_id": "1310.5834-2-6-0",
+          "sentence_span": [
+            4325,
+            4674
+          ],
+          "source_fraction": 0.09892482404248888,
+          "target_fraction": 0.1
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            20
+          ],
+          "sentence_id": "1310.5834-2-71-2",
+          "sentence_span": [
+            23105,
+            23196
+          ],
+          "source_fraction": 0.4988341465520964,
+          "target_fraction": 0.5
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            41
+          ],
+          "sentence_id": "1310.5834-2-150-6",
+          "sentence_span": [
+            40240,
+            40463
+          ],
+          "source_fraction": 0.8687767174748477,
+          "target_fraction": 0.9
+        }
+      ],
+      "qualification": "limited automatic probes only; not a full-text completeness certificate",
+      "text_volume_ratio_NOT_completeness": 0.42309965716987824,
+      "version_id": "2",
+      "version_marker_found": true,
+      "volume_warning_below_025": false
+    },
+    {
+      "canonical_sha256": "abcb6bec8ca4177fed560e7f450a4c9e2aa8c6d1b50945eb3db23bd93942cc3c",
+      "canonical_words": 933,
+      "document_id": "1012.3738",
+      "expected_arxiv_id": "1012.3738v1",
+      "extracted_text_sha256": "8405b8610debbe8023a3723ff9267a10c8fc729162a668f4bb4401868ff233fa",
+      "first_page_arxiv_identifiers": [
+        "1012.3738v1"
+      ],
+      "human_review": "pending",
+      "matched_probes": 3,
+      "pdf_pages": 4,
+      "pdf_sha256": "a23ef427ca6560b5edd9021feab68b88e2fd4f1da18a66f14cdef2361cbf889e",
+      "pdf_url": "https://arxiv.org/pdf/1012.3738v1",
+      "pdf_words": 1743,
+      "probe_count": 3,
+      "prose_probes": [
+        {
+          "matched": true,
+          "matched_pages": [
+            1
+          ],
+          "sentence_id": "1012.3738-1-2-1",
+          "sentence_span": [
+            630,
+            772
+          ],
+          "source_fraction": 0.11448300926767217,
+          "target_fraction": 0.1
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            2
+          ],
+          "sentence_id": "1012.3738-1-11-1",
+          "sentence_span": [
+            2771,
+            2911
+          ],
+          "source_fraction": 0.5035435217154279,
+          "target_fraction": 0.5
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            2
+          ],
+          "sentence_id": "1012.3738-1-9-0",
+          "sentence_span": [
+            2370,
+            2525
+          ],
+          "source_fraction": 0.43067417772124295,
+          "target_fraction": 0.9
+        }
+      ],
+      "qualification": "limited automatic probes only; not a full-text completeness certificate",
+      "text_volume_ratio_NOT_completeness": 0.5352839931153184,
+      "version_id": "1",
+      "version_marker_found": true,
+      "volume_warning_below_025": false
+    },
+    {
+      "canonical_sha256": "abcb6bec8ca4177fed560e7f450a4c9e2aa8c6d1b50945eb3db23bd93942cc3c",
+      "canonical_words": 933,
+      "document_id": "1012.3738",
+      "expected_arxiv_id": "1012.3738v2",
+      "extracted_text_sha256": "cc69b85ab0d757301d1bc9a86dc22a27827d705f41d457dd1ce0aa8ff5207384",
+      "first_page_arxiv_identifiers": [
+        "1012.3738v2"
+      ],
+      "human_review": "pending",
+      "matched_probes": 3,
+      "pdf_pages": 4,
+      "pdf_sha256": "fca9518e8df9b49639f45d9d6357fcb078c163ad6b04a0d7de290f937c1d1f09",
+      "pdf_url": "https://arxiv.org/pdf/1012.3738v2",
+      "pdf_words": 1743,
+      "probe_count": 3,
+      "prose_probes": [
+        {
+          "matched": true,
+          "matched_pages": [
+            1
+          ],
+          "sentence_id": "1012.3738-2-2-1",
+          "sentence_span": [
+            630,
+            772
+          ],
+          "source_fraction": 0.11448300926767217,
+          "target_fraction": 0.1
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            2
+          ],
+          "sentence_id": "1012.3738-2-11-1",
+          "sentence_span": [
+            2771,
+            2911
+          ],
+          "source_fraction": 0.5035435217154279,
+          "target_fraction": 0.5
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            2
+          ],
+          "sentence_id": "1012.3738-2-9-0",
+          "sentence_span": [
+            2370,
+            2525
+          ],
+          "source_fraction": 0.43067417772124295,
+          "target_fraction": 0.9
+        }
+      ],
+      "qualification": "limited automatic probes only; not a full-text completeness certificate",
+      "text_volume_ratio_NOT_completeness": 0.5352839931153184,
+      "version_id": "2",
+      "version_marker_found": true,
+      "volume_warning_below_025": false
+    },
+    {
+      "canonical_sha256": "58fd4ed0f0d660f5f98af64cda33d585db03fc2f6339e656dc547c29d2551968",
+      "canonical_words": 813,
+      "document_id": "math-0510432",
+      "expected_arxiv_id": "math/0510432v1",
+      "extracted_text_sha256": "df3cd75680d6a048bf9721517b682ccf63004ac0e7e225151e7cb7f1d44813fd",
+      "first_page_arxiv_identifiers": [
+        "math/0510432v1"
+      ],
+      "human_review": "pending",
+      "matched_probes": 3,
+      "pdf_pages": 25,
+      "pdf_sha256": "2259e5513b5ff7ac494f9ab3d47c478254183c5461964b710039fc925c5147f9",
+      "pdf_url": "https://arxiv.org/pdf/math/0510432v1",
+      "pdf_words": 11658,
+      "probe_count": 3,
+      "prose_probes": [
+        {
+          "matched": true,
+          "matched_pages": [
+            1
+          ],
+          "sentence_id": "math-0510432-1-0-1",
+          "sentence_span": [
+            211,
+            379
+          ],
+          "source_fraction": 0.04237798754770034,
+          "target_fraction": 0.1
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            1
+          ],
+          "sentence_id": "math-0510432-1-8-2",
+          "sentence_span": [
+            2207,
+            2380
+          ],
+          "source_fraction": 0.4627435227957421,
+          "target_fraction": 0.5
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            2
+          ],
+          "sentence_id": "math-0510432-1-13-5",
+          "sentence_span": [
+            4484,
+            4611
+          ],
+          "source_fraction": 0.9070094396465154,
+          "target_fraction": 0.9
+        }
+      ],
+      "qualification": "limited automatic probes only; not a full-text completeness certificate",
+      "text_volume_ratio_NOT_completeness": 0.06973751930005147,
+      "version_id": "1",
+      "version_marker_found": true,
+      "volume_warning_below_025": true
+    },
+    {
+      "canonical_sha256": "58fd4ed0f0d660f5f98af64cda33d585db03fc2f6339e656dc547c29d2551968",
+      "canonical_words": 813,
+      "document_id": "math-0510432",
+      "expected_arxiv_id": "math/0510432v2",
+      "extracted_text_sha256": "7bc22a81b0eb7887755f036699b25aa88495a5428d7f0fc514132d523b07ae6e",
+      "first_page_arxiv_identifiers": [
+        "math/0510432v2"
+      ],
+      "human_review": "pending",
+      "matched_probes": 3,
+      "pdf_pages": 25,
+      "pdf_sha256": "1e84d4a641efd20e8cce6d32abf83c262d81157792143d7f3f57bf1ddde5e1cb",
+      "pdf_url": "https://arxiv.org/pdf/math/0510432v2",
+      "pdf_words": 11663,
+      "probe_count": 3,
+      "prose_probes": [
+        {
+          "matched": true,
+          "matched_pages": [
+            1
+          ],
+          "sentence_id": "math-0510432-2-0-1",
+          "sentence_span": [
+            211,
+            379
+          ],
+          "source_fraction": 0.04237798754770034,
+          "target_fraction": 0.1
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            2
+          ],
+          "sentence_id": "math-0510432-2-8-2",
+          "sentence_span": [
+            2207,
+            2380
+          ],
+          "source_fraction": 0.4627435227957421,
+          "target_fraction": 0.5
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            2
+          ],
+          "sentence_id": "math-0510432-2-13-5",
+          "sentence_span": [
+            4484,
+            4611
+          ],
+          "source_fraction": 0.9070094396465154,
+          "target_fraction": 0.9
+        }
+      ],
+      "qualification": "limited automatic probes only; not a full-text completeness certificate",
+      "text_volume_ratio_NOT_completeness": 0.06970762239561006,
+      "version_id": "2",
+      "version_marker_found": true,
+      "volume_warning_below_025": true
+    }
+  ],
+  "volume_warning_rule": "word-volume ratio below 0.25 is a triage flag, not measured missing fraction"
+}

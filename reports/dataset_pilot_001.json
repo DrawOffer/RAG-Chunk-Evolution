@@ -1,0 +1,59 @@
+{
+  "agent_source_review": "separate record; not completed by builder",
+  "candidate_pool_counts": {
+    "changed_long": 13,
+    "changed_medium": 31,
+    "changed_short": 12,
+    "identical_control": 12,
+    "placeholder_risk": 7
+  },
+  "dispositions": {
+    "identical_control": 1,
+    "quarantine": 3,
+    "smoke_candidate": 5,
+    "stress_only": 1
+  },
+  "documents": 10,
+  "draft_queries": 5,
+  "draft_version_evidence_records": 10,
+  "human_approved_documents": 0,
+  "model_calls": 0,
+  "qualification": "ingestion_contract_passed; source/human review required",
+  "quality_qrels_human_approved": 0,
+  "schema": "dataset_pilot_summary_v1",
+  "source_documents_reserved_as_development": 75,
+  "source_split": "dev",
+  "source_tokens": {
+    "0812.4765_v1": 3381,
+    "0812.4765_v2": 3711,
+    "0907.1345_v1": 3357,
+    "0907.1345_v2": 3269,
+    "1012.3738_v1": 1830,
+    "1012.3738_v2": 1830,
+    "1208.4493_v1": 8107,
+    "1208.4493_v2": 9298,
+    "1210.1859_v1": 3984,
+    "1210.1859_v2": 4883,
+    "1309.7626_v1": 12134,
+    "1309.7626_v2": 12258,
+    "1310.5834_v1": 2352,
+    "1310.5834_v2": 14279,
+    "hep-lat-0108006_v1": 9940,
+    "hep-lat-0108006_v2": 10354,
+    "hep-ph-9812485_v1": 7000,
+    "hep-ph-9812485_v2": 7478,
+    "math-0510432_v1": 1420,
+    "math-0510432_v2": 1420
+  },
+  "status": "passed",
+  "strata": {
+    "changed_long": 2,
+    "changed_medium": 2,
+    "changed_short": 2,
+    "identical_control": 2,
+    "placeholder_risk": 2
+  },
+  "study_split": "development",
+  "transitions": 10,
+  "versions": 20
+}
