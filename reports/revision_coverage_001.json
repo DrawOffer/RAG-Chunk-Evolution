@@ -1,0 +1,1014 @@
+{
+  "cohort_counts": {
+    "controlled": 384,
+    "natural": 12,
+    "no_op": 6
+  },
+  "counts_by_method": {
+    "fixed": {
+      "success": 402
+    },
+    "recursive": {
+      "success": 402
+    },
+    "steadlith_projected": {
+      "failed": 217,
+      "success": 185
+    }
+  },
+  "excluded_pairs": 11,
+  "final_acquisition_failures": 0,
+  "final_held_out_access": false,
+  "formal_ER_UAF": "NA",
+  "human_reviews_generated": 0,
+  "independent_documents": 6,
+  "matched_length_calibration": "not_run",
+  "metric_version": "v0.2",
+  "natural_candidate_pairs_screened": 23,
+  "natural_cases": [
+    {
+      "atom_edit_fraction": 0.0028149190710767065,
+      "display_type": "insert",
+      "document_id": "zhwiki-214499",
+      "id": "zhwiki-214499-88353220-88353347",
+      "language": "zh",
+      "new_revision": 88353347,
+      "old_revision": 88353220,
+      "results": [
+        {
+          "cache_miss_occurrences": 1,
+          "full_new_input_tokens_estimated": 1164,
+          "initial_input_tokens_estimated": 1158,
+          "method": "fixed",
+          "miss_input_tokens_estimated": 136,
+          "new_chunk_tokens": {
+            "p10": 209.60000000000002,
+            "p50": 512.0,
+            "p90": 512.0
+          },
+          "new_chunks": 3,
+          "new_unique_payloads": 3,
+          "old_chunks": 3,
+          "old_unique_payloads": 3,
+          "recompute_input_fraction": 0.11683848797250862,
+          "reusable_new_occurrences": 2,
+          "saved_input_fraction": 0.8831615120274914,
+          "saved_input_fraction_na_reason": null,
+          "status": "success",
+          "unique_miss_payloads": 1
+        },
+        {
+          "cache_miss_occurrences": 1,
+          "full_new_input_tokens_estimated": 1164,
+          "initial_input_tokens_estimated": 1158,
+          "method": "recursive",
+          "miss_input_tokens_estimated": 216,
+          "new_chunk_tokens": {
+            "p10": 260.6,
+            "p50": 447.0,
+            "p90": 487.0
+          },
+          "new_chunks": 3,
+          "new_unique_payloads": 3,
+          "old_chunks": 3,
+          "old_unique_payloads": 3,
+          "recompute_input_fraction": 0.18556701030927836,
+          "reusable_new_occurrences": 2,
+          "saved_input_fraction": 0.8144329896907216,
+          "saved_input_fraction_na_reason": null,
+          "status": "success",
+          "unique_miss_payloads": 1
+        },
+        {
+          "cache_miss_occurrences": 1,
+          "full_new_input_tokens_estimated": 1164,
+          "initial_input_tokens_estimated": 1158,
+          "method": "steadlith_projected",
+          "miss_input_tokens_estimated": 216,
+          "new_chunk_tokens": {
+            "p10": 260.6,
+            "p50": 447.0,
+            "p90": 487.0
+          },
+          "new_chunks": 3,
+          "new_unique_payloads": 3,
+          "old_chunks": 3,
+          "old_unique_payloads": 3,
+          "recompute_input_fraction": 0.18556701030927836,
+          "reusable_new_occurrences": 2,
+          "saved_input_fraction": 0.8144329896907216,
+          "saved_input_fraction_na_reason": null,
+          "status": "success",
+          "unique_miss_payloads": 1
+        }
+      ],
+      "size_band": "small",
+      "source_tokens": [
+        1150,
+        1156
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=88353220",
+        "https://zh.wikipedia.org/w/index.php?oldid=88353347"
+      ],
+      "topic": "冰箱"
+    },
+    {
+      "atom_edit_fraction": 0.0018293922352462903,
+      "display_type": "insert",
+      "document_id": "zhwiki-86694",
+      "id": "zhwiki-86694-93786306-94041919",
+      "language": "zh",
+      "new_revision": 94041919,
+      "old_revision": 93786306,
+      "results": [
+        {
+          "cache_miss_occurrences": 11,
+          "full_new_input_tokens_estimated": 5658,
+          "initial_input_tokens_estimated": 5632,
+          "method": "fixed",
+          "miss_input_tokens_estimated": 5144,
+          "new_chunk_tokens": {
+            "p10": 511.1,
+            "p50": 512.0,
+            "p90": 512.0
+          },
+          "new_chunks": 12,
+          "new_unique_payloads": 12,
+          "old_chunks": 11,
+          "old_unique_payloads": 11,
+          "recompute_input_fraction": 0.9091551785083068,
+          "reusable_new_occurrences": 1,
+          "saved_input_fraction": 0.09084482149169318,
+          "saved_input_fraction_na_reason": null,
+          "status": "success",
+          "unique_miss_payloads": 11
+        },
+        {
+          "cache_miss_occurrences": 8,
+          "full_new_input_tokens_estimated": 5662,
+          "initial_input_tokens_estimated": 5637,
+          "method": "recursive",
+          "miss_input_tokens_estimated": 3511,
+          "new_chunk_tokens": {
+            "p10": 312.8,
+            "p50": 473.0,
+            "p90": 508.40000000000003
+          },
+          "new_chunks": 13,
+          "new_unique_payloads": 13,
+          "old_chunks": 12,
+          "old_unique_payloads": 12,
+          "recompute_input_fraction": 0.6200989049805723,
+          "reusable_new_occurrences": 5,
+          "saved_input_fraction": 0.37990109501942776,
+          "saved_input_fraction_na_reason": null,
+          "status": "success",
+          "unique_miss_payloads": 8
+        },
+        {
+          "error": "old_version: ValueError: projected_chunk_exceeds_limit: chunk=4, actual_tokens=513, limit=512, upstream_word_sum=512; no fallback or truncation",
+          "error_type": "ValueError",
+          "failure_stage": "old_version",
+          "method": "steadlith_projected",
+          "status": "failed"
+        }
+      ],
+      "size_band": "small",
+      "source_tokens": [
+        5602,
+        5624
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=93786306",
+        "https://zh.wikipedia.org/w/index.php?oldid=94041919"
+      ],
+      "topic": "自行车"
+    },
+    {
+      "atom_edit_fraction": 0.006177606177606178,
+      "display_type": "mixed",
+      "document_id": "zhwiki-1128316",
+      "id": "zhwiki-1128316-92781982-92987054",
+      "language": "zh",
+      "new_revision": 92987054,
+      "old_revision": 92781982,
+      "results": [
+        {
+          "cache_miss_occurrences": 6,
+          "full_new_input_tokens_estimated": 6207,
+          "initial_input_tokens_estimated": 6173,
+          "method": "fixed",
+          "miss_input_tokens_estimated": 2609,
+          "new_chunk_tokens": {
+            "p10": 512.0,
+            "p50": 512.0,
+            "p90": 512.0
+          },
+          "new_chunks": 13,
+          "new_unique_payloads": 13,
+          "old_chunks": 13,
+          "old_unique_payloads": 13,
+          "recompute_input_fraction": 0.4203318833574996,
+          "reusable_new_occurrences": 7,
+          "saved_input_fraction": 0.5796681166425004,
+          "saved_input_fraction_na_reason": null,
+          "status": "success",
+          "unique_miss_payloads": 6
+        },
+        {
+          "cache_miss_occurrences": 3,
+          "full_new_input_tokens_estimated": 6216,
+          "initial_input_tokens_estimated": 6181,
+          "method": "recursive",
+          "miss_input_tokens_estimated": 1319,
+          "new_chunk_tokens": {
+            "p10": 317.2,
+            "p50": 460.0,
+            "p90": 478.2
+          },
+          "new_chunks": 15,
+          "new_unique_payloads": 15,
+          "old_chunks": 15,
+          "old_unique_payloads": 15,
+          "recompute_input_fraction": 0.21219433719433722,
+          "reusable_new_occurrences": 12,
+          "saved_input_fraction": 0.7878056628056628,
+          "saved_input_fraction_na_reason": null,
+          "status": "success",
+          "unique_miss_payloads": 3
+        },
+        {
+          "error": "old_version: ValueError: projected_chunk_exceeds_limit: chunk=5, actual_tokens=513, limit=512, upstream_word_sum=512; no fallback or truncation",
+          "error_type": "ValueError",
+          "failure_stage": "old_version",
+          "method": "steadlith_projected",
+          "status": "failed"
+        }
+      ],
+      "size_band": "small",
+      "source_tokens": [
+        6137,
+        6172
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=92781982",
+        "https://zh.wikipedia.org/w/index.php?oldid=92987054"
+      ],
+      "topic": "电梯"
+    },
+    {
+      "atom_edit_fraction": 0.0036877688998156115,
+      "display_type": "insert",
+      "document_id": "enwiki-143689",
+      "id": "enwiki-143689-1210431465-1217851470",
+      "language": "en",
+      "new_revision": 1217851470,
+      "old_revision": 1210431465,
+      "results": [
+        {
+          "cache_miss_occurrences": 5,
+          "full_new_input_tokens_estimated": 2070,
+          "initial_input_tokens_estimated": 2052,
+          "method": "fixed",
+          "miss_input_tokens_estimated": 2070,
+          "new_chunk_tokens": {
+            "p10": 212.0,
+            "p50": 512.0,
+            "p90": 512.0
+          },
+          "new_chunks": 5,
+          "new_unique_payloads": 5,
+          "old_chunks": 4,
+          "old_unique_payloads": 4,
+          "recompute_input_fraction": 1.0,
+          "reusable_new_occurrences": 0,
+          "saved_input_fraction": 0.0,
+          "saved_input_fraction_na_reason": null,
+          "status": "success",
+          "unique_miss_payloads": 5
+        },
+        {
+          "cache_miss_occurrences": 1,
+          "full_new_input_tokens_estimated": 2072,
+          "initial_input_tokens_estimated": 2058,
+          "method": "recursive",
+          "miss_input_tokens_estimated": 388,
+          "new_chunk_tokens": {
+            "p10": 384.0,
+            "p50": 386.0,
+            "p90": 463.2
+          },
+          "new_chunks": 5,
+          "new_unique_payloads": 5,
+          "old_chunks": 5,
+          "old_unique_payloads": 5,
+          "recompute_input_fraction": 0.18725868725868722,
+          "reusable_new_occurrences": 4,
+          "saved_input_fraction": 0.8127413127413128,
+          "saved_input_fraction_na_reason": null,
+          "status": "success",
+          "unique_miss_payloads": 1
+        },
+        {
+          "cache_miss_occurrences": 1,
+          "full_new_input_tokens_estimated": 2075,
+          "initial_input_tokens_estimated": 2061,
+          "method": "steadlith_projected",
+          "miss_input_tokens_estimated": 299,
+          "new_chunk_tokens": {
+            "p10": 273.5,
+            "p50": 308.0,
+            "p90": 450.0
+          },
+          "new_chunks": 6,
+          "new_unique_payloads": 6,
+          "old_chunks": 6,
+          "old_unique_payloads": 6,
+          "recompute_input_fraction": 0.14409638554216864,
+          "reusable_new_occurrences": 5,
+          "saved_input_fraction": 0.8559036144578314,
+          "saved_input_fraction_na_reason": null,
+          "status": "success",
+          "unique_miss_payloads": 1
+        }
+      ],
+      "size_band": "small",
+      "source_tokens": [
+        2044,
+        2058
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=1210431465",
+        "https://en.wikipedia.org/w/index.php?oldid=1217851470"
+      ],
+      "topic": "保温瓶"
+    },
+    {
+      "atom_edit_fraction": 0.0013729977116704805,
+      "display_type": "delete",
+      "document_id": "enwiki-67028",
+      "id": "enwiki-67028-1347337604-1350075026",
+      "language": "en",
+      "new_revision": 1350075026,
+      "old_revision": 1347337604,
+      "results": [
+        {
+          "cache_miss_occurrences": 4,
+          "full_new_input_tokens_estimated": 9997,
+          "initial_input_tokens_estimated": 10024,
+          "method": "fixed",
+          "miss_input_tokens_estimated": 1773,
+          "new_chunk_tokens": {
+            "p10": 512.0,
+            "p50": 512.0,
+            "p90": 512.0
+          },
+          "new_chunks": 20,
+          "new_unique_payloads": 20,
+          "old_chunks": 20,
+          "old_unique_payloads": 20,
+          "recompute_input_fraction": 0.1773532059617885,
+          "reusable_new_occurrences": 16,
+          "saved_input_fraction": 0.8226467940382115,
+          "saved_input_fraction_na_reason": null,
+          "status": "success",
+          "unique_miss_payloads": 4
+        },
+        {
+          "cache_miss_occurrences": 1,
+          "full_new_input_tokens_estimated": 10025,
+          "initial_input_tokens_estimated": 10052,
+          "method": "recursive",
+          "miss_input_tokens_estimated": 375,
+          "new_chunk_tokens": {
+            "p10": 375.8,
+            "p50": 467.0,
+            "p90": 503.8
+          },
+          "new_chunks": 23,
+          "new_unique_payloads": 23,
+          "old_chunks": 23,
+          "old_unique_payloads": 23,
+          "recompute_input_fraction": 0.03740648379052369,
+          "reusable_new_occurrences": 22,
+          "saved_input_fraction": 0.9625935162094763,
+          "saved_input_fraction_na_reason": null,
+          "status": "success",
+          "unique_miss_payloads": 1
+        },
+        {
+          "error": "old_version: ValueError: projected_chunk_exceeds_limit: chunk=1, actual_tokens=513, limit=512, upstream_word_sum=512; no fallback or truncation",
+          "error_type": "ValueError",
+          "failure_stage": "old_version",
+          "method": "steadlith_projected",
+          "status": "failed"
+        }
+      ],
+      "size_band": "small",
+      "source_tokens": [
+        9984,
+        9957
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=1347337604",
+        "https://en.wikipedia.org/w/index.php?oldid=1350075026"
+      ],
+      "topic": "雨伞"
+    },
+    {
+      "atom_edit_fraction": 0.004332414336352895,
+      "display_type": "insert",
+      "document_id": "enwiki-375313",
+      "id": "enwiki-375313-1298685429-1306758582",
+      "language": "en",
+      "new_revision": 1306758582,
+      "old_revision": 1298685429,
+      "results": [
+        {
+          "cache_miss_occurrences": 3,
+          "full_new_input_tokens_estimated": 1502,
+          "initial_input_tokens_estimated": 1487,
+          "method": "fixed",
+          "miss_input_tokens_estimated": 1502,
+          "new_chunk_tokens": {
+            "p10": 480.0,
+            "p50": 512.0,
+            "p90": 512.0
+          },
+          "new_chunks": 3,
+          "new_unique_payloads": 3,
+          "old_chunks": 3,
+          "old_unique_payloads": 3,
+          "recompute_input_fraction": 1.0,
+          "reusable_new_occurrences": 0,
+          "saved_input_fraction": 0.0,
+          "saved_input_fraction_na_reason": null,
+          "status": "success",
+          "unique_miss_payloads": 3
+        },
+        {
+          "cache_miss_occurrences": 1,
+          "full_new_input_tokens_estimated": 1507,
+          "initial_input_tokens_estimated": 1492,
+          "method": "recursive",
+          "miss_input_tokens_estimated": 502,
+          "new_chunk_tokens": {
+            "p10": 224.4,
+            "p50": 408.0,
+            "p90": 498.5
+          },
+          "new_chunks": 4,
+          "new_unique_payloads": 4,
+          "old_chunks": 4,
+          "old_unique_payloads": 4,
+          "recompute_input_fraction": 0.3331121433311214,
+          "reusable_new_occurrences": 3,
+          "saved_input_fraction": 0.6668878566688786,
+          "saved_input_fraction_na_reason": null,
+          "status": "success",
+          "unique_miss_payloads": 1
+        },
+        {
+          "error": "projected_chunk_exceeds_limit: chunk=2, actual_tokens=513, limit=512, upstream_word_sum=512; no fallback or truncation",
+          "error_type": "ValueError",
+          "failure_stage": "new_version",
+          "method": "steadlith_projected",
+          "status": "failed"
+        }
+      ],
+      "size_band": "small",
+      "source_tokens": [
+        1481,
+        1496
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=1298685429",
+        "https://en.wikipedia.org/w/index.php?oldid=1306758582"
+      ],
+      "topic": "电饭锅"
+    },
+    {
+      "atom_edit_fraction": 0.14386193422338,
+      "display_type": "insert",
+      "document_id": "zhwiki-86694",
+      "id": "zhwiki-86694-29978642-30038862",
+      "language": "zh",
+      "new_revision": 30038862,
+      "old_revision": 29978642,
+      "results": [
+        {
+          "cache_miss_occurrences": 13,
+          "full_new_input_tokens_estimated": 6917,
+          "initial_input_tokens_estimated": 5152,
+          "method": "fixed",
+          "miss_input_tokens_estimated": 6403,
+          "new_chunk_tokens": {
+            "p10": 512.0,
+            "p50": 512.0,
+            "p90": 512.0
+          },
+          "new_chunks": 14,
+          "new_unique_payloads": 14,
+          "old_chunks": 11,
+          "old_unique_payloads": 11,
+          "recompute_input_fraction": 0.9256903281769553,
+          "reusable_new_occurrences": 1,
+          "saved_input_fraction": 0.07430967182304467,
+          "saved_input_fraction_na_reason": null,
+          "status": "success",
+          "unique_miss_payloads": 13
+        },
+        {
+          "cache_miss_occurrences": 13,
+          "full_new_input_tokens_estimated": 6922,
+          "initial_input_tokens_estimated": 5153,
+          "method": "recursive",
+          "miss_input_tokens_estimated": 6015,
+          "new_chunk_tokens": {
+            "p10": 436.8,
+            "p50": 499.0,
+            "p90": 511.0
+          },
+          "new_chunks": 15,
+          "new_unique_payloads": 15,
+          "old_chunks": 11,
+          "old_unique_payloads": 11,
+          "recompute_input_fraction": 0.8689685062120774,
+          "reusable_new_occurrences": 2,
+          "saved_input_fraction": 0.13103149378792256,
+          "saved_input_fraction_na_reason": null,
+          "status": "success",
+          "unique_miss_payloads": 13
+        },
+        {
+          "error": "projected_chunk_exceeds_limit: chunk=12, actual_tokens=513, limit=512, upstream_word_sum=512; no fallback or truncation",
+          "error_type": "ValueError",
+          "failure_stage": "new_version",
+          "method": "steadlith_projected",
+          "status": "failed"
+        }
+      ],
+      "size_band": "medium",
+      "source_tokens": [
+        5121,
+        6878
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=29978642",
+        "https://zh.wikipedia.org/w/index.php?oldid=30038862"
+      ],
+      "topic": "自行车"
+    },
+    {
+      "atom_edit_fraction": 0.08830086265387226,
+      "display_type": "insert",
+      "document_id": "zhwiki-1128316",
+      "id": "zhwiki-1128316-9729034-9729670",
+      "language": "zh",
+      "new_revision": 9729670,
+      "old_revision": 9729034,
+      "results": [
+        {
+          "cache_miss_occurrences": 8,
+          "full_new_input_tokens_estimated": 4488,
+          "initial_input_tokens_estimated": 3772,
+          "method": "fixed",
+          "miss_input_tokens_estimated": 3974,
+          "new_chunk_tokens": {
+            "p10": 484.4,
+            "p50": 512.0,
+            "p90": 512.0
+          },
+          "new_chunks": 9,
+          "new_unique_payloads": 9,
+          "old_chunks": 8,
+          "old_unique_payloads": 8,
+          "recompute_input_fraction": 0.8854723707664884,
+          "reusable_new_occurrences": 1,
+          "saved_input_fraction": 0.11452762923351159,
+          "saved_input_fraction_na_reason": null,
+          "status": "success",
+          "unique_miss_payloads": 8
+        },
+        {
+          "cache_miss_occurrences": 3,
+          "full_new_input_tokens_estimated": 4493,
+          "initial_input_tokens_estimated": 3774,
+          "method": "recursive",
+          "miss_input_tokens_estimated": 1190,
+          "new_chunk_tokens": {
+            "p10": 351.1,
+            "p50": 467.0,
+            "p90": 497.5
+          },
+          "new_chunks": 10,
+          "new_unique_payloads": 10,
+          "old_chunks": 8,
+          "old_unique_payloads": 8,
+          "recompute_input_fraction": 0.26485644335633207,
+          "reusable_new_occurrences": 7,
+          "saved_input_fraction": 0.7351435566436679,
+          "saved_input_fraction_na_reason": null,
+          "status": "success",
+          "unique_miss_payloads": 3
+        },
+        {
+          "error": "projected_chunk_exceeds_limit: chunk=2, actual_tokens=513, limit=512, upstream_word_sum=512; no fallback or truncation",
+          "error_type": "ValueError",
+          "failure_stage": "new_version",
+          "method": "steadlith_projected",
+          "status": "failed"
+        }
+      ],
+      "size_band": "medium",
+      "source_tokens": [
+        3751,
+        4464
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=9729034",
+        "https://zh.wikipedia.org/w/index.php?oldid=9729670"
+      ],
+      "topic": "电梯"
+    },
+    {
+      "atom_edit_fraction": 0.24364937388193203,
+      "display_type": "insert",
+      "document_id": "zhwiki-214499",
+      "id": "zhwiki-214499-1428004-1428015",
+      "language": "zh",
+      "new_revision": 1428015,
+      "old_revision": 1428004,
+      "results": [
+        {
+          "cache_miss_occurrences": 3,
+          "full_new_input_tokens_estimated": 2097,
+          "initial_input_tokens_estimated": 1218,
+          "method": "fixed",
+          "miss_input_tokens_estimated": 1069,
+          "new_chunk_tokens": {
+            "p10": 228.20000000000002,
+            "p50": 512.0,
+            "p90": 512.0
+          },
+          "new_chunks": 5,
+          "new_unique_payloads": 5,
+          "old_chunks": 3,
+          "old_unique_payloads": 3,
+          "recompute_input_fraction": 0.5097758702908918,
+          "reusable_new_occurrences": 2,
+          "saved_input_fraction": 0.4902241297091082,
+          "saved_input_fraction_na_reason": null,
+          "status": "success",
+          "unique_miss_payloads": 3
+        },
+        {
+          "cache_miss_occurrences": 3,
+          "full_new_input_tokens_estimated": 2101,
+          "initial_input_tokens_estimated": 1220,
+          "method": "recursive",
+          "miss_input_tokens_estimated": 1210,
+          "new_chunk_tokens": {
+            "p10": 319.2,
+            "p50": 459.0,
+            "p90": 483.4
+          },
+          "new_chunks": 5,
+          "new_unique_payloads": 5,
+          "old_chunks": 3,
+          "old_unique_payloads": 3,
+          "recompute_input_fraction": 0.5759162303664922,
+          "reusable_new_occurrences": 2,
+          "saved_input_fraction": 0.42408376963350786,
+          "saved_input_fraction_na_reason": null,
+          "status": "success",
+          "unique_miss_payloads": 3
+        },
+        {
+          "cache_miss_occurrences": 3,
+          "full_new_input_tokens_estimated": 2104,
+          "initial_input_tokens_estimated": 1223,
+          "method": "steadlith_projected",
+          "miss_input_tokens_estimated": 998,
+          "new_chunk_tokens": {
+            "p10": 237.0,
+            "p50": 339.5,
+            "p90": 469.5
+          },
+          "new_chunks": 6,
+          "new_unique_payloads": 6,
+          "old_chunks": 4,
+          "old_unique_payloads": 4,
+          "recompute_input_fraction": 0.4743346007604563,
+          "reusable_new_occurrences": 3,
+          "saved_input_fraction": 0.5256653992395437,
+          "saved_input_fraction_na_reason": null,
+          "status": "success",
+          "unique_miss_payloads": 3
+        }
+      ],
+      "size_band": "large",
+      "source_tokens": [
+        1212,
+        2087
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=1428004",
+        "https://zh.wikipedia.org/w/index.php?oldid=1428015"
+      ],
+      "topic": "冰箱"
+    },
+    {
+      "atom_edit_fraction": 0.05814151747655584,
+      "display_type": "mixed",
+      "document_id": "enwiki-143689",
+      "id": "enwiki-143689-605932084-607558375",
+      "language": "en",
+      "new_revision": 607558375,
+      "old_revision": 605932084,
+      "results": [
+        {
+          "cache_miss_occurrences": 7,
+          "full_new_input_tokens_estimated": 3355,
+          "initial_input_tokens_estimated": 3747,
+          "method": "fixed",
+          "miss_input_tokens_estimated": 3355,
+          "new_chunk_tokens": {
+            "p10": 414.8,
+            "p50": 512.0,
+            "p90": 512.0
+          },
+          "new_chunks": 7,
+          "new_unique_payloads": 7,
+          "old_chunks": 8,
+          "old_unique_payloads": 8,
+          "recompute_input_fraction": 1.0,
+          "reusable_new_occurrences": 0,
+          "saved_input_fraction": 0.0,
+          "saved_input_fraction_na_reason": null,
+          "status": "success",
+          "unique_miss_payloads": 7
+        },
+        {
+          "cache_miss_occurrences": 7,
+          "full_new_input_tokens_estimated": 3360,
+          "initial_input_tokens_estimated": 3757,
+          "method": "recursive",
+          "miss_input_tokens_estimated": 3360,
+          "new_chunk_tokens": {
+            "p10": 446.6,
+            "p50": 487.0,
+            "p90": 507.6
+          },
+          "new_chunks": 7,
+          "new_unique_payloads": 7,
+          "old_chunks": 9,
+          "old_unique_payloads": 9,
+          "recompute_input_fraction": 1.0,
+          "reusable_new_occurrences": 0,
+          "saved_input_fraction": 0.0,
+          "saved_input_fraction_na_reason": null,
+          "status": "success",
+          "unique_miss_payloads": 7
+        },
+        {
+          "cache_miss_occurrences": 2,
+          "full_new_input_tokens_estimated": 3366,
+          "initial_input_tokens_estimated": 3760,
+          "method": "steadlith_projected",
+          "miss_input_tokens_estimated": 647,
+          "new_chunk_tokens": {
+            "p10": 231.4,
+            "p50": 432.0,
+            "p90": 480.2
+          },
+          "new_chunks": 9,
+          "new_unique_payloads": 9,
+          "old_chunks": 10,
+          "old_unique_payloads": 10,
+          "recompute_input_fraction": 0.19221628045157457,
+          "reusable_new_occurrences": 7,
+          "saved_input_fraction": 0.8077837195484254,
+          "saved_input_fraction_na_reason": null,
+          "status": "success",
+          "unique_miss_payloads": 2
+        }
+      ],
+      "size_band": "medium",
+      "source_tokens": [
+        3731,
+        3340
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=605932084",
+        "https://en.wikipedia.org/w/index.php?oldid=607558375"
+      ],
+      "topic": "保温瓶"
+    },
+    {
+      "atom_edit_fraction": 0.05714285714285714,
+      "display_type": "mixed",
+      "document_id": "enwiki-143689",
+      "id": "enwiki-143689-543510431-546249088",
+      "language": "en",
+      "new_revision": 546249088,
+      "old_revision": 543510431,
+      "results": [
+        {
+          "cache_miss_occurrences": 3,
+          "full_new_input_tokens_estimated": 1221,
+          "initial_input_tokens_estimated": 1352,
+          "method": "fixed",
+          "miss_input_tokens_estimated": 1221,
+          "new_chunk_tokens": {
+            "p10": 255.2,
+            "p50": 512.0,
+            "p90": 512.0
+          },
+          "new_chunks": 3,
+          "new_unique_payloads": 3,
+          "old_chunks": 3,
+          "old_unique_payloads": 3,
+          "recompute_input_fraction": 1.0,
+          "reusable_new_occurrences": 0,
+          "saved_input_fraction": 0.0,
+          "saved_input_fraction_na_reason": null,
+          "status": "success",
+          "unique_miss_payloads": 3
+        },
+        {
+          "cache_miss_occurrences": 3,
+          "full_new_input_tokens_estimated": 1223,
+          "initial_input_tokens_estimated": 1353,
+          "method": "recursive",
+          "miss_input_tokens_estimated": 1223,
+          "new_chunk_tokens": {
+            "p10": 276.4,
+            "p50": 482.0,
+            "p90": 504.4
+          },
+          "new_chunks": 3,
+          "new_unique_payloads": 3,
+          "old_chunks": 3,
+          "old_unique_payloads": 3,
+          "recompute_input_fraction": 1.0,
+          "reusable_new_occurrences": 0,
+          "saved_input_fraction": 0.0,
+          "saved_input_fraction_na_reason": null,
+          "status": "success",
+          "unique_miss_payloads": 3
+        },
+        {
+          "cache_miss_occurrences": 2,
+          "full_new_input_tokens_estimated": 1226,
+          "initial_input_tokens_estimated": 1359,
+          "method": "steadlith_projected",
+          "miss_input_tokens_estimated": 701,
+          "new_chunk_tokens": {
+            "p10": 114.0,
+            "p50": 348.5,
+            "p90": 459.8
+          },
+          "new_chunks": 4,
+          "new_unique_payloads": 4,
+          "old_chunks": 5,
+          "old_unique_payloads": 5,
+          "recompute_input_fraction": 0.5717781402936378,
+          "reusable_new_occurrences": 2,
+          "saved_input_fraction": 0.4282218597063622,
+          "saved_input_fraction_na_reason": null,
+          "status": "success",
+          "unique_miss_payloads": 2
+        }
+      ],
+      "size_band": "medium",
+      "source_tokens": [
+        1345,
+        1215
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=543510431",
+        "https://en.wikipedia.org/w/index.php?oldid=546249088"
+      ],
+      "topic": "保温瓶"
+    },
+    {
+      "atom_edit_fraction": 0.2516469038208169,
+      "display_type": "insert",
+      "document_id": "enwiki-143689",
+      "id": "enwiki-143689-547004368-551066585",
+      "language": "en",
+      "new_revision": 551066585,
+      "old_revision": 547004368,
+      "results": [
+        {
+          "cache_miss_occurrences": 3,
+          "full_new_input_tokens_estimated": 2406,
+          "initial_input_tokens_estimated": 1447,
+          "method": "fixed",
+          "miss_input_tokens_estimated": 1378,
+          "new_chunk_tokens": {
+            "p10": 413.6,
+            "p50": 512.0,
+            "p90": 512.0
+          },
+          "new_chunks": 5,
+          "new_unique_payloads": 5,
+          "old_chunks": 3,
+          "old_unique_payloads": 3,
+          "recompute_input_fraction": 0.572734829592685,
+          "reusable_new_occurrences": 2,
+          "saved_input_fraction": 0.42726517040731504,
+          "saved_input_fraction_na_reason": null,
+          "status": "success",
+          "unique_miss_payloads": 3
+        },
+        {
+          "cache_miss_occurrences": 4,
+          "full_new_input_tokens_estimated": 2413,
+          "initial_input_tokens_estimated": 1449,
+          "method": "recursive",
+          "miss_input_tokens_estimated": 1425,
+          "new_chunk_tokens": {
+            "p10": 254.0,
+            "p50": 449.5,
+            "p90": 497.0
+          },
+          "new_chunks": 6,
+          "new_unique_payloads": 6,
+          "old_chunks": 3,
+          "old_unique_payloads": 3,
+          "recompute_input_fraction": 0.5905511811023623,
+          "reusable_new_occurrences": 2,
+          "saved_input_fraction": 0.4094488188976378,
+          "saved_input_fraction_na_reason": null,
+          "status": "success",
+          "unique_miss_payloads": 4
+        },
+        {
+          "cache_miss_occurrences": 3,
+          "full_new_input_tokens_estimated": 2416,
+          "initial_input_tokens_estimated": 1455,
+          "method": "steadlith_projected",
+          "miss_input_tokens_estimated": 996,
+          "new_chunk_tokens": {
+            "p10": 236.4,
+            "p50": 275.0,
+            "p90": 512.0
+          },
+          "new_chunks": 7,
+          "new_unique_payloads": 7,
+          "old_chunks": 5,
+          "old_unique_payloads": 5,
+          "recompute_input_fraction": 0.4122516556291391,
+          "reusable_new_occurrences": 4,
+          "saved_input_fraction": 0.5877483443708609,
+          "saved_input_fraction_na_reason": null,
+          "status": "success",
+          "unique_miss_payloads": 3
+        }
+      ],
+      "size_band": "large",
+      "source_tokens": [
+        1441,
+        2396
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=547004368",
+        "https://en.wikipedia.org/w/index.php?oldid=551066585"
+      ],
+      "topic": "保温瓶"
+    }
+  ],
+  "natural_pairs_included_before_source_quality_audit": 12,
+  "protocol_version": "v0.6",
+  "replay": "runs/revision_coverage_003_replay",
+  "retrieval": "not_run",
+  "review_frontend": "runs/review_wikipedia_coverage_003",
+  "run": "runs/revision_coverage_003",
+  "schema": "revision_coverage_report_v1",
+  "source_quality_notes": {
+    "cases": {
+      "enwiki-143689-547004368-551066585": {
+        "note": "这一版新增了热力学说明，公式被压平成普通文字，可读性和公式结构没有保证。结果保留用于排查输入表示问题；不能当作已通过审核的日常正文样本或可靠的公式编辑结论。",
+        "source_sha256": [
+          "2ce151331392b7f2cacf217c1ae9a0e80d6ab7952e3f0470559d35ab003df1d0",
+          "f7b3c8aa1844b5d8caf5533e52de304f1ecd39d5f6c7782e2d441c5243a0b071"
+        ]
+      }
+    },
+    "provenance": "agent_visual_inspection_after_method_run; not human audit; no cases removed or scores changed",
+    "schema": "coverage_source_notes_v1"
+  },
+  "sources": "runs/revision_coverage_sources_002",
+  "status": "development_diagnostic_complete",
+  "validation": {
+    "byte_identical_replay_result_files": 403,
+    "exact_highlight_reconstruction_cases": 402,
+    "no_op_cdc_failure_rows": 3,
+    "no_op_nonzero_miss_rows": 0,
+    "no_op_success_rows": 15,
+    "pytest_passed": 162
+  }
+}

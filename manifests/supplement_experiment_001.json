@@ -1,0 +1,117 @@
+{
+  "schema": "supplement_experiment_delivery_v1",
+  "date": "2026-09-09",
+  "protocol_version": "0.9",
+  "metric_version": "0.2",
+  "status": "exploratory_experiments_complete",
+  "documents": 24,
+  "questions": 48,
+  "human_gold": false,
+  "label_provenance": "ai_reviewed_not_human_gold",
+  "human_reviews_generated": 0,
+  "new_ai_reviews": 0,
+  "new_chunk_method_results": 72,
+  "chunk_success": 71,
+  "chunk_failed": 1,
+  "retrieval_rows_including_failed_and_duplicate_pools": 564,
+  "final_held_out_used": false,
+  "new_controlled_edits": 0,
+  "prior_source_and_label_objects_unchanged": true,
+  "old_experiment_reports_unchanged": true,
+  "navigation_index_updated": true,
+  "verification": {
+    "unit_tests": 86,
+    "frontend_build": "passed",
+    "lint": "passed",
+    "browser": {
+      "status": "passed",
+      "default_fields": 0,
+      "figures_match_report": true,
+      "optional_review_available": true,
+      "old_routes_available": true,
+      "widths_checked": [
+        1280,
+        390,
+        320
+      ],
+      "api_writes": [],
+      "browser_errors": []
+    },
+    "live": {
+      "status": "passed",
+      "human_record_files": 8,
+      "human_records_generated": 0,
+      "old_snapshot_files_unchanged": 37,
+      "navigation_index_updated": "reports/README.md",
+      "browser_errors": [],
+      "new_status_on_production": true,
+      "original_ui_packets_and_sources_unchanged": true
+    },
+    "replay": {
+      "primary_ai_consistent": {
+        "chunk_artifacts_byte_identical": 57,
+        "retrieval_rows_identical": 420,
+        "runtime_probes_and_questions_identical": true,
+        "replay_encoded_inputs": 0,
+        "ignored_fields": "engineering cache hits/misses and encoding time/token counters; not research update accounting"
+      },
+      "source_uncertain_diagnostic": {
+        "chunk_artifacts_byte_identical": 21,
+        "retrieval_rows_identical": 144,
+        "runtime_probes_and_questions_identical": true,
+        "replay_encoded_inputs": 0,
+        "ignored_fields": "engineering cache hits/misses and encoding time/token counters; not research update accounting"
+      }
+    },
+    "scoring": {
+      "primary_ai_consistent": {
+        "budget_and_original_span_checks": "passed",
+        "checked_success_rows": 348,
+        "independent_workload_check": "passed",
+        "misses": 8
+      },
+      "source_uncertain_diagnostic": {
+        "budget_and_original_span_checks": "passed",
+        "checked_success_rows": 144,
+        "independent_workload_check": "passed",
+        "misses": 3
+      }
+    }
+  },
+  "run_protocol_sha256": "a580999b6161d59ef033490e3098a49a5054828f98f15c695124c972c32b8c62",
+  "current_protocol_sha256": "18f49e431ae2f49729108b01945e96208ee2aa70d4f2dc00bef0f0d0fb7b11c0",
+  "protocol_difference": "Current status text updated after the run; metric formulas and execution parameters unchanged. The original run protocol is frozen in the input bundle.",
+  "git_head": "bb19065fb2adb91e8bc9ceba92cdcd7aebc6614b",
+  "remote_git_operations": false,
+  "artifact_sha256": {
+    "configs/supplement_experiment_001.json": "5d35df864aa16df26e8c64f5bf6d3a4cec1eafcae6f2d279ce2a1e818831e13f",
+    "configs/research_workflow_001.json": "76db42d522fa8d53bdd53b0812f6e4c238c402c377ba42bf60f6f18dfac0b2b6",
+    "configs/research_workflow_002.json": "41b07357c0cfd13efab234290c1907bdf729a382111e7646e9da8cd7486a33ad",
+    "reports/supplement_experiment_001.json": "3d7da6b3b869f8abb23e3aedf71afffb24ddb1573f286b91cb968219aab44467",
+    "reports/supplement_experiment_001.md": "7c4d63b9c99e009663a1ee75c64ad2098b6dc4595c12575b24660a0ab13dae0c",
+    "docs/automatic_evaluation_002.md": "45879ce44089f6fe52863f099bd5cb0eb58a2ff03b4a116603adbbdf33081460",
+    "docs/decision_log.md": "e69b770c246bd61355d16f21e76c5b4325f4d5cc30966ffbfe5df85d34cf202e",
+    "scripts/supplement_experiment.py": "aab84bc3f1e5ab847b0db6c4a7beb7c709db565e878cfad1e889bd8b7f852b67",
+    "scripts/supplement_results.py": "9f67d9f52dc787841460618109b933c410205f6b5784af624c03a103dc93f8d4",
+    "scripts/comparison_run.py": "a192b6777eff88e9b897b7d9e0c4697c2746dd4e19b4cd526edd5070c6054809",
+    "scripts/dense_retrieval.py": "af16f26351179791e0a50cb5b7643128c034562e4a16bcad377d1b85362d435f",
+    "tests/test_supplement_experiment.py": "085a48abee312e04ae7690bc7cdd9ac104b645655372c44af1dbb62eb6d978ee",
+    "web/review/src/SupplementResults.tsx": "ba6206a190fd4359acca4e130f047a45f878931bdecae0242d17bc51ee97efe5",
+    "web/review/src/SupplementEntry.tsx": "332d96bc63a07ed749b449ab25d100a455c337048e4677586f3571c7372b2ddb",
+    "web/review/src/StudyOverview.tsx": "4026b60ef2353bde035e5c3e13945a4c2bb336a06ecf2f622bb060918b6f142d",
+    "web/review/src/lib/research-workflow.ts": "f1c82fe07bb7fe741f750125ad6303546b24038be81d8b50977c3452e03e1731",
+    "web/review/src/review-form.css": "65d1c9d770300c76eaa9a0dbbae04de1c634fc27ac88f75d32f044af1d3549e4",
+    "runs/review_supplement_results_001/manifest.json": "70f782d281f66561e65ddf68466262012d43907d1fbea2322000acef1da2ed74",
+    "runs/review_comparison_005/manifest.json": "890b4f673eed31783a63f6658d9a23dde453b4d696fb6229838ddc623023b8d8",
+    "runs/supplement_experiment_inputs_001/manifest.json": "6a1f9cf4cdde41feff389f0ed902f69912f636b5287eb5dabc8e28917ead7530",
+    "runs/supplement_experiment_results_001/manifest.json": "ad1d82eb802db259d491fb77d786afabc2a434b1e3e1a349acc2dea523018d62",
+    "runs/supplement_comparison_001_primary_ai_consistent/manifest.json": "f6fc4beca84d0a170c7a40d23b4503495c42feb71103e7cfdca5e2489d0c71d4",
+    "runs/supplement_comparison_001_primary_ai_consistent_replay/manifest.json": "f6fc4beca84d0a170c7a40d23b4503495c42feb71103e7cfdca5e2489d0c71d4",
+    "runs/supplement_retrieval_001_primary_ai_consistent/manifest.json": "92e7ec02b1a9010e1a733ff55f6ccf0c61a15e0a8e1a22a8ad2670875bfa1e14",
+    "runs/supplement_retrieval_001_primary_ai_consistent_replay/manifest.json": "7234552fa5496abfe8ee96a2b8c70f49328d7e1a81fc222cede98af5922a956c",
+    "runs/supplement_comparison_001_source_uncertain_diagnostic/manifest.json": "4fece96df2f06efe143264738562373e16f4be52ad5ad0586f7bc5a89deb8bd8",
+    "runs/supplement_comparison_001_source_uncertain_diagnostic_replay/manifest.json": "4fece96df2f06efe143264738562373e16f4be52ad5ad0586f7bc5a89deb8bd8",
+    "runs/supplement_retrieval_001_source_uncertain_diagnostic/manifest.json": "241e9120fc2adb4eb5b64594acf776d4239e48a7b59768953003527f5b1313fe",
+    "runs/supplement_retrieval_001_source_uncertain_diagnostic_replay/manifest.json": "bc14555df73fab7bcfa14d3ba643f67c3f2c1f5496442865363f42e4218bf349"
+  }
+}

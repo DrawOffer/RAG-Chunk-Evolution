@@ -1,0 +1,155 @@
+{
+  "cases": [
+    {
+      "reason": "source-screened provisional development case; human review pending",
+      "source_file": "runs/revision_supplement_sources_003/zh/cases/zhwiki-132197-58239065-58239457.json"
+    },
+    {
+      "reason": "source-screened provisional development case; human review pending",
+      "source_file": "runs/revision_supplement_sources_003/zh/cases/zhwiki-144880-47452905-47472398.json"
+    },
+    {
+      "reason": "source-screened provisional development case; human review pending",
+      "source_file": "runs/revision_supplement_sources_003/zh/cases/zhwiki-147863-19697990-20717537.json"
+    },
+    {
+      "reason": "source-screened provisional development case; human review pending",
+      "source_file": "runs/revision_supplement_sources_003/zh/cases/zhwiki-2107-12777143-12793436.json"
+    },
+    {
+      "reason": "source-screened provisional development case; human review pending",
+      "source_file": "runs/revision_supplement_sources_003/zh/cases/zhwiki-238767-71667022-71988781.json"
+    },
+    {
+      "reason": "source-screened provisional development case; human review pending",
+      "source_file": "runs/revision_supplement_sources_003/zh/cases/zhwiki-2793-26606486-26615538.json"
+    },
+    {
+      "reason": "source-screened provisional development case; human review pending",
+      "source_file": "runs/revision_supplement_sources_003/zh/cases/zhwiki-287735-5269507-5293639.json"
+    },
+    {
+      "reason": "source-screened provisional development case; human review pending",
+      "source_file": "runs/revision_supplement_sources_003/zh/cases/zhwiki-3720-29758130-29862544.json"
+    },
+    {
+      "reason": "source-screened provisional development case; human review pending",
+      "source_file": "runs/revision_supplement_sources_003/zh/cases/zhwiki-43886-66350820-66351080.json"
+    },
+    {
+      "reason": "source-screened provisional development case; human review pending",
+      "source_file": "runs/revision_supplement_sources_003/zh/cases/zhwiki-48695-91393310-91393349.json"
+    },
+    {
+      "reason": "source-screened provisional development case; human review pending",
+      "source_file": "runs/revision_supplement_sources_003/zh/cases/zhwiki-75266-15169185-15175682.json"
+    },
+    {
+      "reason": "source-screened provisional development case; human review pending",
+      "source_file": "runs/revision_supplement_sources_003/zh/cases/zhwiki-92322-36440338-36544617.json"
+    },
+    {
+      "reason": "source-screened provisional development case; human review pending",
+      "source_file": "runs/revision_supplement_sources_003/en/cases/enwiki-15368428-1314792748-1316832729.json"
+    },
+    {
+      "reason": "source-screened provisional development case; human review pending",
+      "source_file": "runs/revision_supplement_sources_003/en/cases/enwiki-25897-89255789-89256712.json"
+    },
+    {
+      "reason": "source-screened provisional development case; human review pending",
+      "source_file": "runs/revision_supplement_sources_003/en/cases/enwiki-29831-19870042-19873864.json"
+    },
+    {
+      "reason": "source-screened provisional development case; human review pending",
+      "source_file": "runs/revision_supplement_sources_003/en/cases/enwiki-30003-2463098-2463233.json"
+    },
+    {
+      "reason": "source-screened provisional development case; human review pending",
+      "source_file": "runs/revision_supplement_sources_003/en/cases/enwiki-37585-1059057995-1059550016.json"
+    },
+    {
+      "reason": "source-screened provisional development case; human review pending",
+      "source_file": "runs/revision_supplement_sources_003/en/cases/enwiki-50771-556415803-557593687.json"
+    },
+    {
+      "reason": "source-screened provisional development case; human review pending",
+      "source_file": "runs/revision_supplement_sources_003/en/cases/enwiki-60883-12314644-12317533.json"
+    },
+    {
+      "reason": "source-screened provisional development case; human review pending",
+      "source_file": "runs/revision_supplement_sources_003/en/cases/enwiki-6449-6649408-6649471.json"
+    },
+    {
+      "reason": "source-screened provisional development case; human review pending",
+      "source_file": "runs/revision_supplement_sources_003/en/cases/enwiki-9096372-48546531-48901166.json"
+    },
+    {
+      "reason": "source-screened provisional development case; human review pending",
+      "source_file": "runs/revision_supplement_sources_003/en/cases/enwiki-49105-90805088-90805153.json"
+    },
+    {
+      "reason": "source-screened provisional development case; human review pending",
+      "source_file": "runs/revision_supplement_sources_005/cases/enwiki-4146-1362796613-1364003944.json"
+    },
+    {
+      "reason": "source-screened provisional development case; human review pending",
+      "source_file": "runs/revision_supplement_sources_005/cases/enwiki-81036-1301585486-1328104276.json"
+    }
+  ],
+  "date": "2026-09-09",
+  "excluded_cases": [
+    {
+      "case_id": "enwiki-25897-971777801-971777987",
+      "reason": "direct child reverted it within 6 seconds; excluded by source metadata",
+      "source_file": "runs/revision_supplement_sources_001/en/cases/enwiki-25897-971777801-971777987.json"
+    },
+    {
+      "case_id": "enwiki-30733-40158853-40220416",
+      "reason": "direct child reverted it within 19 seconds; destructive replacement also found in body",
+      "source_file": "runs/revision_supplement_sources_001/en/cases/enwiki-30733-40158853-40220416.json"
+    },
+    {
+      "case_id": "enwiki-4146-104852415-105649822",
+      "reason": "unrelated_chocolate_replacement_confirmed_by_Luna",
+      "source_file": "runs/revision_supplement_sources_002/en/cases/enwiki-4146-104852415-105649822.json"
+    },
+    {
+      "case_id": "enwiki-19174720-55250712-55254939",
+      "reason": "truncated_new_text_unclosed_wikilink_confirmed_by_Luna",
+      "source_file": "runs/revision_supplement_sources_002/en/cases/enwiki-19174720-55250712-55254939.json"
+    },
+    {
+      "case_id": "enwiki-163395-149267923-149268014",
+      "reason": "truncated_introduction_confirmed_by_Luna",
+      "source_file": "runs/revision_supplement_sources_002/en/cases/enwiki-163395-149267923-149268014.json"
+    },
+    {
+      "case_id": "enwiki-243718-1279396710-1279396917",
+      "reason": "new_text_begins_midarticle_with_dots_and_has_no_explanatory_edit_summary_source_quality_exclusion",
+      "source_file": "runs/revision_supplement_sources_002/en/cases/enwiki-243718-1279396710-1279396917.json"
+    },
+    {
+      "case_id": "enwiki-77819-18626005-18736612",
+      "reason": "off_topic_old_version_text_confirmed_by_Luna",
+      "source_file": "runs/revision_supplement_sources_003/en/cases/enwiki-77819-18626005-18736612.json"
+    },
+    {
+      "case_id": "enwiki-243718-321196658-324295382",
+      "reason": "new text contains unrelated I like APPLESAUCE, identified by Luna",
+      "source_file": "runs/revision_supplement_sources_003/en/cases/enwiki-243718-321196658-324295382.json"
+    },
+    {
+      "case_id": "enwiki-4146-91121420-91157664",
+      "reason": "new body contains unrelated personal vandalism text, identified by parent source inspection",
+      "source_file": "runs/revision_supplement_sources_004/en/cases/enwiki-4146-91121420-91157664.json"
+    }
+  ],
+  "output_directory": "runs/revision_supplement_sources_curated_001",
+  "schema": "supplement_source_curation_plan_v1",
+  "selection_reason": "Retain the 12 Chinese cases from completed acquisition 003; remove three English cases identified as corrupted, use an already fetched eligible Vacuum cleaner case and two recent explanatory revision pairs for replacement. Source decisions precede all new method runs. Band target gaps are retained; no quota is claimed complete.",
+  "source_runs": [
+    "runs/revision_supplement_sources_003",
+    "runs/revision_supplement_sources_005"
+  ]
+}

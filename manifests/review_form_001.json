@@ -1,0 +1,49 @@
+{
+  "schema": "review_form_delivery_v1",
+  "date": "2026-09-09",
+  "operation": "frontend_refresh_only",
+  "collection": "runs/review_supplement_form_002",
+  "previous_collection": "runs/revision_supplement_001/review",
+  "next_packet": "runs/review_comparison_next_003",
+  "source_display": "opencc-js@1.4.2:t-to-cn",
+  "coordinate_rule": "slice_original_unicode_codepoints_then_convert_for_display",
+  "research_inputs_changed": false,
+  "human_reviews_generated": 0,
+  "historical_runs_overwritten": false,
+  "preserved_snapshot_files": 118,
+  "human_record_files_before": 6,
+  "human_record_files_after": 6,
+  "verification": {
+    "python_tests_passed": 44,
+    "display_tests_passed": 2,
+    "frontend_build": "passed",
+    "browser_workflow": "passed_ui_test_only",
+    "batch_routes_checked": 16,
+    "mobile_widths": [
+      320,
+      390
+    ],
+    "live_readonly_smoke": {
+      "status": "passed",
+      "human_record_files_before": 6,
+      "human_record_files_after": 6,
+      "existing_snapshot_unchanged": true,
+      "readonly_routes": [
+        "/supplement/",
+        "/next/",
+        "/?view=study",
+        "/?view=review"
+      ],
+      "development_form_verified": true,
+      "console_errors": [],
+      "human_reviews_generated": 0
+    },
+    "lint": "passed"
+  },
+  "artifacts_sha256": {
+    "runs/review_supplement_form_002/manifest.json": "2b9864f3c4cc4a33f8f9fbea1b4859d58c7c696dff236cb78e6b49da598cbe49",
+    "runs/review_comparison_next_003/manifest.json": "552ac7a61ff071ec4545789fc35485ab32b200ba5753d9e7729659761ff16d04",
+    "runs/review_form_work_001/browser_checks/result.json": "bee301a70a4e8469440f09ff862cbdca69899527ed33972b47040706dae455f5",
+    "runs/review_form_work_001/final/smoke.json": "bbd8af67791b7796d1ab5bb0aeff1082f2544450903c6b65f8f41022c4fbc8d4"
+  }
+}

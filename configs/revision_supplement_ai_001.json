@@ -1,0 +1,26 @@
+{
+  "schema": "supplement_ai_workflow_v1",
+  "date": "2026-09-09",
+  "model_requested": "gpt-5.6-luna",
+  "source_plan": "configs/revision_supplement_acquisition_001.json",
+  "requested_scope": "Prepare the new supplement and complete AI review before the user performs human checks.",
+  "drafting": "Separate source-bound question drafts per language; programmatic exact quote binding supplies all coordinates and source hashes.",
+  "review": "Each question and both version labels reviewed by a Luna agent that did not draft that language batch; do not pass the prior conversation, human judgments, or method results. Project instruction files contain general history, so not strictly blinded.",
+  "review_dimensions": [
+    "source_scope",
+    "answer_state",
+    "edit_relatedness",
+    "source_match",
+    "sufficiency",
+    "answer_accuracy",
+    "absence_reason_and_alternative_evidence"
+  ],
+  "source_match": "Exact version text and coordinate binding only; semantic support is sufficiency.",
+  "answer_absence": "Check the full frozen version and other possible locations, keep explicit scope/terms/reason; no world-level absence claim.",
+  "outputs": "Source decisions, draft specs, frozen coordinates, complete AI review, coverage gaps, small human batches. Human state and historical scores remain untouched.",
+  "token_strategy": "Luna only for delegated drafting/review, source packets instead of original conversation, programmatic metadata copying. Report actual usage only if returned.",
+  "human_gold": false,
+  "G2_alignment_audit": false,
+  "new_method_runs": false,
+  "unresolved_issues": "Keep as AI issues for human triage, never auto approve; obvious source corruption may be excluded with an audit trail under the source plan."
+}

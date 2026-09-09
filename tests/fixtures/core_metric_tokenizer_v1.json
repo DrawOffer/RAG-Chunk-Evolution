@@ -1,0 +1,357 @@
+{
+  "schema": "core_metric_tokenizer_contracts_v1",
+  "tokenizer": {
+    "path": ".cache/tokenizers/bge-m3.json",
+    "repository": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "sha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+    "url": "https://huggingface.co/BAAI/bge-m3/resolve/5617a9f61b028005a4858fdac845db406aefb181/tokenizer.json"
+  },
+  "embedding_config": {
+    "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "tokenizer_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "pooling": "dense_model_native",
+    "normalization": "l2",
+    "precision_policy": "float32",
+    "truncation": "reject",
+    "instruction_template_version": "none"
+  },
+  "provenance": "Encoding primitives inspected directly on hash-pinned tokenizer; metric expectations derived by hand from those offsets before running the metric implementation.",
+  "encoding_probes": [
+    {
+      "id": "latin",
+      "text": "A",
+      "ids": [
+        62
+      ],
+      "offsets": [
+        [
+          0,
+          1
+        ]
+      ],
+      "special_ids": [
+        0,
+        62,
+        2
+      ]
+    },
+    {
+      "id": "chinese_overlap",
+      "text": "中文",
+      "ids": [
+        6,
+        32095
+      ],
+      "offsets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "special_ids": [
+        0,
+        6,
+        32095,
+        2
+      ]
+    },
+    {
+      "id": "emoji_codepoint",
+      "text": "😀",
+      "ids": [
+        21119
+      ],
+      "offsets": [
+        [
+          0,
+          1
+        ]
+      ],
+      "special_ids": [
+        0,
+        21119,
+        2
+      ]
+    },
+    {
+      "id": "whitespace",
+      "text": "  A\tB\n",
+      "ids": [
+        62,
+        335,
+        6
+      ],
+      "offsets": [
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "special_ids": [
+        0,
+        62,
+        335,
+        6,
+        2
+      ]
+    },
+    {
+      "id": "combining_character_gap",
+      "text": "é",
+      "ids": [
+        393
+      ],
+      "offsets": [
+        [
+          0,
+          1
+        ]
+      ],
+      "special_ids": [
+        0,
+        393,
+        2
+      ]
+    },
+    {
+      "id": "ligature",
+      "text": "ﬁ",
+      "ids": [
+        809
+      ],
+      "offsets": [
+        [
+          0,
+          1
+        ]
+      ],
+      "special_ids": [
+        0,
+        809,
+        2
+      ]
+    },
+    {
+      "id": "empty_encoding",
+      "text": "",
+      "ids": [],
+      "offsets": [],
+      "special_ids": [
+        0,
+        2
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "real_latin_replace",
+      "title": "真实 tokenizer 的特殊 token 输入",
+      "old_text": "A",
+      "new_text": "B",
+      "old_chunks": [
+        "A"
+      ],
+      "new_chunks": [
+        "B"
+      ],
+      "matches": [],
+      "expected": {
+        "n_old": "1",
+        "n_new": "1",
+        "changed_old": "1",
+        "changed_new": "1",
+        "miss_input_tokens": "3",
+        "reprocessed_source": "1",
+        "unchanged_reprocessed": "0",
+        "er": "1",
+        "rer_compute": "3",
+        "rer_coverage": "1",
+        "uaf": "0",
+        "reusable_occurrences": 0,
+        "miss_occurrences": 1,
+        "unique_misses": 1
+      },
+      "alignment_provenance": "authored_synthetic_exact_mapping_not_human_audit"
+    },
+    {
+      "id": "real_emoji_replace",
+      "title": "emoji 使用字符坐标，不用 UTF-8 字节坐标",
+      "old_text": "😀",
+      "new_text": "A",
+      "old_chunks": [
+        "😀"
+      ],
+      "new_chunks": [
+        "A"
+      ],
+      "matches": [],
+      "expected": {
+        "n_old": "1",
+        "n_new": "1",
+        "changed_old": "1",
+        "changed_new": "1",
+        "miss_input_tokens": "3",
+        "reprocessed_source": "1",
+        "unchanged_reprocessed": "0",
+        "er": "1",
+        "rer_compute": "3",
+        "rer_coverage": "1",
+        "uaf": "0",
+        "reusable_occurrences": 0,
+        "miss_occurrences": 1,
+        "unique_misses": 1
+      },
+      "alignment_provenance": "authored_synthetic_exact_mapping_not_human_audit"
+    },
+    {
+      "id": "real_chinese_na",
+      "title": "中文的重叠坐标不静默重复计量",
+      "old_text": "中文",
+      "new_text": "中日",
+      "old_chunks": [
+        "中文"
+      ],
+      "new_chunks": [
+        "中日"
+      ],
+      "matches": [
+        [
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "expected": {
+        "n_old": null,
+        "n_new": null,
+        "changed_old": null,
+        "changed_new": null,
+        "miss_input_tokens": "5",
+        "reprocessed_source": null,
+        "unchanged_reprocessed": null,
+        "er": null,
+        "er_char": "1/2",
+        "rer_compute": null,
+        "rer_coverage": null,
+        "uaf": null,
+        "reusable_occurrences": 0,
+        "miss_occurrences": 1,
+        "unique_misses": 1,
+        "na_reasons": {
+          "n_old": "old:overlapping_or_unordered_offsets",
+          "changed_old": "old:overlapping_or_unordered_offsets",
+          "er": "old:overlapping_or_unordered_offsets",
+          "uaf": "old:overlapping_or_unordered_offsets",
+          "n_new": "new:overlapping_or_unordered_offsets",
+          "changed_new": "new:overlapping_or_unordered_offsets",
+          "reprocessed_source": "new:overlapping_or_unordered_offsets",
+          "unchanged_reprocessed": "new:overlapping_or_unordered_offsets",
+          "rer_compute": "new:overlapping_or_unordered_offsets",
+          "rer_coverage": "new:overlapping_or_unordered_offsets"
+        }
+      },
+      "alignment_provenance": "authored_synthetic_exact_mapping_not_human_audit"
+    },
+    {
+      "id": "real_combining_na",
+      "title": "组合字符映射缺失时保留 NA",
+      "old_text": "é",
+      "new_text": "é",
+      "old_chunks": [
+        "é"
+      ],
+      "new_chunks": [
+        "é"
+      ],
+      "matches": [
+        [
+          0,
+          2,
+          0,
+          2
+        ]
+      ],
+      "expected": {
+        "n_old": null,
+        "n_new": null,
+        "changed_old": null,
+        "changed_new": null,
+        "miss_input_tokens": "0",
+        "er": null,
+        "er_char": "0",
+        "rer_compute": null,
+        "uaf": null,
+        "reusable_occurrences": 1,
+        "miss_occurrences": 0,
+        "unique_misses": 0,
+        "na_reasons": {
+          "n_old": "old:unmapped_nonwhitespace",
+          "changed_old": "old:unmapped_nonwhitespace",
+          "er": "old:unmapped_nonwhitespace",
+          "uaf": "old:unmapped_nonwhitespace",
+          "n_new": "new:unmapped_nonwhitespace",
+          "changed_new": "new:unmapped_nonwhitespace",
+          "rer_compute": "new:unmapped_nonwhitespace"
+        }
+      },
+      "alignment_provenance": "authored_synthetic_exact_mapping_not_human_audit"
+    },
+    {
+      "id": "real_whitespace_mass",
+      "title": "空白保留，token 内字母改动按一半计",
+      "old_text": "  A\tB\n",
+      "new_text": "  A\tC\n",
+      "old_chunks": [
+        "  A\tB\n"
+      ],
+      "new_chunks": [
+        "  A\tC\n"
+      ],
+      "matches": [
+        [
+          0,
+          4,
+          0,
+          4
+        ],
+        [
+          5,
+          6,
+          5,
+          6
+        ]
+      ],
+      "expected": {
+        "n_old": "3",
+        "n_new": "3",
+        "changed_old": "1/2",
+        "changed_new": "1/2",
+        "miss_input_tokens": "5",
+        "reprocessed_source": "3",
+        "unchanged_reprocessed": "5/2",
+        "er": "1/6",
+        "rer_compute": "5/3",
+        "rer_coverage": "1",
+        "uaf": "5/2",
+        "reusable_occurrences": 0,
+        "miss_occurrences": 1,
+        "unique_misses": 1
+      },
+      "alignment_provenance": "authored_synthetic_exact_mapping_not_human_audit"
+    }
+  ]
+}

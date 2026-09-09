@@ -1,0 +1,270 @@
+{
+  "chunking_config": {
+    "cache_policy": "potential reuse under unchanged future embedding configuration; previous version of same document and method; exact UTF-8 payload",
+    "cohort": "arxivedits_dev_pilot_001_five_smoke_candidates",
+    "document_ids": [
+      "1210.1859",
+      "0907.1345",
+      "hep-ph-9812485",
+      "1309.7626",
+      "hep-lat-0108006"
+    ],
+    "fixed_policy": "greedy token-offset windows; retain all Unicode characters; recount literal slice and retreat if oversized",
+    "implementation_version": "source_preserving_chunkers_v1",
+    "input_sha256": {
+      "smoke_documents.jsonl": "e64c6a5d5c1236e68592c29c27fab7f3142a8da130cb6637602e9b35b6c02cd8",
+      "smoke_transitions.jsonl": "672c1a372c402a8abdb3b5d223c0785a91b9aa9b6f3526af7e43ff3470cb4e2f"
+    },
+    "methods": [
+      "fixed",
+      "recursive"
+    ],
+    "overlap_tokens": 0,
+    "payload_template": "exact canonical source slice; no title, instruction, metadata or generated text",
+    "recursive_policy": "paragraph, newline, punctuation-plus-whitespace sentence heuristic, fixed fallback; retain separators on left; greedy adjacent packing",
+    "schema": "chunking_pilot_config_v1",
+    "source_pack_manifest_sha256": "c4d6956069d9cb7d14b2baae7d1ba00545353aca3b576efdc9802e4cb125dcbd",
+    "statistics": "per-document descriptions; equal-weight document macro mean; no significance claims",
+    "target_content_tokens": 512,
+    "tokenizer": {
+      "path": ".cache/tokenizers/bge-m3.json",
+      "repository": "BAAI/bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "sha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+      "url": "https://huggingface.co/BAAI/bge-m3/resolve/5617a9f61b028005a4858fdac845db406aefb181/tokenizer.json"
+    },
+    "workload_counting": "unique miss payloads, tokenize literal payload with special tokens; no padding or truncation; no model execution"
+  },
+  "code_sha256": {
+    "scripts/chunking_pilot.py": "6c61ba0dd450105999b140c0b49b06294e72c3f09fcc0e85d9e29fbf558904a5",
+    "scripts/dataset_pilot.py": "aaecc74daf5447627248733880d523610ee2c0f10f9aa3eda5d43b856887cbb5",
+    "scripts/pilot_sources.py": "4535bcda52fcb6cf66331f9d7e2c4829a889d1e2a8ec569f10ed275cd47ed695",
+    "scripts/revision_case_audit.py": "007e473c96f80c87fbe7293aba885f602acaaf4c58597b1dd6356c39b6a11020",
+    "scripts/revision_followup_audit.py": "538048a3cf329adb9add99b2e10f150824825683cbfa5c5ef0743f52833e5d9a",
+    "scripts/update_amplification_pilot.py": "3fb6600b3ed7920d42a4a71782079e1db504be78efce3fb16bb27ad0fcfa022f"
+  },
+  "config": {
+    "agent_review": {
+      "date": "2026-09-08",
+      "eligible_for_formal_g2": false,
+      "human_reviewers": 0,
+      "reviewer_type": "agent",
+      "scope": "两篇、每篇两版各 3 页，共 12 页原 PDF 视觉核查及局部文字比较；非全文逐字审核。"
+    },
+    "cases": [
+      {
+        "agent_observations": [
+          "两版 PDF 第 1 页可见 keepng → keeping 的真实拼写修正。",
+          "两版第 5 页明确从四组已完成、两组进行中改为五组已完成、一组进行中。",
+          "新版第 9 页增加了比较计算方式差别及数值修正的讨论；旧版第 9 页已进入下一小节。"
+        ],
+        "document_id": "hep-lat-0108006",
+        "first_edit": {
+          "new_span": [
+            620,
+            621
+          ],
+          "old_span": [
+            620,
+            620
+          ]
+        },
+        "pdf_pages": [
+          1,
+          5,
+          9
+        ],
+        "source_probes": [
+          {
+            "id": "abstract_typo_old",
+            "span": [
+              616,
+              642
+            ],
+            "version": "1"
+          },
+          {
+            "id": "abstract_typo_new",
+            "span": [
+              616,
+              643
+            ],
+            "version": "2"
+          },
+          {
+            "id": "ensemble_old",
+            "span": [
+              9548,
+              9602
+            ],
+            "version": "1"
+          },
+          {
+            "id": "ensemble_new",
+            "span": [
+              9525,
+              9579
+            ],
+            "version": "2"
+          }
+        ]
+      },
+      {
+        "agent_observations": [
+          "两版第 1 页可见摘要措辞补充与引言改写。",
+          "两版第 6、7 页可见讨论部分改写和新增说明，不能把零复用只解释为切点移动。",
+          "两版第 7 页参考文献均有出版卷号、页码等字段，当前抽取正文多处只剩作者和不完整刊名；参考文献也有真实删除、重排和作者展开。"
+        ],
+        "document_id": "hep-ph-9812485",
+        "first_edit": {
+          "new_span": [
+            581,
+            596
+          ],
+          "old_span": [
+            581,
+            581
+          ]
+        },
+        "pdf_pages": [
+          1,
+          6,
+          7
+        ],
+        "source_probes": [
+          {
+            "id": "abstract_first_insert",
+            "span": [
+              572,
+              622
+            ],
+            "version": "2"
+          },
+          {
+            "id": "discussion_old",
+            "span": [
+              19943,
+              19979
+            ],
+            "version": "1"
+          },
+          {
+            "id": "discussion_new",
+            "span": [
+              21336,
+              21408
+            ],
+            "version": "2"
+          }
+        ]
+      }
+    ],
+    "chunking_config": "configs/chunking_pilot_001.json",
+    "pdf_assets": "manifests/pilot_source_assets_001.json",
+    "schema": "revision_followup_config_v1",
+    "source_trace": {
+      "archive_asset_index": 3,
+      "assets": [
+        {
+          "bytes": 2574,
+          "path": "data/raw/revision_followup_sources_001/upstream-README.md",
+          "sha256": "14565e3c6a6ea2e3c997eb0706820cd8c1a3e5c0c3ad05cd4c52151a2c2b7faf",
+          "url": "https://raw.githubusercontent.com/chaojiang06/arXivEdits/113913d68522c1c8428d8e191d5c9bed633da6ce/README.md"
+        },
+        {
+          "bytes": 5529,
+          "path": "data/raw/revision_followup_sources_001/extractor-arxivedits-detex-latex.py",
+          "sha256": "1553d4c354ff2952fc6513cc2c48aa9abc5874aa4159a9811303bb180e398d8d",
+          "url": "https://raw.githubusercontent.com/samuelstevens/arxiv-edits/1a3fb4e67586a2d4b2be793d4342803d92449b32/arxivedits/detex/latex.py"
+        },
+        {
+          "bytes": 1141,
+          "path": "data/raw/revision_followup_sources_001/extractor-arxivedits-detex-constants.py",
+          "sha256": "abc389659ee82a44814195286d575fa746da91ad7ba4d527f76e1928acd20ff5",
+          "url": "https://raw.githubusercontent.com/samuelstevens/arxiv-edits/1a3fb4e67586a2d4b2be793d4342803d92449b32/arxivedits/detex/constants.py"
+        },
+        {
+          "bytes": 1228782,
+          "path": "data/raw/revision_followup_sources_001/1309.7626-v2-source.download",
+          "sha256": "fbc4b3918338fa0d3edc0f2a3e0a10175e2f7d0a2cda2383971aae494a50f402",
+          "url": "https://arxiv.org/src/1309.7626v2"
+        }
+      ],
+      "constants_asset_index": 2,
+      "document_id": "1309.7626",
+      "extractor_commit": "1a3fb4e67586a2d4b2be793d4342803d92449b32",
+      "latex_asset_index": 1,
+      "release_extractor_commit_proven": false,
+      "release_repo_commit": "113913d68522c1c8428d8e191d5c9bed633da6ce",
+      "released_dev_path": "data/raw/arxivedits/dev.json",
+      "sensitivity_control": {
+        "new_anchor": 1983,
+        "old_span": [
+          1932,
+          1938
+        ]
+      },
+      "source_sentence_id": {
+        "1": "1309.7626-1-2-0",
+        "2": "1309.7626-2-2-0"
+      },
+      "tex_member": "21Proj_ArXiv_v2.tex",
+      "tex_sha256": "707964292e11187f7147c478f5872203ebd7a5d1f5c40962625dc0414c4064b0"
+    }
+  },
+  "config_sha256": "223517ff2f896a19c65b717a44ba8e3400f665bb570f298d46e8afbe57427c51",
+  "dependency_lock_sha256": "f715f7c9f8c038a4df824f2ccfd95149866092b57d6495eca4a71922f9a1e347",
+  "dirty_diff_sha256": "d70abf6e0e93b75952a4465ee8b15f478d2cdaaae1c35b206ce2e1eecb625ea2",
+  "execution": "tokenization_pdf_extraction_and_isolated_source_rule_only_no_models",
+  "git_dirty": true,
+  "git_sha": "bb19065fb2adb91e8bc9ceba92cdcd7aebc6614b",
+  "metric_version": "v0.2 (not implemented here)",
+  "output_sha256": {
+    "control-restored-acronym.txt": "04146a2d14ff7c793c46e4f97a944bf1212d8ccc2e9da6c80667c30030b76487",
+    "hep-lat-0108006/alignment.json": "3918ed16c3529241b57033940fe01a7220aa2bd5f0ca5bf2bca1df5abaadb08b",
+    "hep-lat-0108006/chunks.json": "332bb00f7553dbea45b9ea13873046be4bdac4b56dcaa086aa0102cba33001d2",
+    "hep-lat-0108006/control-first_edit_only.txt": "250650b9b0aa175fd8cd1a94adc006826d3d980f70dbe771c765fa38734204b6",
+    "hep-lat-0108006/control-noop.txt": "e309e8cbd39d5ce1ed9aa000c490e59677007a1d15015b08fd910daceb6d03e1",
+    "hep-lat-0108006/review.html": "af393aa28e69961e92526dee95102ae78de4d34e6e96d549785031732eb5d208",
+    "hep-lat-0108006/summary.json": "9650c628f846bd2b09b4619e3b8b4908b549fa7baa8edc4c877d4fcda6b9aca7",
+    "hep-lat-0108006/v1-page-01.png": "116a0535167253727b2ee80a762730c61a86231f5569a8ac23070b322fceaaef",
+    "hep-lat-0108006/v1-page-05.png": "75a453d6bc7f7be8d2221509a3baaf1f70012ac356744a6d8cab7c983441cd65",
+    "hep-lat-0108006/v1-page-09.png": "fa2aaf84b22044565b7a59136108cb7269f678964dcfd5b57ed01f7c8246dd1e",
+    "hep-lat-0108006/v1-pdf.txt": "29d0e6d6349f1ac0a7ad66f3fe8f3c80e74e2e8934d85807c9f919f060a782a8",
+    "hep-lat-0108006/v2-page-01.png": "10832d70c34e43946c12b8e9afc2e5bf8d19f99cf2a8b8277d5f5bc2e21cc4f5",
+    "hep-lat-0108006/v2-page-05.png": "489bee928fa41f6380fa9fcb2821f997164cc837058b17ac1f199bb30414b94e",
+    "hep-lat-0108006/v2-page-09.png": "751caaa56346916faf1d12ff13ff73bd914c2884a2023c83e9bb42f75aa106cd",
+    "hep-lat-0108006/v2-pdf.txt": "fcba8bce5ceefd9b255ea2f6f811ae0e038d3f9aff12e28fa04c18fc10650242",
+    "hep-ph-9812485/alignment.json": "bc86a47a34b5376cfd6c88b90b4b48fd9a27eb17d27cae2ada04d87ddc21ee4d",
+    "hep-ph-9812485/chunks.json": "4b6a29eeb58047bcc63bd18165142021c9eab5b9733ca0b2fb984f92c9f4674a",
+    "hep-ph-9812485/control-first_edit_only.txt": "bb843c576eca43fb5ecf52aa7150f2b414682c64e60ea6f36174737eb91600f6",
+    "hep-ph-9812485/control-noop.txt": "6d6043159ec3d59b56c08efe6721233b5f49df5c8477972fbb8cd01345e1d22f",
+    "hep-ph-9812485/review.html": "98312e7fb57e1084aef969a9687d0826691cf273f1aafa230e60aa78a604245d",
+    "hep-ph-9812485/summary.json": "e823162e6e46349752666a45792dd4f8b2801ad1971a49873a97eb7ee2e93507",
+    "hep-ph-9812485/v1-page-01.png": "912f2274e1b43a32d4d649c402e297e916a7251cdf3a11ce86bb3134a4db5c60",
+    "hep-ph-9812485/v1-page-06.png": "4a4b89af9a3d60d8aaf01ec3956259e9ac44484fd3528a04b52bfbc7c6efaf10",
+    "hep-ph-9812485/v1-page-07.png": "3d6fc72bbf8ded82a0d74a6af6d59383f73d834116b8abb262542d49f1ba3b44",
+    "hep-ph-9812485/v1-pdf.txt": "1c08615353ffec0641c11a63864ad2359e05c3d34e5bbe44bb05608a6f4ff447",
+    "hep-ph-9812485/v2-page-01.png": "763e765937479418fc784dd18ffe205b47ad82893d595fb38e8dc468b252e9c8",
+    "hep-ph-9812485/v2-page-06.png": "192f120216fe7efa6ddd3803d71c2579ec300e5b91b50ff61986d6f47a9db2c8",
+    "hep-ph-9812485/v2-page-07.png": "bfc3b8499e9bb733a0f32885a00b801b55900878540716a897a248f07dcd0b54",
+    "hep-ph-9812485/v2-pdf.txt": "3dbe9eba82ebd5fb17578ce7751e237112328c8d3d2ebf0c8eab17a55f8e9c9c",
+    "review.html": "d9292dd7e854f023b971c25c46afac7a56fe7976c52d10970bce6afd9e4920d9",
+    "source-trace.txt": "164e25f4cea019c25042c38f50303b9e89663945ce3c069ac7b9171b427b7335",
+    "summary.json": "effc60280f0015744d37efd90e1866314d43deab3cfca12b4f27078b8d99d138"
+  },
+  "pack_manifest_sha256": "c4d6956069d9cb7d14b2baae7d1ba00545353aca3b576efdc9802e4cb125dcbd",
+  "pdf_assets_manifest_sha256": "f099a10987ea22461cb937fd93256231d020e4a7a688942cdf7232082c6b936f",
+  "pdf_tools": {
+    "pdftoppm": "pdftoppm version 26.04.0",
+    "pdftotext": "pdftotext version 26.04.0"
+  },
+  "platform": "macOS-26.5-arm64-arm-64bit",
+  "protocol_version": "v0.2",
+  "python_version": "3.12.13",
+  "schema": "revision_followup_manifest_v1",
+  "split_registry_sha256": "f72c60430771edc0d6da4b2730617ceb02344c3ffbad03db910a773672d8a348",
+  "status": "success",
+  "tokenizers_version": "0.22.2",
+  "working_tree_status_sha256": "7f17f97ca5ef3b80543720500cbc0d28b6aca78c298dd678829299a5453e6f70"
+}

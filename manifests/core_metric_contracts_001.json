@@ -1,0 +1,40 @@
+{
+  "code_sha256": {
+    "scripts/chunking_pilot.py": "6c61ba0dd450105999b140c0b49b06294e72c3f09fcc0e85d9e29fbf558904a5",
+    "scripts/core_metrics.py": "5cb056854279e203e2a6e7781543c70eb1b8bcee4a3b4b20bd542703c35fe2bf",
+    "scripts/dataset_pilot.py": "aaecc74daf5447627248733880d523610ee2c0f10f9aa3eda5d43b856887cbb5",
+    "scripts/metric_contract_validation.py": "b422f7786f09791370c6c30cc4b000dd711151de24e99bfd6291e3805bb1b6a5"
+  },
+  "dependency_lock_sha256": "f715f7c9f8c038a4df824f2ccfd95149866092b57d6495eca4a71922f9a1e347",
+  "dirty_diff_sha256": "608af2edf11c356a4af5e121d8f6ee452f330fd2aac3c7b04a83e954ff2a56f0",
+  "embedding_executed": false,
+  "fixture_sha256": "37cdf633864e8f61b7a81cd3ea20ddfe3d88ecbecc6e8b19d65f327a506d0726",
+  "git_dirty": true,
+  "git_sha": "bb19065fb2adb91e8bc9ceba92cdcd7aebc6614b",
+  "human_reviewers": 0,
+  "metric_spec_sha256": "23dcad4166fcfedf085751d9b586f071455010422f61233792095d130c43b48c",
+  "metric_version": "v0.2",
+  "output_sha256": {
+    "contracts.snapshot.json": "37cdf633864e8f61b7a81cd3ea20ddfe3d88ecbecc6e8b19d65f327a506d0726",
+    "metric_spec.snapshot.md": "23dcad4166fcfedf085751d9b586f071455010422f61233792095d130c43b48c",
+    "protocol.snapshot.md": "a7e33b32f79b22e9cf83d9952ce5269f3720ed9e1fcfd021c9d2596814b37a10",
+    "report.md": "cb157b0d86ea639676b504e5159f993b7b2e9595a896d3e4a1923f5d2dc317c2",
+    "summary.json": "84e1b5837db802d4566c573bf40312bc1a94de967b2f06377ae51bfec7343c29",
+    "tokenizer_contracts.snapshot.json": "69c4a5064891b36e89e3799eb60d98330025da941cd203d7e63ff5b1fb660d85"
+  },
+  "protocol_sha256": "a7e33b32f79b22e9cf83d9952ce5269f3720ed9e1fcfd021c9d2596814b37a10",
+  "protocol_version": "v0.3",
+  "python": "3.12.13",
+  "schema": "core_metric_contract_run_v1",
+  "status": "success",
+  "tokenizer_asset": {
+    "path": ".cache/tokenizers/bge-m3.json",
+    "repository": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "sha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+    "url": "https://huggingface.co/BAAI/bge-m3/resolve/5617a9f61b028005a4858fdac845db406aefb181/tokenizer.json"
+  },
+  "tokenizer_fixture_sha256": "69c4a5064891b36e89e3799eb60d98330025da941cd203d7e63ff5b1fb660d85",
+  "tokenizers": "0.22.2",
+  "working_tree_status_sha256": "3d26ebd2322b4013b58d8e88cc5fa8e97db7429db25070fcfc45e4a83064f440"
+}

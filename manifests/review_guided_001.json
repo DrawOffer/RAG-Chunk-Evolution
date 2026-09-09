@@ -1,0 +1,38 @@
+{
+  "schema": "guided_review_delivery_v1",
+  "date": "2026-09-09",
+  "collection": "runs/review_supplement_guided_001",
+  "event_schema": "local_review_event_v3",
+  "review_format": "answer_check_v1",
+  "decision_fields": [
+    "answer_verdict"
+  ],
+  "scope": "overall_answer_grounding_review",
+  "legacy_judgments_inferred": false,
+  "legacy_records_preserved": true,
+  "human_reviews_generated": 0,
+  "research_inputs_changed": false,
+  "research_metrics_changed": false,
+  "checks": {
+    "python_tests_passed": 51,
+    "frontend_tests_passed": 5,
+    "browser": "passed_ui_test_only",
+    "frontend_build": "passed",
+    "lint": "passed",
+    "readonly_smoke": {
+      "status": "passed",
+      "human_record_files_before": 6,
+      "human_record_files_after": 6,
+      "snapshot_files_unchanged": 118,
+      "frozen_research_inputs_unchanged": true,
+      "human_reviews_generated": 0,
+      "console_errors": [],
+      "old_routes_available": true
+    }
+  },
+  "artifact_sha256": {
+    "runs/review_supplement_guided_001/manifest.json": "df55c896236f516bc09b17014e59f4e2f1b9eb99cd292ba7af30f62062dce4fe",
+    "runs/review_guided_work_001/browser_checks/result.json": "e8a5ec4cdf86c529f504c52f8aa2039ffe878fb8e9f9cff521bd03c9c16674ed",
+    "runs/review_guided_work_001/final/smoke.json": "556fa1c7b250d1ae8385884d55872a1cd6f8a4588f164bb3e5f9c7934415047b"
+  }
+}

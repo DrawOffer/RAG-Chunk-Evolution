@@ -1,0 +1,359 @@
+{
+  "candidate_pool_sha256": "4b5b6323e06ed13f8cf970cb75aec560b005ce20ed4cc784ee67c312d08e25c2",
+  "candidates": [
+    {
+      "article_order": 12,
+      "comment": "fix horsebus --> omnibus; delete commented-out content on horsebus; add one sentence pointing to [[Horse-drawn omnibus]] under History",
+      "discovery_byte_fraction": 0.08373231613201333,
+      "following_revision_metadata": {
+        "comment": "",
+        "parentid": 1364003944,
+        "revid": 1364048808,
+        "size": 46614,
+        "tags": [
+          "wikieditor"
+        ],
+        "timestamp": "2026-07-14T04:35:48Z"
+      },
+      "language": "en",
+      "metadata_exclusion": null,
+      "new_bytes": 46600,
+      "new_revision": 1364003944,
+      "old_bytes": 55117,
+      "old_comment": "/* Around the world */ Copy edit",
+      "old_revision": 1362796613,
+      "page_id": 4146,
+      "requested_title": "Bus",
+      "revert_or_disruption_hint": false,
+      "tags": [
+        "wikieditor"
+      ],
+      "title": "Bus",
+      "topic": "公共汽車",
+      "topic_group": "bus",
+      "wiki": "enwiki"
+    },
+    {
+      "article_order": 8,
+      "comment": "added several relatively general info pieces from 2026 CR article; added 'wash chamber construction' section with material and dimension based on 2026 CR article",
+      "discovery_byte_fraction": 0.0156844218731546,
+      "following_revision_metadata": {
+        "comment": "",
+        "parentid": 1328104276,
+        "revid": 1337577336,
+        "size": 43487,
+        "tags": [
+          "mobile edit",
+          "mobile web edit",
+          "disambiguator-link-added"
+        ],
+        "timestamp": "2026-02-10T08:14:01Z"
+      },
+      "language": "en",
+      "metadata_exclusion": null,
+      "new_bytes": 42999,
+      "new_revision": 1328104276,
+      "old_bytes": 41671,
+      "old_comment": "no sentences",
+      "old_revision": 1301585486,
+      "page_id": 81036,
+      "requested_title": "Dishwasher",
+      "revert_or_disruption_hint": false,
+      "tags": [
+        "visualeditor",
+        "editcheck-newreference",
+        "editcheck-newcontent"
+      ],
+      "title": "Dishwasher",
+      "topic": "洗碗機",
+      "topic_group": "dishwasher",
+      "wiki": "enwiki"
+    },
+    {
+      "article_order": 7,
+      "comment": "Expands the \"Commercial availabilty\" sub-section using documented sources in 1940s-1950s U.S. newspapers",
+      "discovery_byte_fraction": 0.013858045780662794,
+      "following_revision_metadata": {
+        "comment": "/* */",
+        "parentid": 1357659629,
+        "revid": 1357910358,
+        "size": 94959,
+        "tags": [
+          "mobile edit",
+          "mobile web edit",
+          "mw-reverted"
+        ],
+        "timestamp": "2026-06-05T11:57:18Z"
+      },
+      "language": "en",
+      "metadata_exclusion": null,
+      "new_bytes": 94962,
+      "new_revision": 1357659629,
+      "old_bytes": 92366,
+      "old_comment": "/* 1946 Public Demonstration */Adds precise FCC approval date (Knoxville Journal)",
+      "old_revision": 1357481610,
+      "page_id": 58017,
+      "requested_title": "Microwave oven",
+      "revert_or_disruption_hint": false,
+      "tags": [
+        "wikieditor"
+      ],
+      "title": "Microwave oven",
+      "topic": "微波爐",
+      "topic_group": "microwave_oven",
+      "wiki": "enwiki"
+    },
+    {
+      "article_order": 10,
+      "comment": "/* Optimal temperature for use */ Add EPA's limit of 99F [[heat index]]. And rename section to \"Temperature and humidity limits for cooling humans\" because the EPA's heat-index limit incorporates humidity and because these numbers are limits not optimals.",
+      "discovery_byte_fraction": 0.009300881491380824,
+      "following_revision_metadata": {
+        "comment": "/* Temperature and humidity limits for cooling humans */Add citation data.",
+        "parentid": 1368810465,
+        "revid": 1368857207,
+        "size": 37474,
+        "tags": [],
+        "timestamp": "2026-08-11T13:09:57Z"
+      },
+      "language": "en",
+      "metadata_exclusion": null,
+      "new_bytes": 37384,
+      "new_revision": 1368810465,
+      "old_bytes": 36695,
+      "old_comment": "/* Steam */ Non-breaking space between number and unit symbol.",
+      "old_revision": 1368766892,
+      "page_id": 12877572,
+      "requested_title": "Fan (machine)",
+      "revert_or_disruption_hint": false,
+      "tags": [
+        "visualeditor",
+        "editcheck-newreference"
+      ],
+      "title": "Fan (machine)",
+      "topic": "電風扇",
+      "topic_group": "electric_fan",
+      "wiki": "enwiki"
+    }
+  ],
+  "cutoff": "2026-09-09T00:00:00Z",
+  "date": "2026-09-09",
+  "method_results_used": false,
+  "output_directory": "runs/revision_supplement_sources_005",
+  "parent_plan": "configs/revision_supplement_acquisition_004.json",
+  "prior_pair_attempts": [
+    {
+      "new_revision": 182760785,
+      "old_revision": 182641391,
+      "page_id": 50771
+    },
+    {
+      "new_revision": 971777987,
+      "old_revision": 971777801,
+      "page_id": 25897
+    },
+    {
+      "new_revision": 152635822,
+      "old_revision": 152352074,
+      "page_id": 37585
+    },
+    {
+      "new_revision": 61248440,
+      "old_revision": 61247494,
+      "page_id": 15368428
+    },
+    {
+      "new_revision": 42294286,
+      "old_revision": 41808778,
+      "page_id": 6449
+    },
+    {
+      "new_revision": 40220416,
+      "old_revision": 40158853,
+      "page_id": 30733
+    },
+    {
+      "new_revision": 357104,
+      "old_revision": 357028,
+      "page_id": 15368428
+    },
+    {
+      "new_revision": 149268014,
+      "old_revision": 149267923,
+      "page_id": 163395
+    },
+    {
+      "new_revision": 55254939,
+      "old_revision": 55250712,
+      "page_id": 19174720
+    },
+    {
+      "new_revision": 1279396917,
+      "old_revision": 1279396710,
+      "page_id": 243718
+    },
+    {
+      "new_revision": 9719640,
+      "old_revision": 9695330,
+      "page_id": 29831
+    },
+    {
+      "new_revision": 18404123,
+      "old_revision": 18397769,
+      "page_id": 30003
+    },
+    {
+      "new_revision": 2463233,
+      "old_revision": 2463098,
+      "page_id": 30003
+    },
+    {
+      "new_revision": 1059550016,
+      "old_revision": 1059057995,
+      "page_id": 37585
+    },
+    {
+      "new_revision": 105649822,
+      "old_revision": 104852415,
+      "page_id": 4146
+    },
+    {
+      "new_revision": 2671365,
+      "old_revision": 2440006,
+      "page_id": 58017
+    },
+    {
+      "new_revision": 86156046,
+      "old_revision": 86155485,
+      "page_id": 58017
+    },
+    {
+      "new_revision": 12317533,
+      "old_revision": 12314644,
+      "page_id": 60883
+    },
+    {
+      "new_revision": 37575378,
+      "old_revision": 37574813,
+      "page_id": 60883
+    },
+    {
+      "new_revision": 6649471,
+      "old_revision": 6649408,
+      "page_id": 6449
+    },
+    {
+      "new_revision": 325297820,
+      "old_revision": 325036315,
+      "page_id": 69427
+    },
+    {
+      "new_revision": 5717990,
+      "old_revision": 5714016,
+      "page_id": 77819
+    },
+    {
+      "new_revision": 1316832729,
+      "old_revision": 1314792748,
+      "page_id": 15368428
+    },
+    {
+      "new_revision": 324295382,
+      "old_revision": 321196658,
+      "page_id": 243718
+    },
+    {
+      "new_revision": 89256712,
+      "old_revision": 89255789,
+      "page_id": 25897
+    },
+    {
+      "new_revision": 10869715,
+      "old_revision": 10869668,
+      "page_id": 29831
+    },
+    {
+      "new_revision": 11661654,
+      "old_revision": 11661577,
+      "page_id": 29831
+    },
+    {
+      "new_revision": 19873864,
+      "old_revision": 19870042,
+      "page_id": 29831
+    },
+    {
+      "new_revision": 9695259,
+      "old_revision": 9695242,
+      "page_id": 29831
+    },
+    {
+      "new_revision": 90805153,
+      "old_revision": 90805088,
+      "page_id": 49105
+    },
+    {
+      "new_revision": 90805241,
+      "old_revision": 90805204,
+      "page_id": 49105
+    },
+    {
+      "new_revision": 160100358,
+      "old_revision": 160100221,
+      "page_id": 50771
+    },
+    {
+      "new_revision": 557593687,
+      "old_revision": 556415803,
+      "page_id": 50771
+    },
+    {
+      "new_revision": 85320362,
+      "old_revision": 85320171,
+      "page_id": 58017
+    },
+    {
+      "new_revision": 85320468,
+      "old_revision": 85320362,
+      "page_id": 58017
+    },
+    {
+      "new_revision": 18736612,
+      "old_revision": 18626005,
+      "page_id": 77819
+    },
+    {
+      "new_revision": 48901166,
+      "old_revision": 48546531,
+      "page_id": 9096372
+    },
+    {
+      "new_revision": 91157664,
+      "old_revision": 91121420,
+      "page_id": 4146
+    },
+    {
+      "new_revision": 123786933,
+      "old_revision": 123751425,
+      "page_id": 163395
+    },
+    {
+      "new_revision": 284522221,
+      "old_revision": 279453150,
+      "page_id": 69427
+    },
+    {
+      "new_revision": 6961812,
+      "old_revision": 6961801,
+      "page_id": 49105
+    },
+    {
+      "new_revision": 6961826,
+      "old_revision": 6961812,
+      "page_id": 49105
+    }
+  ],
+  "raw_directory": "data/raw/revision_supplement_005",
+  "reason": "Replace English source contamination using recent revisions with explicit content-change summaries from the same frozen article histories. Ordered everyday transport/appliance candidates; choice made from metadata only before reading these bodies or running methods. Keep all earlier exclusions and coverage gaps.",
+  "schema": "supplement_targeted_refill_plan_v1",
+  "target_documents": 2
+}

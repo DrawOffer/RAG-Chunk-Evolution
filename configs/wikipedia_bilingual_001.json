@@ -1,0 +1,200 @@
+{
+  "schema": "wikipedia_readability_config_v1",
+  "dataset": "Chinese and English Wikipedia",
+  "packet_name": "中英文日常百科试审 001",
+  "protocol_version": "v0.5",
+  "cohort": "development_readability_only",
+  "min_source_tokens": 1024,
+  "require_formal_attribution": false,
+  "canonical_rule": "wikipedia_visible_prose_v1: same p/h2/h3/h4/li extraction as simplewiki_visible_prose_v1; English and Chinese end-matter heading stop list; collapse inline whitespace; exclude images/tables/superscript references/navigation. Frozen Chinese variant=zh, no additional conversion. Display diff splits CJK code points and Latin words; it is not alignment gold.",
+  "selection_rule": "Purposive readability development pilot, three articles per language. Start with umbrella/vacuum flask/rice cooker; reject source pairs below 1024 pinned BGE-M3 units or without visible prose differences; replace short Chinese articles with bicycle/refrigerator/elevator. Inspect source changes before any chunker or retrieval run. Keep selected and rejected records; do not claim representative edit frequencies or language effects.",
+  "raw_snapshot_note": "API parse HTML is a retrieval-time rendering of a fixed oldid, with potentially current templates; frozen raw wikitext and HTML both retained. Re-fetch HTML may differ, so new downloads require new snapshot identity.",
+  "tokenizer": {
+    "path": ".cache/tokenizers/bge-m3.json",
+    "repository": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "sha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+    "url": "https://huggingface.co/BAAI/bge-m3/resolve/5617a9f61b028005a4858fdac845db406aefb181/tokenizer.json"
+  },
+  "collections": {
+    "zhwiki": {
+      "language": "zh",
+      "site_name": "中文维基百科",
+      "hostname": "zh.wikipedia.org",
+      "raw_dir": "data/raw/wikipedia_bilingual_001/zh",
+      "revisions_file": "data/raw/wikipedia_bilingual_001/zh/revisions-final.json",
+      "variant": "zh"
+    },
+    "enwiki": {
+      "language": "en",
+      "site_name": "English Wikipedia",
+      "hostname": "en.wikipedia.org",
+      "raw_dir": "data/raw/wikipedia_bilingual_001/en",
+      "revisions_file": "data/raw/wikipedia_bilingual_001/en/revisions-final.json"
+    }
+  },
+  "license": {
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "Chinese and English Wikipedia contributors; each exact revision is linked; modified into plain prose under the recorded extraction rule."
+  },
+  "input_sha256": {
+    "data/raw/wikipedia_bilingual_001/zh/revisions-final.json": "21b45fcc106fff9c9771629ef04b9cfbee5630f0ba714fa89b94241898d7c6af",
+    "data/raw/wikipedia_bilingual_001/zh/%E5%86%B0%E7%AE%B1-history.json": "dfb67d6faf2df00945f57682b2c46b2dd74f0fc6d1fb91b42b12fa95c9580f10",
+    "data/raw/wikipedia_bilingual_001/zh/%E8%87%AA%E8%A1%8C%E8%BB%8A-history.json": "b62c9eee23279b823bde72df76ddd2749a904362d4128abb1ea63faac0d8247c",
+    "data/raw/wikipedia_bilingual_001/zh/傘-history.json": "a59d32ce8caa3be166390ea866bbca67ff8521459a29b3944de6aa3cf249c99e",
+    "data/raw/wikipedia_bilingual_001/zh/%E9%9B%BB%E6%A2%AF-history.json": "79b2a1bfdfea03a5881e0a2e6f50f7d5be0e00ff8568b454096e91ddf55192be",
+    "data/raw/wikipedia_bilingual_001/zh/電飯煲-history.json": "cd13e772fdb9c3ddb27a059385e5d0041b4d1b4894ad2dd2e76b5d4dd2daccc3",
+    "data/raw/wikipedia_bilingual_001/zh/保溫瓶-history.json": "5922f587edcab7a2f8f340ca1c9791c130f792b24af154ac15243538890ee82a",
+    "data/raw/wikipedia_bilingual_001/en/revisions-final.json": "16559deaefabf7e03060e7562edbfe54563c969e6b3436d65069006cc5eb64b6",
+    "data/raw/wikipedia_bilingual_001/en/Vacuum_flask-history.json": "6147ae2f5d17c56ac97ab2428bcf8c2e39e8a020fc7272a845eb5ea9a27922cc",
+    "data/raw/wikipedia_bilingual_001/en/Umbrella-history.json": "35071e0125f456d4d25506553dcbee29beb358aa80b9df6c357028d36edffb83",
+    "data/raw/wikipedia_bilingual_001/en/Rice_cooker-history.json": "3ed7658df7a5fdd974f18231dcd97a645f4036e29a15d00cd08bc585974c3c4c",
+    "data/raw/wikipedia_bilingual_001/zh/88353220-parse.json": "7928313ce89c4415fe3ec2d56960bea0cf7bed64ea78a6c2dc594a7b2d5dcc2c",
+    "data/raw/wikipedia_bilingual_001/zh/88353347-parse.json": "addd5c4070ca3d9b3a0e9a0498d5da959085b5866a6e0db0610d74b39d8a3e49",
+    "data/raw/wikipedia_bilingual_001/zh/93786306-parse.json": "414cce811870ce496e4711fbb1c84fd52863fb45efb071eba1486f3985e60c9d",
+    "data/raw/wikipedia_bilingual_001/zh/94041919-parse.json": "6ce88c8b5b5916eefcb898bd50423a4a3c8f62d5292bfdbd3dffa3d6f10dad08",
+    "data/raw/wikipedia_bilingual_001/zh/92781982-parse.json": "5f1880ccbb577035041e70d3418db3320e5725a682e7b66b3b97d458e47e673a",
+    "data/raw/wikipedia_bilingual_001/zh/92987054-parse.json": "23b17fe66d6cde25ae020e45c3269eb8d46653623697a4fbe96e310c293cd337",
+    "data/raw/wikipedia_bilingual_001/en/1210431465-parse.json": "7fac39c9ea30f70511ea2ce27440250883f846b536e75f689e3383ffe1d61624",
+    "data/raw/wikipedia_bilingual_001/en/1217851470-parse.json": "bde01a88dd6d458ae8f091f7ed1aee5534ce8ff7b3d92d627056280263c045bd",
+    "data/raw/wikipedia_bilingual_001/en/1347337604-parse.json": "2f394f13949dde0861f847e8c42671da9d7212e7d663820bb734a77bf2d0e9a9",
+    "data/raw/wikipedia_bilingual_001/en/1350075026-parse.json": "db92412b69ac18f55ad87c3568203e6a10cc3eacdf8cde9df66fb2b7b713da0a",
+    "data/raw/wikipedia_bilingual_001/en/1298685429-parse.json": "1ea8cc9ed4c5d1c61043f331df68b623be58a8cfd1226f9283ad761dd033f06b",
+    "data/raw/wikipedia_bilingual_001/en/1306758582-parse.json": "2428aae33ae95ef21855b470a5f4825cf8c979e709740586bfdfe09b12ca65c1"
+  },
+  "samples": [
+    {
+      "wiki": "zhwiki",
+      "page_id": 214499,
+      "title": "冰箱",
+      "topic": "冰箱",
+      "topic_group": "refrigerator",
+      "old_revision": 88353220,
+      "new_revision": 88353347,
+      "query_text": "按本文的说法，冰箱主要通过什么方式保存食物？",
+      "question_zh": "按本文的说法，冰箱主要通过什么方式保存食物？",
+      "answer_draft": "利用低温保存食物。",
+      "answer_zh": "利用低温保存食物。",
+      "evidence_anchor": "是以低溫保存食物",
+      "edit_description": "这一处为冷冻温度补充了华氏度写法。先看红绿高亮，判断补充的位置是否正确。",
+      "edit_tags": [
+        "unit_annotation_addition"
+      ],
+      "reading_hint": "正文保留繁体和简体原有写法。这里只核对文章文字，不要求你评估食品储存建议。",
+      "answer_relation": "stable_agent_draft"
+    },
+    {
+      "wiki": "zhwiki",
+      "page_id": 86694,
+      "title": "自行車",
+      "topic": "自行车",
+      "topic_group": "bicycle",
+      "old_revision": 93786306,
+      "new_revision": 94041919,
+      "query_text": "按文章的说法，一般人日常骑自行车的时速大约是多少？",
+      "question_zh": "按文章的说法，一般人日常骑自行车的时速大约是多少？",
+      "answer_draft": "约每小时 15—25 公里。",
+      "answer_zh": "约每小时 15—25 公里。",
+      "evidence_anchor": "一般人日常騎車時速約為",
+      "edit_description": "两处补充了人名或报刊名的中文写法。用“下一处改动”查看第二处。",
+      "edit_tags": [
+        "name_gloss_addition",
+        "multiple_locations"
+      ],
+      "reading_hint": "不必考证人名和历史说法是否正确；如发现不通顺或无法理解，记录疑点。",
+      "answer_relation": "stable_agent_draft"
+    },
+    {
+      "wiki": "zhwiki",
+      "page_id": 1128316,
+      "title": "電梯",
+      "topic": "电梯",
+      "topic_group": "elevator",
+      "old_revision": 92781982,
+      "new_revision": 92987054,
+      "query_text": "按文章开头的定义，电梯主要垂直运送什么？",
+      "question_zh": "按文章开头的定义，电梯主要垂直运送什么？",
+      "answer_draft": "行人或货物。",
+      "answer_zh": "行人或货物。",
+      "evidence_anchor": "是一種垂直運送行人或貨物的運輸工具",
+      "edit_description": "两处修改：补充双层电梯的用途，并改写速度说明。速度段落较长，可以逐处查看。",
+      "edit_tags": [
+        "prose_addition",
+        "prose_rewrite",
+        "multiple_locations"
+      ],
+      "reading_hint": "速度段落保留了原文中的斜杠和混合写法，这是来源本身的内容；不自动修正，不默认新版正确。",
+      "answer_relation": "stable_agent_draft"
+    },
+    {
+      "wiki": "enwiki",
+      "page_id": 143689,
+      "title": "Vacuum flask",
+      "topic": "保温瓶",
+      "topic_group": "vacuum_flask",
+      "old_revision": 1210431465,
+      "new_revision": 1217851470,
+      "query_text": "According to the article, what can a vacuum flask do for hot or cold contents?",
+      "question_zh": "按文章的说法，保温瓶能对热的或冷的内容物起什么作用？",
+      "answer_draft": "It helps them remain hot or cold for longer.",
+      "answer_zh": "让里面的东西更长时间保持热或冷。",
+      "evidence_anchor": "A vacuum flask",
+      "edit_description": "开头的长句拆成了两句，补充说明温度变化会变慢。",
+      "edit_tags": [
+        "lead_rewrite"
+      ],
+      "reading_hint": "vacuum flask 是保温瓶；hotter / cooler 指比周围环境更热或更冷。",
+      "answer_relation": "stable_agent_draft"
+    },
+    {
+      "wiki": "enwiki",
+      "page_id": 67028,
+      "title": "Umbrella",
+      "topic": "雨伞",
+      "topic_group": "umbrella",
+      "old_revision": 1347337604,
+      "new_revision": 1350075026,
+      "query_text": "According to the opening paragraph, what is an umbrella usually designed to protect a person against?",
+      "question_zh": "按开头的说明，伞通常用来保护人免受什么影响？",
+      "answer_draft": "Sun or rain.",
+      "answer_zh": "日晒或雨淋。",
+      "evidence_anchor": "It is usually designed to protect a person against sun or rain",
+      "edit_description": "删去了一句关于帽子起源的推测。原编辑说明表示找不到支持来源；这不等于已经证明该推测错误。",
+      "edit_tags": [
+        "sentence_deletion"
+      ],
+      "reading_hint": "这一段涉及宗教礼仪；galero 是宽边帽。你只需要看被删除的句子和附近上下文，问题依据在文章开头。",
+      "answer_relation": "stable_agent_draft"
+    },
+    {
+      "wiki": "enwiki",
+      "page_id": 375313,
+      "title": "Rice cooker",
+      "topic": "电饭锅",
+      "topic_group": "rice_cooker",
+      "old_revision": 1298685429,
+      "new_revision": 1306758582,
+      "query_text": "Which people are named in this version's paragraph about developing the Toshiba ER-4?",
+      "question_zh": "这一版介绍东芝 ER-4 研发的段落，提到了哪些参与者？",
+      "answer_draft": "Shogo Yamada and Yoshitada Minami.",
+      "answer_zh": "Shogo Yamada 和 Yoshitada Minami。",
+      "evidence_anchor": "The ER-4, introduced",
+      "edit_description": "新版补充了参与试验的一位女性。因此同一个问题，新旧版的答案草稿也不同。",
+      "edit_tags": [
+        "prose_addition",
+        "answer_change"
+      ],
+      "reading_hint": "不用记住人名，只要核对草稿中的名字是否出现在本版依据里。Fumiko 是文中 Minami 的妻子。",
+      "answer_relation": "expanded_agent_draft",
+      "evidence_end_anchor": "trial and error.",
+      "version_answers": {
+        "2": {
+          "answer_draft": "Shogo Yamada, Yoshitada Minami, and Minami's wife Fumiko.",
+          "answer_zh": "Shogo Yamada、Yoshitada Minami，以及 Minami 的妻子 Fumiko。",
+          "evidence_end_anchor": "Minami's wife Fumiko."
+        }
+      }
+    }
+  ]
+}

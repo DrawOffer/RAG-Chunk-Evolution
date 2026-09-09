@@ -1,0 +1,6 @@
+{
+  "schema": "comparison_review_batch_v1",
+  "question_ids": ["zhwiki-221907:q1", "zhwiki-9441:q1", "enwiki-24508:q1"],
+  "selection_reason": "Short, everyday source-bound questions: washing-machine timing, remote library access and pencil casing. Two Chinese and one English question; both versions are answerable. Chosen for readability before any embedding/retrieval results, not for method success or disagreement.",
+  "human_gold": false
+}

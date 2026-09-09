@@ -1,0 +1,51 @@
+{
+  "schema": "comparison_source_curation_v1",
+  "provenance": "agent_source_inspection_not_human_review",
+  "replacements": {
+    "zhwiki-4723-57854352-57854356": {
+      "case_id": "zhwiki-4723-52191833-52192042",
+      "excluded_source_sha256": [
+        "e350e1a59108ced8a44b6a9fb16d7b9787416d51dc8f5310f41763394b3b4e64",
+        "c79854ac5156b4d67ed80912234bf1fdf5a17bb63e853a75800d5270dcce98a5"
+      ],
+      "replacement_source_sha256": [
+        "c789e92a9f3232e1fac9fad36c3f3c7079e360920e8af51fa654c508839df0e7",
+        "7b43d96f924069c61aebc10364814027059bccd39fd13cfd1482ace19ef020f1"
+      ],
+      "reason": "Old version contains an explicit vandal sentence and lost lead; repair of disruption excluded from ordinary natural revisions. Use pre-fetched rank-two adjacent candidate before any comparison method output."
+    },
+    "enwiki-36969-755845461-755859806": {
+      "case_id": "enwiki-36969-1092950060-1093462285",
+      "excluded_source_sha256": [
+        "f709603e3a5621d67c309ebf56c92947db8682c216f0a052578f882e267d84ef",
+        "12ecff426c463f98c4c718aca1610a440816294ef6612b323968753b55703ac7"
+      ],
+      "replacement_source_sha256": [
+        "6b7043d7b407604ca7f9dccf3204621e200f9c884e3367ce3326b112b5862027",
+        "bca57bba9f96c9653e21ec19df44930bff47059dbbdc5aa5bfc598734e50e0ed"
+      ],
+      "reason": "Old bread article has a taco article substituted into its lead and body. This is repair of disruption, not ordinary revision. Use the next pre-fetched eligible nonzero-prose candidate."
+    }
+  },
+  "notes": {
+    "enwiki-52648": [
+      "Historical narrative contains awkward or conflicting claims; retrieval drafts test camera mechanics and word origin only. No factual certification of the article."
+    ],
+    "enwiki-44723": [
+      "Old version repeats the woodblock-printing passage; all identical sufficient evidence locations are labeled."
+    ],
+    "zhwiki-9441": [
+      "A bibliographic line remains outside the excluded reference headings; extraction excludes sections by rule, not a guarantee of zero reference residue."
+    ],
+    "enwiki-166459": [
+      "Contains disputed political description in the revised military-park paragraph. Draft questions concern stable general park history and design."
+    ]
+  },
+  "global_limits": [
+    "Agent checked candidate prose and draft evidence; full factual accuracy is not certified.",
+    "Known-heading exclusion is best effort; image captions/reference residue can remain.",
+    "HTML is a fetch-time rendering of pinned revision content.",
+    "Source curation v2 completed before the final comparison and all retrieval runs; the premature initial chunk run is retained but not interpreted."
+  ],
+  "timing_note": "Second source defect was found during draft-evidence binding. The initial chunk run comparison_001 had started and completed, but no workload or retrieval scores were used for this source-only decision; initial run is quarantined from interpretation. Frozen length settings are unchanged. No retrieval run has occurred."
+}

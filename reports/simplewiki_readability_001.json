@@ -1,0 +1,169 @@
+{
+  "documents": 3,
+  "formal_comparison_eligible": false,
+  "human_reviews_at_build": 0,
+  "packet_id": "e6d823ab42ef7c533b8ef995253641a058ec8bc7208a2bb4b114d975435cb05b",
+  "samples": [
+    {
+      "adjacent": true,
+      "canonical_sha256": [
+        "c5dd0dc41c9a4da671996ef513e54e99a7657f2b60d39222f21154d3c4d62bdf",
+        "a355c18458c7ed7279cf173bb8ad6d7f6c5db64c88d08d222498ab56b723b9ce"
+      ],
+      "change_groups": 2,
+      "document_id": "simplewiki-3674",
+      "offset_audits": [
+        {
+          "canonical_sha256": "c5dd0dc41c9a4da671996ef513e54e99a7657f2b60d39222f21154d3c4d62bdf",
+          "document_id": "simplewiki-3674",
+          "formal_attribution_available": true,
+          "na_reason": null,
+          "overlap_examples": [],
+          "overlapping_tokens": 0,
+          "source_chars": 7164,
+          "source_tokens": 1753,
+          "uncovered_nonwhitespace_ranges": [],
+          "uncovered_whitespace_chars": 21,
+          "version_id": "1"
+        },
+        {
+          "canonical_sha256": "a355c18458c7ed7279cf173bb8ad6d7f6c5db64c88d08d222498ab56b723b9ce",
+          "document_id": "simplewiki-3674",
+          "formal_attribution_available": true,
+          "na_reason": null,
+          "overlap_examples": [],
+          "overlapping_tokens": 0,
+          "source_chars": 7187,
+          "source_tokens": 1759,
+          "uncovered_nonwhitespace_ranges": [],
+          "uncovered_whitespace_chars": 21,
+          "version_id": "2"
+        }
+      ],
+      "revision_ids": [
+        10715014,
+        10744584
+      ],
+      "source_tokens": [
+        1753,
+        1759
+      ],
+      "topic": "自行车"
+    },
+    {
+      "adjacent": true,
+      "canonical_sha256": [
+        "37d668058480862e5bbcde44e88a67cb169dd305801b4fe146e99dd9bab57118",
+        "4f70b1e0bc2d882c3c1d3da12b48229b563ccac85b9e7c6ae5a412c37276f7bb"
+      ],
+      "change_groups": 2,
+      "document_id": "simplewiki-12300",
+      "offset_audits": [
+        {
+          "canonical_sha256": "37d668058480862e5bbcde44e88a67cb169dd305801b4fe146e99dd9bab57118",
+          "document_id": "simplewiki-12300",
+          "formal_attribution_available": true,
+          "na_reason": null,
+          "overlap_examples": [],
+          "overlapping_tokens": 0,
+          "source_chars": 6611,
+          "source_tokens": 1539,
+          "uncovered_nonwhitespace_ranges": [],
+          "uncovered_whitespace_chars": 23,
+          "version_id": "1"
+        },
+        {
+          "canonical_sha256": "4f70b1e0bc2d882c3c1d3da12b48229b563ccac85b9e7c6ae5a412c37276f7bb",
+          "document_id": "simplewiki-12300",
+          "formal_attribution_available": true,
+          "na_reason": null,
+          "overlap_examples": [],
+          "overlapping_tokens": 0,
+          "source_chars": 6613,
+          "source_tokens": 1541,
+          "uncovered_nonwhitespace_ranges": [],
+          "uncovered_whitespace_chars": 23,
+          "version_id": "2"
+        }
+      ],
+      "revision_ids": [
+        10840760,
+        10907553
+      ],
+      "source_tokens": [
+        1539,
+        1541
+      ],
+      "topic": "巧克力"
+    },
+    {
+      "adjacent": true,
+      "canonical_sha256": [
+        "cf6e75fbf3a7d3df3257e6cfcf752efe45f82a420a1103e5efff350c8f753738",
+        "094277be0b47fed15ced9bc2134fe5e3c47ad60da471b259341ee7f0ba1cea0f"
+      ],
+      "change_groups": 1,
+      "document_id": "simplewiki-4715",
+      "offset_audits": [
+        {
+          "canonical_sha256": "cf6e75fbf3a7d3df3257e6cfcf752efe45f82a420a1103e5efff350c8f753738",
+          "document_id": "simplewiki-4715",
+          "formal_attribution_available": true,
+          "na_reason": null,
+          "overlap_examples": [],
+          "overlapping_tokens": 0,
+          "source_chars": 11003,
+          "source_tokens": 2610,
+          "uncovered_nonwhitespace_ranges": [],
+          "uncovered_whitespace_chars": 55,
+          "version_id": "1"
+        },
+        {
+          "canonical_sha256": "094277be0b47fed15ced9bc2134fe5e3c47ad60da471b259341ee7f0ba1cea0f",
+          "document_id": "simplewiki-4715",
+          "formal_attribution_available": true,
+          "na_reason": null,
+          "overlap_examples": [],
+          "overlapping_tokens": 0,
+          "source_chars": 11003,
+          "source_tokens": 2610,
+          "uncovered_nonwhitespace_ranges": [],
+          "uncovered_whitespace_chars": 55,
+          "version_id": "2"
+        }
+      ],
+      "revision_ids": [
+        10838005,
+        10838007
+      ],
+      "source_tokens": [
+        2610,
+        2610
+      ],
+      "topic": "咖啡"
+    }
+  ],
+  "tasks": 9,
+  "versions": 6,
+  "schema": "simplewiki_readability_report_v1",
+  "protocol_version": "v0.4",
+  "metric_version": "v0.2",
+  "methods_run": [],
+  "pytest_passed": 134,
+  "browser_qa": {
+    "status": "passed",
+    "human_reviews_created": 0,
+    "checks": [
+      "No preselected judgments; all changes and exact full-text code points are accessible",
+      "Explicit choices and confirmation required; save-next works; evidence offsets, saved issues and drafts survive reload",
+      "Three-document/nine-task navigation, final boundary, export/import and paired source hashes are correct",
+      "Help, 390px layout, all six source files and browser error check passed"
+    ],
+    "packet_id": "e6d823ab42ef7c533b8ef995253641a058ec8bc7208a2bb4b114d975435cb05b",
+    "browser_errors": []
+  },
+  "production_packet": "runs/review_simplewiki_004",
+  "raw_snapshots": "data/raw/simplewiki_pilot_001",
+  "selection": "purposive_readability_development_not_representative",
+  "replay_identical_files": 10
+}

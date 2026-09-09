@@ -1,0 +1,213 @@
+{
+  "schema": "research_workflow_v1",
+  "date": "2026-09-09",
+  "protocol_version": "0.9",
+  "metric_version": "0.2",
+  "stage": "automatic_experiment_completed",
+  "manual_annotation_required": false,
+  "manual_review_optional": true,
+  "human_gold": false,
+  "new_method_runs": 72,
+  "label_provenance": "ai_reviewed_not_human_gold",
+  "source_manifest_sha256": "10326b3e564b371abfbd13655bffbaefecf8271e1fb63f97b545b1068f4a5584",
+  "source_run": "runs/revision_supplement_001",
+  "source_selection_rule": "Before new method results: initial source verdict accept, no recorded source disagreement, and both independent question source_scope verdicts accept. All remaining documents retained separately as source-uncertain diagnostics.",
+  "cohorts": {
+    "primary_ai_consistent": {
+      "document_ids": [
+        "zhwiki-132197",
+        "zhwiki-2107",
+        "zhwiki-238767",
+        "zhwiki-287735",
+        "zhwiki-43886",
+        "zhwiki-92322",
+        "enwiki-15368428",
+        "enwiki-25897",
+        "enwiki-29831",
+        "enwiki-30003",
+        "enwiki-37585",
+        "enwiki-50771",
+        "enwiki-60883",
+        "enwiki-6449",
+        "enwiki-9096372",
+        "enwiki-49105",
+        "enwiki-4146",
+        "enwiki-81036"
+      ],
+      "question_ids": [
+        "zhwiki-132197:supplement-q1",
+        "zhwiki-132197:supplement-q2",
+        "zhwiki-2107:supplement-q1",
+        "zhwiki-2107:supplement-q2",
+        "zhwiki-238767:supplement-q1",
+        "zhwiki-238767:supplement-q2",
+        "zhwiki-287735:supplement-q1",
+        "zhwiki-287735:supplement-q2",
+        "zhwiki-43886:supplement-q1",
+        "zhwiki-43886:supplement-q2",
+        "zhwiki-92322:supplement-q1",
+        "zhwiki-92322:supplement-q2",
+        "enwiki-15368428:supplement-q1",
+        "enwiki-15368428:supplement-q2",
+        "enwiki-25897:supplement-q1",
+        "enwiki-25897:supplement-q2",
+        "enwiki-29831:supplement-q1",
+        "enwiki-29831:supplement-q2",
+        "enwiki-30003:supplement-q1",
+        "enwiki-30003:supplement-q2",
+        "enwiki-37585:supplement-q1",
+        "enwiki-37585:supplement-q2",
+        "enwiki-50771:supplement-q1",
+        "enwiki-50771:supplement-q2",
+        "enwiki-60883:supplement-q1",
+        "enwiki-60883:supplement-q2",
+        "enwiki-6449:supplement-q1",
+        "enwiki-6449:supplement-q2",
+        "enwiki-9096372:supplement-q1",
+        "enwiki-9096372:supplement-q2",
+        "enwiki-49105:supplement-q1",
+        "enwiki-49105:supplement-q2",
+        "enwiki-4146:supplement-q1",
+        "enwiki-4146:supplement-q2",
+        "enwiki-81036:supplement-q1",
+        "enwiki-81036:supplement-q2"
+      ],
+      "documents": 18,
+      "questions": 36,
+      "version_labels": 72,
+      "languages": {
+        "zh": 6,
+        "en": 12
+      }
+    },
+    "source_uncertain_diagnostic": {
+      "document_ids": [
+        "zhwiki-144880",
+        "zhwiki-147863",
+        "zhwiki-2793",
+        "zhwiki-3720",
+        "zhwiki-48695",
+        "zhwiki-75266"
+      ],
+      "question_ids": [
+        "zhwiki-144880:supplement-q1",
+        "zhwiki-144880:supplement-q2",
+        "zhwiki-147863:supplement-q1",
+        "zhwiki-147863:supplement-q2",
+        "zhwiki-2793:supplement-q1",
+        "zhwiki-2793:supplement-q2",
+        "zhwiki-3720:supplement-q1",
+        "zhwiki-3720:supplement-q2",
+        "zhwiki-48695:supplement-q1",
+        "zhwiki-48695:supplement-q2",
+        "zhwiki-75266:supplement-q1",
+        "zhwiki-75266:supplement-q2"
+      ],
+      "documents": 6,
+      "questions": 12,
+      "version_labels": 24,
+      "languages": {
+        "zh": 6
+      }
+    }
+  },
+  "retrieval_claim_scope": "exploratory_evidence_coverage_against_ai_labels",
+  "unanswerable_scoring": "NA; excluded from evidence recall denominator; no refusal claim",
+  "natural_alignment_metrics": "remain_NA_until_independently_validated",
+  "questions_frozen_without_changes": true,
+  "method_parameters": "retain existing frozen comparison configuration; no retuning from new results",
+  "next_steps_zh": [
+    "核查中文大改动材料的来源问题。",
+    "另立条件检查中文切块大小偏差，再判断重算差异是否稳定。"
+  ],
+  "result_run": "runs/supplement_experiment_results_001",
+  "result_report": "reports/supplement_experiment_001.md",
+  "previous_workflow": "configs/research_workflow_001.json",
+  "result_summary": {
+    "documents": 24,
+    "questions": 48,
+    "findings_zh": [
+      "在共同成功的文章上，按段落切分平均重算最少；所测 CDC 没有优于它。",
+      "CDC 在 1 篇中文文章上失败，已保留。主比较的三法对照使用另外 17 篇，来源疑点的 6 篇单列。",
+      "中文主组缺少大改动案例，实际块长差异约 23%；目前还不能给出普遍排名。"
+    ],
+    "next_action_zh": "先核查中文大改动的来源与切块大小偏差。你不用再标注；后续改动会另存实验，不改写这批结果。",
+    "groups": [
+      {
+        "name": "主比较",
+        "description": "完整主组 18 篇，CDC 失败 1 篇，因此完整池的 CDC 检索结果为暂不可算。下表仅列三种方法都成功的 17 篇，不能代表失败文章。",
+        "rows": [
+          {
+            "method": "fixed",
+            "language": "zh",
+            "documents": 5,
+            "recompute_fraction": 0.48926921615802976,
+            "ai_evidence_recall": 1
+          },
+          {
+            "method": "recursive",
+            "language": "zh",
+            "documents": 5,
+            "recompute_fraction": 0.3844823410134627,
+            "ai_evidence_recall": 1
+          },
+          {
+            "method": "steadlith_projected",
+            "language": "zh",
+            "documents": 5,
+            "recompute_fraction": 0.44314068028357284,
+            "ai_evidence_recall": 1
+          },
+          {
+            "method": "fixed",
+            "language": "en",
+            "documents": 12,
+            "recompute_fraction": 0.6743586157028489,
+            "ai_evidence_recall": 0.9444444444444444
+          },
+          {
+            "method": "recursive",
+            "language": "en",
+            "documents": 12,
+            "recompute_fraction": 0.4231037387070177,
+            "ai_evidence_recall": 0.9166666666666666
+          },
+          {
+            "method": "steadlith_projected",
+            "language": "en",
+            "documents": 12,
+            "recompute_fraction": 0.5646424045045003,
+            "ai_evidence_recall": 0.9166666666666666
+          }
+        ]
+      },
+      {
+        "name": "来源疑点组",
+        "description": "这 6 篇的来源仍有保留意见，单独观察，不并入主比较。",
+        "rows": [
+          {
+            "method": "fixed",
+            "language": "zh",
+            "documents": 6,
+            "recompute_fraction": 0.6528717317432031,
+            "ai_evidence_recall": 0.9583333333333334
+          },
+          {
+            "method": "recursive",
+            "language": "zh",
+            "documents": 6,
+            "recompute_fraction": 0.6181975469802969,
+            "ai_evidence_recall": 0.9583333333333334
+          },
+          {
+            "method": "steadlith_projected",
+            "language": "zh",
+            "documents": 6,
+            "recompute_fraction": 0.6336228983488106,
+            "ai_evidence_recall": 0.9583333333333334
+          }
+        ]
+      }
+    ]
+  }
+}

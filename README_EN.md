@@ -8,39 +8,39 @@ Studying chunk stability, maintenance cost, and retrieval quality as documents e
 
 <p align="center"><a href="./README.md">简体中文</a> · <b>English</b></p>
 
+**Previous development run: 26 Chinese and English Wikipedia articles, three chunkers, and actual frozen-model retrieval.** The cohort has 11 Chinese and 15 English articles, separate from six calibration articles. All 52 questions remain agent-authored drafts awaiting human validation. The earlier 402 cases from six exposed articles were rerun with frozen parameters. [Results and limits](./reports/comparison_001.md)
+
+**The previous six-item review and its records remain available.** [Study progress](http://127.0.0.1:8876/?view=study) · [Previous review](http://127.0.0.1:8876/next/) · [Instructions](./docs/human_review_004.md). Progress is shared; the previous eighteen-item packet and its records are preserved.
+
+CDC fails on 1/26 articles. Actual median chunk lengths drift by about 17–19% across methods on the comparison cohort; draft questions also show a ceiling effect. Human evidence validation and independent natural alignment audits remain incomplete. These are exploratory results, not superiority or non-inferiority claims. Current protocol v0.9, metric v0.2; executed runs retain their v0.7 labels; no final held-out data used.
+
+The [supplementary requirements](./docs/revision_dataset_requirements.md) now target 24 additional articles and 48 questions, covering edit size, changed/introduced/removed answers, and moved evidence. At least two-thirds of new questions must directly concern edited or relocated/reorganized evidence. The new supplement now contains 24 articles (12 per language), 48 questions and 96 version-level labels, drafted and independently reviewed with Luna. Chunking and frozen-model retrieval are now complete for this supplement. CDC failed on one Chinese article. On the common-success subset, recursive chunking had the lowest mean recomputation fraction; Chinese chunk-length mismatch and missing source-consistent large edits limit interpretation. [Experiment report](./reports/supplement_experiment_001.md) · [Reproduction](./docs/automatic_evaluation_002.md). Three quarters of questions concern edits; extreme-edit, changed-answer and verbatim-movement coverage still has gaps. [Supplement report](./reports/revision_supplement_001.md) · [Current workflow](http://127.0.0.1:8876/supplement/). Protocol v0.9 removes item-by-item human annotation as a prerequisite. Program checks and existing independent AI reviews support exploratory retrieval diagnostics, without claiming human gold labels. The frozen plan separates 18 articles with no AI source reservations from six source-uncertain diagnostic articles; chunkers cannot read evidence labels.
+
 ## About
 
 A small edit can shift downstream chunk boundaries and force unchanged content to be embedded again. This project studies chunking methods on real document revisions and examines how edit types, boundary rules, document structure, and historical reuse affect maintenance cost.
 
-The study concerns ingestion and indexing. A frozen retriever measures downstream quality. The first phase is empirical; a new algorithm will be considered only if a reproducible failure remains after strong existing baselines.
+This round is a bounded empirical comparison: how much unchanged content is reprocessed after a revision, why it happens, and how retrieval quality changes. The core methods are fixed, recursive, and one existing content-defined chunker (CDC). New algorithms, additional corpora, and broad method expansion are deferred. A frozen retriever measures quality.
 
-**Status as of 2026-09-07, including merged PR #5: small-scale data preparation, basic chunking, and an automatic update-amplification diagnostic are runnable. Measurement validation remains incomplete; formal P0 has not started.** A ten-document, twenty-version development pack has been reconstructed, with preliminary checks against original PDFs. Three documents are quarantined for extraction-scope problems; five are prose smoke candidates, with one stress sample and one identical-text control. Five draft questions have ten version-specific evidence records; human review and formal evaluation remain incomplete. [Dataset card](./docs/dataset_pilot_001.md) · [Data findings](./reports/dataset_pilot_001.md)
-
-Both versions of those five papers have been split with fixed and recursive baselines. The new versions contain 77 and 95 chunks respectively, with 0 and 28 exact old-payload matches. All supplied source characters are preserved. [Chunking specification](./docs/chunking_pilot_001.md) · [Run report](./reports/chunking_pilot_001.md)
-
-The latest automatic diagnostic estimates edit fractions of 0.69% and 4.54% for two papers. All new-version characters fall in cache-miss chunks under fixed chunking, versus 65.50% and 26.61% under recursive chunking. These are character-based diagnostic estimates without human alignment review, not measured costs or formal metrics. Actual chunk lengths remain unmatched, and embeddings and retrieval have not been run; the results do not establish method superiority. [Update-amplification diagnostic](./reports/update_amplification_pilot_001.md)
-
-Next, review sources and evidence for the five papers, prioritizing auditable edit and boundary cases for `1309.7626`, `hep-lat-0108006`, and `hep-ph-9812485`. Continue measurement validation and expand to 20–30 development documents after source checks pass. See the [current research direction](./docs/current_direction.md) for research decisions and the [current work overview](./docs/pilot_readiness_report.md) for progress and acceptance criteria.
+The earlier paper corpus, five-document smoke run, three mechanism audits, and Simple English/bilingual review packets remain historical development records. They are not pooled with the new cohort. See the [report index](./reports/README.md) and [current overview](./docs/pilot_readiness_report.md).
 
 ## Research questions
 
 | Question | Planned measurement |
 | --- | --- |
-| How far does a local edit propagate? | Content-aligned boundary changes, propagation distance, and recomputation of unchanged content |
-| Does static quality ranking persist? | Evidence retrieval on initial and subsequent versions, plus cumulative maintenance cost |
-| What explains differences? | Edit position, heading changes, global thresholds, size constraints, and cache scope |
-| Which configurations are useful? | Cost at comparable quality, context budget, and edit size; Pareto analysis |
+| How much is reprocessed? | Complete input tokens and unchanged-source recomputation, alongside edit volume and actual chunk lengths |
+| What explains it? | Rewrites, deletion seams, boundary changes, old chunk layouts, and source/alignment issues |
+| How does retrieval change? | AI-reviewed sufficient evidence under one model, corpus pool, and token budget; exploratory only |
 
-The primary regime uses independent chunk embeddings. Reuse requires an identical **complete embedding input and model configuration**. Natural revisions and controlled edits are reported separately; inference clusters observations by document. KARA and CDC are essential prior work. See the [protocol](./docs/research_protocol.md).
+The primary regime uses independent chunk embeddings. Reuse requires an identical **complete embedding input and model configuration**. Natural revisions and controlled edits are reported separately; inference clusters observations by document. CDC is required in the core comparison. KARA requires an integration assessment and a supplementary comparison if compatible; its absence must constrain the claims. See [protocol v0.9](./docs/research_protocol.md).
 
 ## Initial experiments
 
-1. **Readiness and measurement validation**: establish reconstructable data and verify hand-computable boundary, reuse, and edit cases.
-2. **P0 smoke**: 20–50 documents with at least one valid version pair each; fixed, recursive, semantic, LinkRag, and CDC. Report genuine sequences separately.
-3. **P1 pilot**: 100–300 transitions; add KARA and document-aware segmentation, with a 60–100-question evidence-grounded quality subset.
-4. **Main study freeze**: freeze splits, models, configurations, and primary tests after readiness and feasibility checks.
+1. **Measurement validation**: at least 12 hand-computable contract types. Formal natural alignment metrics remain NA until independently validated; that does not block exact-input workload counts or AI-label retrieval diagnostics.
+2. **Core comparison**: target 20–30 Chinese and English Wikipedia articles combined, reported by language, excluding parameter-calibration documents; fixed, recursive, and one existing CDC implementation. Freeze selection, comparable actual lengths, and configurations before comparison.
+3. **Quality and reporting**: 30–50 distinct questions across at least 10 articles, program-checked and AI-reviewed per version for exploratory analysis; one frozen model, workload and quality differences, causal evidence within controlled interventions, and uncertainty.
 
-These are planned sample sizes, not completed runs. Acceptance criteria are in the [protocol](./docs/research_protocol.md) and [readiness report](./docs/pilot_readiness_report.md).
+These are exploratory acceptance targets. The 26-article/52-question draft run is complete, but human review and full acceptance remain pending; counts do not guarantee statistical adequacy. All 75 original dev documents remain development data; none are relabeled final. The larger P1 / Main study is deferred. Protocol v0.7 freezes the development comparison while metric formulas remain v0.2; historical runs retain their original labels. See the [protocol](./docs/research_protocol.md) and [readiness report](./docs/pilot_readiness_report.md).
 
 ## Architecture and related projects
 
@@ -49,7 +49,7 @@ Planned flow: document versions → source coordinates and alignment → statele
 | Repository | Role |
 | --- | --- |
 | [ql-link/RAG-Chunk-Evolution](https://github.com/ql-link/RAG-Chunk-Evolution) | Independent protocol, evaluation harness, and experiment records |
-| [ql-link/LinkRag](https://github.com/ql-link/LinkRag) | Structure-aware baseline pinned to a Git SHA; chunking capabilities only |
+| [ql-link/LinkRag](https://github.com/ql-link/LinkRag) | Deferred structure-aware baseline; pin a Git SHA and use chunking capabilities only if resumed |
 
 Fusion, reranking, and factual-conflict methods from LinkRag-Eval are outside scope. LinkRag's native derived chunks and content transformations need explicit treatment; it cannot automatically be treated as a lossless partitioner. See the [baseline plan](./docs/baseline_plan.md).
 
@@ -59,14 +59,17 @@ The detailed working documents are currently in Chinese.
 
 | Document | Contents |
 | --- | --- |
-| [Current research direction](./docs/current_direction.md) | Core questions, sequence of work, and criteria for considering a new algorithm |
+| [Current research direction](./docs/current_direction.md) | Three questions, required and deferred work, deliverables, and claim limits |
 | [Dataset pilot 001](./docs/dataset_pilot_001.md) | Source checks, five-document smoke input, quarantine reasons, evidence format, and reproduction |
 | [Basic chunking pilot 001](./docs/chunking_pilot_001.md) | Actual fixed/recursive rules, reuse assumptions, outputs, and reproduction |
-| [Update-amplification diagnostic 001](./reports/update_amplification_pilot_001.md) | Automatic edit and recomputation estimates for five papers, limitations, and three cases awaiting review |
+| [Update-amplification diagnostic 001](./reports/update_amplification_pilot_001.md) | Automatic edit and recomputation estimates for five papers, limitations, and three agent-reviewed cases |
+| [1309.7626 case audit](./reports/revision_case_1309_7626_001.md) | Exact unchanged-payload witnesses, PDF checks, an extraction issue, and separate controlled edits |
+| [Two follow-up cases](./reports/revision_followup_002.md) | Boundary propagation limits, deletion seams, and upstream extraction tracing |
 | [Run report index](./reports/README.md) | Executed data preparation, chunking, and automatic diagnostics, separate from formal evaluation |
 | [Research protocol](./docs/research_protocol.md) | Phases, controls, retrieval, statistics, and go/no-go criteria |
 | [Metric definitions v0.2](./docs/metric_definitions.md) | Character-gap alignment, token accounting, reuse, propagation, and edge cases |
-| [Metric validation plan](./docs/metric_validation.md) | Hand-computable acceptance cases |
+| [Core metric contracts 001](./reports/core_metric_contracts_001.md) | 20 authored cases, 13 tokenizer checks, deletion/repetition/movement, and explicit NA handling |
+| [Metric validation plan](./docs/metric_validation.md) | Completed core contracts and pending natural audits and extensions |
 | [Dataset feasibility](./docs/arxivedits_feasibility.md) | arXivEdits schema inspection, limitations, and follow-up work |
 | [Literature audit](./docs/literature_audit.md) | Primary sources, publication status, code, licenses, and overlap |
 | [Current work overview](./docs/pilot_readiness_report.md) | Research purpose, completed work, remaining gates, and next acceptance criteria |
@@ -77,6 +80,8 @@ The detailed working documents are currently in Chinese.
 The [original handoff](./docs/handoff/INDEX.md) is retained for provenance. Current execution follows the documents above.
 
 ## Runnable material
+
+See the [retrieval run record](./docs/retrieval_diagnostic_001.md) for the current local workflow and [workbench instructions](./web/review/README.md) for deployment. Model execution uses `uv sync --locked --extra embedding`; ordinary sync may remove those optional dependencies. The commands below retain the historical paper workflow.
 
 The dataset pilot fetches pinned development assets, reconstructs source coordinates, and validates a small pack. Use Python 3.12+ and uv from the repository root:
 
@@ -99,6 +104,12 @@ Run the automatic update-amplification diagnostic on the same pack:
     uv run python scripts/update_amplification_pilot.py --pack data/processed/pilot_local_001 --output runs/update_amplification_local_001
 
 Use a new output directory each time and inspect `summary.json` and `report.md`. The script reruns both basic chunkers and estimates edit and recomputation coverage using hierarchical text matching. It calls neither an embedding model nor an external LLM. Automatic alignment has not been human-audited and does not replace formal ER/UAF metrics. [Diagnostic scope and results](./reports/update_amplification_pilot_001.md)
+
+Validate the core accounting without reading paper corpora or calling a model:
+
+    uv run --locked python scripts/metric_contract_validation.py --output runs/core_metrics_local_001
+
+This requires the authored fixtures and local hash-pinned tokenizer. It retains protocol snapshots and failed manifests and refuses existing output directories. [Scope and results](./reports/core_metric_contracts_001.md)
 
 The original standard-library schema probe remains available:
 

@@ -1,0 +1,980 @@
+{
+  "schema": "core_metric_contracts_v1",
+  "metric_version": "v0.2",
+  "protocol_version": "v0.3",
+  "scope": "authored_synthetic_source_only_nonoverlap_previous_version",
+  "expected_values_policy": "literal_hand_computed_fractions_written_before_implementation; no result-derived gold",
+  "embedding_config": {
+    "model_revision": "toy-model-v1",
+    "tokenizer_revision": "fixture-meter-v1",
+    "pooling": "mean",
+    "normalization": "l2",
+    "precision_policy": "float32",
+    "truncation": "reject",
+    "instruction_template_version": "none"
+  },
+  "cases": [
+    {
+      "id": "noop",
+      "family": "noop",
+      "title": "正文和配置都不变",
+      "old_chunks": [
+        "ABCD",
+        "EFGH",
+        "IJKL"
+      ],
+      "new_chunks": [
+        "ABCD",
+        "EFGH",
+        "IJKL"
+      ],
+      "matches": [
+        [
+          0,
+          12,
+          0,
+          12
+        ]
+      ],
+      "expected": {
+        "n_old": "12",
+        "n_new": "12",
+        "changed_old": "0",
+        "changed_new": "0",
+        "miss_input_tokens": "0",
+        "reprocessed_source": "0",
+        "unchanged_reprocessed": "0",
+        "er": "0",
+        "rer_compute": "0",
+        "rer_coverage": "0",
+        "uaf": null,
+        "reusable_occurrences": 3,
+        "miss_occurrences": 0,
+        "unique_misses": 0,
+        "na_reasons": {
+          "uaf": "noop"
+        }
+      },
+      "reasoning": "三个新版块都能在旧缓存中找到；没有编辑，UAF 不定义。",
+      "old_text": "ABCDEFGHIJKL",
+      "new_text": "ABCDEFGHIJKL",
+      "meter": {
+        "kind": "characters",
+        "special_tokens": 0
+      },
+      "alignment_provenance": "authored_synthetic_exact_mapping_not_human_audit"
+    },
+    {
+      "id": "prefix_shift",
+      "family": "prefix_shift",
+      "title": "前部加一字，旧块全部失配",
+      "old_chunks": [
+        "ABCD",
+        "EFGH",
+        "IJKL"
+      ],
+      "new_chunks": [
+        "XABC",
+        "DEFG",
+        "HIJK",
+        "L"
+      ],
+      "matches": [
+        [
+          0,
+          12,
+          1,
+          13
+        ]
+      ],
+      "expected": {
+        "n_old": "12",
+        "n_new": "13",
+        "changed_old": "0",
+        "changed_new": "1",
+        "miss_input_tokens": "13",
+        "reprocessed_source": "13",
+        "unchanged_reprocessed": "12",
+        "er": "1/25",
+        "rer_compute": "1",
+        "rer_coverage": "1",
+        "uaf": "12",
+        "reusable_occurrences": 0,
+        "miss_occurrences": 4,
+        "unique_misses": 4,
+        "na_reasons": {}
+      },
+      "reasoning": "只新增 X；四个新块均与旧块不同，13 字重算，其中 12 字未改。",
+      "old_text": "ABCDEFGHIJKL",
+      "new_text": "XABCDEFGHIJKL",
+      "meter": {
+        "kind": "characters",
+        "special_tokens": 0
+      },
+      "alignment_provenance": "authored_synthetic_exact_mapping_not_human_audit"
+    },
+    {
+      "id": "prefix_keep",
+      "family": "prefix_keep",
+      "title": "前部加一字，但保留旧块",
+      "old_chunks": [
+        "ABCD",
+        "EFGH",
+        "IJKL"
+      ],
+      "new_chunks": [
+        "X",
+        "ABCD",
+        "EFGH",
+        "IJKL"
+      ],
+      "matches": [
+        [
+          0,
+          12,
+          1,
+          13
+        ]
+      ],
+      "expected": {
+        "n_old": "12",
+        "n_new": "13",
+        "changed_old": "0",
+        "changed_new": "1",
+        "miss_input_tokens": "1",
+        "reprocessed_source": "1",
+        "unchanged_reprocessed": "0",
+        "er": "1/25",
+        "rer_compute": "1/13",
+        "rer_coverage": "1/13",
+        "uaf": "0",
+        "reusable_occurrences": 3,
+        "miss_occurrences": 1,
+        "unique_misses": 1,
+        "na_reasons": {}
+      },
+      "reasoning": "给定切块只让 X 成为新块；这个指标例子不代表某算法一定能产生该布局。",
+      "old_text": "ABCDEFGHIJKL",
+      "new_text": "XABCDEFGHIJKL",
+      "meter": {
+        "kind": "characters",
+        "special_tokens": 0
+      },
+      "alignment_provenance": "authored_synthetic_exact_mapping_not_human_audit"
+    },
+    {
+      "id": "replace",
+      "family": "replace",
+      "title": "块内替换一个字",
+      "old_chunks": [
+        "ABCD",
+        "EFGH",
+        "IJKL"
+      ],
+      "new_chunks": [
+        "ABCZ",
+        "EFGH",
+        "IJKL"
+      ],
+      "matches": [
+        [
+          0,
+          3,
+          0,
+          3
+        ],
+        [
+          4,
+          12,
+          4,
+          12
+        ]
+      ],
+      "expected": {
+        "n_old": "12",
+        "n_new": "12",
+        "changed_old": "1",
+        "changed_new": "1",
+        "miss_input_tokens": "4",
+        "reprocessed_source": "4",
+        "unchanged_reprocessed": "3",
+        "er": "1/12",
+        "rer_compute": "1/3",
+        "rer_coverage": "1/3",
+        "uaf": "3/2",
+        "reusable_occurrences": 2,
+        "miss_occurrences": 1,
+        "unique_misses": 1,
+        "na_reasons": {}
+      },
+      "reasoning": "删除 D 与新增 Z 各计 1；重算 ABCZ 的 4 字，其中 ABC 未改。",
+      "old_text": "ABCDEFGHIJKL",
+      "new_text": "ABCZEFGHIJKL",
+      "meter": {
+        "kind": "characters",
+        "special_tokens": 0
+      },
+      "alignment_provenance": "authored_synthetic_exact_mapping_not_human_audit"
+    },
+    {
+      "id": "delete_tail",
+      "family": "delete_tail",
+      "title": "删除完整末块",
+      "old_chunks": [
+        "ABCD",
+        "EFGH",
+        "IJKL"
+      ],
+      "new_chunks": [
+        "ABCD",
+        "EFGH"
+      ],
+      "matches": [
+        [
+          0,
+          8,
+          0,
+          8
+        ]
+      ],
+      "expected": {
+        "n_old": "12",
+        "n_new": "8",
+        "changed_old": "4",
+        "changed_new": "0",
+        "miss_input_tokens": "0",
+        "reprocessed_source": "0",
+        "unchanged_reprocessed": "0",
+        "er": "1/5",
+        "rer_compute": "0",
+        "rer_coverage": "0",
+        "uaf": "0",
+        "reusable_occurrences": 2,
+        "miss_occurrences": 0,
+        "unique_misses": 0,
+        "na_reasons": {}
+      },
+      "reasoning": "删除 IJKL，旧侧编辑量 4；两个新块均命中，向量输入为 0，索引删除不在本轮实现范围。",
+      "old_text": "ABCDEFGHIJKL",
+      "new_text": "ABCDEFGH",
+      "meter": {
+        "kind": "characters",
+        "special_tokens": 0
+      },
+      "alignment_provenance": "authored_synthetic_exact_mapping_not_human_audit"
+    },
+    {
+      "id": "deletion_seam",
+      "family": "deletion_seam",
+      "title": "只删一个字，剩余整块仍需重算",
+      "old_chunks": [
+        "ABCD"
+      ],
+      "new_chunks": [
+        "ABD"
+      ],
+      "matches": [
+        [
+          0,
+          2,
+          0,
+          2
+        ],
+        [
+          3,
+          4,
+          2,
+          3
+        ]
+      ],
+      "expected": {
+        "n_old": "4",
+        "n_new": "3",
+        "changed_old": "1",
+        "changed_new": "0",
+        "miss_input_tokens": "3",
+        "reprocessed_source": "3",
+        "unchanged_reprocessed": "3",
+        "er": "1/7",
+        "rer_compute": "1",
+        "rer_coverage": "1",
+        "uaf": "3",
+        "reusable_occurrences": 0,
+        "miss_occurrences": 1,
+        "unique_misses": 1,
+        "na_reasons": {}
+      },
+      "reasoning": "没有新增字，但 ABD 不等于缓存中的 ABCD；旧侧删除量 1，三个未改字均重算。",
+      "old_text": "ABCD",
+      "new_text": "ABD",
+      "meter": {
+        "kind": "characters",
+        "special_tokens": 0
+      },
+      "alignment_provenance": "authored_synthetic_exact_mapping_not_human_audit"
+    },
+    {
+      "id": "move_reuse",
+      "family": "move",
+      "title": "移动完整段落，旧块仍命中",
+      "old_chunks": [
+        "AAAA",
+        "BBBB"
+      ],
+      "new_chunks": [
+        "BBBB",
+        "AAAA"
+      ],
+      "matches": [
+        [
+          4,
+          8,
+          0,
+          4
+        ],
+        [
+          0,
+          4,
+          4,
+          8
+        ]
+      ],
+      "expected": {
+        "n_old": "8",
+        "n_new": "8",
+        "changed_old": "0",
+        "changed_new": "0",
+        "miss_input_tokens": "0",
+        "reprocessed_source": "0",
+        "unchanged_reprocessed": "0",
+        "er": "0",
+        "rer_compute": "0",
+        "rer_coverage": "0",
+        "uaf": null,
+        "reusable_occurrences": 2,
+        "miss_occurrences": 0,
+        "unique_misses": 0,
+        "na_reasons": {
+          "uaf": "pure_move"
+        }
+      },
+      "reasoning": "把 AAAA 移到末尾；两个完整块仍命中。移动单列，不冒充新增/删除。",
+      "moved_match_indices": [
+        1
+      ],
+      "old_text": "AAAABBBB",
+      "new_text": "BBBBAAAA",
+      "meter": {
+        "kind": "characters",
+        "special_tokens": 0
+      },
+      "alignment_provenance": "authored_synthetic_exact_mapping_not_human_audit"
+    },
+    {
+      "id": "move_recut",
+      "family": "move",
+      "title": "只移动但重新切块",
+      "old_chunks": [
+        "AB",
+        "CD"
+      ],
+      "new_chunks": [
+        "CDA",
+        "B"
+      ],
+      "matches": [
+        [
+          2,
+          4,
+          0,
+          2
+        ],
+        [
+          0,
+          2,
+          2,
+          4
+        ]
+      ],
+      "expected": {
+        "n_old": "4",
+        "n_new": "4",
+        "changed_old": "0",
+        "changed_new": "0",
+        "miss_input_tokens": "4",
+        "reprocessed_source": "4",
+        "unchanged_reprocessed": "4",
+        "er": "0",
+        "rer_compute": "1",
+        "rer_coverage": "1",
+        "uaf": null,
+        "reusable_occurrences": 0,
+        "miss_occurrences": 2,
+        "unique_misses": 2,
+        "na_reasons": {
+          "uaf": "pure_move"
+        }
+      },
+      "reasoning": "全部字都来自旧文，但 CDA 和 B 都不是完整旧块；重算 4，纯移动 UAF 仍为 NA。",
+      "moved_match_indices": [
+        1
+      ],
+      "old_text": "ABCD",
+      "new_text": "CDAB",
+      "meter": {
+        "kind": "characters",
+        "special_tokens": 0
+      },
+      "alignment_provenance": "authored_synthetic_exact_mapping_not_human_audit"
+    },
+    {
+      "id": "duplicate_miss",
+      "family": "duplicate",
+      "title": "两个相同失配块，只计算一次",
+      "old_chunks": [
+        "ABCD",
+        "ABCD"
+      ],
+      "new_chunks": [
+        "ABCZ",
+        "ABCZ"
+      ],
+      "matches": [
+        [
+          0,
+          3,
+          0,
+          3
+        ],
+        [
+          4,
+          7,
+          4,
+          7
+        ]
+      ],
+      "expected": {
+        "n_old": "8",
+        "n_new": "8",
+        "changed_old": "2",
+        "changed_new": "2",
+        "miss_input_tokens": "4",
+        "reprocessed_source": "8",
+        "unchanged_reprocessed": "6",
+        "er": "1/4",
+        "rer_compute": "1/2",
+        "rer_coverage": "1",
+        "uaf": "3/2",
+        "reusable_occurrences": 0,
+        "miss_occurrences": 2,
+        "unique_misses": 1,
+        "na_reasons": {}
+      },
+      "reasoning": "ABCZ 只编码一次共 4 字；两个出现位置覆盖 8 字，其中两处 ABC 共 6 字未改。UAF 是原文覆盖口径，不是账单倍数。",
+      "old_text": "ABCDABCD",
+      "new_text": "ABCZABCZ",
+      "meter": {
+        "kind": "characters",
+        "special_tokens": 0
+      },
+      "alignment_provenance": "authored_synthetic_exact_mapping_not_human_audit"
+    },
+    {
+      "id": "duplicate_hit",
+      "family": "duplicate",
+      "title": "复制已有块，新增内容也可命中缓存",
+      "old_chunks": [
+        "AAAA"
+      ],
+      "new_chunks": [
+        "AAAA",
+        "AAAA"
+      ],
+      "matches": [
+        [
+          0,
+          4,
+          0,
+          4
+        ]
+      ],
+      "expected": {
+        "n_old": "4",
+        "n_new": "8",
+        "changed_old": "0",
+        "changed_new": "4",
+        "miss_input_tokens": "0",
+        "reprocessed_source": "0",
+        "unchanged_reprocessed": "0",
+        "er": "1/3",
+        "rer_compute": "0",
+        "rer_coverage": "0",
+        "uaf": "0",
+        "reusable_occurrences": 2,
+        "miss_occurrences": 0,
+        "unique_misses": 0,
+        "na_reasons": {}
+      },
+      "reasoning": "只对齐第一次出现，复制出的后 4 字属于新增；两个新块均可使用旧 AAAA 向量。",
+      "old_text": "AAAA",
+      "new_text": "AAAAAAAA",
+      "meter": {
+        "kind": "characters",
+        "special_tokens": 0
+      },
+      "alignment_provenance": "authored_synthetic_exact_mapping_not_human_audit"
+    },
+    {
+      "id": "empty_old",
+      "family": "empty",
+      "title": "旧文为空",
+      "old_chunks": [],
+      "new_chunks": [
+        "AB"
+      ],
+      "matches": [],
+      "expected": {
+        "n_old": "0",
+        "n_new": "2",
+        "changed_old": "0",
+        "changed_new": "2",
+        "miss_input_tokens": "2",
+        "reprocessed_source": "2",
+        "unchanged_reprocessed": "0",
+        "er": "1",
+        "rer_compute": "1",
+        "rer_coverage": "1",
+        "uaf": "0",
+        "reusable_occurrences": 0,
+        "miss_occurrences": 1,
+        "unique_misses": 1,
+        "na_reasons": {}
+      },
+      "reasoning": "新增 2 字，全部是新内容；空文本不创建空块。",
+      "old_text": "",
+      "new_text": "AB",
+      "meter": {
+        "kind": "characters",
+        "special_tokens": 0
+      },
+      "alignment_provenance": "authored_synthetic_exact_mapping_not_human_audit"
+    },
+    {
+      "id": "empty_new",
+      "family": "empty",
+      "title": "新文为空",
+      "old_chunks": [
+        "AB"
+      ],
+      "new_chunks": [],
+      "matches": [],
+      "expected": {
+        "n_old": "2",
+        "n_new": "0",
+        "changed_old": "2",
+        "changed_new": "0",
+        "miss_input_tokens": "0",
+        "reprocessed_source": "0",
+        "unchanged_reprocessed": "0",
+        "er": "1",
+        "rer_compute": null,
+        "rer_coverage": null,
+        "uaf": "0",
+        "reusable_occurrences": 0,
+        "miss_occurrences": 0,
+        "unique_misses": 0,
+        "na_reasons": {
+          "rer_compute": "empty_new_source",
+          "rer_coverage": "empty_new_source"
+        }
+      },
+      "reasoning": "删除 2 字，无新块；重算绝对值是 0，但两个以新文长度为分母的比例为 NA。",
+      "old_text": "AB",
+      "new_text": "",
+      "meter": {
+        "kind": "characters",
+        "special_tokens": 0
+      },
+      "alignment_provenance": "authored_synthetic_exact_mapping_not_human_audit"
+    },
+    {
+      "id": "empty_both",
+      "family": "empty",
+      "title": "两版都为空",
+      "old_chunks": [],
+      "new_chunks": [],
+      "matches": [],
+      "expected": {
+        "n_old": "0",
+        "n_new": "0",
+        "changed_old": "0",
+        "changed_new": "0",
+        "miss_input_tokens": "0",
+        "reprocessed_source": "0",
+        "unchanged_reprocessed": "0",
+        "er": null,
+        "rer_compute": null,
+        "rer_coverage": null,
+        "uaf": null,
+        "reusable_occurrences": 0,
+        "miss_occurrences": 0,
+        "unique_misses": 0,
+        "na_reasons": {
+          "er": "empty_documents",
+          "rer_compute": "empty_new_source",
+          "rer_coverage": "empty_new_source",
+          "uaf": "noop"
+        }
+      },
+      "reasoning": "所有绝对量是 0；不存在的分母不补 epsilon，也不填比例 0。",
+      "old_text": "",
+      "new_text": "",
+      "meter": {
+        "kind": "characters",
+        "special_tokens": 0
+      },
+      "alignment_provenance": "authored_synthetic_exact_mapping_not_human_audit"
+    },
+    {
+      "id": "multiple_edits",
+      "family": "multiple_edits",
+      "title": "两处替换都要计入分母",
+      "old_chunks": [
+        "ABCD",
+        "EFGH"
+      ],
+      "new_chunks": [
+        "AXCD",
+        "EFGY"
+      ],
+      "matches": [
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          7,
+          2,
+          7
+        ]
+      ],
+      "expected": {
+        "n_old": "8",
+        "n_new": "8",
+        "changed_old": "2",
+        "changed_new": "2",
+        "miss_input_tokens": "8",
+        "reprocessed_source": "8",
+        "unchanged_reprocessed": "6",
+        "er": "1/4",
+        "rer_compute": "1",
+        "rer_coverage": "1",
+        "uaf": "3/2",
+        "reusable_occurrences": 0,
+        "miss_occurrences": 2,
+        "unique_misses": 2,
+        "na_reasons": {}
+      },
+      "reasoning": "B→X、H→Y，双侧共改 4 字；两块重算，未改字共 6，不只取其中一处修改当分母。",
+      "old_text": "ABCDEFGH",
+      "new_text": "AXCDEFGY",
+      "meter": {
+        "kind": "characters",
+        "special_tokens": 0
+      },
+      "alignment_provenance": "authored_synthetic_exact_mapping_not_human_audit"
+    },
+    {
+      "id": "config_only",
+      "family": "config",
+      "title": "正文不变但模型配置改变",
+      "old_chunks": [
+        "AB",
+        "CD"
+      ],
+      "new_chunks": [
+        "AB",
+        "CD"
+      ],
+      "matches": [
+        [
+          0,
+          4,
+          0,
+          4
+        ]
+      ],
+      "expected": {
+        "n_old": "4",
+        "n_new": "4",
+        "changed_old": "0",
+        "changed_new": "0",
+        "miss_input_tokens": "4",
+        "reprocessed_source": "4",
+        "unchanged_reprocessed": "4",
+        "er": "0",
+        "rer_compute": "1",
+        "rer_coverage": "1",
+        "uaf": null,
+        "reusable_occurrences": 0,
+        "miss_occurrences": 2,
+        "unique_misses": 2,
+        "na_reasons": {
+          "uaf": "config_only"
+        }
+      },
+      "reasoning": "旧文本相同也不能复用另一模型配置的向量；属于配置对照，不是自然修订。",
+      "new_config": {
+        "model_revision": "toy-model-v2"
+      },
+      "old_text": "ABCD",
+      "new_text": "ABCD",
+      "meter": {
+        "kind": "characters",
+        "special_tokens": 0
+      },
+      "alignment_provenance": "authored_synthetic_exact_mapping_not_human_audit"
+    },
+    {
+      "id": "partial_token",
+      "family": "offsets",
+      "title": "一个字只占半个 token",
+      "old_chunks": [
+        "AB",
+        "CD"
+      ],
+      "new_chunks": [
+        "AB",
+        "ZD"
+      ],
+      "matches": [
+        [
+          0,
+          2,
+          0,
+          2
+        ],
+        [
+          3,
+          4,
+          3,
+          4
+        ]
+      ],
+      "expected": {
+        "n_old": "2",
+        "n_new": "2",
+        "changed_old": "1/2",
+        "changed_new": "1/2",
+        "miss_input_tokens": "1",
+        "reprocessed_source": "1",
+        "unchanged_reprocessed": "1/2",
+        "er": "1/4",
+        "rer_compute": "1/2",
+        "rer_coverage": "1/2",
+        "uaf": "1/2",
+        "reusable_occurrences": 1,
+        "miss_occurrences": 1,
+        "unique_misses": 1,
+        "na_reasons": {}
+      },
+      "reasoning": "此计量器每两个字符一个 token；C 和 Z 各占半 token。ZD 输入 1 token，其中 D 占半 token。",
+      "meter": {
+        "kind": "pairs",
+        "special_tokens": 0
+      },
+      "old_text": "ABCD",
+      "new_text": "ABZD",
+      "alignment_provenance": "authored_synthetic_exact_mapping_not_human_audit"
+    },
+    {
+      "id": "missing_offsets",
+      "family": "offsets",
+      "title": "旧文缺少 token 坐标",
+      "old_chunks": [
+        "AB"
+      ],
+      "new_chunks": [
+        "AC"
+      ],
+      "matches": [
+        [
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "expected": {
+        "n_old": null,
+        "n_new": "1",
+        "changed_old": null,
+        "changed_new": "1/2",
+        "miss_input_tokens": "1",
+        "reprocessed_source": "1",
+        "unchanged_reprocessed": "1/2",
+        "er": null,
+        "rer_compute": "1",
+        "rer_coverage": "1",
+        "uaf": null,
+        "reusable_occurrences": 0,
+        "miss_occurrences": 1,
+        "unique_misses": 1,
+        "na_reasons": {
+          "n_old": "old:missing_offsets",
+          "changed_old": "old:missing_offsets",
+          "er": "old:missing_offsets",
+          "uaf": "old:missing_offsets"
+        }
+      },
+      "reasoning": "缺旧侧坐标就无法计算双侧 token 编辑量；字符编辑量和可独立计算的新侧工作量仍保留。",
+      "meter": {
+        "kind": "pairs",
+        "special_tokens": 0
+      },
+      "source_offsets_override": {
+        "old": null
+      },
+      "old_text": "AB",
+      "new_text": "AC",
+      "alignment_provenance": "authored_synthetic_exact_mapping_not_human_audit"
+    },
+    {
+      "id": "format_only",
+      "family": "format",
+      "title": "只多一个空格，输入字节仍改变",
+      "old_chunks": [
+        "A B"
+      ],
+      "new_chunks": [
+        "A  B"
+      ],
+      "matches": [
+        [
+          0,
+          2,
+          0,
+          2
+        ],
+        [
+          2,
+          3,
+          3,
+          4
+        ]
+      ],
+      "expected": {
+        "n_old": "2",
+        "n_new": "2",
+        "changed_old": "0",
+        "changed_new": "0",
+        "miss_input_tokens": "2",
+        "reprocessed_source": "2",
+        "unchanged_reprocessed": "2",
+        "er": "0",
+        "rer_compute": "1",
+        "rer_coverage": "1",
+        "uaf": null,
+        "reusable_occurrences": 0,
+        "miss_occurrences": 1,
+        "unique_misses": 1,
+        "na_reasons": {
+          "uaf": "format_only"
+        }
+      },
+      "reasoning": "此计量器不把空格算 token；字符新增 1，token 编辑量 0，但 A  B 与 A B 不同，仍重算。",
+      "meter": {
+        "kind": "nonspace",
+        "special_tokens": 0
+      },
+      "old_text": "A B",
+      "new_text": "A  B",
+      "alignment_provenance": "authored_synthetic_exact_mapping_not_human_audit"
+    },
+    {
+      "id": "special_tokens",
+      "family": "special_tokens",
+      "title": "特殊 token 只计模型输入",
+      "old_chunks": [
+        "AB"
+      ],
+      "new_chunks": [
+        "X",
+        "AB"
+      ],
+      "matches": [
+        [
+          0,
+          2,
+          1,
+          3
+        ]
+      ],
+      "expected": {
+        "n_old": "2",
+        "n_new": "3",
+        "changed_old": "0",
+        "changed_new": "1",
+        "miss_input_tokens": "3",
+        "reprocessed_source": "1",
+        "unchanged_reprocessed": "0",
+        "er": "1/5",
+        "rer_compute": "1",
+        "rer_coverage": "1/3",
+        "uaf": "0",
+        "reusable_occurrences": 1,
+        "miss_occurrences": 1,
+        "unique_misses": 1,
+        "na_reasons": {}
+      },
+      "reasoning": "新块 X 是 1 个内容 token 加 2 个特殊 token；原文只新增 1，原文覆盖分母不含特殊 token。",
+      "meter": {
+        "kind": "characters",
+        "special_tokens": 2
+      },
+      "old_text": "AB",
+      "new_text": "XAB",
+      "alignment_provenance": "authored_synthetic_exact_mapping_not_human_audit"
+    },
+    {
+      "id": "compute_above_one",
+      "family": "special_tokens",
+      "title": "计算比例允许大于一",
+      "old_chunks": [
+        "A"
+      ],
+      "new_chunks": [
+        "Z"
+      ],
+      "matches": [],
+      "expected": {
+        "n_old": "1",
+        "n_new": "1",
+        "changed_old": "1",
+        "changed_new": "1",
+        "miss_input_tokens": "3",
+        "reprocessed_source": "1",
+        "unchanged_reprocessed": "0",
+        "er": "1",
+        "rer_compute": "3",
+        "rer_coverage": "1",
+        "uaf": "0",
+        "reusable_occurrences": 0,
+        "miss_occurrences": 1,
+        "unique_misses": 1,
+        "na_reasons": {}
+      },
+      "reasoning": "新块输入为 Z 加两个特殊 token 共 3，原文只有 1 token；RER_compute=3 不截成 1。",
+      "meter": {
+        "kind": "characters",
+        "special_tokens": 2
+      },
+      "old_text": "A",
+      "new_text": "Z",
+      "alignment_provenance": "authored_synthetic_exact_mapping_not_human_audit"
+    }
+  ]
+}

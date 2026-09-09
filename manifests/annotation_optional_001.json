@@ -1,0 +1,43 @@
+{
+  "schema": "annotation_optional_decision_v1",
+  "date": "2026-09-09",
+  "protocol_version": "0.9",
+  "metric_version": "0.2",
+  "manual_annotation_required": false,
+  "human_gold": false,
+  "human_reviews_generated": 0,
+  "new_method_runs": 0,
+  "primary_documents": 18,
+  "source_uncertain_diagnostic_documents": 6,
+  "primary_language_counts": {
+    "zh": 6,
+    "en": 12
+  },
+  "diagnostic_language_counts": {
+    "zh": 6
+  },
+  "selection_basis": "existing AI source reviews only; before new method results",
+  "checks": {
+    "collection_tests_passed": 4,
+    "frontend_build": "passed",
+    "lint": "passed",
+    "browser": "passed_readonly",
+    "live": {
+      "status": "passed",
+      "old_snapshot_files_unchanged": 38,
+      "human_record_files": 8,
+      "human_reviews_generated": 0,
+      "new_experiments": 0,
+      "console_errors": []
+    }
+  },
+  "artifact_sha256": {
+    "configs/research_workflow_001.json": "76db42d522fa8d53bdd53b0812f6e4c238c402c377ba42bf60f6f18dfac0b2b6",
+    "docs/research_protocol.md": "a580999b6161d59ef033490e3098a49a5054828f98f15c695124c972c32b8c62",
+    "docs/research_protocol_v0.8.md": "9e61c60bc95e396a0e93088cb7d5b19642b21bc21db55f03db5111bb3c345915",
+    "runs/review_supplement_optional_001/manifest.json": "f16c0e8555dee6ec1238b2b98fab3e230ff25c48e50e1e3833f251b32ca35c0f",
+    "runs/review_comparison_004/manifest.json": "a17309a657eb3cd320a1a1dede27db09d27b9391ee741603e6370dc260204590",
+    "runs/annotation_optional_work_001/browser/checks.json": "28954eabd2cc33ba63aa7a4c0c86fdae934e3ec8677a3fad8ee38918a9ef8cc6",
+    "runs/annotation_optional_work_001/live_smoke.json": "ef651445ed72e717edf9db3e5e9ac45449cc62b188ed798677e14e83f87d0363"
+  }
+}

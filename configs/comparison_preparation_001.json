@@ -1,0 +1,289 @@
+{
+  "schema": "comparison_preparation_plan_v1",
+  "protocol_version": "v0.7",
+  "cohort": "exploratory_development_no_human_gold",
+  "raw_directory": "data/raw/comparison_preparation_001",
+  "before": "2026-09-08T00:00:00Z",
+  "samples": [
+    {
+      "title": "咖啡",
+      "language": "zh",
+      "topic_zh": "咖啡",
+      "topic_group": "coffee",
+      "split": "calibration",
+      "desired_byte_band": "small"
+    },
+    {
+      "title": "Coffee",
+      "language": "en",
+      "topic_zh": "咖啡",
+      "topic_group": "coffee",
+      "split": "calibration",
+      "desired_byte_band": "small"
+    },
+    {
+      "title": "巧克力",
+      "language": "zh",
+      "topic_zh": "巧克力",
+      "topic_group": "chocolate",
+      "split": "calibration",
+      "desired_byte_band": "medium"
+    },
+    {
+      "title": "Chocolate",
+      "language": "en",
+      "topic_zh": "巧克力",
+      "topic_group": "chocolate",
+      "split": "calibration",
+      "desired_byte_band": "medium"
+    },
+    {
+      "title": "茶",
+      "language": "zh",
+      "topic_zh": "茶",
+      "topic_group": "tea",
+      "split": "calibration",
+      "desired_byte_band": "large"
+    },
+    {
+      "title": "Tea",
+      "language": "en",
+      "topic_zh": "茶",
+      "topic_group": "tea",
+      "split": "calibration",
+      "desired_byte_band": "large"
+    },
+    {
+      "title": "橋",
+      "language": "zh",
+      "topic_zh": "橋",
+      "topic_group": "bridge",
+      "split": "comparison",
+      "desired_byte_band": "small"
+    },
+    {
+      "title": "Bridge",
+      "language": "en",
+      "topic_zh": "橋",
+      "topic_group": "bridge",
+      "split": "comparison",
+      "desired_byte_band": "small"
+    },
+    {
+      "title": "圖書館",
+      "language": "zh",
+      "topic_zh": "圖書館",
+      "topic_group": "library",
+      "split": "comparison",
+      "desired_byte_band": "medium"
+    },
+    {
+      "title": "Library",
+      "language": "en",
+      "topic_zh": "圖書館",
+      "topic_group": "library",
+      "split": "comparison",
+      "desired_byte_band": "medium"
+    },
+    {
+      "title": "郵局",
+      "language": "zh",
+      "topic_zh": "郵局",
+      "topic_group": "post_office",
+      "split": "comparison",
+      "desired_byte_band": "large"
+    },
+    {
+      "title": "Post office",
+      "language": "en",
+      "topic_zh": "郵局",
+      "topic_group": "post_office",
+      "split": "comparison",
+      "desired_byte_band": "large"
+    },
+    {
+      "title": "公園",
+      "language": "zh",
+      "topic_zh": "公園",
+      "topic_group": "park",
+      "split": "comparison",
+      "desired_byte_band": "small"
+    },
+    {
+      "title": "Park",
+      "language": "en",
+      "topic_zh": "公園",
+      "topic_group": "park",
+      "split": "comparison",
+      "desired_byte_band": "small"
+    },
+    {
+      "title": "游泳",
+      "language": "zh",
+      "topic_zh": "游泳",
+      "topic_group": "swimming",
+      "split": "comparison",
+      "desired_byte_band": "medium"
+    },
+    {
+      "title": "Swimming",
+      "language": "en",
+      "topic_zh": "游泳",
+      "topic_group": "swimming",
+      "split": "comparison",
+      "desired_byte_band": "medium"
+    },
+    {
+      "title": "足球",
+      "language": "zh",
+      "topic_zh": "足球",
+      "topic_group": "association_football",
+      "split": "comparison",
+      "desired_byte_band": "large"
+    },
+    {
+      "title": "Association football",
+      "language": "en",
+      "topic_zh": "足球",
+      "topic_group": "association_football",
+      "split": "comparison",
+      "desired_byte_band": "large"
+    },
+    {
+      "title": "風車",
+      "language": "zh",
+      "topic_zh": "風車",
+      "topic_group": "windmill",
+      "split": "comparison",
+      "desired_byte_band": "small"
+    },
+    {
+      "title": "Windmill",
+      "language": "en",
+      "topic_zh": "風車",
+      "topic_group": "windmill",
+      "split": "comparison",
+      "desired_byte_band": "small"
+    },
+    {
+      "title": "印刷",
+      "language": "zh",
+      "topic_zh": "印刷",
+      "topic_group": "printing",
+      "split": "comparison",
+      "desired_byte_band": "medium"
+    },
+    {
+      "title": "Printing",
+      "language": "en",
+      "topic_zh": "印刷",
+      "topic_group": "printing",
+      "split": "comparison",
+      "desired_byte_band": "medium"
+    },
+    {
+      "title": "相機",
+      "language": "zh",
+      "topic_zh": "相機",
+      "topic_group": "camera",
+      "split": "comparison",
+      "desired_byte_band": "large"
+    },
+    {
+      "title": "Camera",
+      "language": "en",
+      "topic_zh": "相機",
+      "topic_group": "camera",
+      "split": "comparison",
+      "desired_byte_band": "large"
+    },
+    {
+      "title": "洗衣機",
+      "language": "zh",
+      "topic_zh": "洗衣機",
+      "topic_group": "washing_machine",
+      "split": "comparison",
+      "desired_byte_band": "small"
+    },
+    {
+      "title": "Washing machine",
+      "language": "en",
+      "topic_zh": "洗衣機",
+      "topic_group": "washing_machine",
+      "split": "comparison",
+      "desired_byte_band": "small"
+    },
+    {
+      "title": "火車",
+      "language": "zh",
+      "topic_zh": "火車",
+      "topic_group": "train",
+      "split": "comparison",
+      "desired_byte_band": "medium"
+    },
+    {
+      "title": "Train",
+      "language": "en",
+      "topic_zh": "火車",
+      "topic_group": "train",
+      "split": "comparison",
+      "desired_byte_band": "medium"
+    },
+    {
+      "title": "紡織",
+      "language": "zh",
+      "topic_zh": "紡織",
+      "topic_group": "textile",
+      "split": "comparison",
+      "desired_byte_band": "large"
+    },
+    {
+      "title": "Textile",
+      "language": "en",
+      "topic_zh": "紡織",
+      "topic_group": "textile",
+      "split": "comparison",
+      "desired_byte_band": "large"
+    }
+  ],
+  "history_limit": 500,
+  "candidates_per_article": 2,
+  "min_source_tokens": 1024,
+  "max_source_tokens": 20000,
+  "source_selection": "Freeze topic lists and topic-group splits before methods. Up to 500 history metadata entries per article before cutoff. Candidate must have parent within snapshot; prefer comments without revert/vandal hints, both raw sizes >=3000 and <=250000 bytes, desired byte band, nearest band midpoint, newest revision. Fetch first two ranked candidates; choose first passing length and visible-change checks, excluding changed math-node counts and disruption hints. Keep unchanged-count mathematical content flagged as uncertain, not certified math preservation. No method outputs or qrels in selection. Keep every rejection/failure, alias and missing coverage. Exclude prior six exposed document/topic IDs. No final held-out access.",
+  "calibration": {
+    "input_versions": "Both versions of calibration articles only; topic groups do not cross splits.",
+    "configs_per_method": 6,
+    "targets": [
+      256,
+      304,
+      352,
+      400,
+      448,
+      504
+    ],
+    "common_source_content_limit": 512,
+    "cdc_min_fraction": 0.5,
+    "selection": "Use actual chunk lengths only, never reuse/retrieval scores. Require zero calibration failures; each language's method document-balanced medians must have max/min <=1.15. Among feasible triples minimize sum squared log deviations from common target median 320, then configuration tuple ascending. If none feasible retain closest triple but mark calibration failed and no matched-length claim. Freeze before comparison method results.",
+    "cdc_note": "Pinned upstream CDC/word stream and source projection unchanged. Internal maximum capped at 504; projected original payload independently checked against 512. No text truncation, added cuts or per-comparison tuning. Unsupported oversized words remain failures."
+  },
+  "retrieval": {
+    "model": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "pooling": "CLS",
+    "normalize": true,
+    "query_instruction": "",
+    "truncation": "reject",
+    "precision": "float32",
+    "device_candidate": "mps",
+    "batch_size": 4,
+    "candidate_cap": 100,
+    "budget_tokens": 2048,
+    "packing": "Ranked whole chunks; skip if not fitting; budget includes complete input tokens including specials.",
+    "pool": "All comparison documents; one target version changes, others keep old version. No question-document filtering.",
+    "draft_questions_per_document": 2,
+    "human_gold": false,
+    "quality_scope": "Agent-drafted source-bound evidence only; human confirmation needed before formal claims. Unanswerable queries excluded from evidence-recall denominator and retained separately."
+  },
+  "source_review": "Automatic identity/adjacency/hash/scope checks and agent inspection do not replace human source/evidence and independent dual alignment audit. Preserve shared progress; show small actionable user batches."
+}

@@ -1,0 +1,115 @@
+{
+  "schema": "comparison_source_extension_v1",
+  "protocol_version": "v0.7",
+  "cohort": "exploratory_development_no_human_gold",
+  "raw_directory": "data/raw/comparison_preparation_002",
+  "before": "2026-09-08T00:00:00Z",
+  "samples": [
+    {
+      "title": "玻璃",
+      "language": "zh",
+      "topic_zh": "玻璃",
+      "topic_group": "glass",
+      "split": "comparison",
+      "desired_byte_band": "medium"
+    },
+    {
+      "title": "Glass",
+      "language": "en",
+      "topic_zh": "玻璃",
+      "topic_group": "glass",
+      "split": "comparison",
+      "desired_byte_band": "medium"
+    },
+    {
+      "title": "麵包",
+      "language": "zh",
+      "topic_zh": "麵包",
+      "topic_group": "bread",
+      "split": "comparison",
+      "desired_byte_band": "large"
+    },
+    {
+      "title": "Bread",
+      "language": "en",
+      "topic_zh": "麵包",
+      "topic_group": "bread",
+      "split": "comparison",
+      "desired_byte_band": "large"
+    },
+    {
+      "title": "肥皂",
+      "language": "zh",
+      "topic_zh": "肥皂",
+      "topic_group": "soap",
+      "split": "comparison",
+      "desired_byte_band": "medium"
+    },
+    {
+      "title": "Soap",
+      "language": "en",
+      "topic_zh": "肥皂",
+      "topic_group": "soap",
+      "split": "comparison",
+      "desired_byte_band": "medium"
+    },
+    {
+      "title": "鉛筆",
+      "language": "zh",
+      "topic_zh": "鉛筆",
+      "topic_group": "pencil",
+      "split": "comparison",
+      "desired_byte_band": "large"
+    },
+    {
+      "title": "Pencil",
+      "language": "en",
+      "topic_zh": "鉛筆",
+      "topic_group": "pencil",
+      "split": "comparison",
+      "desired_byte_band": "large"
+    }
+  ],
+  "history_limit": 500,
+  "candidates_per_article": 4,
+  "min_source_tokens": 1024,
+  "max_source_tokens": 20000,
+  "source_selection": "Freeze topic lists and topic-group splits before methods. Up to 500 history metadata entries per article before cutoff. Candidate must have parent within snapshot; prefer comments without revert/vandal hints, both raw sizes >=3000 and <=250000 bytes, desired byte band, nearest band midpoint, newest revision. Fetch first two ranked candidates; choose first passing length and visible-change checks, excluding changed math-node counts and disruption hints. Keep unchanged-count mathematical content flagged as uncertain, not certified math preservation. No method outputs or qrels in selection. Keep every rejection/failure, alias and missing coverage. Exclude prior six exposed document/topic IDs. No final held-out access.",
+  "calibration": {
+    "input_versions": "Both versions of calibration articles only; topic groups do not cross splits.",
+    "configs_per_method": 6,
+    "targets": [
+      256,
+      304,
+      352,
+      400,
+      448,
+      504
+    ],
+    "common_source_content_limit": 512,
+    "cdc_min_fraction": 0.5,
+    "selection": "Use actual chunk lengths only, never reuse/retrieval scores. Require zero calibration failures; each language's method document-balanced medians must have max/min <=1.15. Among feasible triples minimize sum squared log deviations from common target median 320, then configuration tuple ascending. If none feasible retain closest triple but mark calibration failed and no matched-length claim. Freeze before comparison method results.",
+    "cdc_note": "Pinned upstream CDC/word stream and source projection unchanged. Internal maximum capped at 504; projected original payload independently checked against 512. No text truncation, added cuts or per-comparison tuning. Unsupported oversized words remain failures."
+  },
+  "retrieval": {
+    "model": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "pooling": "CLS",
+    "normalize": true,
+    "query_instruction": "",
+    "truncation": "reject",
+    "precision": "float32",
+    "device_candidate": "mps",
+    "batch_size": 4,
+    "candidate_cap": 100,
+    "budget_tokens": 2048,
+    "packing": "Ranked whole chunks; skip if not fitting; budget includes complete input tokens including specials.",
+    "pool": "All comparison documents; one target version changes, others keep old version. No question-document filtering.",
+    "draft_questions_per_document": 2,
+    "human_gold": false,
+    "quality_scope": "Agent-drafted source-bound evidence only; human confirmation needed before formal claims. Unanswerable queries excluded from evidence-recall denominator and retained separately."
+  },
+  "source_review": "Automatic identity/adjacency/hash/scope checks and agent inspection do not replace human source/evidence and independent dual alignment audit. Preserve shared progress; show small actionable user batches.",
+  "parent_plan": "configs/comparison_preparation_001.json",
+  "extension_reason": "Several planned everyday articles have only short or unchanged prose candidates. Add four disjoint topics before any comparison method output, with four metadata-ranked candidates each; keep every original selection/exclusion. This is source coverage expansion, not outcome-based selection."
+}

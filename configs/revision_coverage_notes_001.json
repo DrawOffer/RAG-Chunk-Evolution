@@ -1,0 +1,13 @@
+{
+  "schema": "coverage_source_notes_v1",
+  "provenance": "agent_visual_inspection_after_method_run; not human audit; no cases removed or scores changed",
+  "cases": {
+    "enwiki-143689-547004368-551066585": {
+      "source_sha256": [
+        "2ce151331392b7f2cacf217c1ae9a0e80d6ab7952e3f0470559d35ab003df1d0",
+        "f7b3c8aa1844b5d8caf5533e52de304f1ecd39d5f6c7782e2d441c5243a0b071"
+      ],
+      "note": "这一版新增了热力学说明，公式被压平成普通文字，可读性和公式结构没有保证。结果保留用于排查输入表示问题；不能当作已通过审核的日常正文样本或可靠的公式编辑结论。"
+    }
+  }
+}

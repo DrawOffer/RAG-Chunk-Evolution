@@ -1,0 +1,239 @@
+{
+  "G2_alignment_audit": false,
+  "actual_token_usage": null,
+  "blindness_note": "No current human item judgments or new method scores supplied; workers had read project history, and one was reused from the earlier small-batch AI review.",
+  "date": "2026-09-09",
+  "human_gold": false,
+  "model_requested": "gpt-5.6-luna",
+  "new_method_runs": 0,
+  "parent_plan": "configs/revision_supplement_ai_001.json",
+  "roles": [
+    {
+      "case_id": "zhwiki-132197-58239065-58239457",
+      "document_id": "zhwiki-132197",
+      "draft_file": "runs/revision_supplement_work_001/drafts_zh/zhwiki-132197_v2.json",
+      "drafter_agent": "luna_supplement_zh",
+      "final_reviewer_agent": "luna_evidence_review",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/zhwiki-132197_v2.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_zh/zhwiki-132197_v2.json"
+    },
+    {
+      "case_id": "zhwiki-144880-47452905-47472398",
+      "document_id": "zhwiki-144880",
+      "draft_file": "runs/revision_supplement_work_001/drafts_zh/zhwiki-144880_v2.json",
+      "drafter_agent": "luna_supplement_zh",
+      "final_reviewer_agent": "luna_supplement_en",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/zhwiki-144880_v2.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_zh/zhwiki-144880_v2.json"
+    },
+    {
+      "case_id": "zhwiki-147863-19697990-20717537",
+      "document_id": "zhwiki-147863",
+      "draft_file": "runs/revision_supplement_work_001/drafts_zh/zhwiki-147863_v2.json",
+      "drafter_agent": "luna_supplement_zh",
+      "final_reviewer_agent": "luna_supplement_en",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/zhwiki-147863_v2.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_zh/zhwiki-147863_v2.json"
+    },
+    {
+      "case_id": "zhwiki-2107-12777143-12793436",
+      "document_id": "zhwiki-2107",
+      "draft_file": "runs/revision_supplement_work_001/drafts_zh/zhwiki-2107_v3.json",
+      "drafter_agent": "luna_supplement_zh",
+      "final_reviewer_agent": "luna_supplement_en",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/zhwiki-2107_v3.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_zh/zhwiki-2107_v3.json"
+    },
+    {
+      "case_id": "zhwiki-238767-71667022-71988781",
+      "document_id": "zhwiki-238767",
+      "draft_file": "runs/revision_supplement_work_001/drafts_zh/zhwiki-238767.json",
+      "drafter_agent": "luna_supplement_zh",
+      "final_reviewer_agent": "luna_evidence_review",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/zhwiki-238767.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_zh/zhwiki-238767.json"
+    },
+    {
+      "case_id": "zhwiki-2793-26606486-26615538",
+      "document_id": "zhwiki-2793",
+      "draft_file": "runs/revision_supplement_work_001/drafts_zh/zhwiki-2793_v2.json",
+      "drafter_agent": "luna_supplement_zh",
+      "final_reviewer_agent": "luna_supplement_en",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/zhwiki-2793_v2.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_zh/zhwiki-2793_v2.json"
+    },
+    {
+      "case_id": "zhwiki-287735-5269507-5293639",
+      "document_id": "zhwiki-287735",
+      "draft_file": "runs/revision_supplement_work_001/drafts_zh/zhwiki-287735_v2.json",
+      "drafter_agent": "luna_supplement_zh",
+      "final_reviewer_agent": "luna_supplement_en",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/zhwiki-287735_v2.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_zh/zhwiki-287735_v2.json"
+    },
+    {
+      "case_id": "zhwiki-3720-29758130-29862544",
+      "document_id": "zhwiki-3720",
+      "draft_file": "runs/revision_supplement_work_001/drafts_zh/zhwiki-3720_v2.json",
+      "drafter_agent": "luna_supplement_zh",
+      "final_reviewer_agent": "luna_supplement_en",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/zhwiki-3720_v2.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_zh/zhwiki-3720_v2.json"
+    },
+    {
+      "case_id": "zhwiki-43886-66350820-66351080",
+      "document_id": "zhwiki-43886",
+      "draft_file": "runs/revision_supplement_work_001/drafts_zh/zhwiki-43886_v2.json",
+      "drafter_agent": "luna_supplement_zh",
+      "final_reviewer_agent": "luna_supplement_en",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/zhwiki-43886_v2.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_zh/zhwiki-43886_v2.json"
+    },
+    {
+      "case_id": "zhwiki-48695-91393310-91393349",
+      "document_id": "zhwiki-48695",
+      "draft_file": "runs/revision_supplement_work_001/drafts_zh/zhwiki-48695.json",
+      "drafter_agent": "luna_supplement_zh",
+      "final_reviewer_agent": "luna_supplement_en",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/zhwiki-48695.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_zh/zhwiki-48695.json"
+    },
+    {
+      "case_id": "zhwiki-75266-15169185-15175682",
+      "document_id": "zhwiki-75266",
+      "draft_file": "runs/revision_supplement_work_001/drafts_zh/zhwiki-75266.json",
+      "drafter_agent": "luna_supplement_zh",
+      "final_reviewer_agent": "luna_supplement_en",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/zhwiki-75266.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_zh/zhwiki-75266.json"
+    },
+    {
+      "case_id": "zhwiki-92322-36440338-36544617",
+      "document_id": "zhwiki-92322",
+      "draft_file": "runs/revision_supplement_work_001/drafts_zh/zhwiki-92322.json",
+      "drafter_agent": "luna_supplement_zh",
+      "final_reviewer_agent": "luna_evidence_review",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/zhwiki-92322.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_zh/zhwiki-92322.json"
+    },
+    {
+      "case_id": "enwiki-15368428-1314792748-1316832729",
+      "document_id": "enwiki-15368428",
+      "draft_file": "runs/revision_supplement_work_001/drafts_en/enwiki-15368428.json",
+      "drafter_agent": "luna_evidence_review",
+      "final_reviewer_agent": "luna_supplement_en",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/enwiki-15368428.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_en/enwiki-15368428.json"
+    },
+    {
+      "case_id": "enwiki-25897-89255789-89256712",
+      "document_id": "enwiki-25897",
+      "draft_file": "runs/revision_supplement_work_001/drafts_en/enwiki-25897.json",
+      "drafter_agent": "luna_supplement_en",
+      "final_reviewer_agent": "luna_supplement_zh",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/enwiki-25897.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_en/enwiki-25897.json"
+    },
+    {
+      "case_id": "enwiki-29831-19870042-19873864",
+      "document_id": "enwiki-29831",
+      "draft_file": "runs/revision_supplement_work_001/drafts_en/enwiki-29831.json",
+      "drafter_agent": "luna_supplement_en",
+      "final_reviewer_agent": "luna_supplement_zh",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/enwiki-29831.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_en/enwiki-29831.json"
+    },
+    {
+      "case_id": "enwiki-30003-2463098-2463233",
+      "document_id": "enwiki-30003",
+      "draft_file": "runs/revision_supplement_work_001/drafts_en/enwiki-30003_v3.json",
+      "drafter_agent": "luna_supplement_en",
+      "final_reviewer_agent": "luna_supplement_zh",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/enwiki-30003_v3.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_en/enwiki-30003_v3.json"
+    },
+    {
+      "case_id": "enwiki-37585-1059057995-1059550016",
+      "document_id": "enwiki-37585",
+      "draft_file": "runs/revision_supplement_work_001/drafts_en/enwiki-37585.json",
+      "drafter_agent": "luna_supplement_en",
+      "final_reviewer_agent": "luna_supplement_zh",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/enwiki-37585.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_en/enwiki-37585.json"
+    },
+    {
+      "case_id": "enwiki-50771-556415803-557593687",
+      "document_id": "enwiki-50771",
+      "draft_file": "runs/revision_supplement_work_001/drafts_en/enwiki-50771.json",
+      "drafter_agent": "luna_supplement_en",
+      "final_reviewer_agent": "luna_supplement_zh",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/enwiki-50771.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_en/enwiki-50771.json"
+    },
+    {
+      "case_id": "enwiki-60883-12314644-12317533",
+      "document_id": "enwiki-60883",
+      "draft_file": "runs/revision_supplement_work_001/drafts_en/enwiki-60883_v2.json",
+      "drafter_agent": "luna_supplement_en",
+      "final_reviewer_agent": "luna_supplement_zh",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/enwiki-60883_v2.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_en/enwiki-60883_v2.json"
+    },
+    {
+      "case_id": "enwiki-6449-6649408-6649471",
+      "document_id": "enwiki-6449",
+      "draft_file": "runs/revision_supplement_work_001/drafts_en/enwiki-6449.json",
+      "drafter_agent": "luna_supplement_en",
+      "final_reviewer_agent": "luna_supplement_zh",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/enwiki-6449.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_en/enwiki-6449.json"
+    },
+    {
+      "case_id": "enwiki-9096372-48546531-48901166",
+      "document_id": "enwiki-9096372",
+      "draft_file": "runs/revision_supplement_work_001/drafts_en/enwiki-9096372_v2.json",
+      "drafter_agent": "luna_evidence_review",
+      "final_reviewer_agent": "luna_supplement_zh",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/enwiki-9096372_v2.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_en/enwiki-9096372_v2.json"
+    },
+    {
+      "case_id": "enwiki-49105-90805088-90805153",
+      "document_id": "enwiki-49105",
+      "draft_file": "runs/revision_supplement_work_001/drafts_en/enwiki-49105.json",
+      "drafter_agent": "luna_evidence_review",
+      "final_reviewer_agent": "luna_supplement_en",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/enwiki-49105.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_en/enwiki-49105.json"
+    },
+    {
+      "case_id": "enwiki-4146-1362796613-1364003944",
+      "document_id": "enwiki-4146",
+      "draft_file": "runs/revision_supplement_work_001/drafts_en/enwiki-4146_v2.json",
+      "drafter_agent": "luna_supplement_en",
+      "final_reviewer_agent": "luna_supplement_zh",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/enwiki-4146_v2.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_en/enwiki-4146_v2.json"
+    },
+    {
+      "case_id": "enwiki-81036-1301585486-1328104276",
+      "document_id": "enwiki-81036",
+      "draft_file": "runs/revision_supplement_work_001/drafts_en/enwiki-81036.json",
+      "drafter_agent": "luna_supplement_en",
+      "final_reviewer_agent": "luna_supplement_zh",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/enwiki-81036.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_en/enwiki-81036.json"
+    }
+  ],
+  "schema": "supplement_ai_execution_record_v1",
+  "source_acquisition_plans": [
+    "configs/revision_supplement_acquisition_001.json",
+    "configs/revision_supplement_acquisition_002.json",
+    "configs/revision_supplement_acquisition_003.json",
+    "configs/revision_supplement_acquisition_004.json",
+    "configs/revision_supplement_acquisition_005.json"
+  ],
+  "source_curation": "configs/revision_supplement_curation_001.json",
+  "strictly_blinded": false,
+  "workers": 3
+}

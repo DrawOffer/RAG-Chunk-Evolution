@@ -1,0 +1,79 @@
+{
+  "schema": "cdc_source_inspection_v1",
+  "repository": "https://github.com/satwiksps/steadlith",
+  "revision": "74c5b55b2285ab2a51b796f5d5f8b8c82969ef2c",
+  "assets": [
+    {
+      "path": "data/raw/steadlith_assessment_001/src/steadlith/chunk/cdc.py",
+      "url": "https://raw.githubusercontent.com/satwiksps/steadlith/74c5b55b2285ab2a51b796f5d5f8b8c82969ef2c/src/steadlith/chunk/cdc.py",
+      "sha256": "e9fcc607bd3f77e72c7d08fe1cd0ae59306a0c2736fddcd3012bca9b791a93f3"
+    },
+    {
+      "path": "data/raw/steadlith_assessment_001/src/steadlith/chunk/params.py",
+      "url": "https://raw.githubusercontent.com/satwiksps/steadlith/74c5b55b2285ab2a51b796f5d5f8b8c82969ef2c/src/steadlith/chunk/params.py",
+      "sha256": "89284d38735203b5a29d56df1208b74564648a4ce09d42aa0bdfc08ea12a1c0a"
+    },
+    {
+      "path": "data/raw/steadlith_assessment_001/src/steadlith/chunk/stream.py",
+      "url": "https://raw.githubusercontent.com/satwiksps/steadlith/74c5b55b2285ab2a51b796f5d5f8b8c82969ef2c/src/steadlith/chunk/stream.py",
+      "sha256": "000153ab04ea6b0ad6f5d92111328677c1b84a83aaa656baa4b518b717d6fa9d"
+    },
+    {
+      "path": "data/raw/steadlith_assessment_001/src/steadlith/chunk/snap.py",
+      "url": "https://raw.githubusercontent.com/satwiksps/steadlith/74c5b55b2285ab2a51b796f5d5f8b8c82969ef2c/src/steadlith/chunk/snap.py",
+      "sha256": "dea8adf357d268dcae773aefe879671e8f736aa0b24c841d3873a0e221cd28a3"
+    },
+    {
+      "path": "data/raw/steadlith_assessment_001/src/steadlith/chunk/__init__.py",
+      "url": "https://raw.githubusercontent.com/satwiksps/steadlith/74c5b55b2285ab2a51b796f5d5f8b8c82969ef2c/src/steadlith/chunk/__init__.py",
+      "sha256": "9785de67547c8fc2841da45cf04e2138afb520b301c1a496d9476c90c3f52d34"
+    },
+    {
+      "path": "data/raw/steadlith_assessment_001/src/steadlith/chunk/strategies.py",
+      "url": "https://raw.githubusercontent.com/satwiksps/steadlith/74c5b55b2285ab2a51b796f5d5f8b8c82969ef2c/src/steadlith/chunk/strategies.py",
+      "sha256": "cac7e9d4ed72a9c7b01a33c1ffa4f02642afd1637661fe4a7036e0de2eba8fc9"
+    },
+    {
+      "path": "data/raw/steadlith_assessment_001/src/steadlith/models.py",
+      "url": "https://raw.githubusercontent.com/satwiksps/steadlith/74c5b55b2285ab2a51b796f5d5f8b8c82969ef2c/src/steadlith/models.py",
+      "sha256": "7d1945c2bc88951a65584731d87762c883fdb5872602506613aa43351f3d4fc8"
+    },
+    {
+      "path": "data/raw/steadlith_assessment_001/src/steadlith/__init__.py",
+      "url": "https://raw.githubusercontent.com/satwiksps/steadlith/74c5b55b2285ab2a51b796f5d5f8b8c82969ef2c/src/steadlith/__init__.py",
+      "sha256": "57c6c07fa7d3494e33c82511ee6976fe0d75d833248913b61245fe9c3079e616"
+    },
+    {
+      "path": "data/raw/steadlith_assessment_001/src/steadlith/content/hashing.py",
+      "url": "https://raw.githubusercontent.com/satwiksps/steadlith/74c5b55b2285ab2a51b796f5d5f8b8c82969ef2c/src/steadlith/content/hashing.py",
+      "sha256": "6d3f8a5f31ad4d76575d9123719a23e6e6c1eb55ccc183be149a6451bf93eb20"
+    },
+    {
+      "path": "data/raw/steadlith_assessment_001/src/steadlith/errors.py",
+      "url": "https://raw.githubusercontent.com/satwiksps/steadlith/74c5b55b2285ab2a51b796f5d5f8b8c82969ef2c/src/steadlith/errors.py",
+      "sha256": "c09ba12e2abe5b74b86665c90c555d42fc3a0077e14a405628634d7db254dd7c"
+    },
+    {
+      "path": "data/raw/steadlith_assessment_001/pyproject.toml",
+      "url": "https://raw.githubusercontent.com/satwiksps/steadlith/74c5b55b2285ab2a51b796f5d5f8b8c82969ef2c/pyproject.toml",
+      "sha256": "1b8ee945da001c18d31285b483ede0c271f6182f64f453aaa93b0d950ab6d9be"
+    },
+    {
+      "path": "data/raw/steadlith_assessment_001/LICENSE",
+      "url": "https://raw.githubusercontent.com/satwiksps/steadlith/74c5b55b2285ab2a51b796f5d5f8b8c82969ef2c/LICENSE",
+      "sha256": "3b78f94139315cc14c9ae10e460870231bdd5264cd742624bc377969b4bdfa2d"
+    },
+    {
+      "path": "data/raw/steadlith_assessment_001/docs/reference/api/chunking.md",
+      "url": "https://raw.githubusercontent.com/satwiksps/steadlith/74c5b55b2285ab2a51b796f5d5f8b8c82969ef2c/docs/reference/api/chunking.md",
+      "sha256": "0f095a12083a614426ae05316f56d93f74ba317b22dfdf1054e7dfdc20e8c2b3"
+    },
+    {
+      "path": "data/raw/steadlith_assessment_001/docs/algorithm.md",
+      "url": "https://raw.githubusercontent.com/satwiksps/steadlith/74c5b55b2285ab2a51b796f5d5f8b8c82969ef2c/docs/algorithm.md",
+      "sha256": "4356aa78afa9ca9bc45c2c39d97bfcca1af06281c1c223c139114136c212f25c"
+    }
+  ],
+  "installed": false,
+  "benchmarks_run": false
+}

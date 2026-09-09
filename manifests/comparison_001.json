@@ -1,0 +1,107 @@
+{
+  "code_sha256": {
+    "scripts/calibrated_coverage.py": "ad5ba2333f71437a3107bb48fd903626b8e3c569265a75de420f610077e0451d",
+    "scripts/comparison_delivery.py": "9960655991d8f8410cbc8be08f371bc5b8a248220f5b2cd62984de627fab6096",
+    "scripts/comparison_questions.py": "1b758037b2d99d22300cd2189f7fb6559dde0301372286e456f504e07ff3f8bf",
+    "scripts/comparison_review.py": "bc53556238387bf011b7871d0081132485c9ba4205a278f963417045b1a799ab",
+    "scripts/comparison_run.py": "6d166ee27153cf51ead6edf82dc4ca636546229c058b4a4a810fbb5e8db21780",
+    "scripts/comparison_sources.py": "874f4313e0458ecde21456909f3ebfc2d7dd74904b5faf765eb41f9f91e3c386",
+    "scripts/curate_comparison_sources.py": "b7ac8a5bb4184c38415cd61ddab4a2694176cc6382843156a1a4d4457330a45d",
+    "scripts/dense_retrieval.py": "f191b2d0632a8561d91e3c5ffd1c6503f0dca4695c1eccc57638e7f12a5c2cf9",
+    "scripts/kara_assessment.py": "4e08557a8dda01d1c427e7c0bb9a000e232c80235fa14e22e43a66327391196f",
+    "scripts/length_calibration.py": "568df8c78bb7e7813860061daea523d9b6dab94609587dec18cf930de518be60",
+    "scripts/steadlith_adapter.py": "480b851278d3fdd4af56f5556de46106e7e22339b6fd47b7b06bd2174f037b23"
+  },
+  "config_hashes": {
+    "configs/comparison_preparation_001.json": "eb483a5d54fb762746a74a55e3aee91d0b8f108170f237d8da8f2a7802bed7d3",
+    "configs/comparison_preparation_002.json": "d0c99e8bacd56a833574db221bc553c45c8d708c2100c47179881818324aa548",
+    "configs/comparison_review_001.json": "a057c1f69362ba937ae57f15b4f0e4a9fb2ed29f031120092a43d72e98fa45e4",
+    "configs/comparison_source_curation_001.json": "176d1c958a4c125a2bd416b1eeabe617f24e58a3c9757893a5ef1b2ca3d6c9ff",
+    "configs/comparison_source_curation_002.json": "8ef68e866d7d3ce26109d96d10418d219a4833343f05ecb77df20ddb4f04bb82"
+  },
+  "date": "2026-09-08",
+  "final_held_out_accessed": false,
+  "git_head": "bb19065fb2adb91e8bc9ceba92cdcd7aebc6614b",
+  "historical_runs_overwritten": false,
+  "human_gold": false,
+  "metric_version": "v0.2",
+  "protocol_sha256_at_report": "e8dd7c7222e212910a6ff1872d4c6b2c23709c028077442ced6bf156bdcad39b",
+  "protocol_version": "v0.7",
+  "report_sha256": {
+    "reports/comparison_001.json": "64d5599e175beef66d4de50b583733eeff707d3815ed917aa7935b6e5aaf664b",
+    "reports/comparison_001.md": "2fc7305e934f38aa3ae6cca0b84eabbd42abe46c0ec0f9ddad77681f932d3d57"
+  },
+  "run_manifests": {
+    "runs/calibrated_coverage_001/manifest.json": "fd16f39bd85f7b9cf97ea2b2932da227fd244a825f927b612ab1d76fdde33904",
+    "runs/calibrated_coverage_001_replay/manifest.json": "fd16f39bd85f7b9cf97ea2b2932da227fd244a825f927b612ab1d76fdde33904",
+    "runs/calibration_sources_002/manifest.json": "8b783c8b1901ed33bc507479f5312ac17824977c6b7003ad302e9682d71639cb",
+    "runs/comparison_002/manifest.json": "67286537d9c0dd9c0694a2e7f6f5e24e44b15c23d50f00d20d2798ef38fc6f47",
+    "runs/comparison_002_replay/manifest.json": "67286537d9c0dd9c0694a2e7f6f5e24e44b15c23d50f00d20d2798ef38fc6f47",
+    "runs/comparison_delivery_001/manifest.json": "17a39d67066dc562de59d5dbf44aa027e6877a97bf2de699c4cbf7275b112859",
+    "runs/comparison_review_packet_001/manifest.json": "86ac04ad2c7d395831595e00ede946ca1947f8bdcec8ce845c79ef75c177756e",
+    "runs/comparison_sources_002/manifest.json": "a784f12b9424e5630373d941cfb022e475a33db104a0ab1ddabbc7900375b8d3",
+    "runs/comparison_sources_curated_002/manifest.json": "60b25401909b6e1e3088c0f8be32245a8387b13d8a47774a8d8f34087180bdc3",
+    "runs/comparison_sources_extension_001/manifest.json": "a04e0fcb169b9c397b02bc67a93d95305a94e0c879dfbf7e7ed74552bc624f54",
+    "runs/dense_retrieval_001/manifest.json": "aaeee149b8f8f5e8467a859287c63f02993dec71f3666d2a4e8c9f0477718a34",
+    "runs/dense_retrieval_002/manifest.json": "43f3ef3c82670225df1210ad77e770e1736b08de0a2433489564563d661bf2be",
+    "runs/dense_retrieval_002_replay/manifest.json": "a6ef83691a99f06b631e879663a92d48aeeef453046309f0fb51ef5f34045b3b",
+    "runs/kara_assessment_002/manifest.json": "13a8bf3deb29cd4e3e7f624d939965862ebca72f8a8a3be9f1a043349685bd15",
+    "runs/length_calibration_001/manifest.json": "5a8dc4223d737efb65ffbbd873755a68045f6280f96fe0e6ce47a24db63a6d60",
+    "runs/review_comparison_002/manifest.json": "7777583676ab71bd5f69320b96c21eb1605950be085af36b8392d7074dfc1946",
+    "runs/review_comparison_next_002/manifest.json": "bf0602d74224efcf8359f668f9e4d08940b3eb5a24e60812826d726b01993760"
+  },
+  "schema": "comparison_delivery_provenance_v1",
+  "status": "development_run_complete_human_gates_pending",
+  "tracked_diff_sha256_at_report": "64792bd77dd102075d870bb3de6d62755be24f1291dc2f17db0046a583da2c30",
+  "verification": {
+    "browser_and_live": {
+      "comparison_browser_coverage_003": "ec5e84078bd4e6029c683ef02611ea368266e814dd364b025945d432285e6a5d",
+      "comparison_browser_shared_next_001": "04ce533cf135a0dee33483f417f13371596045315d047c54bc9fe5d93f074e40",
+      "comparison_browser_shared_original_001": "f9569bcb9fe95863e14a2d42d4ba0e85f02734944985d2080f3aaaa5fccf4aed",
+      "comparison_browser_study_002": "af531ef2b4c351036295e9c90642846ce9284574f9512a64f0bc9481676f5f8b",
+      "comparison_live_switch_001": "b48c441fac039a9f47c390b4fdeaf45b4ac76e71682b90659647213bb043f40d"
+    },
+    "calibrated_coverage_001": {
+      "byte_identical_artifacts": 403,
+      "replay": "calibrated_coverage_001_replay"
+    },
+    "comparison_002": {
+      "byte_identical_artifacts": 80,
+      "replay": "comparison_002_replay"
+    },
+    "frontend": {
+      "build": "passed",
+      "compiled_assets_unchanged_from_browser_tested_package": true,
+      "typecheck": "passed"
+    },
+    "human_reviews_generated": 0,
+    "kara": {
+      "byte_equal": false,
+      "json_semantically_equal": true,
+      "native_probes_repeated": 6
+    },
+    "lint": {
+      "changed_pipeline_and_review_files": "passed",
+      "whole_repository": "not_clean_preexisting_scripts/inspect_arxivedits.py_import_order"
+    },
+    "no_op": {
+      "comparison_failed_not_scored": 1,
+      "comparison_success_zero_miss": 77,
+      "coverage_failed_not_scored": 1,
+      "coverage_success_zero_miss": 17
+    },
+    "retrieval": {
+      "ignored_replay_difference": "encoding_wall_seconds only",
+      "initial_encoded_inputs": 1916,
+      "initial_encoding_wall_seconds": 291.40791908296524,
+      "replay_encoded_inputs": 0,
+      "rows_identical_initial_corrected_and_replay": 612
+    },
+    "unit_tests": {
+      "command": ".venv/bin/pytest -q",
+      "passed": 171,
+      "scope": "local with pinned integration assets and embedding extra"
+    }
+  },
+  "working_tree_dirty": true
+}

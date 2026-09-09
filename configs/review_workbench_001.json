@@ -1,0 +1,59 @@
+{
+  "schema": "review_workbench_config_v1",
+  "packet_name": "pilot-human-review-001",
+  "document_order": [
+    "1309.7626",
+    "1210.1859",
+    "hep-lat-0108006",
+    "0907.1345",
+    "hep-ph-9812485"
+  ],
+  "pack_manifest_sha256": "c4d6956069d9cb7d14b2baae7d1ba00545353aca3b576efdc9802e4cb125dcbd",
+  "source_assets_sha256": "f099a10987ea22461cb937fd93256231d020e4a7a688942cdf7232082c6b936f",
+  "source_checks_sha256": "0193d5a3027460af8cbc01749fa2e85ee2dd8367d3ac639f8a3e58c04607c49f",
+  "question_seeds_sha256": "5b7c3c4f09bc301251c049249e140afdd45f446571bb3b158da825805b827240",
+  "display": {
+    "1309.7626": {
+      "topic": "电力行业减排",
+      "question_zh": "政策分析针对哪个行业？",
+      "answers_zh": {
+        "1": "全球电力行业。",
+        "2": "全球电力行业。"
+      }
+    },
+    "1210.1859": {
+      "topic": "量子模型",
+      "question_zh": "这个量子梯子模型描述了什么物理系统？",
+      "answers_zh": {
+        "1": "装载在双阱光晶格中的偶极分子或原子，偶极矩由外场定向。",
+        "2": "装载在双阱光晶格中的偶极分子或原子，偶极矩由外场定向。"
+      }
+    },
+    "hep-lat-0108006": {
+      "topic": "夸克研究",
+      "question_zh": "研究中的量子色动力学系统包含几种夸克味？",
+      "answers_zh": {
+        "1": "两种。",
+        "2": "两种。"
+      }
+    },
+    "0907.1345": {
+      "topic": "费米气体",
+      "question_zh": "按这一版摘要，出现铁向列相需要什么耦合条件？",
+      "answers_zh": {
+        "1": "偶极耦合常数非零，而且可以任意小。",
+        "2": "偶极耦合常数与短程耦合常数取合适的值。"
+      }
+    },
+    "hep-ph-9812485": {
+      "topic": "新物理信号",
+      "question_zh": "寻找标准模型以外物理的思路，依靠哪两项理论？",
+      "answers_zh": {
+        "1": "重整化群方程与解耦定理。",
+        "2": "重整化群方程与解耦定理。"
+      }
+    }
+  },
+  "translation_provenance": "assistant_reading_aid_not_human_gold",
+  "pdf_image_max_dimension": 1400
+}
