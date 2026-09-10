@@ -1,0 +1,444 @@
+{
+  "schema": "supplement_acquisition_plan_v1",
+  "date": "2026-09-09",
+  "protocol_version": "v0.8",
+  "metric_version": "v0.2",
+  "requirements": "configs/revision_dataset_requirements_001.json",
+  "raw_directory": "data/raw/revision_supplement_001",
+  "output_directory": "runs/revision_supplement_sources_001",
+  "cutoff": "2026-09-09T00:00:00Z",
+  "history_windows": [
+    {
+      "direction": "older",
+      "limit": 500,
+      "start": "2026-09-09T00:00:00Z"
+    },
+    {
+      "direction": "newer",
+      "limit": 1000,
+      "end": "2026-09-09T00:00:00Z"
+    }
+  ],
+  "samples": [
+    {
+      "title": "電話",
+      "language": "zh",
+      "topic": "電話",
+      "topic_group": "telephone",
+      "article_order": 0
+    },
+    {
+      "title": "Telephone",
+      "language": "en",
+      "topic": "電話",
+      "topic_group": "telephone",
+      "article_order": 0
+    },
+    {
+      "title": "無線電",
+      "language": "zh",
+      "topic": "無線電",
+      "topic_group": "radio",
+      "article_order": 1
+    },
+    {
+      "title": "Radio",
+      "language": "en",
+      "topic": "無線電",
+      "topic_group": "radio",
+      "article_order": 1
+    },
+    {
+      "title": "电视",
+      "language": "zh",
+      "topic": "电视",
+      "topic_group": "television",
+      "article_order": 2
+    },
+    {
+      "title": "Television",
+      "language": "en",
+      "topic": "电视",
+      "topic_group": "television",
+      "article_order": 2
+    },
+    {
+      "title": "時鐘",
+      "language": "zh",
+      "topic": "時鐘",
+      "topic_group": "clock",
+      "article_order": 3
+    },
+    {
+      "title": "Clock",
+      "language": "en",
+      "topic": "時鐘",
+      "topic_group": "clock",
+      "article_order": 3
+    },
+    {
+      "title": "手錶",
+      "language": "zh",
+      "topic": "手錶",
+      "topic_group": "watch",
+      "article_order": 4
+    },
+    {
+      "title": "Watch",
+      "language": "en",
+      "topic": "手錶",
+      "topic_group": "watch",
+      "article_order": 4
+    },
+    {
+      "title": "电池",
+      "language": "zh",
+      "topic": "电池",
+      "topic_group": "battery",
+      "article_order": 5
+    },
+    {
+      "title": "Electric battery",
+      "language": "en",
+      "topic": "电池",
+      "topic_group": "battery",
+      "article_order": 5
+    },
+    {
+      "title": "手電筒",
+      "language": "zh",
+      "topic": "手電筒",
+      "topic_group": "flashlight",
+      "article_order": 6
+    },
+    {
+      "title": "Flashlight",
+      "language": "en",
+      "topic": "手電筒",
+      "topic_group": "flashlight",
+      "article_order": 6
+    },
+    {
+      "title": "微波爐",
+      "language": "zh",
+      "topic": "微波爐",
+      "topic_group": "microwave_oven",
+      "article_order": 7
+    },
+    {
+      "title": "Microwave oven",
+      "language": "en",
+      "topic": "微波爐",
+      "topic_group": "microwave_oven",
+      "article_order": 7
+    },
+    {
+      "title": "洗碗機",
+      "language": "zh",
+      "topic": "洗碗機",
+      "topic_group": "dishwasher",
+      "article_order": 8
+    },
+    {
+      "title": "Dishwasher",
+      "language": "en",
+      "topic": "洗碗機",
+      "topic_group": "dishwasher",
+      "article_order": 8
+    },
+    {
+      "title": "吸塵器",
+      "language": "zh",
+      "topic": "吸塵器",
+      "topic_group": "vacuum_cleaner",
+      "article_order": 9
+    },
+    {
+      "title": "Vacuum cleaner",
+      "language": "en",
+      "topic": "吸塵器",
+      "topic_group": "vacuum_cleaner",
+      "article_order": 9
+    },
+    {
+      "title": "電風扇",
+      "language": "zh",
+      "topic": "電風扇",
+      "topic_group": "electric_fan",
+      "article_order": 10
+    },
+    {
+      "title": "Fan (machine)",
+      "language": "en",
+      "topic": "電風扇",
+      "topic_group": "electric_fan",
+      "article_order": 10
+    },
+    {
+      "title": "空氣調節",
+      "language": "zh",
+      "topic": "空氣調節",
+      "topic_group": "air_conditioning",
+      "article_order": 11
+    },
+    {
+      "title": "Air conditioning",
+      "language": "en",
+      "topic": "空氣調節",
+      "topic_group": "air_conditioning",
+      "article_order": 11
+    },
+    {
+      "title": "公共汽車",
+      "language": "zh",
+      "topic": "公共汽車",
+      "topic_group": "bus",
+      "article_order": 12
+    },
+    {
+      "title": "Bus",
+      "language": "en",
+      "topic": "公共汽車",
+      "topic_group": "bus",
+      "article_order": 12
+    },
+    {
+      "title": "有軌電車",
+      "language": "zh",
+      "topic": "有軌電車",
+      "topic_group": "tram",
+      "article_order": 13
+    },
+    {
+      "title": "Tram",
+      "language": "en",
+      "topic": "有軌電車",
+      "topic_group": "tram",
+      "article_order": 13
+    },
+    {
+      "title": "渡輪",
+      "language": "zh",
+      "topic": "渡輪",
+      "topic_group": "ferry",
+      "article_order": 14
+    },
+    {
+      "title": "Ferry",
+      "language": "en",
+      "topic": "渡輪",
+      "topic_group": "ferry",
+      "article_order": 14
+    },
+    {
+      "title": "自動扶梯",
+      "language": "zh",
+      "topic": "自動扶梯",
+      "topic_group": "escalator",
+      "article_order": 15
+    },
+    {
+      "title": "Escalator",
+      "language": "en",
+      "topic": "自動扶梯",
+      "topic_group": "escalator",
+      "article_order": 15
+    },
+    {
+      "title": "交通號誌",
+      "language": "zh",
+      "topic": "交通號誌",
+      "topic_group": "traffic_light",
+      "article_order": 16
+    },
+    {
+      "title": "Traffic light",
+      "language": "en",
+      "topic": "交通號誌",
+      "topic_group": "traffic_light",
+      "article_order": 16
+    },
+    {
+      "title": "道路",
+      "language": "zh",
+      "topic": "道路",
+      "topic_group": "road",
+      "article_order": 17
+    },
+    {
+      "title": "Road",
+      "language": "en",
+      "topic": "道路",
+      "topic_group": "road",
+      "article_order": 17
+    },
+    {
+      "title": "博物馆",
+      "language": "zh",
+      "topic": "博物馆",
+      "topic_group": "museum",
+      "article_order": 18
+    },
+    {
+      "title": "Museum",
+      "language": "en",
+      "topic": "博物馆",
+      "topic_group": "museum",
+      "article_order": 18
+    },
+    {
+      "title": "動物園",
+      "language": "zh",
+      "topic": "動物園",
+      "topic_group": "zoo",
+      "article_order": 19
+    },
+    {
+      "title": "Zoo",
+      "language": "en",
+      "topic": "動物園",
+      "topic_group": "zoo",
+      "article_order": 19
+    },
+    {
+      "title": "水族館",
+      "language": "zh",
+      "topic": "水族館",
+      "topic_group": "aquarium",
+      "article_order": 20
+    },
+    {
+      "title": "Public aquarium",
+      "language": "en",
+      "topic": "水族館",
+      "topic_group": "aquarium",
+      "article_order": 20
+    },
+    {
+      "title": "植物園",
+      "language": "zh",
+      "topic": "植物園",
+      "topic_group": "botanical_garden",
+      "article_order": 21
+    },
+    {
+      "title": "Botanical garden",
+      "language": "en",
+      "topic": "植物園",
+      "topic_group": "botanical_garden",
+      "article_order": 21
+    },
+    {
+      "title": "電影院",
+      "language": "zh",
+      "topic": "電影院",
+      "topic_group": "cinema",
+      "article_order": 22
+    },
+    {
+      "title": "Movie theater",
+      "language": "en",
+      "topic": "電影院",
+      "topic_group": "cinema",
+      "article_order": 22
+    },
+    {
+      "title": "劇場",
+      "language": "zh",
+      "topic": "劇場",
+      "topic_group": "theatre",
+      "article_order": 23
+    },
+    {
+      "title": "Theater (structure)",
+      "language": "en",
+      "topic": "劇場",
+      "topic_group": "theatre",
+      "article_order": 23
+    }
+  ],
+  "excluded_topic_groups": [
+    "association_football",
+    "bicycle",
+    "bread",
+    "bridge",
+    "camera",
+    "chocolate",
+    "coffee",
+    "elevator",
+    "glass",
+    "library",
+    "park",
+    "pencil",
+    "post_office",
+    "printing",
+    "refrigerator",
+    "rice_cooker",
+    "soap",
+    "swimming",
+    "tea",
+    "textile",
+    "train",
+    "umbrella",
+    "vacuum_flask",
+    "washing_machine",
+    "windmill"
+  ],
+  "excluded_document_ids": [
+    "enwiki-10568",
+    "enwiki-12581",
+    "enwiki-143689",
+    "enwiki-166459",
+    "enwiki-172111",
+    "enwiki-17727",
+    "enwiki-24508",
+    "enwiki-27999",
+    "enwiki-30598",
+    "enwiki-3397",
+    "enwiki-36969",
+    "enwiki-375313",
+    "enwiki-43490",
+    "enwiki-44723",
+    "enwiki-51892",
+    "enwiki-52648",
+    "enwiki-57875",
+    "enwiki-67028",
+    "zhwiki-1128316",
+    "zhwiki-16988",
+    "zhwiki-214499",
+    "zhwiki-221907",
+    "zhwiki-24581",
+    "zhwiki-286259",
+    "zhwiki-4723",
+    "zhwiki-50203",
+    "zhwiki-64902",
+    "zhwiki-68653",
+    "zhwiki-80319",
+    "zhwiki-86694",
+    "zhwiki-9441",
+    "zhwiki-97710"
+  ],
+  "target_documents": 24,
+  "target_per_language_band": 3,
+  "band_order": [
+    "extreme",
+    "large",
+    "medium",
+    "small"
+  ],
+  "min_source_tokens": 1024,
+  "max_source_tokens": 20000,
+  "min_raw_bytes": 3000,
+  "max_raw_bytes": 250000,
+  "max_pairs_per_article": 8,
+  "max_pairs_per_language": 100,
+  "max_http_attempts_per_request": 3,
+  "concurrency": "one serial request stream per language; two streams total; at least 3 seconds per request",
+  "candidate_order": "For each language, extreme/large/medium/small. Exclude comments or tags with revert/disruption hints; require parent within frozen metadata and both raw sizes within limits. Rank matching byte band first, then closest byte-band midpoint, article list order, newest revision. If needed include same-size rewrite candidates after band-matched candidates. Fetch until three distinct eligible articles in each actual prose band or budget exhausted; do not count a document twice. Candidates with actual band differing from requested band may fill that actual band if it still lacks quota. Preserve every disposition.",
+  "pair_source_rules": "Verify page/revision/parent, timestamps, raw content and parse identity; same frozen prose extractor. Exclude empty/unchanged/short/overlong prose, changed math-node count and disruption hints. Mark extraction limitations. Initial selection is provisional pending AI source inspection. Do not use chunker/retrieval results.",
+  "ai_source_exclusion": "Source contamination or unsupported/misclassified edits remain flagged; only substitute an already ranked candidate under this plan, retaining both. Never exclude because of method output.",
+  "questions": "Two source-derived questions per selected article; target 48. Cover stable/changed/introduced/removed with full-source absence reasoning and alternative evidence sets. No method results. AI-drafted/AI-reviewed status remains distinct from human.",
+  "human_delivery": "At most 3 questions/6 version tasks per page batch; AI doubts and accepted-item sampling highlighted; no auto-human approval.",
+  "scope": "Supplementary exploratory data, not final held-out; no new chunking or retrieval runs this turn.",
+  "on_shortfall": "Report explicit coverage gaps; no synthetic substitutes, lowered gates or silent scope expansion."
+}

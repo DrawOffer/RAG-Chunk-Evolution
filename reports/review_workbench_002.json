@@ -1,0 +1,259 @@
+{
+  "attribution_available_versions": 10,
+  "cdc_executed": false,
+  "documents": 5,
+  "evidence_page_locations": [
+    {
+      "document_id": "1309.7626",
+      "pages": [
+        1
+      ],
+      "version_id": "1"
+    },
+    {
+      "document_id": "1309.7626",
+      "pages": [
+        1
+      ],
+      "version_id": "2"
+    },
+    {
+      "document_id": "1210.1859",
+      "pages": [
+        1
+      ],
+      "version_id": "1"
+    },
+    {
+      "document_id": "1210.1859",
+      "pages": [
+        1
+      ],
+      "version_id": "2"
+    },
+    {
+      "document_id": "hep-lat-0108006",
+      "pages": [
+        1
+      ],
+      "version_id": "1"
+    },
+    {
+      "document_id": "hep-lat-0108006",
+      "pages": [
+        1
+      ],
+      "version_id": "2"
+    },
+    {
+      "document_id": "0907.1345",
+      "pages": [
+        1
+      ],
+      "version_id": "1"
+    },
+    {
+      "document_id": "0907.1345",
+      "pages": [
+        1
+      ],
+      "version_id": "2"
+    },
+    {
+      "document_id": "hep-ph-9812485",
+      "pages": [],
+      "version_id": "1"
+    },
+    {
+      "document_id": "hep-ph-9812485",
+      "pages": [],
+      "version_id": "2"
+    }
+  ],
+  "human_event_files_at_delivery_check": 0,
+  "human_reviews_at_build": 0,
+  "metric_version": "v0.2",
+  "natural_alignment_audit_complete": false,
+  "not_automatically_located_evidence_versions": [
+    {
+      "document_id": "hep-ph-9812485",
+      "pages": [],
+      "version_id": "1"
+    },
+    {
+      "document_id": "hep-ph-9812485",
+      "pages": [],
+      "version_id": "2"
+    }
+  ],
+  "offset_audits": [
+    {
+      "canonical_sha256": "ea7a3c6f524475d1e20f67081fa331f0b938e91dc3a86ea3c4dc16bc8a43e3e3",
+      "document_id": "1309.7626",
+      "formal_attribution_available": true,
+      "na_reason": null,
+      "overlap_examples": [],
+      "overlapping_tokens": 0,
+      "source_chars": 55013,
+      "source_tokens": 12134,
+      "uncovered_nonwhitespace_ranges": [],
+      "uncovered_whitespace_chars": 82,
+      "version_id": "1"
+    },
+    {
+      "canonical_sha256": "b7b7f3bd408140aeb9437d3aa17aea2e52376380f19614ccb676dbdace53157a",
+      "document_id": "1309.7626",
+      "formal_attribution_available": true,
+      "na_reason": null,
+      "overlap_examples": [],
+      "overlapping_tokens": 0,
+      "source_chars": 55523,
+      "source_tokens": 12258,
+      "uncovered_nonwhitespace_ranges": [],
+      "uncovered_whitespace_chars": 82,
+      "version_id": "2"
+    },
+    {
+      "canonical_sha256": "297aa18e83da7917acd6fa02c08287a0ea40ca04ba1515997637d4a6ae7ad0ce",
+      "document_id": "1210.1859",
+      "formal_attribution_available": true,
+      "na_reason": null,
+      "overlap_examples": [],
+      "overlapping_tokens": 0,
+      "source_chars": 13633,
+      "source_tokens": 3984,
+      "uncovered_nonwhitespace_ranges": [],
+      "uncovered_whitespace_chars": 13,
+      "version_id": "1"
+    },
+    {
+      "canonical_sha256": "d14d682e71ba91806b9d54643f37eac325fcd80a0ade585018db47ae3eb149cb",
+      "document_id": "1210.1859",
+      "formal_attribution_available": true,
+      "na_reason": null,
+      "overlap_examples": [],
+      "overlapping_tokens": 0,
+      "source_chars": 16926,
+      "source_tokens": 4883,
+      "uncovered_nonwhitespace_ranges": [],
+      "uncovered_whitespace_chars": 23,
+      "version_id": "2"
+    },
+    {
+      "canonical_sha256": "e309e8cbd39d5ce1ed9aa000c490e59677007a1d15015b08fd910daceb6d03e1",
+      "document_id": "hep-lat-0108006",
+      "formal_attribution_available": true,
+      "na_reason": null,
+      "overlap_examples": [],
+      "overlapping_tokens": 0,
+      "source_chars": 38633,
+      "source_tokens": 9940,
+      "uncovered_nonwhitespace_ranges": [],
+      "uncovered_whitespace_chars": 59,
+      "version_id": "1"
+    },
+    {
+      "canonical_sha256": "e4d7c2d6e36bab71351ce5eb955a3124ff92195403f717ff938e94d6c3eccd0b",
+      "document_id": "hep-lat-0108006",
+      "formal_attribution_available": true,
+      "na_reason": null,
+      "overlap_examples": [],
+      "overlapping_tokens": 0,
+      "source_chars": 40088,
+      "source_tokens": 10354,
+      "uncovered_nonwhitespace_ranges": [],
+      "uncovered_whitespace_chars": 59,
+      "version_id": "2"
+    },
+    {
+      "canonical_sha256": "6577aa50d0e2a9ddcda06b40c35429266f05016ec7afcf3fa67c50cd5b4413c9",
+      "document_id": "0907.1345",
+      "formal_attribution_available": true,
+      "na_reason": null,
+      "overlap_examples": [],
+      "overlapping_tokens": 0,
+      "source_chars": 12643,
+      "source_tokens": 3357,
+      "uncovered_nonwhitespace_ranges": [],
+      "uncovered_whitespace_chars": 12,
+      "version_id": "1"
+    },
+    {
+      "canonical_sha256": "4307cca5e15b3be2ac01a78cd74863e0665e23f6669fe6f0ddb063ea7c0b9856",
+      "document_id": "0907.1345",
+      "formal_attribution_available": true,
+      "na_reason": null,
+      "overlap_examples": [],
+      "overlapping_tokens": 0,
+      "source_chars": 12209,
+      "source_tokens": 3269,
+      "uncovered_nonwhitespace_ranges": [],
+      "uncovered_whitespace_chars": 15,
+      "version_id": "2"
+    },
+    {
+      "canonical_sha256": "6d6043159ec3d59b56c08efe6721233b5f49df5c8477972fbb8cd01345e1d22f",
+      "document_id": "hep-ph-9812485",
+      "formal_attribution_available": true,
+      "na_reason": null,
+      "overlap_examples": [],
+      "overlapping_tokens": 0,
+      "source_chars": 25207,
+      "source_tokens": 7000,
+      "uncovered_nonwhitespace_ranges": [],
+      "uncovered_whitespace_chars": 45,
+      "version_id": "1"
+    },
+    {
+      "canonical_sha256": "c5620f1c1e0f9bac408bf8a593ec00a20040feafc16c7158a320f4f571672904",
+      "document_id": "hep-ph-9812485",
+      "formal_attribution_available": true,
+      "na_reason": null,
+      "overlap_examples": [],
+      "overlapping_tokens": 0,
+      "source_chars": 26675,
+      "source_tokens": 7478,
+      "uncovered_nonwhitespace_ranges": [],
+      "uncovered_whitespace_chars": 46,
+      "version_id": "2"
+    }
+  ],
+  "packet_id": "057b2de53c5bba2b3463569642aa6361850c7125a6295e544f640ac2d9a8eacb",
+  "pdf_pages": 115,
+  "protocol_version": "v0.3",
+  "retrieval_executed": false,
+  "run": "runs/review_workbench_002",
+  "schema": "review_workbench_summary_v1",
+  "scope": "offset_applicability_and_review_preparation_only",
+  "source_review_approved_by_agent": false,
+  "source_token_total": 74657,
+  "tasks": 20,
+  "tests": {
+    "browser_qa": {
+      "assets_checked": 125,
+      "browser_errors": [],
+      "checks": [
+        "No preselected judgments; twenty tasks are accessible",
+        "Evidence highlight exactly matches frozen source code-point span",
+        "Explicit confirmation required; saved uncertainty and issue survive reload",
+        "Source sections, text search, PDF pages, zoom and unsaved draft restoration work",
+        "Independent reviewers see separate progress; exported records retain test provenance",
+        "Backup import is idempotent, retains conflicting local findings and rejects wrong mode",
+        "Failed saves retain drafts and do not increment saved progress",
+        "Help dialog and 390 px layout work without page overflow",
+        "Every PDF and rendered page is served successfully",
+        "All twenty navigation targets retain matching document and version"
+      ],
+      "human_reviews_created": 0,
+      "mode": "ui_test",
+      "packet_id": "057b2de53c5bba2b3463569642aa6361850c7125a6295e544f640ac2d9a8eacb",
+      "schema": "review_workbench_browser_qa_v1",
+      "status": "passed"
+    },
+    "new_review_tests": 18,
+    "pytest_passed": 117,
+    "repository_wide_ruff": "preexisting I001 in unchanged scripts/inspect_arxivedits.py",
+    "targeted_ruff": "passed"
+  },
+  "versions": 10
+}

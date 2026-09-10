@@ -1,0 +1,30 @@
+{
+  "schema": "revision_case_config_v1",
+  "document_id": "1309.7626",
+  "chunking_config": "configs/chunking_pilot_001.json",
+  "pdf_assets": "manifests/pilot_source_assets_001.json",
+  "pdf_pages_to_render": [1, 12, 14],
+  "controlled_replacements": [
+    {"id": "first_edit_only", "label": "仅保留摘要的一处措辞修改", "old_span": [910, 911], "new_span": [910, 936]},
+    {"id": "abstract_only", "label": "仅替换为新版摘要，其余保持旧版", "old_span": [0, 1840], "new_span": [0, 1891]}
+  ],
+  "source_spans": {
+    "abstract_sentence": {"old": [910, 1088], "new": [910, 1141]},
+    "omitted_acronym": {"old": [1933, 1937], "new_anchor": 1983},
+    "late_insert": {"old_anchor": 47453, "new": [47807, 47963]}
+  },
+  "recorded_agent_review": {
+    "date": "2026-09-07",
+    "reviewer_type": "agent",
+    "reviewed_pdf_pages_per_version": [1, 12, 14],
+    "human_reviewers": 0,
+    "eligible_for_formal_g2": false,
+    "scope": "六页原 PDF 的代理视觉核查及局部文本检查；不是全文逐字审核或双人人工金标准",
+    "observations": [
+      "两版第 1 页摘要存在真实措辞修改；作者名单与关键词也有变化，但未进入本次 canonical 正文。",
+      "两版第 1 页都保留温室气体缩写；新版将其放入带文献引用的括号中，canonical 正文却没有保留该缩写。",
+      "新版第 12 页增加了允许提前报废设备时可更快减排、但可能增加成本的讨论，旧版对应位置没有这句。",
+      "两版第 14 页均有结论正文，未发现先前隔离样本那样的引言截断；这不证明公式、引用等全部内容均被保留。"
+    ]
+  }
+}

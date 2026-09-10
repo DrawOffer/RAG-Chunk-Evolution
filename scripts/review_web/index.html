@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>论文材料核对 · RAG Chunk Evolution</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="topbar"><a class="brand" href="/">RAG <span>材料核对</span></a><div id="modeBadge" class="pill">本机审阅</div><div class="identity"><label for="reviewer">你的称呼</label><input id="reviewer" maxlength="80" placeholder="如：方同学" autocomplete="off"><button id="loadReviewer">载入我的进度</button></div></header>
+<div id="notice" role="status" aria-live="polite"></div>
+<div id="loading" class="loading">正在读取本地材料…</div>
+<div id="workspace" hidden>
+<aside class="sidebar"><div class="side-head"><div class="eyebrow">本轮材料</div><strong>5 篇论文 · 20 项核对</strong><p>每版各核对一次正文、一次答案依据。</p><div class="progress-track"><div id="progressBar"></div></div><div id="progressText">已记录 0 / 20</div></div><nav id="documentNav" aria-label="论文与审核项"></nav><button id="helpButton" class="help-button">分工与操作说明</button><div class="backup"><button id="exportButton">导出我的记录</button><button id="importButton">导入备份</button><input id="importFile" type="file" accept="application/json,.json" hidden></div></aside>
+<main>
+<div class="task-top"><div><div id="taskType" class="eyebrow"></div><h1 id="taskTitle"></h1><p id="taskInstruction"></p></div><div class="task-index" id="taskIndex"></div></div>
+<section id="questionInfo" class="question-info"></section>
+<div class="compare-grid">
+<section class="paper-panel"><div class="panel-title"><h2 id="textTitle">抽取文本</h2><span id="textHint">来自当前冻结版本</span></div><div id="segmentNav" class="segment-nav"></div><div class="text-search"><label for="textSearch">查找原文</label><input id="textSearch" placeholder="输入英文词句"><button id="searchButton">查找</button><span id="searchStatus"></span></div><div id="sourceText" class="source-text" tabindex="0" aria-label="当前版本抽取原文"></div><div class="panel-foot" id="sourceLocation"></div></section>
+<section class="paper-panel"><div class="panel-title"><h2>原论文 PDF</h2><a id="pdfLink" target="_blank" rel="noopener">打开完整 PDF ↗</a></div><div class="pdf-toolbar"><button id="prevPage" aria-label="上一页 PDF">←</button><label for="pdfPage">页码</label><select id="pdfPage"></select><button id="nextPage" aria-label="下一页 PDF">→</button><label for="zoom">放大</label><select id="zoom"><option value="100">适合宽度</option><option value="135">135%</option><option value="175">175%</option></select></div><div id="pdfCanvas" class="pdf-canvas"><img id="pdfImage" alt="当前版本原论文页面"></div><div class="panel-foot" id="pdfLocation"></div></section>
+</div>
+<form id="reviewForm" class="judgement"><div class="judgement-head"><h2>你的判断</h2><span id="saveState">尚未保存</span></div><div id="decisionFields"></div><label for="note" class="note-label">补充说明 <span>可写页码、缺失内容或建议改法；不确定也可以记录。</span></label><textarea id="note" rows="2" maxlength="10000" placeholder="例如：第 1 页能找到这句话，但答案还需要后面一段支持。"></textarea><label class="confirm"><input type="checkbox" id="confirmed">我已核对这一版材料；以上是我自己的判断。</label><div class="save-bar"><span>只记录已检查的范围，不等于整篇通过。</span><button type="button" id="previousTask">上一项</button><button type="submit" id="saveButton" class="primary">保存本项</button><button type="button" id="nextTask">下一项 →</button></div></form>
+<p class="scope-note">这页用于 5 篇论文的来源与问题核对。20 个自然版本对的对齐审核另行准备；当前意见不会自动变成正式评测标签。</p>
+</main>
+</div>
+<dialog id="helpDialog"><div class="dialog-head"><h2>这一步怎样分工</h2><button id="closeHelp" aria-label="关闭说明">×</button></div><div class="help-content"><h3>我已准备</h3><p>固定版本的原论文、全部页面、抽取文本、10 条问题证据，以及可保存和导出的审阅记录。10 个版本的文字坐标检查通过。</p><h3>你只需要判断两件事</h3><ol><li><b>正文有没有明显漏失或抽取错误。</b>查看开头、中部、末尾，必要时翻阅全文；不要求作者信息、排版与抽取文本完全相同。</li><li><b>证据是否支持答案。</b>确认高亮英文来自这一版 PDF，能回答这个问题，答案草稿没有多说。</li></ol><p>不必理解整篇论文的所有理论，也不用计算指标。读不懂或证据不足就选“不确定”或“有问题”，补一句原因即可。</p><h3>建议从当前第 1 项开始</h3><p>先看“电力行业减排”的问题和高亮句，再对照右侧第 1 页。逐项选择后点“保存本项”。草稿暂存在浏览器；保存后的记录写入本机。离开前可导出一份备份。</p><h3>之后由我继续</h3><p>汇总你的问题，核对需要修复的原文与证据；继续 CDC 接入和后续实验。其他审阅者使用不同称呼，先独立填写，不共享彼此判断。</p><p class="muted">中文释义仅辅助阅读，英文问题、原文和证据位置保持原样。不同意见或旧备份导入有冲突时保留现有记录，不自动覆盖。</p></div></dialog>
+<script src="app.js"></script></body></html>

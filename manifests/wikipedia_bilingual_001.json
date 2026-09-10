@@ -1,0 +1,15 @@
+{
+  "schema": "wikipedia_bilingual_delivery_v1",
+  "status": "success",
+  "protocol_version": "v0.5",
+  "metric_version": "v0.2",
+  "packet_id": "ea0cf776e0d065495e6a31c0f77b2cc2475ef6b5908de4b350c7558a84f7bf2b",
+  "human_reviews_generated": 0,
+  "materials_manifest_sha256": "f2d126b35b7895eff9ec90c0c7a6d6d27da64f271a83c3331d692fab43c64225",
+  "replay_manifest_sha256": "f2d126b35b7895eff9ec90c0c7a6d6d27da64f271a83c3331d692fab43c64225",
+  "frontend_manifest_sha256": "77788ebbcd98f3ca794f66ba02f1ebe4ccbc32b160b5e349cef810d387136a41",
+  "config_sha256": "5453fffa92924160407fa7fa4c792cfdb2d27244e4a2cc70afc561dfc45eaa90",
+  "report_sha256": "53b1e466c7129d39135b7242a296698da4cbbc45b49c65b4f198e49d926948a9",
+  "browser_result_sha256": "b0f081b3edff9efa8b2407e7c8f11641263a71eb56a44b27105371784fce7ae8",
+  "snapshot_tool_sha256": "dd2fb570a39f42208f15b310750bd38abca45032fc64dfc215602fe180a0086d"
+}

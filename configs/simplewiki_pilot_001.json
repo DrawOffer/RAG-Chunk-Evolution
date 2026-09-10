@@ -1,0 +1,77 @@
+{
+  "schema": "simplewiki_readability_config_v1",
+  "dataset": "Simple English Wikipedia",
+  "protocol_version": "v0.4",
+  "cohort": "development_readability_only",
+  "raw_dir": "data/raw/simplewiki_pilot_001",
+  "revisions_file": "data/raw/simplewiki_pilot_001/revisions.json",
+  "min_source_tokens": 1024,
+  "canonical_rule": "simplewiki_visible_prose_v1: preserve p/h2/h3/h4/li order; collapse inline whitespace; separate blocks with two newlines; exclude images/tables/superscript references/navigation and end-matter from first references/related-pages/other-websites heading",
+  "selection_rule": "Three familiar everyday topics chosen before method runs; manually inspect recent adjacent revisions for visible prose edits; development examples only, not representative sampling. Keep source errors and do not judge truth by newest revision.",
+  "raw_snapshot_note": "API parse HTML is a retrieval-time rendering of a fixed oldid, with potentially current templates; frozen raw wikitext and HTML both retained. Re-fetch HTML may differ, so new downloads require new snapshot identity.",
+  "input_sha256": {
+    "data/raw/simplewiki_pilot_001/10715014-parse.json": "3d52050715820fff771c2cdbe6836f7d827a857322a677c12fb1b630a21aeec2",
+    "data/raw/simplewiki_pilot_001/10744584-parse.json": "01f5b060854defe457ee2332264d7707cfbbe78d7a31de8731ebed00b837a47d",
+    "data/raw/simplewiki_pilot_001/10838005-parse.json": "c7fc9b80d3650a564983862c5a06b8b4e717d1fffa9de0f6972f4fe6fdc53e1f",
+    "data/raw/simplewiki_pilot_001/10838007-parse.json": "d606fb005d633b8ea651ca40a4a35431b68ae11d173670543ccdb03c91497a76",
+    "data/raw/simplewiki_pilot_001/10840760-parse.json": "d60a21ed46c343a3ef4563c1f5b10ac89eb40e67a86e29fd7c9b98f643eb1cf5",
+    "data/raw/simplewiki_pilot_001/10907553-parse.json": "a39d0ac3972c32f1f75416e5b45b4251a5ebefd931b8076104b7fd5b87fa0bb0",
+    "data/raw/simplewiki_pilot_001/bicycle-history.json": "cc0e8e8363434d4a9d3eab14b2c54ed89376a4d760effe88ea27feff70f88b71",
+    "data/raw/simplewiki_pilot_001/chocolate-history.json": "7f3d84870f0e35b53717495e9ae792cd071d44ceeaa72fdfa3963346b3a41d47",
+    "data/raw/simplewiki_pilot_001/coffee-history.json": "7b061e9adc791b26dcf92d0d4affb1d5f59636cff71d1597a298e8cc593db50f",
+    "data/raw/simplewiki_pilot_001/revisions.json": "39f39fd5fc538a2f42ef7419fe9472501bdc41020f08be099cab22cb5f19ebd6"
+  },
+  "tokenizer": {
+    "path": ".cache/tokenizers/bge-m3.json",
+    "repository": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "sha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+    "url": "https://huggingface.co/BAAI/bge-m3/resolve/5617a9f61b028005a4858fdac845db406aefb181/tokenizer.json"
+  },
+  "license": {
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "Simple English Wikipedia contributors; each exact revision is linked; modified into plain prose under the recorded extraction rule."
+  },
+  "samples": [
+    {
+      "page_id": 3674,
+      "title": "Bicycle",
+      "topic": "自行车",
+      "old_revision": 10715014,
+      "new_revision": 10744584,
+      "query_text": "According to the article, how do the wheel sizes of a safety bicycle compare?",
+      "question_zh": "按文章的说法，安全自行车的两个车轮大小有什么特点？",
+      "answer_draft": "The two wheels are the same size.",
+      "answer_zh": "两个车轮大小相同。",
+      "evidence_anchor": "This had two wheels the same size",
+      "reading_hint": "penny-farthing 指前轮很大的早期自行车；safety bicycle 指后来两个车轮大小相近的安全自行车。"
+    },
+    {
+      "page_id": 12300,
+      "title": "Chocolate",
+      "topic": "巧克力",
+      "old_revision": 10840760,
+      "new_revision": 10907553,
+      "query_text": "According to the article, what did the early Maya cacao drink taste like?",
+      "question_zh": "按文章的说法，早期玛雅人的可可饮料是什么味道？",
+      "answer_draft": "It tasted bitter rather than sweet.",
+      "answer_zh": "味道是苦的，不是甜的。",
+      "evidence_anchor": "to make a drink that tasted bitter, not sweet",
+      "reading_hint": "cacao 是可可，Maya / Mayan 指玛雅人。这一篇的改动主要涉及措辞和语法。"
+    },
+    {
+      "page_id": 4715,
+      "title": "Coffee",
+      "topic": "咖啡",
+      "old_revision": 10838005,
+      "new_revision": 10838007,
+      "query_text": "According to the article, how tall can a coffee plant grow?",
+      "question_zh": "按文章的说法，咖啡树最高可以长到多少米？",
+      "answer_draft": "It can grow up to ten meters, though it is usually cut shorter.",
+      "answer_zh": "最高可长到 10 米，但通常会修剪得更矮。",
+      "evidence_anchor": "can grow up to ten meters",
+      "reading_hint": "这一处修改把一个国家名改成另一个。请核对文字差别；新版是否符合现实需要另外查证，不默认新版正确。"
+    }
+  ]
+}

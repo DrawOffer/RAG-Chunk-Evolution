@@ -1,0 +1,38 @@
+{
+  "schema": "comparison_source_curation_v1",
+  "provenance": "agent_source_inspection_not_human_review",
+  "replacements": {
+    "zhwiki-4723-57854352-57854356": {
+      "case_id": "zhwiki-4723-52191833-52192042",
+      "excluded_source_sha256": [
+        "e350e1a59108ced8a44b6a9fb16d7b9787416d51dc8f5310f41763394b3b4e64",
+        "c79854ac5156b4d67ed80912234bf1fdf5a17bb63e853a75800d5270dcce98a5"
+      ],
+      "replacement_source_sha256": [
+        "c789e92a9f3232e1fac9fad36c3f3c7079e360920e8af51fa654c508839df0e7",
+        "7b43d96f924069c61aebc10364814027059bccd39fd13cfd1482ace19ef020f1"
+      ],
+      "reason": "Old version contains an explicit vandal sentence and lost lead; repair of disruption excluded from ordinary natural revisions. Use pre-fetched rank-two adjacent candidate before any comparison method output."
+    }
+  },
+  "notes": {
+    "enwiki-52648": [
+      "Historical narrative contains awkward or conflicting claims; retrieval drafts test camera mechanics and word origin only. No factual certification of the article."
+    ],
+    "enwiki-44723": [
+      "Old version repeats the woodblock-printing passage; all identical sufficient evidence locations are labeled."
+    ],
+    "zhwiki-9441": [
+      "A bibliographic line remains outside the excluded reference headings; extraction excludes sections by rule, not a guarantee of zero reference residue."
+    ],
+    "enwiki-166459": [
+      "Contains disputed political description in the revised military-park paragraph. Draft questions concern stable general park history and design."
+    ]
+  },
+  "global_limits": [
+    "Agent checked candidate prose and draft evidence; full factual accuracy is not certified.",
+    "Known-heading exclusion is best effort; image captions/reference residue can remain.",
+    "HTML is a fetch-time rendering of pinned revision content.",
+    "Question drafting and source-only curation occurred before comparison method or retrieval outputs."
+  ]
+}

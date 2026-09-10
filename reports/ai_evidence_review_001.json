@@ -1,0 +1,364 @@
+{
+  "schema": "ai_evidence_review_report_v1",
+  "date": "2026-09-09",
+  "record_type": "ai_reviewer",
+  "reviewer_model_requested": "gpt-5.6-luna",
+  "subagent_count": 1,
+  "review_passes": 1,
+  "bounded_output_correction_passes": 1,
+  "packet_id": "5165743fed7a1fbbfe7204f9c2596246b47d481df0bfbbe1f2fb14eb9f9c2958",
+  "protocol_version": "0.8",
+  "metric_version": "0.2",
+  "question_count": 3,
+  "version_task_count": 6,
+  "verdict_counts": {
+    "accept": 5,
+    "revise": 1,
+    "uncertain": 0
+  },
+  "human_gold": false,
+  "counts_as_independent_human_alignment_audit": false,
+  "human_decisions_written": false,
+  "frozen_labels_updated": false,
+  "retrieval_or_chunking_rerun": false,
+  "historical_results_updated": false,
+  "items": [
+    {
+      "task_id": "zhwiki-221907:v1:evidence",
+      "decisions": {
+        "source_match": "yes",
+        "sufficiency": "issue",
+        "answer_accuracy": "yes"
+      },
+      "verdict": "revise",
+      "reason_zh": "所选引用与该版本冻结正文及给定坐标完全一致，因此 source_match 为 yes；但题目限定‘电动洗衣机’，该版本原文只说‘早期的洗衣機’，没有明确覆盖这一范围，故 sufficiency 为 issue。答案‘机械式的时间旋钮’忠于所选依据本身，没有明显误译或额外事实。",
+      "suggestion_zh": "若保留当前题目，应在这个旧版本中另取明确涉及‘电动洗衣机’的依据；若原文没有这样的句子，应新建题目版本并分别为旧、新版本取证。不能用 v2 的依据补足 v1。",
+      "source_reference": {
+        "canonical_sha256": "e5e278d6dd2c2b688866d6650157ae75b68720bf328a5a4dc403170e6ad1ff94",
+        "evidence_span": [
+          85,
+          119
+        ]
+      },
+      "document_id": "zhwiki-221907",
+      "topic": "洗衣機",
+      "version": "1",
+      "revision_id": 20940632,
+      "source_url": "https://zh.wikipedia.org/w/index.php?oldid=20940632",
+      "human_snapshot": {
+        "has_saved_record": true,
+        "decisions": {
+          "answer_accuracy": "unsure",
+          "source_match": "yes",
+          "sufficiency": "yes"
+        },
+        "not_used_as_reference_truth": true,
+        "unchanged": true
+      }
+    },
+    {
+      "task_id": "zhwiki-221907:v2:evidence",
+      "decisions": {
+        "source_match": "yes",
+        "sufficiency": "yes",
+        "answer_accuracy": "yes"
+      },
+      "verdict": "accept",
+      "reason_zh": "依据与该版本正文完全对应，明确说明早期电动洗衣机使用机械式时间旋钮控制马达运行时间。答案准确覆盖题目所问，未超出依据。",
+      "suggestion_zh": "无需修改。",
+      "source_reference": {
+        "canonical_sha256": "1991216dbdd960b2b4ca19f35c3eda17bacb0b5c30173bdebeab9797b5e26355",
+        "evidence_span": [
+          85,
+          140
+        ]
+      },
+      "document_id": "zhwiki-221907",
+      "topic": "洗衣機",
+      "version": "2",
+      "revision_id": 20943246,
+      "source_url": "https://zh.wikipedia.org/w/index.php?oldid=20943246",
+      "human_snapshot": {
+        "has_saved_record": true,
+        "decisions": {
+          "answer_accuracy": "unsure",
+          "source_match": "yes",
+          "sufficiency": "yes"
+        },
+        "not_used_as_reference_truth": true,
+        "unchanged": true
+      }
+    },
+    {
+      "task_id": "zhwiki-9441:v1:evidence",
+      "decisions": {
+        "source_match": "yes",
+        "sufficiency": "yes",
+        "answer_accuracy": "yes"
+      },
+      "verdict": "accept",
+      "reason_zh": "依据与正文一致，直接回答读者可用电子工具获得资源；答案还转述了同句中关于图书馆员使用数字工具的内容，虽略超出问题最小范围，但有原文支持且没有误译。",
+      "suggestion_zh": "可将答案压缩为‘读者可以用电子工具获得图书馆资源’，以更贴合题目范围；当前答案可接受。",
+      "source_reference": {
+        "canonical_sha256": "7d279e1525a1e1eb6fb17c787588ee5224fee5f2ad54977b66c52fec1018614b",
+        "evidence_span": [
+          322,
+          384
+        ]
+      },
+      "document_id": "zhwiki-9441",
+      "topic": "圖書館",
+      "version": "1",
+      "revision_id": 6952830,
+      "source_url": "https://zh.wikipedia.org/w/index.php?oldid=6952830",
+      "human_snapshot": {
+        "has_saved_record": true,
+        "decisions": {
+          "answer_accuracy": "yes",
+          "source_match": "yes",
+          "sufficiency": "yes"
+        },
+        "not_used_as_reference_truth": true,
+        "unchanged": true
+      }
+    },
+    {
+      "task_id": "zhwiki-9441:v2:evidence",
+      "decisions": {
+        "source_match": "yes",
+        "sufficiency": "yes",
+        "answer_accuracy": "yes"
+      },
+      "verdict": "accept",
+      "reason_zh": "依据与该版本正文一致，足以回答读者如何获得资源；答案对读者和图书馆员两部分的转述均有依据，没有超出或误译。",
+      "suggestion_zh": "可选地删去图书馆员的附带信息以缩小答案范围；无需实质修改。",
+      "source_reference": {
+        "canonical_sha256": "c358f29a3eedde7abf895bb31f92528f3ddecb7927528404b7d57748adb8738c",
+        "evidence_span": [
+          322,
+          384
+        ]
+      },
+      "document_id": "zhwiki-9441",
+      "topic": "圖書館",
+      "version": "2",
+      "revision_id": 6952847,
+      "source_url": "https://zh.wikipedia.org/w/index.php?oldid=6952847",
+      "human_snapshot": {
+        "has_saved_record": false,
+        "decisions": null,
+        "not_used_as_reference_truth": true,
+        "unchanged": true
+      }
+    },
+    {
+      "task_id": "enwiki-24508:v1:evidence",
+      "decisions": {
+        "source_match": "yes",
+        "sufficiency": "yes",
+        "answer_accuracy": "yes"
+      },
+      "verdict": "accept",
+      "reason_zh": "依据完整包含保护外壳的两个作用：防止笔芯折断，以及防止使用时在用户手上留下痕迹。英文答案和中文答案均准确表达这两点。",
+      "suggestion_zh": "无需修改。",
+      "source_reference": {
+        "canonical_sha256": "d689a776881fdc7dbd800f51d2bb098955acb0ccb7a17416003b8ab76a51970f",
+        "evidence_span": [
+          97,
+          303
+        ]
+      },
+      "document_id": "enwiki-24508",
+      "topic": "鉛筆",
+      "version": "1",
+      "revision_id": 853656419,
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=853656419",
+      "human_snapshot": {
+        "has_saved_record": true,
+        "decisions": {
+          "answer_accuracy": "yes",
+          "source_match": "yes",
+          "sufficiency": "yes"
+        },
+        "not_used_as_reference_truth": true,
+        "unchanged": true
+      }
+    },
+    {
+      "task_id": "enwiki-24508:v2:evidence",
+      "decisions": {
+        "source_match": "yes",
+        "sufficiency": "yes",
+        "answer_accuracy": "yes"
+      },
+      "verdict": "accept",
+      "reason_zh": "依据与该版本正文一致，完整覆盖保护外壳防折断、防止在用户手上留下痕迹的作用。两种答案均忠于依据。",
+      "suggestion_zh": "无需修改。",
+      "source_reference": {
+        "canonical_sha256": "12cfcad45cd426d2708fbc5337b60bfcbf45ce58d9ef324adfb2c4e4ef5b0a18",
+        "evidence_span": [
+          9,
+          215
+        ]
+      },
+      "document_id": "enwiki-24508",
+      "topic": "鉛筆",
+      "version": "2",
+      "revision_id": 855298761,
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=855298761",
+      "human_snapshot": {
+        "has_saved_record": true,
+        "decisions": {
+          "answer_accuracy": "yes",
+          "source_match": "yes",
+          "sufficiency": "yes"
+        },
+        "not_used_as_reference_truth": true,
+        "unchanged": true
+      }
+    }
+  ],
+  "pair_assessments": [
+    {
+      "document_id": "zhwiki-221907",
+      "task_ids": [
+        "zhwiki-221907:v1:evidence",
+        "zhwiki-221907:v2:evidence"
+      ],
+      "assessment_zh": "v1 的引用本身与旧版原文一致，但题目范围覆盖不足；v2 的原文新增明确的‘电动洗衣机’和控制马达运行时间。两版答案没有实质变化，且 v2 依据不能回填或修复 v1。"
+    },
+    {
+      "document_id": "zhwiki-9441",
+      "task_ids": [
+        "zhwiki-9441:v1:evidence",
+        "zhwiki-9441:v2:evidence"
+      ],
+      "assessment_zh": "依据、题目和答案在语义上没有实质变化；两版均支持同一结论。"
+    },
+    {
+      "document_id": "enwiki-24508",
+      "task_ids": [
+        "enwiki-24508:v1:evidence",
+        "enwiki-24508:v2:evidence"
+      ],
+      "assessment_zh": "两版所选 evidence_text 完全相同；坐标从 v1 的 [97,303] 变为 v2 的 [9,215]，只是该句在各版本正文中的位置不同。选中句、题目和答案均无实质变化。"
+    }
+  ],
+  "pair_exact_string_checks": [
+    {
+      "document_id": "zhwiki-221907",
+      "evidence_text_identical": false,
+      "answer_draft_text_identical": true,
+      "note": "Exact string comparison only; semantic equivalence requires review."
+    },
+    {
+      "document_id": "zhwiki-9441",
+      "evidence_text_identical": true,
+      "answer_draft_text_identical": true,
+      "note": "Exact string comparison only; semantic equivalence requires review."
+    },
+    {
+      "document_id": "enwiki-24508",
+      "evidence_text_identical": true,
+      "answer_draft_text_identical": true,
+      "note": "Exact string comparison only; semantic equivalence requires review."
+    }
+  ],
+  "limitations": {
+    "read_files": [
+      "README.md",
+      "docs/research_protocol.md",
+      "docs/decision_log.md",
+      "runs/ai_review_batch_001/input.json",
+      "runs/review_comparison_next_002/sources/zhwiki-221907-20940632.txt",
+      "runs/review_comparison_next_002/sources/zhwiki-221907-20943246.txt",
+      "runs/review_comparison_next_002/sources/zhwiki-9441-6952830.txt",
+      "runs/review_comparison_next_002/sources/zhwiki-9441-6952847.txt",
+      "runs/review_comparison_next_002/sources/enwiki-24508-853656419.txt",
+      "runs/review_comparison_next_002/sources/enwiki-24508-855298761.txt"
+    ],
+    "scope_zh": "本次仅复核输入包中的 3 道题、6 个版本项。已读取 README.md、docs/research_protocol.md、docs/decision_log.md；这些项目文档包含既有总体结果、历史概况和研究边界，因此本次并非严格盲审，也不能声称未接触任何既有总体结果。输入包未提供原对话、人工判断或旧助手意见；未读取其他实验结果、人工状态、旧审查报告、方法输出或检索成绩，也未联网核验现实事实。",
+    "coverage_zh": "样本只覆盖一个题目范围修复、两个答案稳定题；没有答案改变、新增、消失、多段共同必要依据或无答案案例，不能据此推断更广泛修改场景的审核表现。"
+  },
+  "correction_notes": [
+    "按 input.json 逐 task_id 程序化复制 source_reference 的 canonical_sha256 与 evidence_span，并核对 input_sha256。",
+    "source_match 只判断引用是否与对应版本原文和坐标一致；洗衣机 v1 引用一致，改为 yes。题目中的‘电动’缺失属于 sufficiency issue。",
+    "洗衣机 v1 的建议不借用 v2 依据；如需改题或补证，应为新题目/版本分别重新取证。",
+    "铅笔两版所选 evidence_text 完全相同；坐标变化仅反映其在各版本正文中的位置，不能据此描述选中句发生了正文变化。",
+    "已如实披露读取的项目文档包含总体结果，撤回严格盲审表述。"
+  ],
+  "parent_role": "Source/output validation, human-state comparison and report editing; not a second independent content judge.",
+  "validation": {
+    "schema": "ai_review_output_validation_v1",
+    "status": "passed",
+    "input_sha256": "9741e0ca9864c27e1216d352953cfd55f8926bd9ba9d08b46000484b5a4ead2e",
+    "review_file": "runs/ai_review_batch_001/luna_review_v2.json",
+    "review_sha256": "ebe5ca0236dc27bdff11abf9bc620837e81b0697220394ea95afefc048c3271d",
+    "task_count": 6,
+    "task_ids_unique_and_complete": true,
+    "source_checks": [
+      {
+        "task_id": "zhwiki-221907:v1:evidence",
+        "source_hash_match": true,
+        "span_text_match": true,
+        "review_source_reference_match": true
+      },
+      {
+        "task_id": "zhwiki-221907:v2:evidence",
+        "source_hash_match": true,
+        "span_text_match": true,
+        "review_source_reference_match": true
+      },
+      {
+        "task_id": "zhwiki-9441:v1:evidence",
+        "source_hash_match": true,
+        "span_text_match": true,
+        "review_source_reference_match": true
+      },
+      {
+        "task_id": "zhwiki-9441:v2:evidence",
+        "source_hash_match": true,
+        "span_text_match": true,
+        "review_source_reference_match": true
+      },
+      {
+        "task_id": "enwiki-24508:v1:evidence",
+        "source_hash_match": true,
+        "span_text_match": true,
+        "review_source_reference_match": true
+      },
+      {
+        "task_id": "enwiki-24508:v2:evidence",
+        "source_hash_match": true,
+        "span_text_match": true,
+        "review_source_reference_match": true
+      }
+    ],
+    "enums_valid": true,
+    "initial_output_preserved": true,
+    "packet_unchanged": true,
+    "human_event_files_before": 6,
+    "human_event_files_after": 6,
+    "human_state_unchanged": true,
+    "limits": "Programmatic checks validate identity, coordinates, schema and preservation; they do not prove semantic judgments correct."
+  },
+  "human_latest_records": 5,
+  "human_records_with_uncertain_answer": 2,
+  "tasks_without_saved_human_record": [
+    "zhwiki-9441:v2:evidence"
+  ],
+  "accuracy_estimate": null,
+  "actual_token_usage": null,
+  "token_usage_status": "Not returned by the agent tool; no measured savings claim.",
+  "proposed_actions_not_applied": [
+    "Resolve the old-version washing-machine question-scope concern before freezing revised labels; never borrow new-version evidence.",
+    "Keep stable-answer examples, and implement D034 coverage requirements for later batches.",
+    "Use AI for first-pass review; human review of issues plus sampling of accepted items remains a proposed workflow."
+  ],
+  "artifacts": {
+    "raw_review": "runs/ai_review_batch_001/luna_review.json",
+    "corrected_review": "runs/ai_review_batch_001/luna_review_v2.json",
+    "markdown": "reports/ai_evidence_review_001.md",
+    "manifest": "manifests/ai_evidence_review_001.json"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "kara_assessment_sources_v1",
+  "revision": "99a568de361ba5c35f1d52fae0edf2f11947264e",
+  "author": "Mahdi Zakizadeh",
+  "license": "CC BY 4.0",
+  "assets": [
+    {
+      "path": "data/raw/kara_assessment_001/core.py",
+      "upstream_path": "src/kara/core.py",
+      "url": "https://raw.githubusercontent.com/mzakizadeh/kara/99a568de361ba5c35f1d52fae0edf2f11947264e/src/kara/core.py",
+      "sha256": "ca179d5a60cc76e1500a4faf6cd9bc57a273a5353c45a0275b393b7326f2d48c"
+    },
+    {
+      "path": "data/raw/kara_assessment_001/chunkers.py",
+      "upstream_path": "src/kara/chunkers.py",
+      "url": "https://raw.githubusercontent.com/mzakizadeh/kara/99a568de361ba5c35f1d52fae0edf2f11947264e/src/kara/chunkers.py",
+      "sha256": "ce96b91ffa6879d388e19edb1fca835a46780f4c4095a5310ffa4f7715c3c58f"
+    },
+    {
+      "path": "data/raw/kara_assessment_001/LICENSE",
+      "upstream_path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/mzakizadeh/kara/99a568de361ba5c35f1d52fae0edf2f11947264e/LICENSE",
+      "sha256": "dffef75e89f9b6e150b014065de1f0cd576fcf9b7feb18e12786f982be0b9409"
+    },
+    {
+      "path": "data/raw/kara_assessment_001/pyproject.toml",
+      "upstream_path": "pyproject.toml",
+      "url": "https://raw.githubusercontent.com/mzakizadeh/kara/99a568de361ba5c35f1d52fae0edf2f11947264e/pyproject.toml",
+      "sha256": "9bca624f27ca7f7612bc413efb69efd23d8afed311e04a867f88f4569aab5da9"
+    }
+  ]
+}

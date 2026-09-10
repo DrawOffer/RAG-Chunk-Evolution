@@ -1,0 +1,169 @@
+{
+  "schema": "revision_followup_config_v1",
+  "chunking_config": "configs/chunking_pilot_001.json",
+  "pdf_assets": "manifests/pilot_source_assets_001.json",
+  "cases": [
+    {
+      "document_id": "hep-lat-0108006",
+      "pdf_pages": [
+        1,
+        5,
+        9
+      ],
+      "first_edit": {
+        "old_span": [
+          620,
+          620
+        ],
+        "new_span": [
+          620,
+          621
+        ]
+      },
+      "source_probes": [
+        {
+          "id": "abstract_typo_old",
+          "version": "1",
+          "span": [
+            616,
+            642
+          ]
+        },
+        {
+          "id": "abstract_typo_new",
+          "version": "2",
+          "span": [
+            616,
+            643
+          ]
+        },
+        {
+          "id": "ensemble_old",
+          "version": "1",
+          "span": [
+            9548,
+            9602
+          ]
+        },
+        {
+          "id": "ensemble_new",
+          "version": "2",
+          "span": [
+            9525,
+            9579
+          ]
+        }
+      ],
+      "agent_observations": [
+        "两版 PDF 第 1 页可见 keepng → keeping 的真实拼写修正。",
+        "两版第 5 页明确从四组已完成、两组进行中改为五组已完成、一组进行中。",
+        "新版第 9 页增加了比较计算方式差别及数值修正的讨论；旧版第 9 页已进入下一小节。"
+      ]
+    },
+    {
+      "document_id": "hep-ph-9812485",
+      "pdf_pages": [
+        1,
+        6,
+        7
+      ],
+      "first_edit": {
+        "old_span": [
+          581,
+          581
+        ],
+        "new_span": [
+          581,
+          596
+        ]
+      },
+      "source_probes": [
+        {
+          "id": "abstract_first_insert",
+          "version": "2",
+          "span": [
+            572,
+            622
+          ]
+        },
+        {
+          "id": "discussion_old",
+          "version": "1",
+          "span": [
+            19943,
+            19979
+          ]
+        },
+        {
+          "id": "discussion_new",
+          "version": "2",
+          "span": [
+            21336,
+            21408
+          ]
+        }
+      ],
+      "agent_observations": [
+        "两版第 1 页可见摘要措辞补充与引言改写。",
+        "两版第 6、7 页可见讨论部分改写和新增说明，不能把零复用只解释为切点移动。",
+        "两版第 7 页参考文献均有出版卷号、页码等字段，当前抽取正文多处只剩作者和不完整刊名；参考文献也有真实删除、重排和作者展开。"
+      ]
+    }
+  ],
+  "agent_review": {
+    "date": "2026-09-08",
+    "reviewer_type": "agent",
+    "human_reviewers": 0,
+    "eligible_for_formal_g2": false,
+    "scope": "两篇、每篇两版各 3 页，共 12 页原 PDF 视觉核查及局部文字比较；非全文逐字审核。"
+  },
+  "source_trace": {
+    "document_id": "1309.7626",
+    "released_dev_path": "data/raw/arxivedits/dev.json",
+    "assets": [
+      {
+        "path": "data/raw/revision_followup_sources_001/upstream-README.md",
+        "url": "https://raw.githubusercontent.com/chaojiang06/arXivEdits/113913d68522c1c8428d8e191d5c9bed633da6ce/README.md",
+        "sha256": "14565e3c6a6ea2e3c997eb0706820cd8c1a3e5c0c3ad05cd4c52151a2c2b7faf",
+        "bytes": 2574
+      },
+      {
+        "path": "data/raw/revision_followup_sources_001/extractor-arxivedits-detex-latex.py",
+        "url": "https://raw.githubusercontent.com/samuelstevens/arxiv-edits/1a3fb4e67586a2d4b2be793d4342803d92449b32/arxivedits/detex/latex.py",
+        "sha256": "1553d4c354ff2952fc6513cc2c48aa9abc5874aa4159a9811303bb180e398d8d",
+        "bytes": 5529
+      },
+      {
+        "path": "data/raw/revision_followup_sources_001/extractor-arxivedits-detex-constants.py",
+        "url": "https://raw.githubusercontent.com/samuelstevens/arxiv-edits/1a3fb4e67586a2d4b2be793d4342803d92449b32/arxivedits/detex/constants.py",
+        "sha256": "abc389659ee82a44814195286d575fa746da91ad7ba4d527f76e1928acd20ff5",
+        "bytes": 1141
+      },
+      {
+        "path": "data/raw/revision_followup_sources_001/1309.7626-v2-source.download",
+        "url": "https://arxiv.org/src/1309.7626v2",
+        "sha256": "fbc4b3918338fa0d3edc0f2a3e0a10175e2f7d0a2cda2383971aae494a50f402",
+        "bytes": 1228782
+      }
+    ],
+    "extractor_commit": "1a3fb4e67586a2d4b2be793d4342803d92449b32",
+    "release_repo_commit": "113913d68522c1c8428d8e191d5c9bed633da6ce",
+    "latex_asset_index": 1,
+    "constants_asset_index": 2,
+    "archive_asset_index": 3,
+    "tex_member": "21Proj_ArXiv_v2.tex",
+    "tex_sha256": "707964292e11187f7147c478f5872203ebd7a5d1f5c40962625dc0414c4064b0",
+    "source_sentence_id": {
+      "1": "1309.7626-1-2-0",
+      "2": "1309.7626-2-2-0"
+    },
+    "sensitivity_control": {
+      "old_span": [
+        1932,
+        1938
+      ],
+      "new_anchor": 1983
+    },
+    "release_extractor_commit_proven": false
+  }
+}

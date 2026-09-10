@@ -1,0 +1,1036 @@
+{
+  "ai_source_exclusion": "Source contamination or unsupported/misclassified edits remain flagged; only substitute an already ranked candidate under this plan, retaining both. Never exclude because of method output.",
+  "amendment_reason": "Source-only screening rejects clearly damaged text and expands revert shorthand detection. Reserve search across edit bands instead of spending the whole budget chasing extreme edits; unmet band targets stay explicit. No method results used.",
+  "band_order": [
+    "extreme",
+    "large",
+    "medium",
+    "small"
+  ],
+  "cache_parent": "data/raw/revision_supplement_002",
+  "cached_raw_parent": "data/raw/revision_supplement_001",
+  "cached_response_sha256": {
+    "data/raw/revision_supplement_003/en/104852415-105649822-revisions.json": "b5f84dffd2090cebebc6dcce259fdf15e257dd3738f7ff4ec6397c31a26970b8",
+    "data/raw/revision_supplement_003/en/104852415-parse.json": "42813263fc4a245f790356b230997479f2645e82b64035174951a3d0340b8126",
+    "data/raw/revision_supplement_003/en/105649822-parse.json": "d493fd3b9a0e0e97fc14222c4467b2bd7d89b1400d7bfa3c76247ab615ebb511",
+    "data/raw/revision_supplement_003/en/1059057995-1059550016-revisions.json": "d32d8baada7da1fb3e09d60cd7961b7571233528b212e5b8c2a1c55fada82cd9",
+    "data/raw/revision_supplement_003/en/1059057995-parse.json": "bfb98622e2a03f0d107297a6070324b20b23f4285de7a11b13b79fee31d3b42b",
+    "data/raw/revision_supplement_003/en/1059550016-parse.json": "651c52fc24ebfeecc5fe6e1874bad110d676d2990fc95e2b867c2752f1321b2f",
+    "data/raw/revision_supplement_003/en/12314644-12317533-revisions.json": "120c99f372c8b5182465f5d710b8499b1c4e37bab3059cffdce671c89b829d52",
+    "data/raw/revision_supplement_003/en/12314644-parse.json": "9aa743f89079b4cc43d1b211966033921598437f444e3f87c520bc8c60a3f0a3",
+    "data/raw/revision_supplement_003/en/12317533-parse.json": "718c2212b49d0b9f5c649f5a76bf92274610e22e92343f8b4ef8c59d1e6811c8",
+    "data/raw/revision_supplement_003/en/1279396710-1279396917-revisions.json": "3ae935a95f635265c85484c6b7b38c2a54b8c56dfc5588c3b49d154261c690fb",
+    "data/raw/revision_supplement_003/en/1279396710-parse.json": "4059747d535db7d861d3aa6a943d590e17377131c03269fe56ac716343dcd55e",
+    "data/raw/revision_supplement_003/en/1279396917-parse.json": "02037e6f0cb6dc1bdb05f011cc165b2f976f02ec2381185b65a091ec3268a3a6",
+    "data/raw/revision_supplement_003/en/146177415-146998939-revisions.json": "24635e71cfb92c72167606b1d0134abb1ae2e7ce7b6f80b3136b4f1fe30da690",
+    "data/raw/revision_supplement_003/en/149267923-149268014-revisions.json": "2e2fe6eda0d8593925b708d1274c0c89963c4fe3de0d51138982092e749e2a84",
+    "data/raw/revision_supplement_003/en/149267923-parse.json": "edb657e014e0631ca9e21bbb09f034c922728390786d3b51546fd54020944de1",
+    "data/raw/revision_supplement_003/en/149268014-parse.json": "cfd561900a998e83826a393e74b1d9a206c9e7ac27cd4c10032851971e3d6d0b",
+    "data/raw/revision_supplement_003/en/152352074-152635822-revisions.json": "4de4e3829773d40ebb1045fa5793eab6a336c2cbbfc8f0e24384a67fd933c71f",
+    "data/raw/revision_supplement_003/en/152352074-parse.json": "bb8a5348ab5ef7329eb0e04b984435c20c51c8ba08f59ec9f74396ead6d1b535",
+    "data/raw/revision_supplement_003/en/152635822-parse.json": "23b864eab6742845a1add88e3723ac5a3c33d9af969874ef0bd9e36406f11903",
+    "data/raw/revision_supplement_003/en/182641391-182760785-revisions.json": "3c33ee9e32f2291d85d900f4277c643c2b0fb61e7dac7e3f8f9a51b8b48a94d6",
+    "data/raw/revision_supplement_003/en/182641391-parse.json": "d58845b5962087ef35607b15e8c02550215ea7b666f7d9752166fe3866aa793c",
+    "data/raw/revision_supplement_003/en/182760785-parse.json": "80b1872199153180f29ff0b1b69c2fad3e8815d196ac532771f7efca351fb227",
+    "data/raw/revision_supplement_003/en/18397769-18404123-revisions.json": "e733ce04c9df5e96651692a30bbada38ff186238e8c66872c84952d7efa393c2",
+    "data/raw/revision_supplement_003/en/18397769-parse.json": "861cc0c6be307678cf300bd7e079865182ffcbf2b3d34155084678a4dac75493",
+    "data/raw/revision_supplement_003/en/18404123-parse.json": "ccd84f4f2bc8db27f428b2fe48322e8ad3e7b78a76390e262799def3cd413d2e",
+    "data/raw/revision_supplement_003/en/2440006-2671365-revisions.json": "0903d3894696d2e44882c5d198466359880464d47e0309d83a55bf1e28f90247",
+    "data/raw/revision_supplement_003/en/2440006-parse.json": "c63a093199855b039d770687d32c3338d2efd22eda45641462de3a3b008bd705",
+    "data/raw/revision_supplement_003/en/2463098-2463233-revisions.json": "03a8919da57dc9e0d410608164356d91d641d368c5a8032cc1781275c9564a1f",
+    "data/raw/revision_supplement_003/en/2463098-parse.json": "df7ded7d74831c1ca8a1dbe497b4c2ae7aba57b629b52d3c4862f1e0c672dfe6",
+    "data/raw/revision_supplement_003/en/2463233-parse.json": "4ac22405aa7b4c60f3f6b73d16ad246d06a353129b6a57d179d17f875767c043",
+    "data/raw/revision_supplement_003/en/2671365-parse.json": "cf6aa017a6da54d0dd664f13c3a97bee1489674f08bddb1c0a642ceaf97bf55b",
+    "data/raw/revision_supplement_003/en/325036315-325297820-revisions.json": "4cd1da63596fa58f94d5f00d34e6116db38c8fe69e03c582bfc5ec87b53a36a0",
+    "data/raw/revision_supplement_003/en/325036315-parse.json": "a9059513633a5f92f4d8cda91a27a1980f411d2089bbe71a655719257d37dce5",
+    "data/raw/revision_supplement_003/en/325297820-parse.json": "59eccf58933e87dc56f093edd79374b74fcc90d4e363258697d99a931e91648e",
+    "data/raw/revision_supplement_003/en/357028-357104-revisions.json": "cd400a733e52bcee4c40ca3a5d2421ac4030eb2fbee82259da88a6fef71aafd8",
+    "data/raw/revision_supplement_003/en/357028-parse.json": "81e0873050ee224720329d32ad43fb20ebde4fd89165b7d54836cf0ea07e9f40",
+    "data/raw/revision_supplement_003/en/357104-parse.json": "ca0a222cf43c8b2225519d54eb9119ff28d60ed6a274d92b0b31303c0df4a0c3",
+    "data/raw/revision_supplement_003/en/37574813-37575378-revisions.json": "cfba24f079547aafccf5ee75ce5fcab99cbe8983f531ead6ab950f25094171ec",
+    "data/raw/revision_supplement_003/en/37574813-parse.json": "7c12cd4d0c3f563a98675fe1059292d5bc8cbf681eb4c85350e98c6cceca9fac",
+    "data/raw/revision_supplement_003/en/37575378-parse.json": "3a2cd81a695c56103b713662bf5ea3a7f0fe3ef33febeac004fd8822757de17b",
+    "data/raw/revision_supplement_003/en/40158853-40220416-revisions.json": "73772399e096ca1f13bde03a013c37d435472014f78dc921a82b9a115749b420",
+    "data/raw/revision_supplement_003/en/40158853-parse.json": "b744f6140b3c741bfeef585581ea31fba2bc479f55dd1e4b11a96f309e2d20dd",
+    "data/raw/revision_supplement_003/en/40220416-parse.json": "5776d27897d9fef89365969dd7e8506a92dec6b582577b623329a3c35c95476d",
+    "data/raw/revision_supplement_003/en/41808778-42294286-revisions.json": "2feb02cdb7652d589cb8c942b487e83694766138d575737fee95369de723ff63",
+    "data/raw/revision_supplement_003/en/41808778-parse.json": "5243705929c8a4a862ec93646724299dfa5a346c64923c8b9804edac28c33330",
+    "data/raw/revision_supplement_003/en/42294286-parse.json": "498ff113f312b7e7e97422c36a78c3e0a26fce4a5a445536f7cf22d4c81b79d0",
+    "data/raw/revision_supplement_003/en/55250712-55254939-revisions.json": "4c468807205063616b4f86c9920eec8c0270b2b2762b0ce32e94d918bb801b9d",
+    "data/raw/revision_supplement_003/en/55250712-parse.json": "cc332df67d871673b5c975a4ef50402b947789c47ab60fcb904ac9ec4218298e",
+    "data/raw/revision_supplement_003/en/55254939-parse.json": "1ba09aeffd7663992a9c7abc5d562a3cd807c8e873af07f026aa61ae70d70b7d",
+    "data/raw/revision_supplement_003/en/5714016-5717990-revisions.json": "7c49ec83614b33ab6faee0f7bb1ac5a15f7720a7812420c9e59c63d1d4ed6d02",
+    "data/raw/revision_supplement_003/en/5714016-parse.json": "a2c1ceb2befb53b26488c645114856eaa32a8863e7025e329c548159db2a255c",
+    "data/raw/revision_supplement_003/en/5717990-parse.json": "062eaf8476bfc6f869f26ebbaac8e7489f93cc0f618cd3dab67f865640d2b471",
+    "data/raw/revision_supplement_003/en/61247494-61248440-revisions.json": "119e9609b2d7c52b8f5124a76957ba06df2429f48e4b9ad9984bd82dbc59b08a",
+    "data/raw/revision_supplement_003/en/61247494-parse.json": "c94911113e66ddb5827b16f2b903c4e380b5c4336458fc01519f7ebbdba2162a",
+    "data/raw/revision_supplement_003/en/61248440-parse.json": "b1e56a4a604b553bba4cd2be99f937d752d11786ef75aa7590e2b6607723efa5",
+    "data/raw/revision_supplement_003/en/6649408-6649471-revisions.json": "89b71124d17994700f59533c9ba7f4fa5d1c6e422e976456e62fbe6f8546a315",
+    "data/raw/revision_supplement_003/en/6649408-parse.json": "6a098df31a3c08a458e1cf41c5b6b29aab20efcb6594d7ee05d1d8a56ce49c7e",
+    "data/raw/revision_supplement_003/en/6649471-parse.json": "14f4b64355dac7d40071c3723b72e07bf1759f7fb89954c2ac15d504ebebe37e",
+    "data/raw/revision_supplement_003/en/86155485-86156046-revisions.json": "d74594e67f55f4c92aa8987d59db88d6fe7ee0a727ee6bada666359391b8d0de",
+    "data/raw/revision_supplement_003/en/86155485-parse.json": "3e4e6a48ca5e62e29804451d5e37ec49cc42e86cab846a1884984c86c315a4af",
+    "data/raw/revision_supplement_003/en/86156046-parse.json": "d8dbe5d86baab3d727e47c02b5085a566d5d988939c94b9db3f1370f41a0239c",
+    "data/raw/revision_supplement_003/en/9695330-9719640-revisions.json": "a5fd2ecb34118e9b9ac1d5887d55a292675b35a23b1236f84e0fe492178880e1",
+    "data/raw/revision_supplement_003/en/9695330-parse.json": "7d1b6c134427659b84bb5ba2ad7081ff69153bb62f553100eb8f44f53971c07b",
+    "data/raw/revision_supplement_003/en/971777801-971777987-revisions.json": "1e96b38204b223f09232bc1e405b4af9a2591df737637de10e07063203132e38",
+    "data/raw/revision_supplement_003/en/971777801-parse.json": "7ca5c75ead74ff89063bf68790f86b437d9bb7e342e22094aeec9ed5c8f5b147",
+    "data/raw/revision_supplement_003/en/971777987-parse.json": "a64c93c039170c5a69fb6a7b75d9d4eec1a8a4888fad25eb3c95e9f46d58af4b",
+    "data/raw/revision_supplement_003/en/9719640-parse.json": "58379b6c5fc936e309b46f222531fc1c4f9fffd2932861dddc3d8a43868befe1",
+    "data/raw/revision_supplement_003/en/history-00-0-0.json": "31b4754059de49f3755b4dec17649975d93c7085a6836a2a5da8358af77dddf1",
+    "data/raw/revision_supplement_003/en/history-00-1-0.json": "edc1218aa4c27b3af990c8ecbab7c811c7e2610a8bcebd1359fbdfab2f650cde",
+    "data/raw/revision_supplement_003/en/history-00-1-1.json": "c510353d710c60009ce4ea91c6c5713d69d1dc395b416ddad10eab593c86252e",
+    "data/raw/revision_supplement_003/en/history-01-0-0.json": "4a6099e1001ec173b803ef9e48a11602bfe079ffd2f157df19c9629078fcab39",
+    "data/raw/revision_supplement_003/en/history-01-1-0.json": "6506eb0df6b5b8b73aa541f2970875f31b8d7e63e740666320c36134589d90bd",
+    "data/raw/revision_supplement_003/en/history-01-1-1.json": "f0148a95d07e22e567feb4dde9464ca4de10815a5f9c62bb2be37ed1b9b26a9c",
+    "data/raw/revision_supplement_003/en/history-02-0-0.json": "355195929536de10c1b444e6ca4751b8fcaee37f8ca73e03f4c22d5779cadd67",
+    "data/raw/revision_supplement_003/en/history-02-1-0.json": "ee2947c57f9299c35881268bc7c5d1674fdd4c76a56a26863b24dd4006eb1f66",
+    "data/raw/revision_supplement_003/en/history-02-1-1.json": "3550a7eed4c4c47f374bc82a58b2ff0df7dfe8568d0d2a8cd91db2cee1f614b5",
+    "data/raw/revision_supplement_003/en/history-03-0-0.json": "db7d881a634f9d8178f59fa30ad2cf9aabc4159bc6e1ad2a1c423e4786bacd11",
+    "data/raw/revision_supplement_003/en/history-03-1-0.json": "8dea2b3c73eee6c1c843d69cb9b0623960ca56376012344831cc1f60e96684cb",
+    "data/raw/revision_supplement_003/en/history-03-1-1.json": "80830da5399c124bbfba84a5156a8c832a170ee3ab34551e66076582ac1df007",
+    "data/raw/revision_supplement_003/en/history-04-0-0.json": "3803592d9be5bc640c595c099046e6cbd240d2f63367cc46528f00d47996792b",
+    "data/raw/revision_supplement_003/en/history-04-1-0.json": "d9679fc4aad9cc742bb7adf9c7c0563a8a1c9a6c9f3f00e4adabb57d2d3e92b0",
+    "data/raw/revision_supplement_003/en/history-04-1-1.json": "580b28258673fdcecb0e78f86006bffc2a59956f3c4d69d8c1a7961da0ea240c",
+    "data/raw/revision_supplement_003/en/history-05-0-0.json": "14e05e51ffa3cf7861d7c2fa7263266d598137dd6796ab56f408c9c43d47ffed",
+    "data/raw/revision_supplement_003/en/history-05-1-0.json": "3f74d320f041998bd008a6831a2656b9195e65950c4c96b2dd9278fa0e05779e",
+    "data/raw/revision_supplement_003/en/history-05-1-1.json": "a280cb84206c7b834b9a0388187cad39dea795a7687e9b7ab9e5fd23d07ec0bf",
+    "data/raw/revision_supplement_003/en/history-06-0-0.json": "b86edd66cb1b32ba514f92496fe498e0a050489dfabd84a178aa15171054e368",
+    "data/raw/revision_supplement_003/en/history-06-1-0.json": "bec0d71f8aeba70cb43ecd454add1cbc6c383291d40cb068aac5673e50ab7171",
+    "data/raw/revision_supplement_003/en/history-06-1-1.json": "76c7542c884a4559a6bf6e2fe96bb7c1e7e45a9ec3c8862df0142381466c4f0b",
+    "data/raw/revision_supplement_003/en/history-07-0-0.json": "2e14e64eaba19bec52b9a0462a811f0def1c882655595837e75f8d986570914a",
+    "data/raw/revision_supplement_003/en/history-07-1-0.json": "afe59b48e70bb40293cf80aa0820d9fa292b6b2cbe6288d11fb9dc8550b468e8",
+    "data/raw/revision_supplement_003/en/history-07-1-1.json": "025df8b0eab87be0d992bf5a1d6c509dbf6aea1d8f7833055a8a655ccc8fa6ee",
+    "data/raw/revision_supplement_003/en/history-08-0-0.json": "2124e85e817d24a5125212b98337ac3ece55663471301b05559816711b7582e9",
+    "data/raw/revision_supplement_003/en/history-08-1-0.json": "597a718b7e7341ad30f33b2448dbd4db9d510164a502fa7f9d44d8fe28b8f4ea",
+    "data/raw/revision_supplement_003/en/history-08-1-1.json": "51cd9c1973810770d4abf4ef94115bdb7311140649513e4e9e8a18b94646f6dd",
+    "data/raw/revision_supplement_003/en/history-09-0-0.json": "f31b25193199896ee17467dd5b8b6b2b084a9f0e4a9b361468f5b4cdef05a239",
+    "data/raw/revision_supplement_003/en/history-09-1-0.json": "35022fe25d90e159cca1366b3ed177dd9c7b0e21e3b358d64c27f7f7425841e6",
+    "data/raw/revision_supplement_003/en/history-09-1-1.json": "bba34805b674318b8db658367510b1824d4ee47148ef681c166ed02742016756",
+    "data/raw/revision_supplement_003/en/history-10-0-0.json": "c990a073b04ec9215f2372279dbe5a8544c158849ce31a7a3982bc43a49a211e",
+    "data/raw/revision_supplement_003/en/history-10-1-0.json": "6155de243d792925730a581766ab22810be4345bf0f964c02ffeb58db0070009",
+    "data/raw/revision_supplement_003/en/history-10-1-1.json": "7658434cc4a59e870aaea0997723d9c39d887e6df86cd0857c68774045985d5b",
+    "data/raw/revision_supplement_003/en/history-11-0-0.json": "6a91f51494f24a05ab298eb4f0a254d49ea192af533fbc1b7f0debae7c712a6e",
+    "data/raw/revision_supplement_003/en/history-11-1-0.json": "673c4dee7927e9efaa0406f384f4fb3aba8234d3edbfd44632c147354777e8b4",
+    "data/raw/revision_supplement_003/en/history-11-1-1.json": "34166aa10dd4e244bcbc037ead81e6eb1291e9b3d90ae76d8ccbd58e44bf7732",
+    "data/raw/revision_supplement_003/en/history-12-0-0.json": "527326746c84b34049b3d3e307189840d5d73c54f196713fbc37fe710383f07a",
+    "data/raw/revision_supplement_003/en/history-12-1-0.json": "9a84e7445af65f139f29fe3697daf06bd1368e1ca13394ef506037593caac1e9",
+    "data/raw/revision_supplement_003/en/history-12-1-1.json": "fbc89508acc443546c6e03712c9e2a3c8ea97365fc9326a1de162a73ad898d9e",
+    "data/raw/revision_supplement_003/en/history-13-0-0.json": "03ce7dba2566f9523a07cdb2477786b5519d51981afae3944ec7ed6b3589d799",
+    "data/raw/revision_supplement_003/en/history-13-1-0.json": "daeba1535af2dcf7c7b00e5902fb04270c7649dfffbdbde81e9f8424fceb0f48",
+    "data/raw/revision_supplement_003/en/history-13-1-1.json": "bf00fe8218f9881593558be7832ddafb2a79a718d7aaf28ee34d0d26d7343c6c",
+    "data/raw/revision_supplement_003/en/history-14-0-0.json": "333df08c4a3c83e8b171d1b6f672490b0f40b88710b59d44b7df71029e2759b6",
+    "data/raw/revision_supplement_003/en/history-14-1-0.json": "3cb93ff1cafd018ed47da98b897ac33f0b83a9faa24aac957caec2313f105899",
+    "data/raw/revision_supplement_003/en/history-14-1-1.json": "28057d06a38cd0531fbcb91dfaf27e330653f82c4b0b3498acc68aa2718e9ffb",
+    "data/raw/revision_supplement_003/en/history-15-0-0.json": "6992538396f70ba853a731ef7a25c0f3c024a5f4a6408550fa86af034057f1aa",
+    "data/raw/revision_supplement_003/en/history-15-1-0.json": "62b5f77e8c681a3061aefcae1e6ae8ebaf4ce05dc49c7c14aa72d98b5fa9e348",
+    "data/raw/revision_supplement_003/en/history-15-1-1.json": "8e9bf45aa46648e1846bb705bfa732d133aca813d0c2681f5f734e830197f873",
+    "data/raw/revision_supplement_003/en/history-16-0-0.json": "8974430e2404c77204473748df2811fb79e9aae9b7b7bfab7dfa8a8ad3b2b65c",
+    "data/raw/revision_supplement_003/en/history-16-1-0.json": "efbc1d47ce75a7cb827fcf9146ab33f61e4e6e6809f20c9cf0b4796e93de7af2",
+    "data/raw/revision_supplement_003/en/history-16-1-1.json": "2d20622f54f9510635898ee905dbd0500f5bf1a073b40332690d044a4934e189",
+    "data/raw/revision_supplement_003/en/history-17-0-0.json": "707bbc88f26d935d3ffed1aa21eb25ed79abe64e622558eff2fe6c059f1cf0aa",
+    "data/raw/revision_supplement_003/en/history-17-1-0.json": "b3a3aa10249fc7bfbd2256b3e74d14ed5a6827088d9054e938951d281592aa73",
+    "data/raw/revision_supplement_003/en/history-17-1-1.json": "de567a3b549de80497f9b22564df6dd8da1da46f55597368f4324ea964efba31",
+    "data/raw/revision_supplement_003/en/history-18-0-0.json": "b0f3b7328d0e1482003db700536ed28111a7755fd10088150d95e2a98955b33a",
+    "data/raw/revision_supplement_003/en/history-18-1-0.json": "987704e98b91a0080409e85321c66862d7e821a1bef7894673ae2523b08e3873",
+    "data/raw/revision_supplement_003/en/history-18-1-1.json": "b28972d069fc3ff02cf918b18da614ff33d28ba391e7cc1ea49773d2c0807e17",
+    "data/raw/revision_supplement_003/en/history-19-0-0.json": "604ba8a92266d7578f6d9de4ad550b57875f11312b7da56a72e97a6463edbc08",
+    "data/raw/revision_supplement_003/en/history-19-1-0.json": "c1087c00fa0d6dc663eaae89d02d9a0939c4c49768393d7f6d89f4ef1a0b2eea",
+    "data/raw/revision_supplement_003/en/history-19-1-1.json": "799e8bd0c635e4e5402de43d808d796f8480aca4253d75c4ddc8fcc3850966a1",
+    "data/raw/revision_supplement_003/en/history-20-0-0.json": "46880047440bdf8d2d03f3f043025611e9f6aee0621d78e55327625a012650b9",
+    "data/raw/revision_supplement_003/en/history-20-1-0.json": "7ff5bb3a5e126bd384b2146853d3fff6c43ce85204dd1800cad39204aace5540",
+    "data/raw/revision_supplement_003/en/history-21-0-0.json": "ff3c82f601b21c916f90f4452bdf6a2fcf17a442afb9b2db16d5cb5cf7bfaf23",
+    "data/raw/revision_supplement_003/en/history-21-1-0.json": "16b8c6d9cd9f963ec2a3cb540a577a9c92adcfbcc1079f208cea0135b5d8dd42",
+    "data/raw/revision_supplement_003/en/history-21-1-1.json": "6983343809a985603b2e697cafb8b0c02999ca2e67aacda765ff4fe85bbf4ec1",
+    "data/raw/revision_supplement_003/en/history-22-0-0.json": "9bdf0ec33839f81088845bdca4e5d2cfab9416bdf7cb6224f47608d3dc1a233f",
+    "data/raw/revision_supplement_003/en/history-22-1-0.json": "02d5a331619094be88abfa7a45bbfd64373304750ec4bbe23137b4f97ab39965",
+    "data/raw/revision_supplement_003/en/history-22-1-1.json": "5cb208ee7e494b035301eb876e364176baff34b24b67e5c1cf73d1ef6c7cd7f9",
+    "data/raw/revision_supplement_003/en/history-23-0-0.json": "252b8f94b641c03b66842d54ce9367019e9f701acd8ab40490538dbfdb144dbf",
+    "data/raw/revision_supplement_003/en/history-23-1-0.json": "45267c3b74671e0556a05dcf12d836fb717a0032db9ba8b50f71311a10cf8ce6",
+    "data/raw/revision_supplement_003/en/history-23-1-1.json": "627eb2370529fc4828c4de5acd9707aeafcd8e902328b260e3d35879208d3f98",
+    "data/raw/revision_supplement_003/zh/10343509-10891151-revisions.json": "7d03785856efd3facf7c1cea7ef40a2be4e62f1677d8f411ba7537f61b51da39",
+    "data/raw/revision_supplement_003/zh/10343509-parse.json": "eee69f4647682ea83cb9eb46353fd6f336d4b6cc6d108edc419dde8d450fadbf",
+    "data/raw/revision_supplement_003/zh/10891151-parse.json": "8f27aa6f3dd9208ab43c149523341a4aeea30c2a9fc1189de91f77316367198b",
+    "data/raw/revision_supplement_003/zh/11626-26987-revisions.json": "ad2ee13c35cc1fb2e1ab70f9b1cd7852ef13a34e01e0c2dffdbae627d8c55d40",
+    "data/raw/revision_supplement_003/zh/11626-parse.json": "4eb886a35c3a13f8dcffe60254949015874c31b742e42697cd006d1d0e517654",
+    "data/raw/revision_supplement_003/zh/12741755-12772794-revisions.json": "79006e2ef415f7fd48e4f9d2aabaab2dbf8bfaa8fbfdb6872ec0c12c3fb72234",
+    "data/raw/revision_supplement_003/zh/12741755-parse.json": "51494abbbbac23682c0e5a86ea0909c6ab457523d0d73277cbf26ee4fba9ef7d",
+    "data/raw/revision_supplement_003/zh/12772794-parse.json": "df1cbc1526fe1b9be239271943067a36cbd85fd16fdc6d4f7b60948979f39348",
+    "data/raw/revision_supplement_003/zh/12777143-12793436-revisions.json": "61001958bbb2839077647754ca22486453c5d654515401ed745655497009e8d2",
+    "data/raw/revision_supplement_003/zh/12777143-parse.json": "fe6bdd87c4ea2d0656751378d89324f60ddacdb2045b4b5895bb33d8f661e3da",
+    "data/raw/revision_supplement_003/zh/12793436-parse.json": "2d9a1b61fbb6648c6b7c938b7323f6437343446d77c4a3adda411235703c7dc1",
+    "data/raw/revision_supplement_003/zh/148456-148457-revisions.json": "63ab9095e4966c9ae66fa4080b58d5df05630db76ecc2d72e1203f66868d98a5",
+    "data/raw/revision_supplement_003/zh/148456-parse.json": "62b22af0b10b7d580754a794d9a7667fea112cd76b55bb146a16aa1e88143168",
+    "data/raw/revision_supplement_003/zh/148457-parse.json": "ad56a5feacd67a31e35576738c0537922b83b16fbba8cbb388f95d023820728f",
+    "data/raw/revision_supplement_003/zh/15169185-15175682-revisions.json": "6448e5210fbb4f07403ede95ed638ffacd0f26d4ebad9e8556127b1f0a305b53",
+    "data/raw/revision_supplement_003/zh/15169185-parse.json": "b0156c70bcf2edd2fc20c46d7bac891a7333334b82bd727e266b5a34aee2a6b8",
+    "data/raw/revision_supplement_003/zh/15175682-parse.json": "a39b53fa65d07711efe421b2acde8ef195fa1fbe00c87a95485b2b0cf8c3cd99",
+    "data/raw/revision_supplement_003/zh/1556412-1556569-revisions.json": "3136ce383906ad183bc83547f70d09f8df3f7fd57d12babf1e5d933c25e20378",
+    "data/raw/revision_supplement_003/zh/1556412-parse.json": "14c03243769f6951f88c96ec3f10308fbba7bcdb576cf965a611a5d23d5507f6",
+    "data/raw/revision_supplement_003/zh/1556569-parse.json": "2078a3d3e2c35b038a74967eb526a7586ea2ae5707ecdc4bce8f64724f5fb23a",
+    "data/raw/revision_supplement_003/zh/19697990-20717537-revisions.json": "7835b8037e3924a09c4bea90705806837a8ef9dc6635838f3164e58c09891960",
+    "data/raw/revision_supplement_003/zh/19697990-parse.json": "a980e187e907b5cff32f285fdf09ed3e1cd8a87449adeb2e975791a5b12749b6",
+    "data/raw/revision_supplement_003/zh/20717537-parse.json": "8d19c281da8a3bc07357f9950e6c2fb27e255445d7ea0a3d707a1c24e37f1b1f",
+    "data/raw/revision_supplement_003/zh/2408492-2409015-revisions.json": "2be35d239457bee13807abe0e5950e69de6a114264276267360d36c23e43a5a9",
+    "data/raw/revision_supplement_003/zh/2408492-parse.json": "246455fa4e9d940840bff73ff34649a1c8e7a7047e2beffd88d183ea6add45e6",
+    "data/raw/revision_supplement_003/zh/2409015-parse.json": "1159774dd81e5525000530ec6f4a89861b7f5ed779b7b5b3a84a3d85512e4a72",
+    "data/raw/revision_supplement_003/zh/24257517-25385807-revisions.json": "5b2fcd4cf17d7475f20cfcd98201f51f79e4eb2b27ebe5f156123230f2039c3e",
+    "data/raw/revision_supplement_003/zh/25096507-25355452-revisions.json": "aa272f51874715e9cb7176f447887a0fd1fa78a591fa7e361aa6138b89dec8a5",
+    "data/raw/revision_supplement_003/zh/25096507-parse.json": "492a23d35b238f08bf45531df020a295ab27aa0479ffd0f62f40008b6228f5d9",
+    "data/raw/revision_supplement_003/zh/25122895-26235893-revisions.json": "3a42c2341d193d95b8bba9640c8138b19b405c041c07e6ad6220dda3bd6ed672",
+    "data/raw/revision_supplement_003/zh/25122895-parse.json": "bf5c1654d5ea5a6e5f0428559c6f61654e7e6e3793f544472dd07185ee1095df",
+    "data/raw/revision_supplement_003/zh/25304649-25325870-revisions.json": "7df743ae71823e76810f99d3755b0d23a477c623f9ea33d91f511705cad930a8",
+    "data/raw/revision_supplement_003/zh/25304649-parse.json": "4f2ac0f458ea0e59c88b80e489ce14737ca9c549f0a5471b865cabf7de799683",
+    "data/raw/revision_supplement_003/zh/25325870-parse.json": "c3f454dc06105439ff984ddf34ee9af443cce8111a534a5c3a1de64a42d73d46",
+    "data/raw/revision_supplement_003/zh/25355452-parse.json": "a1203328ce303c8a72c7d0387b21aa0e6fa07056de2068bd3db3482776c0beaf",
+    "data/raw/revision_supplement_003/zh/25414559-25468415-revisions.json": "80bbe39a0a4f688281edfdfb7b1b981c211db869694026c310b6188dc2c2e9af",
+    "data/raw/revision_supplement_003/zh/25414559-parse.json": "7c280559837947bc27c6535ab195f5bea86d8a5d9b5b57b91a0935954f9fccdd",
+    "data/raw/revision_supplement_003/zh/25468415-parse.json": "0afd10767b0b546cda7ce0577948241916422a6c930ec4f4229a65dbb0f732e4",
+    "data/raw/revision_supplement_003/zh/26235893-parse.json": "fc3aeae8fdab031afe3f53d4a89efc0743b31bb51e992a0566fcb2bcc4c93a9d",
+    "data/raw/revision_supplement_003/zh/26606486-26615538-revisions.json": "8a378a2c85d38c61008058e5fc7a8dd32d4e0962c2a5884015a16fd6774616b9",
+    "data/raw/revision_supplement_003/zh/26606486-parse.json": "b2a37499efa7d3cf18fedf704bf7a49f94a882025e53eef4cb30c3292f26be99",
+    "data/raw/revision_supplement_003/zh/26615538-parse.json": "84c3949a61ea0a351fb0af1e02a21a44cab8575c2604827575fc29bf6ce00e50",
+    "data/raw/revision_supplement_003/zh/26987-parse.json": "20a9bb57a3e03b30ce5fff92b12ea9926c142e68e10af69a535e48807d452bb4",
+    "data/raw/revision_supplement_003/zh/2742807-2742838-revisions.json": "d273294f51c2ac853da89f245e8d55dff251894d4b7f8ee3b688b8b70f076f12",
+    "data/raw/revision_supplement_003/zh/2742807-parse.json": "ecebd09ea9b7ece58ee78fe6175d448a3d4253e9465d080c483b82af81cef25b",
+    "data/raw/revision_supplement_003/zh/2742838-parse.json": "f9355a30508bb85ab0059961fb7cdb869d896ca3a7c3dd3e337a09f7bb3492cc",
+    "data/raw/revision_supplement_003/zh/29758130-29862544-revisions.json": "85e2fc3a225fc4e81ac6858717fbde2a314fcbcfd8bcddf168a417cadab704bc",
+    "data/raw/revision_supplement_003/zh/29758130-parse.json": "f45d38908d7400b3fa7e324ccab8ba6e4dc95b4060cc4f9bcdc4a01b49c64f12",
+    "data/raw/revision_supplement_003/zh/29862544-parse.json": "c18bc9108cad1533d875b1f8d8cf9a0b572ccf4f257e4e6effc17edd9b086132",
+    "data/raw/revision_supplement_003/zh/31114772-31407269-revisions.json": "189d614dcbeb85758a9a66523bf9ee56e6895b5e434a7f8abd4861b6db9d1eee",
+    "data/raw/revision_supplement_003/zh/31114772-parse.json": "02c0c606a2b30904ccf68e23621359df437c8e677cf23fb27400fb4424ef880f",
+    "data/raw/revision_supplement_003/zh/31407269-parse.json": "25965a2f36db3569574e601909b29d0de31ff590b24a484586ae0bf23469cc29",
+    "data/raw/revision_supplement_003/zh/32963147-33387266-revisions.json": "d155cf164795050d7d9e0a0a490ed4df21858de7af43155c7499986d58da2e8a",
+    "data/raw/revision_supplement_003/zh/32963147-parse.json": "5604b52f865db3eada85614b4df09f414ac83c03b7e19dfa765df43268a603da",
+    "data/raw/revision_supplement_003/zh/33387266-parse.json": "80e64082071b1e0b2af9ebba0f144d94d0c5501fee6f2d9f838e114f9d907f51",
+    "data/raw/revision_supplement_003/zh/34231147-34249227-revisions.json": "fa89a0d63e69741e926e3d5b250d8390d2a0c4c33cf2ba2a2541316d362e2c6b",
+    "data/raw/revision_supplement_003/zh/34231147-parse.json": "b98620514eabf5a6a67099af1d47e0c3fdc06d02031cd486e92cdd2feb4b4daf",
+    "data/raw/revision_supplement_003/zh/34249227-parse.json": "7911e4b41e7bccf58e8eb0825395c8555a7f49f332bda2140ba30e058783faf6",
+    "data/raw/revision_supplement_003/zh/34428176-34428778-revisions.json": "1218b5547136c718ad6610833bc8afcea31fcddc31e2f0ca30aa0c58d38c84c7",
+    "data/raw/revision_supplement_003/zh/34428176-parse.json": "37b310f90bede5301b3925f10e4e3ba94eea831d550668425f4ffc5d4c9e3e80",
+    "data/raw/revision_supplement_003/zh/34428778-parse.json": "be0367ce3e7ddc50148d256cc56ffdf92537b08077f234c7d7878118cb45b70c",
+    "data/raw/revision_supplement_003/zh/3657148-3987491-revisions.json": "ae2d765aa37fff4655106d9338f4dbb67772abc806ea6cafd9a60d046b7d6e24",
+    "data/raw/revision_supplement_003/zh/3657148-parse.json": "8a7a981beb3e788ec33cc3d56b204328bbaefa96606e2f67084fa1a4494900a8",
+    "data/raw/revision_supplement_003/zh/3987491-parse.json": "3741738f34e47fc35b1d14ac32c98ae8638ffbd95a45f761d54ed5521eaf96e0",
+    "data/raw/revision_supplement_003/zh/47452905-47472398-revisions.json": "70a2ac91701ef6b80607baca966a4016371f9e8ca2b34945df41520c568f1486",
+    "data/raw/revision_supplement_003/zh/47452905-parse.json": "5c3bf98daa692f5e6529c30dd0f298e2e095fe391b6a1c92b6ee38b6c00e481d",
+    "data/raw/revision_supplement_003/zh/47472398-parse.json": "869a44ac36cd49a1f02a5e58db17b6b4c9b8e57c6cf8aee5c3e419313aa3107d",
+    "data/raw/revision_supplement_003/zh/5269507-5293639-revisions.json": "45d384ad410c7428c23c3823cc05bc3d66b978f0d9f160dba5c6527dff04fefb",
+    "data/raw/revision_supplement_003/zh/5269507-parse.json": "31177f7e04f81236a10fe97eacf01aa69367258c708d2de1d0b0b69caba4d129",
+    "data/raw/revision_supplement_003/zh/5293639-parse.json": "5fc4ba5feecb18a45a570ab2ccc7c45741d16a569bb44a861f55f5d0cdb240f9",
+    "data/raw/revision_supplement_003/zh/55887726-55902088-revisions.json": "88f2a08d65c21b0ec62558bc0082e54ebf682f374968534fb446e1bc50967cac",
+    "data/raw/revision_supplement_003/zh/55887726-parse.json": "075e6455e921ec5202485415f431c1c80e3c8a9c2c773dbe3580e49c7c695719",
+    "data/raw/revision_supplement_003/zh/55902088-parse.json": "c2e141fd65a9103736920bb332b2364ec45192537bd0b6c7dcdf0ff5c029d3a7",
+    "data/raw/revision_supplement_003/zh/57387-57388-revisions.json": "be80690fb997895890a569b59db7d990609075b43cd45b911d9065c7b32ffd05",
+    "data/raw/revision_supplement_003/zh/57387-parse.json": "ba3ffcacce447ae7fce36367310ef24df3776d51506e136aa149c3f610ef0075",
+    "data/raw/revision_supplement_003/zh/57388-parse.json": "7c356e8217038b3bc4e9809ef778b4e6aa96d3ef369855346ad561f7473a48ff",
+    "data/raw/revision_supplement_003/zh/57438-98586-revisions.json": "360d3fbc47b0df31d0d1845f90b79d6849663a72f2d8d66fd31be955cf27c0fd",
+    "data/raw/revision_supplement_003/zh/57438-parse.json": "4f1edd928745b7271679cec3bd50674eb3345610c1428f7601a31aa1398566cc",
+    "data/raw/revision_supplement_003/zh/6329778-6538786-revisions.json": "35494b9fd571e644886278e0fbe996f91bfa2c2045a0e4c80355228806a3b4d9",
+    "data/raw/revision_supplement_003/zh/6329778-parse.json": "4cf1caedc49cbb39a10d25bf9d7ed29a67a8c5b680a3346f0cf22f45571b716f",
+    "data/raw/revision_supplement_003/zh/6538786-6544725-revisions.json": "4218578670f047c2f91318ffdb5b5ad9ebdc4bc245f2ad1ba25659872ef890d5",
+    "data/raw/revision_supplement_003/zh/6538786-parse.json": "9ad3de5d8e27f8cb5e894568891f93499e87e8844edf4a351da07991a60b56c0",
+    "data/raw/revision_supplement_003/zh/6544725-parse.json": "b68f9fc8f141f7fbc21b55ad108ed11ab0e945a47f7a06d287fb530e25358277",
+    "data/raw/revision_supplement_003/zh/66350820-66351080-revisions.json": "7017903f731979814b77ff3dc453b40472a8ec5daa6bede5353eac1571a0d02c",
+    "data/raw/revision_supplement_003/zh/66350820-parse.json": "64712f6f0af86ac4983d9fb9afb3a66962b165a47f4bcb01db83855ecc3eddd9",
+    "data/raw/revision_supplement_003/zh/66351080-parse.json": "697632e456aa331ac37f59739ea0bb3fab8f8acb3eb311bed073916cd8f9950a",
+    "data/raw/revision_supplement_003/zh/83096094-83609681-revisions.json": "84b2d19eb07c1c2e5d990a65db5e9d95c153516eb346e1e13a25faef2aea1329",
+    "data/raw/revision_supplement_003/zh/83096094-parse.json": "e97c39dcf23b5ec0b80aa034fdf030f94c89991fc3f7f09c06ec4ac0ae88caa8",
+    "data/raw/revision_supplement_003/zh/83609681-parse.json": "ca8225f43caa05e8bf97655ea650fd71bc55802638cb9878f4ecd272af1415fd",
+    "data/raw/revision_supplement_003/zh/91393310-91393349-revisions.json": "fc66d6053031de3483ab84d64861a99b389f685bb5a396975c1b31eeedb7bddb",
+    "data/raw/revision_supplement_003/zh/91393310-parse.json": "3f3c27536c8ff2008e0fc0c1fac61ce42befcc6823ceb9c12bb750075cdb6b02",
+    "data/raw/revision_supplement_003/zh/91393349-parse.json": "81fd94a6afab9297778b25253dde005a6eb20858d5741d2dbdddf4ce3b9a459d",
+    "data/raw/revision_supplement_003/zh/9345961-9439538-revisions.json": "cf2469b9cdc22383896985cda74545e203835d177c47814024f205fe14b54fd5",
+    "data/raw/revision_supplement_003/zh/9345961-parse.json": "5b86ed49ccbada01b2f7129bd408345f3204ef7686ec2d545d38dc6acd46e4dc",
+    "data/raw/revision_supplement_003/zh/9439538-parse.json": "048f8f3ab3e28ce802953c4a3c983e6a6464e7f76f9efe5a5bad108d6f4ac7d0",
+    "data/raw/revision_supplement_003/zh/98586-parse.json": "3a55f2172c14a91ed4057c6b60c2fd9a51296555c04b00ea81d7f005829e66e9",
+    "data/raw/revision_supplement_003/zh/history-00-0-0.json": "f430ae9d91db190932750ccc9c9e59d55f3da6181f835dabd9e4059d9b478e74",
+    "data/raw/revision_supplement_003/zh/history-00-1-0.json": "2df680f73774cdc300f9a1fc61b6820ff41144774b6a21b8da98fd4497793519",
+    "data/raw/revision_supplement_003/zh/history-01-0-0.json": "90681b59442071f00152bc8d48c9f13b8acc24f1e36ae0f7926a3fb963c646cf",
+    "data/raw/revision_supplement_003/zh/history-01-1-0.json": "a469f8706cf604a4552e68658a0ea081fe69d7a83b9d86fe8261b816bb88b7d5",
+    "data/raw/revision_supplement_003/zh/history-02-0-0.json": "ebb3e1b80ba8cd568fc96d71fc3c931705db012f2bdec54cd8f5b2d56f16107d",
+    "data/raw/revision_supplement_003/zh/history-02-1-0.json": "2fec7e062c185a9ef61c426a09d33807430fc6d504ca5f27c2b03b0eb2042e5f",
+    "data/raw/revision_supplement_003/zh/history-03-0-0.json": "3e598df2f0451f7563e46ebf6710dc19978f6d29daabcc869c165297ebe6269e",
+    "data/raw/revision_supplement_003/zh/history-03-1-0.json": "ae7fc48b75f6c842db56529e84566d6aff4528261d37eda53ccf2301df118f4e",
+    "data/raw/revision_supplement_003/zh/history-04-0-0.json": "f64445f700f56090af602d3f50eeae9dd73e41fea6b89ad04d3fc9ca0e203c6d",
+    "data/raw/revision_supplement_003/zh/history-04-1-0.json": "ab593d2785fda46d4cea845b51adcd19d940f01a5d6e16612d2ac3e9ade8b100",
+    "data/raw/revision_supplement_003/zh/history-05-0-0.json": "bacb1553408946f47b8fe4f27d51cda4ae6ef96607dcf95b87cc5b427fe65dd1",
+    "data/raw/revision_supplement_003/zh/history-05-1-0.json": "c8b239a24dc6f66e90e52891d280d7b2de3af90ffa4b384ad30e85e11e2be93d",
+    "data/raw/revision_supplement_003/zh/history-06-0-0.json": "29cab2d19ea5c4de70d7756871a74a921e9e0ab284ebb1637ebbf710746110b9",
+    "data/raw/revision_supplement_003/zh/history-06-1-0.json": "9947cc56efc766e75762d9eab1e06054ea737d4628d9f689eaed7e1edd242f6c",
+    "data/raw/revision_supplement_003/zh/history-07-0-0.json": "dfd88aa5525b00e19de7a5315dd59c745eb9bda4901635d1f2009a67d79d86e1",
+    "data/raw/revision_supplement_003/zh/history-07-1-0.json": "4bd087903b415a75db0232cc8b7b0f39a9972932bccec41534dcee8966278018",
+    "data/raw/revision_supplement_003/zh/history-08-0-0.json": "0ee17dcde5d5deb7725bcd6c657c3265851ae724a7d0058e10e53ec93477d509",
+    "data/raw/revision_supplement_003/zh/history-08-1-0.json": "3978509044002241fd1ff25f353876ff65c605e97ef0c64b661cc55f89f2a363",
+    "data/raw/revision_supplement_003/zh/history-09-0-0.json": "c2c17900dc3d8878354660f12306a66e26d51359b35590fef57a7e472a2d4d1c",
+    "data/raw/revision_supplement_003/zh/history-09-1-0.json": "e9e2541ed1e57e4986d78a8f5bbcb8778cb2a82f8e7bd921ad45f6898b907b26",
+    "data/raw/revision_supplement_003/zh/history-10-0-0.json": "1d04bbb9e14d2ed7801a752d79d1fa477cab24c1aa2d687d5c37c5f9e45537f9",
+    "data/raw/revision_supplement_003/zh/history-11-0-0.json": "b52986bce826f198ee6cf16e845875a45f35f5ba9c62ca2b56e4d5dfd78cfdaa",
+    "data/raw/revision_supplement_003/zh/history-11-1-0.json": "628f1abf78e22708680ea29b6a81c8682404878c38b104e406cd115e488e1fca",
+    "data/raw/revision_supplement_003/zh/history-12-0-0.json": "1b6d0defe7a2399e97b81be51f9ffc5e24aedfb2183680e97bb9d6b43c236599",
+    "data/raw/revision_supplement_003/zh/history-12-1-0.json": "d99cbe7d4ff8cf26d7c6e259c48ee198d8ff0e3501da8bdc1d32bd06c8d54e54",
+    "data/raw/revision_supplement_003/zh/history-12-1-1.json": "fc566c38462670de6c08c3322c3deb7c286dd3ac125ac38ac1dc600f0b6b3042",
+    "data/raw/revision_supplement_003/zh/history-13-0-0.json": "74d1968004de3d00b6dfde2deeec075e043da97e4e4402ed60089c48d9f0edf7",
+    "data/raw/revision_supplement_003/zh/history-13-1-0.json": "7c4f7cd9ca2f476d17506661a3b2167a996d17f579606da4878128c30af8c48a",
+    "data/raw/revision_supplement_003/zh/history-13-1-1.json": "b7094ac430362f2517da5cb0034a4d510f5aa7806c8ae8bdedb8e6a0b440c4bf",
+    "data/raw/revision_supplement_003/zh/history-14-0-0.json": "d7bbaadb9a843ecc500ab932dfb593ba5de8022ab2c9f2489fb3f41ff17249ed",
+    "data/raw/revision_supplement_003/zh/history-14-1-0.json": "9a01a31b8f3099250f866f079d47350169740637210050f9e140da3949e6ebae",
+    "data/raw/revision_supplement_003/zh/history-15-0-0.json": "0e6995d6474bbf967a66149db33dc65966ae787896e81642ff736e6e4a920959",
+    "data/raw/revision_supplement_003/zh/history-15-1-0.json": "583cc262a4d525a9739fd165ea9b698543e472666a8e980b6bdd5cbe628781e9",
+    "data/raw/revision_supplement_003/zh/history-16-0-0.json": "9f10f3c5b991987053b911c898a16685761d7c8228b0246527ece2b855a3f0c0",
+    "data/raw/revision_supplement_003/zh/history-16-1-0.json": "4e2dc116b1fac55c185efd199c7222154403a2a35a97489b86b71abf62d2e25a",
+    "data/raw/revision_supplement_003/zh/history-17-0-0.json": "58b6dbc201990510a6158332538beda316e526f88a4f3fec536907c67b4de2ec",
+    "data/raw/revision_supplement_003/zh/history-17-1-0.json": "596a474d83208dd55d096bd67e5d5dadce7a30cdd7954c2af6bbacae629de7d2",
+    "data/raw/revision_supplement_003/zh/history-18-0-0.json": "1bc8089fbccdb44ef7677b4447c85f8f2098e1352037d1dd50ad6257d1b6660b",
+    "data/raw/revision_supplement_003/zh/history-18-1-0.json": "0d550431eee39d0884f71cf997acc282c4aae57c507738304a3c3742d5c0f81f",
+    "data/raw/revision_supplement_003/zh/history-19-0-0.json": "3a218457591091a3f82c7f3b62c7a9c32c5b2e68aaf6fa29673312c39a1d4239",
+    "data/raw/revision_supplement_003/zh/history-19-1-0.json": "0a8c749def32f085af3f3a0a06f8bfd7067d85e25147e88714cb81ba01e0b502",
+    "data/raw/revision_supplement_003/zh/history-20-0-0.json": "8c5b9f42b46b42384f20537606da466463a86cc59a342e45580883df64783646",
+    "data/raw/revision_supplement_003/zh/history-20-1-0.json": "ad514271ac1cdf2e607b59e4b9d3b605a06b4b1caa9614fb9f50e5bc6feb9588",
+    "data/raw/revision_supplement_003/zh/history-21-0-0.json": "b189ea5cbb8188c438a072ce901768f03e49b1222f65e4856275bda901005970",
+    "data/raw/revision_supplement_003/zh/history-21-1-0.json": "91145ea2a5732544c09ef71fc8bd691947d4fb100dd9dc1f7f62b1cbeaa11bad",
+    "data/raw/revision_supplement_003/zh/history-22-0-0.json": "05b8740b8fbac5fde91662cbf2632327a9daa995b13e9bec81dc56d5434c0ace",
+    "data/raw/revision_supplement_003/zh/history-22-1-0.json": "f861793dfc65ac1f949664c013f4f180a55acf90ca22bfaa5c4553ea8bb97da8",
+    "data/raw/revision_supplement_003/zh/history-23-0-0.json": "07b5466889a3d8356c9190c3274763b1129e90ca80d63de31a0adfc4c6a23718",
+    "data/raw/revision_supplement_003/zh/history-23-1-0.json": "881cf3567c2f5bc9132d56ec31bd3cdaeb4f0c08ff6620a16088ff6e425e494e"
+  },
+  "candidate_order": "For each language, extreme/large/medium/small. Exclude comments or tags with revert/disruption hints; require parent within frozen metadata and both raw sizes within limits. Rank matching byte band first, then closest byte-band midpoint, article list order, newest revision. If needed include same-size rewrite candidates after band-matched candidates. Fetch until three distinct eligible articles in each actual prose band or budget exhausted; do not count a document twice. Candidates with actual band differing from requested band may fill that actual band if it still lacks quota. Preserve every disposition.",
+  "concurrency": "one serial request stream per language; two streams total; at least 3 seconds per request",
+  "cutoff": "2026-09-09T00:00:00Z",
+  "date": "2026-09-09",
+  "exclude_followed_by_revert_within_seconds": 86400,
+  "excluded_document_ids": [
+    "enwiki-10568",
+    "enwiki-12581",
+    "enwiki-143689",
+    "enwiki-166459",
+    "enwiki-172111",
+    "enwiki-17727",
+    "enwiki-24508",
+    "enwiki-27999",
+    "enwiki-30598",
+    "enwiki-3397",
+    "enwiki-36969",
+    "enwiki-375313",
+    "enwiki-43490",
+    "enwiki-44723",
+    "enwiki-51892",
+    "enwiki-52648",
+    "enwiki-57875",
+    "enwiki-67028",
+    "zhwiki-1128316",
+    "zhwiki-16988",
+    "zhwiki-214499",
+    "zhwiki-221907",
+    "zhwiki-24581",
+    "zhwiki-286259",
+    "zhwiki-4723",
+    "zhwiki-50203",
+    "zhwiki-64902",
+    "zhwiki-68653",
+    "zhwiki-80319",
+    "zhwiki-86694",
+    "zhwiki-9441",
+    "zhwiki-97710"
+  ],
+  "excluded_topic_groups": [
+    "association_football",
+    "bicycle",
+    "bread",
+    "bridge",
+    "camera",
+    "chocolate",
+    "coffee",
+    "elevator",
+    "glass",
+    "library",
+    "park",
+    "pencil",
+    "post_office",
+    "printing",
+    "refrigerator",
+    "rice_cooker",
+    "soap",
+    "swimming",
+    "tea",
+    "textile",
+    "train",
+    "umbrella",
+    "vacuum_flask",
+    "washing_machine",
+    "windmill"
+  ],
+  "fill_total_after_band_search": true,
+  "history_windows": [
+    {
+      "direction": "older",
+      "limit": 500,
+      "start": "2026-09-09T00:00:00Z"
+    },
+    {
+      "direction": "newer",
+      "end": "2026-09-09T00:00:00Z",
+      "limit": 1000
+    }
+  ],
+  "human_delivery": "At most 3 questions/6 version tasks per page batch; AI doubts and accepted-item sampling highlighted; no auto-human approval.",
+  "known_source_exclusions": {
+    "enwiki-19174720-55250712-55254939": "truncated_new_text_unclosed_wikilink_confirmed_by_Luna",
+    "enwiki-243718-1279396710-1279396917": "new_text_begins_midarticle_with_dots_and_has_no_explanatory_edit_summary_source_quality_exclusion",
+    "enwiki-4146-104852415-105649822": "unrelated_chocolate_replacement_confirmed_by_Luna"
+  },
+  "max_http_attempts_per_request": 3,
+  "max_new_pairs_per_requested_band": 12,
+  "max_pairs_per_article": 8,
+  "max_pairs_per_language": 100,
+  "max_raw_bytes": 250000,
+  "max_source_tokens": 20000,
+  "metric_version": "v0.2",
+  "min_raw_bytes": 3000,
+  "min_source_tokens": 1024,
+  "on_shortfall": "Report explicit coverage gaps; no synthetic substitutes, lowered gates or silent scope expansion.",
+  "output_directory": "runs/revision_supplement_sources_003",
+  "pair_source_rules": "Verify page/revision/parent, timestamps, raw content and parse identity; same frozen prose extractor. Exclude empty/unchanged/short/overlong prose, changed math-node count and disruption hints. Mark extraction limitations. Initial selection is provisional pending AI source inspection. Do not use chunker/retrieval results. Also exclude an edit if its direct child in the already-frozen metadata is flagged as revert/disruption within 24 hours. This is conservative source screening, not proof that every excluded edit was vandalism. Mere section deletion or a file-removed tag does not by itself prove source corruption.",
+  "parent_plan": "configs/revision_supplement_acquisition_002.json",
+  "prior_attempts_count_toward_pair_budget": true,
+  "prior_pair_attempts": {
+    "en": [
+      {
+        "new_revision": 182760785,
+        "old_revision": 182641391,
+        "page_id": 50771
+      },
+      {
+        "new_revision": 971777987,
+        "old_revision": 971777801,
+        "page_id": 25897
+      },
+      {
+        "new_revision": 152635822,
+        "old_revision": 152352074,
+        "page_id": 37585
+      },
+      {
+        "new_revision": 61248440,
+        "old_revision": 61247494,
+        "page_id": 15368428
+      },
+      {
+        "new_revision": 42294286,
+        "old_revision": 41808778,
+        "page_id": 6449
+      },
+      {
+        "new_revision": 40220416,
+        "old_revision": 40158853,
+        "page_id": 30733
+      },
+      {
+        "new_revision": 357104,
+        "old_revision": 357028,
+        "page_id": 15368428
+      },
+      {
+        "new_revision": 149268014,
+        "old_revision": 149267923,
+        "page_id": 163395
+      },
+      {
+        "new_revision": 55254939,
+        "old_revision": 55250712,
+        "page_id": 19174720
+      },
+      {
+        "new_revision": 1279396917,
+        "old_revision": 1279396710,
+        "page_id": 243718
+      },
+      {
+        "new_revision": 9719640,
+        "old_revision": 9695330,
+        "page_id": 29831
+      },
+      {
+        "new_revision": 18404123,
+        "old_revision": 18397769,
+        "page_id": 30003
+      },
+      {
+        "new_revision": 2463233,
+        "old_revision": 2463098,
+        "page_id": 30003
+      },
+      {
+        "new_revision": 1059550016,
+        "old_revision": 1059057995,
+        "page_id": 37585
+      },
+      {
+        "new_revision": 105649822,
+        "old_revision": 104852415,
+        "page_id": 4146
+      },
+      {
+        "new_revision": 2671365,
+        "old_revision": 2440006,
+        "page_id": 58017
+      },
+      {
+        "new_revision": 86156046,
+        "old_revision": 86155485,
+        "page_id": 58017
+      },
+      {
+        "new_revision": 12317533,
+        "old_revision": 12314644,
+        "page_id": 60883
+      },
+      {
+        "new_revision": 37575378,
+        "old_revision": 37574813,
+        "page_id": 60883
+      },
+      {
+        "new_revision": 6649471,
+        "old_revision": 6649408,
+        "page_id": 6449
+      },
+      {
+        "new_revision": 325297820,
+        "old_revision": 325036315,
+        "page_id": 69427
+      },
+      {
+        "new_revision": 5717990,
+        "old_revision": 5714016,
+        "page_id": 77819
+      }
+    ],
+    "zh": [
+      {
+        "new_revision": 26615538,
+        "old_revision": 26606486,
+        "page_id": 2793
+      },
+      {
+        "new_revision": 6544725,
+        "old_revision": 6538786,
+        "page_id": 2107
+      },
+      {
+        "new_revision": 34249227,
+        "old_revision": 34231147,
+        "page_id": 26549
+      },
+      {
+        "new_revision": 33387266,
+        "old_revision": 32963147,
+        "page_id": 26549
+      },
+      {
+        "new_revision": 57388,
+        "old_revision": 57387,
+        "page_id": 3439
+      },
+      {
+        "new_revision": 2409015,
+        "old_revision": 2408492,
+        "page_id": 349802
+      },
+      {
+        "new_revision": 29862544,
+        "old_revision": 29758130,
+        "page_id": 3720
+      },
+      {
+        "new_revision": 47472398,
+        "old_revision": 47452905,
+        "page_id": 144880
+      },
+      {
+        "new_revision": 91393349,
+        "old_revision": 91393310,
+        "page_id": 48695
+      },
+      {
+        "new_revision": 12772794,
+        "old_revision": 12741755,
+        "page_id": 2107
+      },
+      {
+        "new_revision": 20717537,
+        "old_revision": 19697990,
+        "page_id": 147863
+      },
+      {
+        "new_revision": 9439538,
+        "old_revision": 9345961,
+        "page_id": 147863
+      },
+      {
+        "new_revision": 6538786,
+        "old_revision": 6329778,
+        "page_id": 2107
+      },
+      {
+        "new_revision": 26987,
+        "old_revision": 11626,
+        "page_id": 3720
+      },
+      {
+        "new_revision": 98586,
+        "old_revision": 57438,
+        "page_id": 3439
+      },
+      {
+        "new_revision": 1556569,
+        "old_revision": 1556412,
+        "page_id": 108076
+      },
+      {
+        "new_revision": 25355452,
+        "old_revision": 25096507,
+        "page_id": 132197
+      },
+      {
+        "new_revision": 12793436,
+        "old_revision": 12777143,
+        "page_id": 2107
+      },
+      {
+        "new_revision": 3987491,
+        "old_revision": 3657148,
+        "page_id": 238767
+      },
+      {
+        "new_revision": 25325870,
+        "old_revision": 25304649,
+        "page_id": 26549
+      },
+      {
+        "new_revision": 83609681,
+        "old_revision": 83096094,
+        "page_id": 26549
+      },
+      {
+        "new_revision": 5293639,
+        "old_revision": 5269507,
+        "page_id": 287735
+      },
+      {
+        "new_revision": 148457,
+        "old_revision": 148456,
+        "page_id": 3439
+      },
+      {
+        "new_revision": 26235893,
+        "old_revision": 25122895,
+        "page_id": 3439
+      },
+      {
+        "new_revision": 34428778,
+        "old_revision": 34428176,
+        "page_id": 3439
+      },
+      {
+        "new_revision": 10891151,
+        "old_revision": 10343509,
+        "page_id": 38942
+      },
+      {
+        "new_revision": 2742838,
+        "old_revision": 2742807,
+        "page_id": 404937
+      },
+      {
+        "new_revision": 66351080,
+        "old_revision": 66350820,
+        "page_id": 43886
+      },
+      {
+        "new_revision": 25468415,
+        "old_revision": 25414559,
+        "page_id": 639680
+      },
+      {
+        "new_revision": 31407269,
+        "old_revision": 31114772,
+        "page_id": 639680
+      },
+      {
+        "new_revision": 55902088,
+        "old_revision": 55887726,
+        "page_id": 639680
+      },
+      {
+        "new_revision": 15175682,
+        "old_revision": 15169185,
+        "page_id": 75266
+      }
+    ]
+  },
+  "protocol_version": "v0.8",
+  "questions": "Two source-derived questions per selected article; target 48. Cover stable/changed/introduced/removed with full-source absence reasoning and alternative evidence sets. No method results. AI-drafted/AI-reviewed status remains distinct from human.",
+  "raw_directory": "data/raw/revision_supplement_003",
+  "requirements": "configs/revision_dataset_requirements_001.json",
+  "revert_shorthand_filter": true,
+  "samples": [
+    {
+      "article_order": 0,
+      "language": "zh",
+      "title": "電話",
+      "topic": "電話",
+      "topic_group": "telephone"
+    },
+    {
+      "article_order": 0,
+      "language": "en",
+      "title": "Telephone",
+      "topic": "電話",
+      "topic_group": "telephone"
+    },
+    {
+      "article_order": 1,
+      "language": "zh",
+      "title": "無線電",
+      "topic": "無線電",
+      "topic_group": "radio"
+    },
+    {
+      "article_order": 1,
+      "language": "en",
+      "title": "Radio",
+      "topic": "無線電",
+      "topic_group": "radio"
+    },
+    {
+      "article_order": 2,
+      "language": "zh",
+      "title": "电视",
+      "topic": "电视",
+      "topic_group": "television"
+    },
+    {
+      "article_order": 2,
+      "language": "en",
+      "title": "Television",
+      "topic": "电视",
+      "topic_group": "television"
+    },
+    {
+      "article_order": 3,
+      "language": "zh",
+      "title": "時鐘",
+      "topic": "時鐘",
+      "topic_group": "clock"
+    },
+    {
+      "article_order": 3,
+      "language": "en",
+      "title": "Clock",
+      "topic": "時鐘",
+      "topic_group": "clock"
+    },
+    {
+      "article_order": 4,
+      "language": "zh",
+      "title": "手錶",
+      "topic": "手錶",
+      "topic_group": "watch"
+    },
+    {
+      "article_order": 4,
+      "language": "en",
+      "title": "Watch",
+      "topic": "手錶",
+      "topic_group": "watch"
+    },
+    {
+      "article_order": 5,
+      "language": "zh",
+      "title": "电池",
+      "topic": "电池",
+      "topic_group": "battery"
+    },
+    {
+      "article_order": 5,
+      "language": "en",
+      "title": "Electric battery",
+      "topic": "电池",
+      "topic_group": "battery"
+    },
+    {
+      "article_order": 6,
+      "language": "zh",
+      "title": "手電筒",
+      "topic": "手電筒",
+      "topic_group": "flashlight"
+    },
+    {
+      "article_order": 6,
+      "language": "en",
+      "title": "Flashlight",
+      "topic": "手電筒",
+      "topic_group": "flashlight"
+    },
+    {
+      "article_order": 7,
+      "language": "zh",
+      "title": "微波爐",
+      "topic": "微波爐",
+      "topic_group": "microwave_oven"
+    },
+    {
+      "article_order": 7,
+      "language": "en",
+      "title": "Microwave oven",
+      "topic": "微波爐",
+      "topic_group": "microwave_oven"
+    },
+    {
+      "article_order": 8,
+      "language": "zh",
+      "title": "洗碗機",
+      "topic": "洗碗機",
+      "topic_group": "dishwasher"
+    },
+    {
+      "article_order": 8,
+      "language": "en",
+      "title": "Dishwasher",
+      "topic": "洗碗機",
+      "topic_group": "dishwasher"
+    },
+    {
+      "article_order": 9,
+      "language": "zh",
+      "title": "吸塵器",
+      "topic": "吸塵器",
+      "topic_group": "vacuum_cleaner"
+    },
+    {
+      "article_order": 9,
+      "language": "en",
+      "title": "Vacuum cleaner",
+      "topic": "吸塵器",
+      "topic_group": "vacuum_cleaner"
+    },
+    {
+      "article_order": 10,
+      "language": "zh",
+      "title": "電風扇",
+      "topic": "電風扇",
+      "topic_group": "electric_fan"
+    },
+    {
+      "article_order": 10,
+      "language": "en",
+      "title": "Fan (machine)",
+      "topic": "電風扇",
+      "topic_group": "electric_fan"
+    },
+    {
+      "article_order": 11,
+      "language": "zh",
+      "title": "空氣調節",
+      "topic": "空氣調節",
+      "topic_group": "air_conditioning"
+    },
+    {
+      "article_order": 11,
+      "language": "en",
+      "title": "Air conditioning",
+      "topic": "空氣調節",
+      "topic_group": "air_conditioning"
+    },
+    {
+      "article_order": 12,
+      "language": "zh",
+      "title": "公共汽車",
+      "topic": "公共汽車",
+      "topic_group": "bus"
+    },
+    {
+      "article_order": 12,
+      "language": "en",
+      "title": "Bus",
+      "topic": "公共汽車",
+      "topic_group": "bus"
+    },
+    {
+      "article_order": 13,
+      "language": "zh",
+      "title": "有軌電車",
+      "topic": "有軌電車",
+      "topic_group": "tram"
+    },
+    {
+      "article_order": 13,
+      "language": "en",
+      "title": "Tram",
+      "topic": "有軌電車",
+      "topic_group": "tram"
+    },
+    {
+      "article_order": 14,
+      "language": "zh",
+      "title": "渡輪",
+      "topic": "渡輪",
+      "topic_group": "ferry"
+    },
+    {
+      "article_order": 14,
+      "language": "en",
+      "title": "Ferry",
+      "topic": "渡輪",
+      "topic_group": "ferry"
+    },
+    {
+      "article_order": 15,
+      "language": "zh",
+      "title": "自動扶梯",
+      "topic": "自動扶梯",
+      "topic_group": "escalator"
+    },
+    {
+      "article_order": 15,
+      "language": "en",
+      "title": "Escalator",
+      "topic": "自動扶梯",
+      "topic_group": "escalator"
+    },
+    {
+      "article_order": 16,
+      "language": "zh",
+      "title": "交通號誌",
+      "topic": "交通號誌",
+      "topic_group": "traffic_light"
+    },
+    {
+      "article_order": 16,
+      "language": "en",
+      "title": "Traffic light",
+      "topic": "交通號誌",
+      "topic_group": "traffic_light"
+    },
+    {
+      "article_order": 17,
+      "language": "zh",
+      "title": "道路",
+      "topic": "道路",
+      "topic_group": "road"
+    },
+    {
+      "article_order": 17,
+      "language": "en",
+      "title": "Road",
+      "topic": "道路",
+      "topic_group": "road"
+    },
+    {
+      "article_order": 18,
+      "language": "zh",
+      "title": "博物馆",
+      "topic": "博物馆",
+      "topic_group": "museum"
+    },
+    {
+      "article_order": 18,
+      "language": "en",
+      "title": "Museum",
+      "topic": "博物馆",
+      "topic_group": "museum"
+    },
+    {
+      "article_order": 19,
+      "language": "zh",
+      "title": "動物園",
+      "topic": "動物園",
+      "topic_group": "zoo"
+    },
+    {
+      "article_order": 19,
+      "language": "en",
+      "title": "Zoo",
+      "topic": "動物園",
+      "topic_group": "zoo"
+    },
+    {
+      "article_order": 20,
+      "language": "zh",
+      "title": "水族館",
+      "topic": "水族館",
+      "topic_group": "aquarium"
+    },
+    {
+      "article_order": 20,
+      "language": "en",
+      "title": "Public aquarium",
+      "topic": "水族館",
+      "topic_group": "aquarium"
+    },
+    {
+      "article_order": 21,
+      "language": "zh",
+      "title": "植物園",
+      "topic": "植物園",
+      "topic_group": "botanical_garden"
+    },
+    {
+      "article_order": 21,
+      "language": "en",
+      "title": "Botanical garden",
+      "topic": "植物園",
+      "topic_group": "botanical_garden"
+    },
+    {
+      "article_order": 22,
+      "language": "zh",
+      "title": "電影院",
+      "topic": "電影院",
+      "topic_group": "cinema"
+    },
+    {
+      "article_order": 22,
+      "language": "en",
+      "title": "Movie theater",
+      "topic": "電影院",
+      "topic_group": "cinema"
+    },
+    {
+      "article_order": 23,
+      "language": "zh",
+      "title": "劇場",
+      "topic": "劇場",
+      "topic_group": "theatre"
+    },
+    {
+      "article_order": 23,
+      "language": "en",
+      "title": "Theater (structure)",
+      "topic": "劇場",
+      "topic_group": "theatre"
+    }
+  ],
+  "schema": "supplement_acquisition_plan_v1",
+  "scope": "Supplementary exploratory data, not final held-out; no new chunking or retrieval runs this turn.",
+  "seed_case_files": [
+    "runs/revision_supplement_sources_002/zh/cases/zhwiki-144880-47452905-47472398.json",
+    "runs/revision_supplement_sources_002/zh/cases/zhwiki-147863-19697990-20717537.json",
+    "runs/revision_supplement_sources_002/zh/cases/zhwiki-2107-12777143-12793436.json",
+    "runs/revision_supplement_sources_002/zh/cases/zhwiki-2793-26606486-26615538.json",
+    "runs/revision_supplement_sources_002/zh/cases/zhwiki-287735-5269507-5293639.json",
+    "runs/revision_supplement_sources_002/zh/cases/zhwiki-3720-29758130-29862544.json",
+    "runs/revision_supplement_sources_002/zh/cases/zhwiki-43886-66350820-66351080.json",
+    "runs/revision_supplement_sources_002/zh/cases/zhwiki-48695-91393310-91393349.json",
+    "runs/revision_supplement_sources_002/zh/cases/zhwiki-75266-15169185-15175682.json",
+    "runs/revision_supplement_sources_002/en/cases/enwiki-163395-149267923-149268014.json",
+    "runs/revision_supplement_sources_002/en/cases/enwiki-30003-2463098-2463233.json",
+    "runs/revision_supplement_sources_002/en/cases/enwiki-37585-1059057995-1059550016.json",
+    "runs/revision_supplement_sources_002/en/cases/enwiki-60883-12314644-12317533.json",
+    "runs/revision_supplement_sources_002/en/cases/enwiki-6449-6649408-6649471.json"
+  ],
+  "target_documents": 24,
+  "target_per_language": 12,
+  "target_per_language_band": 3
+}

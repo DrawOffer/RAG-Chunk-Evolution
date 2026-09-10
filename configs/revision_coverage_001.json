@@ -1,0 +1,30 @@
+{
+  "schema": "revision_coverage_plan_v1",
+  "cohort": "development_coverage_only",
+  "source_config": "configs/wikipedia_bilingual_001.json",
+  "raw_directory": "data/raw/revision_coverage_001",
+  "before": "2026-09-08T00:00:00Z",
+  "history_limit_per_article": 500,
+  "natural_candidates_per_language_per_proxy_band": 3,
+  "selection": "Reuse the six exposed readability documents only. Discover adjacent revisions in their latest 500 metadata entries before cutoff; parent must be in this frozen history. Rank candidates in each language/byte-proxy band by ordinary-looking comment first, distinct articles first, then distance to band midpoint and revision ID. Retain rejection/maintenance/revert flags. Metadata byte changes are discovery hints only. Fetch up to three per language per non-small band, before any chunker runs; report actual canonical size, no-body-change and source-length failures. Existing six small pairs are retained. This purposive coverage exercise estimates neither natural edit frequencies nor independent document-level method effects.",
+  "discovery_byte_bands": [[0.05, 0.2], [0.2, 0.5], [0.5, 1.0]],
+  "canonical_size_proxy": "SequenceMatcher on non-whitespace atoms: one CJK code point, Latin alphanumeric word, or punctuation; autojunk=False. Symmetric changed atom fraction=(old+new-2*matched)/(old+new). Movement can look like delete+insert; this is selection/display size, NOT audited ER or semantic change.",
+  "canonical_size_bands": [[0, 0.05, "small"], [0.05, 0.2, "medium"], [0.2, 0.5, "large"], [0.5, 1.0, "extreme"]],
+  "min_source_tokens_natural": 1024,
+  "controlled": {
+    "base_version": "old version of each of the six original pairs",
+    "fractions": [0.01, 0.1, 0.3, 0.6],
+    "positions": ["head", "middle", "tail"],
+    "operations": ["insert", "delete", "replace", "move", "duplicate"],
+    "extras": ["no_op", "multi_location", "format_only", "full_replace", "empty_new"],
+    "unit": "Unicode code points in the source; fractions describe edited block size relative to old length, not symmetric observed edit fraction",
+    "note": "Known program edits, generated from frozen source only, not factual or natural updates. Insert/replace use deterministic visibly synthetic multilingual numbered sentences. Move relocates an exact block; duplicate copies it to the end. No per-method boundary knowledge. Edge/control cases may fall below the natural source minimum and remain separately labeled. No-op is a third cohort. Controlled cases never increase independent document count."
+  },
+  "methods": {
+    "fixed": {"target": 512, "overlap": 0},
+    "recursive": {"target": 512, "overlap": 0},
+    "steadlith_projected": {"revision": "74c5b55b2285ab2a51b796f5d5f8b8c82969ef2c", "min_tokens": 180, "max_tokens": 512, "window_words": 48, "primary_mask_bits": 8, "backup_mask_bits": 6, "snap_window_words": 24, "snap_to_boundaries": false}
+  },
+  "measurement": "Whole-input token workload with special tokens, exact original-slice bytes, document/method-local previous-version cache, unique new misses once. BGE-M3 tokenizer from source config. No vectors/timing/retrieval, no formal source-mass attribution. Report failures and actual P10/P50/P90; these initial configurations are NOT matched-length calibrated or a method ranking.",
+  "human_review": "Review case plausibility and displayed changes only; no generated human labels, and no claim of alignment audit or independent double review. Preserve existing shared packet and progress."
+}

@@ -1,0 +1,960 @@
+{
+  "calibration_selection": {
+    "chosen": {
+      "fixed": {
+        "overlap": 0,
+        "target": 304
+      },
+      "recursive": {
+        "overlap": 0,
+        "target": 400
+      },
+      "steadlith_projected": {
+        "backup_mask_bits": 6,
+        "max_tokens": 352,
+        "min_tokens": 176,
+        "primary_mask_bits": 8,
+        "revision": "74c5b55b2285ab2a51b796f5d5f8b8c82969ef2c",
+        "snap_to_boundaries": false,
+        "snap_window_words": 24,
+        "source_content_limit": 512,
+        "window_words": 48
+      }
+    },
+    "chosen_candidates": [
+      "fixed-304",
+      "recursive-400",
+      "steadlith_projected-352"
+    ],
+    "distance_to_320_score": 0.016866329471501088,
+    "language_median_ratios": {
+      "en": 1.1477079796264855,
+      "zh": 1.0921052631578947
+    },
+    "reason": null,
+    "status": "passed"
+  },
+  "comparison_length_ratios": {
+    "en": {
+      "max_min": 1.1881533101045296,
+      "within_15_percent": false
+    },
+    "zh": {
+      "max_min": 1.1710526315789473,
+      "within_15_percent": false
+    }
+  },
+  "comparisons": [
+    {
+      "common_documents": 10,
+      "documents": 11,
+      "draft_recall": 1,
+      "failures": 0,
+      "language": "zh",
+      "method": "fixed",
+      "saved_fraction": 0.3737515686426292
+    },
+    {
+      "common_documents": 10,
+      "documents": 11,
+      "draft_recall": 1,
+      "failures": 0,
+      "language": "zh",
+      "method": "recursive",
+      "saved_fraction": 0.5713185239750552
+    },
+    {
+      "common_documents": 10,
+      "documents": 11,
+      "draft_recall": 1,
+      "failures": 1,
+      "language": "zh",
+      "method": "steadlith_projected",
+      "saved_fraction": 0.5008030865485005
+    },
+    {
+      "common_documents": 15,
+      "documents": 15,
+      "draft_recall": 0.95,
+      "failures": 0,
+      "language": "en",
+      "method": "fixed",
+      "saved_fraction": 0.6590200911694363
+    },
+    {
+      "common_documents": 15,
+      "documents": 15,
+      "draft_recall": 0.9666666666666667,
+      "failures": 0,
+      "language": "en",
+      "method": "recursive",
+      "saved_fraction": 0.8834269244554839
+    },
+    {
+      "common_documents": 15,
+      "documents": 15,
+      "draft_recall": 0.95,
+      "failures": 0,
+      "language": "en",
+      "method": "steadlith_projected",
+      "saved_fraction": 0.8335959751354405
+    }
+  ],
+  "coverage": {
+    "cases": 402,
+    "independent_documents": 6,
+    "methods": [
+      {
+        "failed": 0,
+        "method": "fixed",
+        "success": 402
+      },
+      {
+        "failed": 0,
+        "method": "recursive",
+        "success": 402
+      },
+      {
+        "failed": 66,
+        "method": "steadlith_projected",
+        "success": 336
+      }
+    ]
+  },
+  "date": "2026-09-08",
+  "findings": [
+    "以前的切块超限已处理；但所测 CDC 仍无法处理部分没有空格的中文长段落。",
+    "新文章已实际运行切分和检索。较少重算不等于已经证明检索效果不下降。",
+    "你不需要核对所有测试案例。先确认下面这批问题与原文的关系，再继续下一批。"
+  ],
+  "human_batch": "configs/comparison_review_001.json",
+  "human_reviews_generated": 0,
+  "limitations": [
+    "完成 52 个问题的逐版人工核验；当前 6 项只是第一小批，不能代表全部审核完成。",
+    "完成自然修订的独立对齐抽查，解决中文位置计量限制；正式编辑量和更新放大率仍保留 NA。",
+    "校准集上块长接近，但新文章上仍有约 17%–19% 的中位块长差异，不能直接解释为算法优势。",
+    "当前问题多为容易定位的局部事实，中文结果接近满分；仍缺答案改变、消失等更难情况的充分验证。",
+    "真实大改动样本仍少、特大改动未补齐，图片、表格和公式不在本轮正文范围。",
+    "KARA 已做接入探查，原生分块不直接满足共同原文与计量要求，尚未完成可比适配或质量比较。"
+  ],
+  "metric_version": "v0.2",
+  "paired_differences": [
+    {
+      "bootstrap_replicates": 2000,
+      "ci95": [
+        -0.030376326609906978,
+        0.32208964507433874
+      ],
+      "contrast": "CDC minus fixed",
+      "documents": 10,
+      "language": "zh",
+      "mean": 0.12705151790587121,
+      "metric": "saved_input_fraction",
+      "pool": "common_success",
+      "scope": "exploratory_draft_not_significance_or_noninferiority_test",
+      "seed": 20260908,
+      "unit": "original_document_with_all_versions_and_questions"
+    },
+    {
+      "bootstrap_replicates": 2000,
+      "ci95": [
+        0,
+        0
+      ],
+      "contrast": "CDC minus fixed",
+      "documents": 10,
+      "language": "zh",
+      "mean": 0,
+      "metric": "draft_evidence_recall",
+      "pool": "common_success",
+      "scope": "exploratory_draft_not_significance_or_noninferiority_test",
+      "seed": 20260908,
+      "unit": "original_document_with_all_versions_and_questions"
+    },
+    {
+      "bootstrap_replicates": 2000,
+      "ci95": [
+        -0.18355241852462592,
+        0.008069164663584783
+      ],
+      "contrast": "CDC minus recursive",
+      "documents": 10,
+      "language": "zh",
+      "mean": -0.07051543742655478,
+      "metric": "saved_input_fraction",
+      "pool": "common_success",
+      "scope": "exploratory_draft_not_significance_or_noninferiority_test",
+      "seed": 20260908,
+      "unit": "original_document_with_all_versions_and_questions"
+    },
+    {
+      "bootstrap_replicates": 2000,
+      "ci95": [
+        0,
+        0
+      ],
+      "contrast": "CDC minus recursive",
+      "documents": 10,
+      "language": "zh",
+      "mean": 0,
+      "metric": "draft_evidence_recall",
+      "pool": "common_success",
+      "scope": "exploratory_draft_not_significance_or_noninferiority_test",
+      "seed": 20260908,
+      "unit": "original_document_with_all_versions_and_questions"
+    },
+    {
+      "bootstrap_replicates": 2000,
+      "ci95": [
+        0.06773580236620023,
+        0.2940626920107599
+      ],
+      "contrast": "CDC minus fixed",
+      "documents": 15,
+      "language": "en",
+      "mean": 0.17457588396600413,
+      "metric": "saved_input_fraction",
+      "pool": "common_success",
+      "scope": "exploratory_draft_not_significance_or_noninferiority_test",
+      "seed": 20260908,
+      "unit": "original_document_with_all_versions_and_questions"
+    },
+    {
+      "bootstrap_replicates": 2000,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "contrast": "CDC minus fixed",
+      "documents": 15,
+      "language": "en",
+      "mean": 0.0,
+      "metric": "draft_evidence_recall",
+      "pool": "common_success",
+      "scope": "exploratory_draft_not_significance_or_noninferiority_test",
+      "seed": 20260908,
+      "unit": "original_document_with_all_versions_and_questions"
+    },
+    {
+      "bootstrap_replicates": 2000,
+      "ci95": [
+        -0.08592131127467782,
+        -0.020550759025092076
+      ],
+      "contrast": "CDC minus recursive",
+      "documents": 15,
+      "language": "en",
+      "mean": -0.04983094932004349,
+      "metric": "saved_input_fraction",
+      "pool": "common_success",
+      "scope": "exploratory_draft_not_significance_or_noninferiority_test",
+      "seed": 20260908,
+      "unit": "original_document_with_all_versions_and_questions"
+    },
+    {
+      "bootstrap_replicates": 2000,
+      "ci95": [
+        -0.05,
+        0.0
+      ],
+      "contrast": "CDC minus recursive",
+      "documents": 15,
+      "language": "en",
+      "mean": -0.016666666666666666,
+      "metric": "draft_evidence_recall",
+      "pool": "common_success",
+      "scope": "exploratory_draft_not_significance_or_noninferiority_test",
+      "seed": 20260908,
+      "unit": "original_document_with_all_versions_and_questions"
+    }
+  ],
+  "protocol_version": "v0.7",
+  "quarantined_run": "runs/comparison_001",
+  "report_schema": "comparison_report_v1",
+  "retrieval": {
+    "common_documents": 25,
+    "note": "已用固定模型找答案依据。完整语料保留失败，三种方法在共同的 25 篇文章上另作对照。",
+    "questions": 52,
+    "status": "completed"
+  },
+  "runtime": {
+    "attention": "eager",
+    "batch_size": 4,
+    "device": "mps",
+    "manifest_sha256": "0c7424b3cb927a958624b91c679c230ecf92230ed55650ab4f4416e7af564532",
+    "model": "BAAI/bge-m3",
+    "model_load_info": {
+      "error_msgs": [],
+      "mismatched_keys": [],
+      "missing_keys": [],
+      "unexpected_keys": [
+        "pooler.dense.bias",
+        "pooler.dense.weight"
+      ]
+    },
+    "normalize": true,
+    "pooling": "CLS",
+    "precision": "float32",
+    "query_instruction": "",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "truncation": "reject",
+    "versions": {
+      "numpy": "2.2.6",
+      "safetensors": "0.6.2",
+      "tokenizers": "0.22.2",
+      "torch": "2.8.0",
+      "transformers": "4.57.6"
+    }
+  },
+  "schema": "comparison_delivery_v1",
+  "scope": "development_only_not_human_gold",
+  "scope_exclusions": [
+    "final_held_out",
+    "human_gold",
+    "natural_ER_UAF",
+    "update_wall_time",
+    "KARA_comparative_performance"
+  ],
+  "source_metadata": [
+    {
+      "document_id": "zhwiki-64902",
+      "id": "zhwiki-64902-31538594-31874746",
+      "language": "zh",
+      "new_revision": 31874746,
+      "old_revision": 31538594,
+      "size_band": "small",
+      "source_sha256": [
+        "8043624d9a837fa8c3b6e915f814efc8681c4f5aa3e13b9aff16eb6a2ce4e034",
+        "244c1c66c70d0d5c92f01ad7eda9bda813e1432d934e8b251e978d5ed6cc57e9"
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=31538594",
+        "https://zh.wikipedia.org/w/index.php?oldid=31874746"
+      ],
+      "timestamps": [
+        "2014-06-09T01:05:24Z",
+        "2014-07-13T05:01:11Z"
+      ],
+      "title": "橋",
+      "topic_group": "bridge"
+    },
+    {
+      "document_id": "enwiki-3397",
+      "id": "enwiki-3397-1335398308-1335399128",
+      "language": "en",
+      "new_revision": 1335399128,
+      "old_revision": 1335398308,
+      "size_band": "small",
+      "source_sha256": [
+        "6ac9755ce7f3e53b1a8e7ee14902d20b059fe751689e2089edb7a4631778947b",
+        "7aed39166b0d2c66643b0e20aca4c128baa92707ba34d9a6b88060e77a3ed2da"
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=1335398308",
+        "https://en.wikipedia.org/w/index.php?oldid=1335399128"
+      ],
+      "timestamps": [
+        "2026-01-29T00:51:32Z",
+        "2026-01-29T00:57:24Z"
+      ],
+      "title": "Bridge",
+      "topic_group": "bridge"
+    },
+    {
+      "document_id": "zhwiki-9441",
+      "id": "zhwiki-9441-6952830-6952847",
+      "language": "zh",
+      "new_revision": 6952847,
+      "old_revision": 6952830,
+      "size_band": "medium",
+      "source_sha256": [
+        "7d279e1525a1e1eb6fb17c787588ee5224fee5f2ad54977b66c52fec1018614b",
+        "c358f29a3eedde7abf895bb31f92528f3ddecb7927528404b7d57748adb8738c"
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=6952830",
+        "https://zh.wikipedia.org/w/index.php?oldid=6952847"
+      ],
+      "timestamps": [
+        "2008-05-20T22:59:10Z",
+        "2008-05-20T23:11:42Z"
+      ],
+      "title": "图书馆",
+      "topic_group": "library"
+    },
+    {
+      "document_id": "enwiki-17727",
+      "id": "enwiki-17727-1261453646-1261777514",
+      "language": "en",
+      "new_revision": 1261777514,
+      "old_revision": 1261453646,
+      "size_band": "small",
+      "source_sha256": [
+        "1f6e04123aa0f1302f0a83c01601374ced7f1757c4038b0335373b975ae6534f",
+        "462fc90410627b29cfecd6c09de19504dd04c9288158b39d28e8f53211defbfd"
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=1261453646",
+        "https://en.wikipedia.org/w/index.php?oldid=1261777514"
+      ],
+      "timestamps": [
+        "2024-12-06T05:10:31Z",
+        "2024-12-07T22:42:11Z"
+      ],
+      "title": "Library",
+      "topic_group": "library"
+    },
+    {
+      "document_id": "enwiki-166459",
+      "id": "enwiki-166459-1026018262-1026063347",
+      "language": "en",
+      "new_revision": 1026063347,
+      "old_revision": 1026018262,
+      "size_band": "small",
+      "source_sha256": [
+        "0c4cb9cc007bbd5f02da87bc00a9f653b7445d24557c11a64a8b98c2d8d2d2f2",
+        "00297678124f2ea32d1e339bb5e7fd6e0c398d80599bc16014074d9746fc0d36"
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=1026018262",
+        "https://en.wikipedia.org/w/index.php?oldid=1026063347"
+      ],
+      "timestamps": [
+        "2021-05-30T22:39:04Z",
+        "2021-05-31T05:10:54Z"
+      ],
+      "title": "Park",
+      "topic_group": "park"
+    },
+    {
+      "document_id": "enwiki-27999",
+      "id": "enwiki-27999-1071885535-1071953867",
+      "language": "en",
+      "new_revision": 1071953867,
+      "old_revision": 1071885535,
+      "size_band": "small",
+      "source_sha256": [
+        "2d5bc2aff3f174471b862565393b906a456b7ae87392bdc23f03cf8c91f373de",
+        "adc993772f9ab1526a69002fe807e53194325b3f795f54055cb0d5be5988a3c4"
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=1071885535",
+        "https://en.wikipedia.org/w/index.php?oldid=1071953867"
+      ],
+      "timestamps": [
+        "2022-02-14T21:31:32Z",
+        "2022-02-15T06:33:57Z"
+      ],
+      "title": "Swimming",
+      "topic_group": "swimming"
+    },
+    {
+      "document_id": "zhwiki-4723",
+      "id": "zhwiki-4723-52191833-52192042",
+      "language": "zh",
+      "new_revision": 52192042,
+      "old_revision": 52191833,
+      "size_band": "small",
+      "source_sha256": [
+        "c789e92a9f3232e1fac9fad36c3f3c7079e360920e8af51fa654c508839df0e7",
+        "7b43d96f924069c61aebc10364814027059bccd39fd13cfd1482ace19ef020f1"
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=52191833",
+        "https://zh.wikipedia.org/w/index.php?oldid=52192042"
+      ],
+      "timestamps": [
+        "2018-11-29T01:32:30Z",
+        "2018-11-29T02:11:56Z"
+      ],
+      "title": "足球",
+      "topic_group": "association_football"
+    },
+    {
+      "document_id": "enwiki-10568",
+      "id": "enwiki-10568-1284611699-1284624142",
+      "language": "en",
+      "new_revision": 1284624142,
+      "old_revision": 1284611699,
+      "size_band": "small",
+      "source_sha256": [
+        "9e8cd1edd94a89f882e52f76d2e076b4895beb3b015576fc2363c54a06c5d8b5",
+        "39039a0e44827713dfe05e37b636972c9031a0a11a854696dc87da31e2ff2887"
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=1284611699",
+        "https://en.wikipedia.org/w/index.php?oldid=1284624142"
+      ],
+      "timestamps": [
+        "2025-04-08T18:01:54Z",
+        "2025-04-08T19:16:44Z"
+      ],
+      "title": "Association football",
+      "topic_group": "association_football"
+    },
+    {
+      "document_id": "enwiki-43490",
+      "id": "enwiki-43490-1109891258-1109920742",
+      "language": "en",
+      "new_revision": 1109920742,
+      "old_revision": 1109891258,
+      "size_band": "small",
+      "source_sha256": [
+        "0a27315b314e71f3abaad56f12f4319a1bc8a360458a74bee2ae2acd0df41e64",
+        "44acd4e2365c99c3b266387823c745ec7c579a243c004f86770276860a91430a"
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=1109891258",
+        "https://en.wikipedia.org/w/index.php?oldid=1109920742"
+      ],
+      "timestamps": [
+        "2022-09-12T12:02:32Z",
+        "2022-09-12T15:47:48Z"
+      ],
+      "title": "Windmill",
+      "topic_group": "windmill"
+    },
+    {
+      "document_id": "zhwiki-50203",
+      "id": "zhwiki-50203-19334099-19334115",
+      "language": "zh",
+      "new_revision": 19334115,
+      "old_revision": 19334099,
+      "size_band": "small",
+      "source_sha256": [
+        "ff40d56db34bad9391dbb6b190d22271a90efcace88e2d25b8c8c018acda4b30",
+        "979d2ce65630eccee280b3dc006ee688227cfb0c7b2b48e3cc1e661864390912"
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=19334099",
+        "https://zh.wikipedia.org/w/index.php?oldid=19334115"
+      ],
+      "timestamps": [
+        "2012-02-21T15:02:17Z",
+        "2012-02-21T15:04:43Z"
+      ],
+      "title": "印刷",
+      "topic_group": "printing"
+    },
+    {
+      "document_id": "enwiki-44723",
+      "id": "enwiki-44723-1315391155-1315481250",
+      "language": "en",
+      "new_revision": 1315481250,
+      "old_revision": 1315391155,
+      "size_band": "medium",
+      "source_sha256": [
+        "1e91a1faf66b7b9608214d72c3182cf4cf2251fe467e97a79a75c81c26692f8c",
+        "94c5970157b372ac533c624f7c279733dd9f3fc184d775684374082d98922151"
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=1315391155",
+        "https://en.wikipedia.org/w/index.php?oldid=1315481250"
+      ],
+      "timestamps": [
+        "2025-10-06T11:44:58Z",
+        "2025-10-06T22:32:35Z"
+      ],
+      "title": "Printing",
+      "topic_group": "printing"
+    },
+    {
+      "document_id": "zhwiki-16988",
+      "id": "zhwiki-16988-22523749-22560422",
+      "language": "zh",
+      "new_revision": 22560422,
+      "old_revision": 22523749,
+      "size_band": "medium",
+      "source_sha256": [
+        "1b7686cfd8a1d5ddd1c37e5b66a6f89633234693da7d67484cf9d65237b92587",
+        "8fdefde341735a6a9817db8c39603189d359b93b895ce087da51a9c107d1b2dc"
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=22523749",
+        "https://zh.wikipedia.org/w/index.php?oldid=22560422"
+      ],
+      "timestamps": [
+        "2012-08-23T13:55:01Z",
+        "2012-08-26T09:29:48Z"
+      ],
+      "title": "照相機",
+      "topic_group": "camera"
+    },
+    {
+      "document_id": "enwiki-52648",
+      "id": "enwiki-52648-1161967973-1162008972",
+      "language": "en",
+      "new_revision": 1162008972,
+      "old_revision": 1161967973,
+      "size_band": "small",
+      "source_sha256": [
+        "44759e390474af092e93028a11d0fecec8cc9a46fc674e38d2918b215ee00a2c",
+        "00e628b92667b49e317b7ff11cf6c7437168b0465c4297dfd502949736962304"
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=1161967973",
+        "https://en.wikipedia.org/w/index.php?oldid=1162008972"
+      ],
+      "timestamps": [
+        "2023-06-26T05:03:43Z",
+        "2023-06-26T12:35:22Z"
+      ],
+      "title": "Camera",
+      "topic_group": "camera"
+    },
+    {
+      "document_id": "zhwiki-221907",
+      "id": "zhwiki-221907-20940632-20943246",
+      "language": "zh",
+      "new_revision": 20943246,
+      "old_revision": 20940632,
+      "size_band": "small",
+      "source_sha256": [
+        "e5e278d6dd2c2b688866d6650157ae75b68720bf328a5a4dc403170e6ad1ff94",
+        "1991216dbdd960b2b4ca19f35c3eda17bacb0b5c30173bdebeab9797b5e26355"
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=20940632",
+        "https://zh.wikipedia.org/w/index.php?oldid=20943246"
+      ],
+      "timestamps": [
+        "2012-04-30T12:33:51Z",
+        "2012-04-30T17:29:35Z"
+      ],
+      "title": "洗衣機",
+      "topic_group": "washing_machine"
+    },
+    {
+      "document_id": "enwiki-172111",
+      "id": "enwiki-172111-1370128228-1370129143",
+      "language": "en",
+      "new_revision": 1370129143,
+      "old_revision": 1370128228,
+      "size_band": "small",
+      "source_sha256": [
+        "c21bb82c134bac9b7caa91f6c97e532a1a49c3e84cfd28797cf85369031d0cf8",
+        "e74179e97eadc6b83e8d2021f4568914547816a14754e96d152c2736d359dc9a"
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=1370128228",
+        "https://en.wikipedia.org/w/index.php?oldid=1370129143"
+      ],
+      "timestamps": [
+        "2026-08-19T07:25:31Z",
+        "2026-08-19T07:34:02Z"
+      ],
+      "title": "Washing machine",
+      "topic_group": "washing_machine"
+    },
+    {
+      "document_id": "zhwiki-24581",
+      "id": "zhwiki-24581-31335317-31337044",
+      "language": "zh",
+      "new_revision": 31337044,
+      "old_revision": 31335317,
+      "size_band": "medium",
+      "source_sha256": [
+        "d05c5280a26ca7d5be6f62ee12d13bcfae747f01b069e78c92ebc72a2e6a9e55",
+        "9435ad51e116b59d217adc59636e68056a6fd21add438e456a161162a8d993c4"
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=31335317",
+        "https://zh.wikipedia.org/w/index.php?oldid=31337044"
+      ],
+      "timestamps": [
+        "2014-05-19T11:01:45Z",
+        "2014-05-19T14:07:40Z"
+      ],
+      "title": "鐵路列車",
+      "topic_group": "train"
+    },
+    {
+      "document_id": "enwiki-30598",
+      "id": "enwiki-30598-1053566852-1053568605",
+      "language": "en",
+      "new_revision": 1053568605,
+      "old_revision": 1053566852,
+      "size_band": "medium",
+      "source_sha256": [
+        "2f8bc42a2428e0a1fabd4f39fb317e36cad20e577613be24d31fadb2ee64f8dc",
+        "c9b75be6c4bb9bd8070f8a1663e64554122cf30e97c9401ce7798be89de442ad"
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=1053566852",
+        "https://en.wikipedia.org/w/index.php?oldid=1053568605"
+      ],
+      "timestamps": [
+        "2021-11-04T17:32:06Z",
+        "2021-11-04T17:43:29Z"
+      ],
+      "title": "Train",
+      "topic_group": "train"
+    },
+    {
+      "document_id": "enwiki-51892",
+      "id": "enwiki-51892-1132139200-1132140279",
+      "language": "en",
+      "new_revision": 1132140279,
+      "old_revision": 1132139200,
+      "size_band": "small",
+      "source_sha256": [
+        "6919821c8a078ea9b0f132bcf9792b14a4afe7ad02dcb6797fc1eff85e28eab0",
+        "1433a6883c1506aed443e8ad6d30de442932f78622c0fa86e954f2f8eb4b3a36"
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=1132139200",
+        "https://en.wikipedia.org/w/index.php?oldid=1132140279"
+      ],
+      "timestamps": [
+        "2023-01-07T12:41:24Z",
+        "2023-01-07T12:49:27Z"
+      ],
+      "title": "Textile",
+      "topic_group": "textile"
+    },
+    {
+      "document_id": "zhwiki-97710",
+      "id": "zhwiki-97710-52659014-53531403",
+      "language": "zh",
+      "new_revision": 53531403,
+      "old_revision": 52659014,
+      "size_band": "medium",
+      "source_sha256": [
+        "0078fc53c4851f0baf45d93744a907f02117473447443585f3ca54007a7e373a",
+        "d0f3d7eb019168d2326de4c3fd2cdc9ed260255eb4301034f2d3d34ca0cbfe9f"
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=52659014",
+        "https://zh.wikipedia.org/w/index.php?oldid=53531403"
+      ],
+      "timestamps": [
+        "2019-01-05T05:33:51Z",
+        "2019-03-11T03:58:27Z"
+      ],
+      "title": "玻璃",
+      "topic_group": "glass"
+    },
+    {
+      "document_id": "enwiki-12581",
+      "id": "enwiki-12581-944598274-944603057",
+      "language": "en",
+      "new_revision": 944603057,
+      "old_revision": 944598274,
+      "size_band": "small",
+      "source_sha256": [
+        "d0b1dda25c8a0a191cb99d2f7c997321f69dafc781cd362342f92ac267162699",
+        "25ae42bac825ac64ca3323f7e41ca0a604642336f9bf5ddc46158962273ff3ee"
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=944598274",
+        "https://en.wikipedia.org/w/index.php?oldid=944603057"
+      ],
+      "timestamps": [
+        "2020-03-08T20:20:39Z",
+        "2020-03-08T20:47:41Z"
+      ],
+      "title": "Glass",
+      "topic_group": "glass"
+    },
+    {
+      "document_id": "zhwiki-80319",
+      "id": "zhwiki-80319-28906502-28916543",
+      "language": "zh",
+      "new_revision": 28916543,
+      "old_revision": 28906502,
+      "size_band": "medium",
+      "source_sha256": [
+        "9dbea9d25d6fea53d114b8e52511ea2a85c39c34171fa4fc38b06842e02844b9",
+        "99fbb9c2040f795b7e567ee1976587762b648d0653a58334c8d31e040a474871"
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=28906502",
+        "https://zh.wikipedia.org/w/index.php?oldid=28916543"
+      ],
+      "timestamps": [
+        "2013-10-13T19:36:13Z",
+        "2013-10-15T02:08:33Z"
+      ],
+      "title": "麵包",
+      "topic_group": "bread"
+    },
+    {
+      "document_id": "enwiki-36969",
+      "id": "enwiki-36969-1092950060-1093462285",
+      "language": "en",
+      "new_revision": 1093462285,
+      "old_revision": 1092950060,
+      "size_band": "small",
+      "source_sha256": [
+        "6b7043d7b407604ca7f9dccf3204621e200f9c884e3367ce3326b112b5862027",
+        "bca57bba9f96c9653e21ec19df44930bff47059dbbdc5aa5bfc598734e50e0ed"
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=1092950060",
+        "https://en.wikipedia.org/w/index.php?oldid=1093462285"
+      ],
+      "timestamps": [
+        "2022-06-13T16:40:44Z",
+        "2022-06-16T19:51:47Z"
+      ],
+      "title": "Bread",
+      "topic_group": "bread"
+    },
+    {
+      "document_id": "zhwiki-286259",
+      "id": "zhwiki-286259-87462790-89616496",
+      "language": "zh",
+      "new_revision": 89616496,
+      "old_revision": 87462790,
+      "size_band": "large",
+      "source_sha256": [
+        "73bd248e92d8807bd88e206b2b068f7f2ce549ee10777f500cc682742da2b807",
+        "46da6eb39ed5c7083b49702e95d863c81fed56fb5085cc4871577aed319679ea"
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=87462790",
+        "https://zh.wikipedia.org/w/index.php?oldid=89616496"
+      ],
+      "timestamps": [
+        "2025-05-26T22:12:24Z",
+        "2025-10-21T15:27:27Z"
+      ],
+      "title": "肥皂",
+      "topic_group": "soap"
+    },
+    {
+      "document_id": "enwiki-57875",
+      "id": "enwiki-57875-1150672964-1151109993",
+      "language": "en",
+      "new_revision": 1151109993,
+      "old_revision": 1150672964,
+      "size_band": "small",
+      "source_sha256": [
+        "358bf44bc908a65291d87e76bb23f436259a344216aa2a33c43d5190ce8b814f",
+        "78d906d45df9cd0f2a8e6abe0538109a074692ce9f4904b83b52f91ece5ee059"
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=1150672964",
+        "https://en.wikipedia.org/w/index.php?oldid=1151109993"
+      ],
+      "timestamps": [
+        "2023-04-19T13:33:13Z",
+        "2023-04-22T00:20:15Z"
+      ],
+      "title": "Soap",
+      "topic_group": "soap"
+    },
+    {
+      "document_id": "zhwiki-68653",
+      "id": "zhwiki-68653-47613734-47613737",
+      "language": "zh",
+      "new_revision": 47613737,
+      "old_revision": 47613734,
+      "size_band": "medium",
+      "source_sha256": [
+        "97e7f84239f938715d67996119b94cae3acb2d3472e940f13286675cc297e4b8",
+        "e532d9834c147301eca6a9dda24b80e42f52a2cbc92f43f0d624c43e38f5b0b1"
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=47613734",
+        "https://zh.wikipedia.org/w/index.php?oldid=47613737"
+      ],
+      "timestamps": [
+        "2018-01-01T07:24:23Z",
+        "2018-01-01T07:24:39Z"
+      ],
+      "title": "铅笔",
+      "topic_group": "pencil"
+    },
+    {
+      "document_id": "enwiki-24508",
+      "id": "enwiki-24508-853656419-855298761",
+      "language": "en",
+      "new_revision": 855298761,
+      "old_revision": 853656419,
+      "size_band": "medium",
+      "source_sha256": [
+        "d689a776881fdc7dbd800f51d2bb098955acb0ccb7a17416003b8ab76a51970f",
+        "12cfcad45cd426d2708fbc5337b60bfcbf45ce58d9ef324adfb2c4e4ef5b0a18"
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=853656419",
+        "https://en.wikipedia.org/w/index.php?oldid=855298761"
+      ],
+      "timestamps": [
+        "2018-08-06T04:55:51Z",
+        "2018-08-17T08:49:09Z"
+      ],
+      "title": "Pencil",
+      "topic_group": "pencil"
+    }
+  ],
+  "sources": {
+    "bands": {
+      "en": {
+        "medium": 3,
+        "small": 12
+      },
+      "zh": {
+        "large": 1,
+        "medium": 6,
+        "small": 4
+      }
+    },
+    "calibration_documents": 6,
+    "documents": 26,
+    "en": 15,
+    "topic_groups": 15,
+    "zh": 11
+  },
+  "verification": {
+    "browser_and_live": {
+      "comparison_browser_coverage_003": "ec5e84078bd4e6029c683ef02611ea368266e814dd364b025945d432285e6a5d",
+      "comparison_browser_shared_next_001": "04ce533cf135a0dee33483f417f13371596045315d047c54bc9fe5d93f074e40",
+      "comparison_browser_shared_original_001": "f9569bcb9fe95863e14a2d42d4ba0e85f02734944985d2080f3aaaa5fccf4aed",
+      "comparison_browser_study_002": "af531ef2b4c351036295e9c90642846ce9284574f9512a64f0bc9481676f5f8b",
+      "comparison_live_switch_001": "b48c441fac039a9f47c390b4fdeaf45b4ac76e71682b90659647213bb043f40d"
+    },
+    "calibrated_coverage_001": {
+      "byte_identical_artifacts": 403,
+      "replay": "calibrated_coverage_001_replay"
+    },
+    "comparison_002": {
+      "byte_identical_artifacts": 80,
+      "replay": "comparison_002_replay"
+    },
+    "frontend": {
+      "build": "passed",
+      "compiled_assets_unchanged_from_browser_tested_package": true,
+      "typecheck": "passed"
+    },
+    "human_reviews_generated": 0,
+    "kara": {
+      "byte_equal": false,
+      "json_semantically_equal": true,
+      "native_probes_repeated": 6
+    },
+    "lint": {
+      "changed_pipeline_and_review_files": "passed",
+      "whole_repository": "not_clean_preexisting_scripts/inspect_arxivedits.py_import_order"
+    },
+    "no_op": {
+      "comparison_failed_not_scored": 1,
+      "comparison_success_zero_miss": 77,
+      "coverage_failed_not_scored": 1,
+      "coverage_success_zero_miss": 17
+    },
+    "retrieval": {
+      "ignored_replay_difference": "encoding_wall_seconds only",
+      "initial_encoded_inputs": 1916,
+      "initial_encoding_wall_seconds": 291.40791908296524,
+      "replay_encoded_inputs": 0,
+      "rows_identical_initial_corrected_and_replay": 612
+    },
+    "unit_tests": {
+      "command": ".venv/bin/pytest -q",
+      "passed": 171,
+      "scope": "local with pinned integration assets and embedding extra"
+    }
+  }
+}

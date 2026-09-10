@@ -1,0 +1,1278 @@
+{
+  "G2_alignment_audit": false,
+  "actual_token_usage": null,
+  "ai_execution_record": "configs/revision_supplement_ai_002.json",
+  "batch_count": 16,
+  "coverage": {
+    "en": {
+      "answer_states": {
+        "changed": 2,
+        "introduced": 8,
+        "removed": 6,
+        "stable": 8
+      },
+      "band_gaps_to_target_three": {
+        "extreme": 1,
+        "large": 0,
+        "medium": 0,
+        "small": 0
+      },
+      "direct_edit_related_fraction": 0.75,
+      "direct_edit_related_questions": 18,
+      "documents": 12,
+      "evidence_moved_questions": 0,
+      "joint_evidence_questions": 2,
+      "question_state_gaps_to_target_four": {
+        "changed": 2,
+        "introduced": 0,
+        "removed": 0,
+        "stable": 0
+      },
+      "questions": 24,
+      "size_bands": {
+        "extreme": 2,
+        "large": 3,
+        "medium": 3,
+        "small": 4
+      },
+      "stable_unaffected_controls": 6,
+      "state_document_counts": {
+        "changed": 2,
+        "introduced": 6,
+        "removed": 5,
+        "stable": 8
+      }
+    },
+    "zh": {
+      "answer_states": {
+        "changed": 2,
+        "introduced": 10,
+        "removed": 6,
+        "stable": 6
+      },
+      "band_gaps_to_target_three": {
+        "extreme": 1,
+        "large": 0,
+        "medium": 0,
+        "small": 0
+      },
+      "direct_edit_related_fraction": 0.75,
+      "direct_edit_related_questions": 18,
+      "documents": 12,
+      "evidence_moved_questions": 0,
+      "joint_evidence_questions": 8,
+      "question_state_gaps_to_target_four": {
+        "changed": 2,
+        "introduced": 0,
+        "removed": 0,
+        "stable": 0
+      },
+      "questions": 24,
+      "size_bands": {
+        "extreme": 2,
+        "large": 3,
+        "medium": 3,
+        "small": 4
+      },
+      "stable_unaffected_controls": 6,
+      "state_document_counts": {
+        "changed": 2,
+        "introduced": 7,
+        "removed": 4,
+        "stable": 6
+      }
+    }
+  },
+  "current_run": "runs/revision_supplement_001",
+  "date": "2026-09-09",
+  "documents": 24,
+  "human_attention_version_items": {
+    "accept": 72,
+    "uncertain": 24
+  },
+  "human_entry": "http://127.0.0.1:8876/supplement/",
+  "human_gold": false,
+  "human_reviews_generated": 0,
+  "independent_label_verdicts": {
+    "accept": 96
+  },
+  "metric_version": "v0.2",
+  "model_requested": "gpt-5.6-luna",
+  "new_method_runs": 0,
+  "old_runs_and_human_records_preservation": "verified; 6 existing human event files and 27 historical report files unchanged; reports/README.md index intentionally updated",
+  "protocol_version": "v0.8",
+  "provenance": [
+    {
+      "case_id": "zhwiki-132197-58239065-58239457",
+      "document_id": "zhwiki-132197",
+      "drafter_source_verdict": "accept",
+      "files_sha256": {
+        "runs/revision_supplement_work_001/drafts_zh/zhwiki-132197_v2.json": "9d97eef082e997d31790307d7ee770a662c626f81a917ce5313aac23b47f75ab",
+        "runs/revision_supplement_work_001/review_inputs/zhwiki-132197_v2.json": "22b0d8d945c37bb2cd112cece248e07a3424c7efb931fc1867a6b75672443fa5",
+        "runs/revision_supplement_work_001/reviews_zh/zhwiki-132197_v2.json": "69b7b243d9ff65350fb876af6ec96d8665dd9388ba913e2e71483a2d2f5c6dfc"
+      },
+      "source_disagreement": false,
+      "source_sha256": [
+        "7bc0bc2b72a5312e8c24db500040d5e1e3a411a101323dc94fed14ba722719a1",
+        "56e7aff7b5dc54135b38126c67f69471e7882694ea630865fbbc46aee12a4d79"
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=58239065",
+        "https://zh.wikipedia.org/w/index.php?oldid=58239457"
+      ]
+    },
+    {
+      "case_id": "zhwiki-144880-47452905-47472398",
+      "document_id": "zhwiki-144880",
+      "drafter_source_verdict": "uncertain",
+      "files_sha256": {
+        "runs/revision_supplement_work_001/drafts_zh/zhwiki-144880_v2.json": "675529b94a19e8f8510a03392da26195f44df4ed28e7870f8d30e29f0b4f0ac8",
+        "runs/revision_supplement_work_001/review_inputs/zhwiki-144880_v2.json": "819e8a20757b95f4056284f05d0d9e0a6af45c07bd0efad0bdf9d7b3dddcf0b4",
+        "runs/revision_supplement_work_001/reviews_zh/zhwiki-144880_v2.json": "3b6a8cbd27b5080351f2c1d38eac5b4e836403c6a542410daf6cafdb7d98dd1b"
+      },
+      "source_disagreement": true,
+      "source_sha256": [
+        "968e8890b08f88991107bbc20ced24887539aab7db975b39c7e0cee77e30d02e",
+        "8c603dbc4827a636a6a34f44a43129e2bdfdce0c15c7b7529df5a20e7aeee677"
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=47452905",
+        "https://zh.wikipedia.org/w/index.php?oldid=47472398"
+      ]
+    },
+    {
+      "case_id": "zhwiki-147863-19697990-20717537",
+      "document_id": "zhwiki-147863",
+      "drafter_source_verdict": "issue",
+      "files_sha256": {
+        "runs/revision_supplement_work_001/drafts_zh/zhwiki-147863_v2.json": "f4f97699d98680330b2d89ff302533a5709dc57e98b69fc12a00d27f5c714083",
+        "runs/revision_supplement_work_001/review_inputs/zhwiki-147863_v2.json": "812ea37bdb30a00908470542b230bbbdea4dd0a3cfb688f29482ea602995b708",
+        "runs/revision_supplement_work_001/reviews_zh/zhwiki-147863_v2.json": "301dcb6eb1e1d3c40747872268849c56ef51f7fd82d5cc134e8414c5201c0060"
+      },
+      "source_disagreement": true,
+      "source_sha256": [
+        "e42a57e86c72563bacd56d5a6964433e95e90aa810f6f1b275312ea89c7c3ce8",
+        "ecbea108575392f426c3abf3dd59d2d819f573d99670cd33868b97ea373bb7b0"
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=19697990",
+        "https://zh.wikipedia.org/w/index.php?oldid=20717537"
+      ]
+    },
+    {
+      "case_id": "zhwiki-2107-12777143-12793436",
+      "document_id": "zhwiki-2107",
+      "drafter_source_verdict": "accept",
+      "files_sha256": {
+        "runs/revision_supplement_work_001/drafts_zh/zhwiki-2107_v3.json": "b3cebc354655398188a388790469f4065e7a2a325f38b4bb55c104efe2b867da",
+        "runs/revision_supplement_work_001/review_inputs/zhwiki-2107_v3.json": "baacbc222def32fb8f9259709e136b092a62a169e9599d0a7458f510f1162876",
+        "runs/revision_supplement_work_001/reviews_zh/zhwiki-2107_v3.json": "6edf6d1014c0447c5d71349583835dd8b65f6d05c7e7e0f14a779a51ea46b043"
+      },
+      "source_disagreement": false,
+      "source_sha256": [
+        "615c24cc2538f3a1fffc8a256fd013d5e3d67993eb51a2744790d82140f095e3",
+        "99d3c64c6c2d77e718c1d477136c1857ffdf7c74b0d7b29fcb3fad9647cdfc22"
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=12777143",
+        "https://zh.wikipedia.org/w/index.php?oldid=12793436"
+      ]
+    },
+    {
+      "case_id": "zhwiki-238767-71667022-71988781",
+      "document_id": "zhwiki-238767",
+      "drafter_source_verdict": "accept",
+      "files_sha256": {
+        "runs/revision_supplement_work_001/drafts_zh/zhwiki-238767.json": "9f0581d9a3aa5b2e7ced22edd1390e79654e1cfe73663ef4cbd7342a56e84173",
+        "runs/revision_supplement_work_001/review_inputs/zhwiki-238767.json": "a22b9ef9803e42e7bb431a3e067cf336a9c529668437a82a5d25703912562e28",
+        "runs/revision_supplement_work_001/reviews_zh/zhwiki-238767.json": "c77b69807023465fd43366822e03781cf4599806e5f7758191195e9f8db0df4b"
+      },
+      "source_disagreement": false,
+      "source_sha256": [
+        "61db5db4d675372bcd10567d8eb2b9e1e97a7ab9480818ea2f27ff93c9fa64dc",
+        "90fa5615a1e555ad6e74c96d51237554c83c8851fc374ce078765f9f745d15f8"
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=71667022",
+        "https://zh.wikipedia.org/w/index.php?oldid=71988781"
+      ]
+    },
+    {
+      "case_id": "zhwiki-2793-26606486-26615538",
+      "document_id": "zhwiki-2793",
+      "drafter_source_verdict": "uncertain",
+      "files_sha256": {
+        "runs/revision_supplement_work_001/drafts_zh/zhwiki-2793_v2.json": "7e292223829e0f6050904aa5508b62119520b1234041075c53235d1b6404e988",
+        "runs/revision_supplement_work_001/review_inputs/zhwiki-2793_v2.json": "99916f0e640d1a8be35070f8f287d464b073f181e3dc6ee4e7e81e6e3e1e4d11",
+        "runs/revision_supplement_work_001/reviews_zh/zhwiki-2793_v2.json": "4d167e68e877cb1e21f31c41000902da8f7569ab852c8616c87c0ffae50683f7"
+      },
+      "source_disagreement": true,
+      "source_sha256": [
+        "5d1d9e037541018f1bd91f818e943b75d6604177ba210f78a710dbd5dec3d009",
+        "77ca63a559b72f9a168d3c88f2cfdccfd879860925574a4ed8dbe15f6b80c7d9"
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=26606486",
+        "https://zh.wikipedia.org/w/index.php?oldid=26615538"
+      ]
+    },
+    {
+      "case_id": "zhwiki-287735-5269507-5293639",
+      "document_id": "zhwiki-287735",
+      "drafter_source_verdict": "accept",
+      "files_sha256": {
+        "runs/revision_supplement_work_001/drafts_zh/zhwiki-287735_v2.json": "805a75267c943ec8e0273a107f3d1e06ab72613d0d8d99aa60ff5b5b763f78a1",
+        "runs/revision_supplement_work_001/review_inputs/zhwiki-287735_v2.json": "4e287ee38d9244054bf43b7561b776969bd972ae5487657c427a08688c060444",
+        "runs/revision_supplement_work_001/reviews_zh/zhwiki-287735_v2.json": "119d651421621338f7d37b5b008a2cf441d64c6e3edcc0c5010479b1bba91a48"
+      },
+      "source_disagreement": false,
+      "source_sha256": [
+        "acbfb5a96bec655c591fca0da717a96daa841c4cd62fccc28cac41f340cadebb",
+        "230d72007ca323d3948a8d700ded662f657c9916185f374a7f30b06532fc62e8"
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=5269507",
+        "https://zh.wikipedia.org/w/index.php?oldid=5293639"
+      ]
+    },
+    {
+      "case_id": "zhwiki-3720-29758130-29862544",
+      "document_id": "zhwiki-3720",
+      "drafter_source_verdict": "uncertain",
+      "files_sha256": {
+        "runs/revision_supplement_work_001/drafts_zh/zhwiki-3720_v2.json": "fed8713b5f00956cab59c16ffbd738a7bb53c61ed53ef237ae708d99d77eddd8",
+        "runs/revision_supplement_work_001/review_inputs/zhwiki-3720_v2.json": "929ea8b052e986940fc84909ee668ec2b6fae768d24d55b6c7ccf8603e830bb7",
+        "runs/revision_supplement_work_001/reviews_zh/zhwiki-3720_v2.json": "834bfa11913afa009c61ffabb79ce7354b8ea40d84e64ede0120d2173956ed68"
+      },
+      "source_disagreement": true,
+      "source_sha256": [
+        "ecd8032e5712b002ca81824b907cb36b52a59556f186bcb1a80ad0818c6d7939",
+        "a0300d90a538221cfcb04dcd1d31280c02241ddfc30b71ee52cbc2e312486f7f"
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=29758130",
+        "https://zh.wikipedia.org/w/index.php?oldid=29862544"
+      ]
+    },
+    {
+      "case_id": "zhwiki-43886-66350820-66351080",
+      "document_id": "zhwiki-43886",
+      "drafter_source_verdict": "accept",
+      "files_sha256": {
+        "runs/revision_supplement_work_001/drafts_zh/zhwiki-43886_v2.json": "2692a73fc5ca3d98df411315d5530ceed96e9c25893c4466987ebda1fb79cabd",
+        "runs/revision_supplement_work_001/review_inputs/zhwiki-43886_v2.json": "0aaee35948619768f2f5077d38117ceacb6d80c99e1259e327bb8b3f692336a7",
+        "runs/revision_supplement_work_001/reviews_zh/zhwiki-43886_v2.json": "c7b214bdc1f195cda3e07a61d6e574d5d90c066c89558f60fd9ab9a28b32fdaa"
+      },
+      "source_disagreement": false,
+      "source_sha256": [
+        "405ceaa3295b2ad71e31428116550dfc68e978dc641e3bae60189c130585e0d2",
+        "ed8ff92113f7bc55246e60e7b6180a36058a30dfb370b8c5d053597dc11b7f82"
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=66350820",
+        "https://zh.wikipedia.org/w/index.php?oldid=66351080"
+      ]
+    },
+    {
+      "case_id": "zhwiki-48695-91393310-91393349",
+      "document_id": "zhwiki-48695",
+      "drafter_source_verdict": "issue",
+      "files_sha256": {
+        "runs/revision_supplement_work_001/drafts_zh/zhwiki-48695.json": "97e32f862419f16a0f7b38dd2c243dc632b575d3e0972bd471ab34b5a5d1cec7",
+        "runs/revision_supplement_work_001/review_inputs/zhwiki-48695.json": "ac708ebce8491883f1d5150e3a00c631d2544e7b949c664fd3caf0727ebda826",
+        "runs/revision_supplement_work_001/reviews_zh/zhwiki-48695.json": "a12bd6920a8975f9ec419e92c536d88469f27dec4420148e829ae5d6614c04cb"
+      },
+      "source_disagreement": false,
+      "source_sha256": [
+        "b659285ed7f80e276126cbc9f24c1711b3e1093a6e8a1f71f4298bf216906c17",
+        "a8b314c1811e50297c96238b70d43d0ddf4edb81373d53487ceb4a18591c3694"
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=91393310",
+        "https://zh.wikipedia.org/w/index.php?oldid=91393349"
+      ]
+    },
+    {
+      "case_id": "zhwiki-75266-15169185-15175682",
+      "document_id": "zhwiki-75266",
+      "drafter_source_verdict": "uncertain",
+      "files_sha256": {
+        "runs/revision_supplement_work_001/drafts_zh/zhwiki-75266.json": "80c1bf4941b6a12e54b3c2bc907d0aed7d7847e17bdcbfa10b4b3710efc40c3d",
+        "runs/revision_supplement_work_001/review_inputs/zhwiki-75266.json": "71bcfef226dd3b7855557238a82cf0a0d3d796ae6333f71c1c9b3be0f74972da",
+        "runs/revision_supplement_work_001/reviews_zh/zhwiki-75266.json": "1f552880f5e43e516393eeaaa51da4a88f9a2ea56e445dc5b04e459d61d429a1"
+      },
+      "source_disagreement": true,
+      "source_sha256": [
+        "23bef5b3133fe4653730614313d117a3d326f725b090ffe4cfaaf08dc73e151b",
+        "cc9b3918d62f594cb1a96a6d8ad9cfcfbe3c8c5ed887e1047a2c0ba2b5c9eec8"
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=15169185",
+        "https://zh.wikipedia.org/w/index.php?oldid=15175682"
+      ]
+    },
+    {
+      "case_id": "zhwiki-92322-36440338-36544617",
+      "document_id": "zhwiki-92322",
+      "drafter_source_verdict": "accept",
+      "files_sha256": {
+        "runs/revision_supplement_work_001/drafts_zh/zhwiki-92322.json": "9f2b49b3f298a1c3865615ad7c70fe6e9cf54ddbbbbed5595eaaff50aaa9f502",
+        "runs/revision_supplement_work_001/review_inputs/zhwiki-92322.json": "3c5fafa6f1439a306d9e5b79c4592f50b4fe7afbe19b32f6b2f125a3ac0f6601",
+        "runs/revision_supplement_work_001/reviews_zh/zhwiki-92322.json": "2ccedb0aa8a00f5cb80c8f740d81e9881f9051b2c9b934bd303ded0cc49fe35c"
+      },
+      "source_disagreement": false,
+      "source_sha256": [
+        "b0dfb82ea7c598fa76c121c2bf9b5c1e3377a720f04ccacf4f9b596154aec8de",
+        "0582867a9ed3b83a1ec59118957f5bc465cbaff3557be4a8ca5c90375924ce28"
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=36440338",
+        "https://zh.wikipedia.org/w/index.php?oldid=36544617"
+      ]
+    },
+    {
+      "case_id": "enwiki-15368428-1314792748-1316832729",
+      "document_id": "enwiki-15368428",
+      "drafter_source_verdict": "accept",
+      "files_sha256": {
+        "runs/revision_supplement_work_001/drafts_en/enwiki-15368428.json": "3cf4edec4d7f0175f4e8e618c0594ec08151274eb8986ae71a0712e796a4b9cf",
+        "runs/revision_supplement_work_001/review_inputs/enwiki-15368428.json": "414b83947df91b59516aced335c514b714e6000fceeb412968141ecb881d595a",
+        "runs/revision_supplement_work_001/reviews_en/enwiki-15368428.json": "4884919bc8c3647ef999a4cf97f3f57ec94d54a166b4f59ec83804c632e88796"
+      },
+      "source_disagreement": false,
+      "source_sha256": [
+        "41ddd46fe3bababc68817af8057b1a7beba4106e2429444a0b91d4540d5f3968",
+        "da4a11979fb0d1e30aac8a702708204a65ff2f023bba8d8372c04588bf12bb92"
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=1314792748",
+        "https://en.wikipedia.org/w/index.php?oldid=1316832729"
+      ]
+    },
+    {
+      "case_id": "enwiki-25897-89255789-89256712",
+      "document_id": "enwiki-25897",
+      "drafter_source_verdict": "accept",
+      "files_sha256": {
+        "runs/revision_supplement_work_001/drafts_en/enwiki-25897.json": "3a307b4525ea1d2262f3660d9b6bd0588c19d314b3c5e0deffcd2fbabcd69c62",
+        "runs/revision_supplement_work_001/review_inputs/enwiki-25897.json": "488ea2f82090c48dd7f39624d972e2b20aae37f43667be9402918e00c9c6337f",
+        "runs/revision_supplement_work_001/reviews_en/enwiki-25897.json": "69d2d5e0648c166efd13d60eac8d5e60714360181a908d9586a0febcbc500b07"
+      },
+      "source_disagreement": false,
+      "source_sha256": [
+        "36276f0d1ae45104ed97df9931ba871e9b4e8bc001f5c79ea283a6ecdecd175c",
+        "a986742d1c93ece668348729be2aa74686e37f3c532935b6c543229af5a4123a"
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=89255789",
+        "https://en.wikipedia.org/w/index.php?oldid=89256712"
+      ]
+    },
+    {
+      "case_id": "enwiki-29831-19870042-19873864",
+      "document_id": "enwiki-29831",
+      "drafter_source_verdict": "accept",
+      "files_sha256": {
+        "runs/revision_supplement_work_001/drafts_en/enwiki-29831.json": "ccc3d2ed082524e7355cc145d5ab00a551bdf66b0195a4895486782b5b8d3436",
+        "runs/revision_supplement_work_001/review_inputs/enwiki-29831.json": "6b69659960631c158163994c89d4a79b1d658eeffc0977fc187f67139fe46845",
+        "runs/revision_supplement_work_001/reviews_en/enwiki-29831.json": "117c563b3381a79fa3754828feae0d4bfccb222956fb8ede64d81da3932cd8a8"
+      },
+      "source_disagreement": false,
+      "source_sha256": [
+        "d0ac708c6e38f084d6859a35af6200c79e084481195e2a3b93e15fd5fc870ba7",
+        "96f8e4d83393fca2cd6c79bcd01782810231de15e5e143767d9917fbe30ac318"
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=19870042",
+        "https://en.wikipedia.org/w/index.php?oldid=19873864"
+      ]
+    },
+    {
+      "case_id": "enwiki-30003-2463098-2463233",
+      "document_id": "enwiki-30003",
+      "drafter_source_verdict": "accept",
+      "files_sha256": {
+        "runs/revision_supplement_work_001/drafts_en/enwiki-30003_v3.json": "c1fa8e49fe1e71d54cb61cc29eb33aef988e72041783b46893ac105027090822",
+        "runs/revision_supplement_work_001/review_inputs/enwiki-30003_v3.json": "3702120322a9d71bb633f6e0f55433a462e19ce1bab0e8bd1afd622556b3c811",
+        "runs/revision_supplement_work_001/reviews_en/enwiki-30003_v3.json": "7a110cd4f8a0d4a5baeaf2a6655be3cea46aa75e8811c3afc6837a9900a780ad"
+      },
+      "source_disagreement": false,
+      "source_sha256": [
+        "96d5f50fd015dac1cb292f94fc23f884ec5c2268772f410a0d2aa25951a5a655",
+        "38a18166d4654f00475630f7c0f1d9bfb53171a63b26fa5635d3d88e11c8c017"
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=2463098",
+        "https://en.wikipedia.org/w/index.php?oldid=2463233"
+      ]
+    },
+    {
+      "case_id": "enwiki-37585-1059057995-1059550016",
+      "document_id": "enwiki-37585",
+      "drafter_source_verdict": "accept",
+      "files_sha256": {
+        "runs/revision_supplement_work_001/drafts_en/enwiki-37585.json": "03c84aebc3a45a88c2c7b37ce8e3f6bb51bc9a2f14723008502fb009142309f4",
+        "runs/revision_supplement_work_001/review_inputs/enwiki-37585.json": "46d932874b09d7a40ffabdb21a6ddfb2801bcd0ed612144503d351eb22653d0e",
+        "runs/revision_supplement_work_001/reviews_en/enwiki-37585.json": "cf5bb06c201d35fa5affe05d2ef070aa75a2cb22170fd856c11ac0651a5985ab"
+      },
+      "source_disagreement": false,
+      "source_sha256": [
+        "54a9954687fd5d65d571cc2f5f240b9142be0719778957fad60e5d7b403f2d2c",
+        "a6ba47d397f07dadee82485d4eb133bd7cbec53570ff6333aa539d149649547d"
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=1059057995",
+        "https://en.wikipedia.org/w/index.php?oldid=1059550016"
+      ]
+    },
+    {
+      "case_id": "enwiki-50771-556415803-557593687",
+      "document_id": "enwiki-50771",
+      "drafter_source_verdict": "accept",
+      "files_sha256": {
+        "runs/revision_supplement_work_001/drafts_en/enwiki-50771.json": "a185439a5234393fe832711a2ebe779d81c95d1b7cc64a9199a3240d1600b26f",
+        "runs/revision_supplement_work_001/review_inputs/enwiki-50771.json": "f0463ac7d6eed256048339696be808e4ad46c8d46687427cd6188c33e6e9208f",
+        "runs/revision_supplement_work_001/reviews_en/enwiki-50771.json": "8e0241cd34be45e1c2fe0b088e2d366ae04925b87eaf4595b4ec7cca29f06468"
+      },
+      "source_disagreement": false,
+      "source_sha256": [
+        "c1af3e2a0f71f33aa59ec8756403ba6bdd72f84f39eabc5c4195b8ca1c1ac2f8",
+        "d26bb53b897ae83c084f56ee5aa696606369377dca81b4ec523acdd7eb77e504"
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=556415803",
+        "https://en.wikipedia.org/w/index.php?oldid=557593687"
+      ]
+    },
+    {
+      "case_id": "enwiki-60883-12314644-12317533",
+      "document_id": "enwiki-60883",
+      "drafter_source_verdict": "accept",
+      "files_sha256": {
+        "runs/revision_supplement_work_001/drafts_en/enwiki-60883_v2.json": "15c303202773a33f9291b14caa06708aecb54c52879859b11241a584adee7ed9",
+        "runs/revision_supplement_work_001/review_inputs/enwiki-60883_v2.json": "2aaa26839d7bcb7787c19a737547ad7db3ee92bedc3084b2459ab5e388c326af",
+        "runs/revision_supplement_work_001/reviews_en/enwiki-60883_v2.json": "a104c52d042322fa52cb828e5d8f340126cf4b97cfa473a8b74e2f4813b74dcb"
+      },
+      "source_disagreement": false,
+      "source_sha256": [
+        "047b4d21e906146c26fc31e46f0203d71c3402e1b8c96869cc827cb941c4e1f6",
+        "f36f424e0c1dbadfc82cc8567d1bee4783ce26dcab8417fb03254df22debfbbf"
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=12314644",
+        "https://en.wikipedia.org/w/index.php?oldid=12317533"
+      ]
+    },
+    {
+      "case_id": "enwiki-6449-6649408-6649471",
+      "document_id": "enwiki-6449",
+      "drafter_source_verdict": "accept",
+      "files_sha256": {
+        "runs/revision_supplement_work_001/drafts_en/enwiki-6449.json": "a485358e11741b5ca6f424b95ed617a5a8a6ee5c07fd027b7cd02c3d37bdee18",
+        "runs/revision_supplement_work_001/review_inputs/enwiki-6449.json": "5754703a65577b036eac854b976225197d28696194b190f84f8da8bb91b749de",
+        "runs/revision_supplement_work_001/reviews_en/enwiki-6449.json": "7cfae7e55b72f07f53e25d405740f7fabf5c3732cabefdb51df5b06d23b8513b"
+      },
+      "source_disagreement": false,
+      "source_sha256": [
+        "b5d56e63798a52974e80797b88d094a60024168fce597b88191bb2731f78aa44",
+        "b1b740e8c0b3a794175a519043956425277fc0698ea821c4557848837abfa766"
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=6649408",
+        "https://en.wikipedia.org/w/index.php?oldid=6649471"
+      ]
+    },
+    {
+      "case_id": "enwiki-9096372-48546531-48901166",
+      "document_id": "enwiki-9096372",
+      "drafter_source_verdict": "accept",
+      "files_sha256": {
+        "runs/revision_supplement_work_001/drafts_en/enwiki-9096372_v2.json": "a05fc253636b4fafcf5490a616403434d0c5f908d4800fbbc3b7d2f825c66f07",
+        "runs/revision_supplement_work_001/review_inputs/enwiki-9096372_v2.json": "7ade317296367c7b73be4d71047a85b25e340346814764fcef1f2c4759ab9432",
+        "runs/revision_supplement_work_001/reviews_en/enwiki-9096372_v2.json": "863969eacd23767ab161b3c2d7ecd0d9da3923b3f84bb4ed431919b9cf0362ce"
+      },
+      "source_disagreement": false,
+      "source_sha256": [
+        "7e6c2d4702e3ef41c10d2b528d84be45f69dd67c8bfd6ac59fd9764d8178802b",
+        "6ffda7b66aeb69fb33efd165418aec8fd2c53b3f3084e42b7e03a23ee2cf8204"
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=48546531",
+        "https://en.wikipedia.org/w/index.php?oldid=48901166"
+      ]
+    },
+    {
+      "case_id": "enwiki-49105-90805088-90805153",
+      "document_id": "enwiki-49105",
+      "drafter_source_verdict": "accept",
+      "files_sha256": {
+        "runs/revision_supplement_work_001/drafts_en/enwiki-49105.json": "da768d14db104ce03b952dffd3a6504bd988e870c9052bc1bda687bb3cd5c75e",
+        "runs/revision_supplement_work_001/review_inputs/enwiki-49105.json": "c724817eee9e3f411dd49a8181901320ed0b2598bf35e8a353ed22cb66291346",
+        "runs/revision_supplement_work_001/reviews_en/enwiki-49105.json": "fd3fe46634d48d32c40aa753b5e9e13dfdf69477a135f806cdde2da237156ef3"
+      },
+      "source_disagreement": false,
+      "source_sha256": [
+        "15138acbc587a20fbfdff110873c0e13468769f930b3d4ad7075c2fcc75b4616",
+        "507f5cccee709cf5ca3751bb52f19ce11119bb6296939d6ab66be7876e2c84a8"
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=90805088",
+        "https://en.wikipedia.org/w/index.php?oldid=90805153"
+      ]
+    },
+    {
+      "case_id": "enwiki-4146-1362796613-1364003944",
+      "document_id": "enwiki-4146",
+      "drafter_source_verdict": "accept",
+      "files_sha256": {
+        "runs/revision_supplement_work_001/drafts_en/enwiki-4146_v2.json": "6a40d6fa469311e0b7482648132c538075ba0b8e2afe655d28d30b3b35be89a0",
+        "runs/revision_supplement_work_001/review_inputs/enwiki-4146_v2.json": "617b9ae5fe5ef2ee71d79d7e0f57369a73165f885a6c241773287fec52d8be5a",
+        "runs/revision_supplement_work_001/reviews_en/enwiki-4146_v2.json": "0f9a51762e60241b1b4366ad97c4bc0f36031c2de9a5211a15584da7610e3a8f"
+      },
+      "source_disagreement": false,
+      "source_sha256": [
+        "ec4471132d8266cd829f37705e79bcacc237eb4f3dd4f5e6127660a9cddd9798",
+        "7eca16344e33667b015a72aa31ae14e019eadd15be7f56501c547074c2a2ae7b"
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=1362796613",
+        "https://en.wikipedia.org/w/index.php?oldid=1364003944"
+      ]
+    },
+    {
+      "case_id": "enwiki-81036-1301585486-1328104276",
+      "document_id": "enwiki-81036",
+      "drafter_source_verdict": "accept",
+      "files_sha256": {
+        "runs/revision_supplement_work_001/drafts_en/enwiki-81036.json": "36a7c82912d2df8ba684a0da3f874fa1a58870fae04b792556b4f524996d5ddb",
+        "runs/revision_supplement_work_001/review_inputs/enwiki-81036.json": "94fcaaa43d0137afc6dcc70ae36dedf4ce23de4bcfc031f20d9d56afb1d978cb",
+        "runs/revision_supplement_work_001/reviews_en/enwiki-81036.json": "cc8aa0b05e8e20702a42b322e981e9fbed261a6573a96b15371a4f3e555d1a09"
+      },
+      "source_disagreement": false,
+      "source_sha256": [
+        "33ef1d2c3811a951dcbb41048df97771ef037893a92698b0f18d21da8460809c",
+        "71b14a9270ae7dad74bd48bded42bde252bb1d1bdefe626a351368993cb10085"
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=1301585486",
+        "https://en.wikipedia.org/w/index.php?oldid=1328104276"
+      ]
+    }
+  ],
+  "questions": 48,
+  "recorded_raw_revision_pairs": {
+    "en": 46,
+    "zh": 63
+  },
+  "schema": "revision_supplement_summary_v1",
+  "source_disagreement_documents": 5,
+  "source_features": [
+    {
+      "atom_edit_fraction": 0.0052659294365455505,
+      "case_id": "zhwiki-132197-58239065-58239457",
+      "document_id": "zhwiki-132197",
+      "draft_edit_operations": [
+        "insertion"
+      ],
+      "draft_edit_position": "middle",
+      "language": "zh",
+      "size_band": "small",
+      "source_features_status": "AI draft description; not audited alignment or formal ER",
+      "source_tokens": [
+        1454,
+        1467
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=58239065",
+        "https://zh.wikipedia.org/w/index.php?oldid=58239457"
+      ],
+      "timestamps": [
+        "2020-02-20T06:40:59Z",
+        "2020-02-20T07:11:22Z"
+      ],
+      "title": "微波炉"
+    },
+    {
+      "atom_edit_fraction": 0.8664987405541562,
+      "case_id": "zhwiki-144880-47452905-47472398",
+      "document_id": "zhwiki-144880",
+      "draft_edit_operations": [
+        "insertion",
+        "deletion",
+        "replacement",
+        "reorganization"
+      ],
+      "draft_edit_position": "distributed",
+      "language": "zh",
+      "size_band": "extreme",
+      "source_features_status": "AI draft description; not audited alignment or formal ER",
+      "source_tokens": [
+        2826,
+        9441
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=47452905",
+        "https://zh.wikipedia.org/w/index.php?oldid=47472398"
+      ],
+      "timestamps": [
+        "2017-12-20T11:29:52Z",
+        "2017-12-21T21:10:09Z"
+      ],
+      "title": "交通號誌"
+    },
+    {
+      "atom_edit_fraction": 0.40216984661429106,
+      "case_id": "zhwiki-147863-19697990-20717537",
+      "document_id": "zhwiki-147863",
+      "draft_edit_operations": [
+        "deletion",
+        "reorganization"
+      ],
+      "draft_edit_position": "distributed",
+      "language": "zh",
+      "size_band": "large",
+      "source_features_status": "AI draft description; not audited alignment or formal ER",
+      "source_tokens": [
+        2930,
+        1321
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=19697990",
+        "https://zh.wikipedia.org/w/index.php?oldid=20717537"
+      ],
+      "timestamps": [
+        "2012-03-25T20:08:55Z",
+        "2012-04-11T06:50:12Z"
+      ],
+      "title": "時鐘"
+    },
+    {
+      "atom_edit_fraction": 0.12410883166011931,
+      "case_id": "zhwiki-2107-12777143-12793436",
+      "document_id": "zhwiki-2107",
+      "draft_edit_operations": [
+        "insertion",
+        "reorganization"
+      ],
+      "draft_edit_position": "middle",
+      "language": "zh",
+      "size_band": "medium",
+      "source_features_status": "AI draft description; not audited alignment or formal ER",
+      "source_tokens": [
+        2083,
+        2658
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=12777143",
+        "https://zh.wikipedia.org/w/index.php?oldid=12793436"
+      ],
+      "timestamps": [
+        "2010-04-06T00:54:50Z",
+        "2010-04-07T17:14:11Z"
+      ],
+      "title": "博物馆"
+    },
+    {
+      "atom_edit_fraction": 0.011967715001391595,
+      "case_id": "zhwiki-238767-71667022-71988781",
+      "document_id": "zhwiki-238767",
+      "draft_edit_operations": [
+        "insertion"
+      ],
+      "draft_edit_position": "middle",
+      "language": "zh",
+      "size_band": "small",
+      "source_features_status": "AI draft description; not audited alignment or formal ER",
+      "source_tokens": [
+        1382,
+        1418
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=71667022",
+        "https://zh.wikipedia.org/w/index.php?oldid=71988781"
+      ],
+      "timestamps": [
+        "2022-05-16T14:46:39Z",
+        "2022-06-04T01:05:51Z"
+      ],
+      "title": "電影院"
+    },
+    {
+      "atom_edit_fraction": 0.37624355747333094,
+      "case_id": "zhwiki-2793-26606486-26615538",
+      "document_id": "zhwiki-2793",
+      "draft_edit_operations": [
+        "insertion",
+        "replacement",
+        "reorganization"
+      ],
+      "draft_edit_position": "distributed",
+      "language": "zh",
+      "size_band": "large",
+      "source_features_status": "AI draft description; not audited alignment or formal ER",
+      "source_tokens": [
+        1869,
+        3854
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=26606486",
+        "https://zh.wikipedia.org/w/index.php?oldid=26615538"
+      ],
+      "timestamps": [
+        "2013-05-20T11:31:41Z",
+        "2013-05-21T10:01:41Z"
+      ],
+      "title": "电视"
+    },
+    {
+      "atom_edit_fraction": 0.16401758539059857,
+      "case_id": "zhwiki-287735-5269507-5293639",
+      "document_id": "zhwiki-287735",
+      "draft_edit_operations": [
+        "deletion",
+        "reorganization"
+      ],
+      "draft_edit_position": "distributed",
+      "language": "zh",
+      "size_band": "medium",
+      "source_features_status": "AI draft description; not audited alignment or formal ER",
+      "source_tokens": [
+        4616,
+        2845
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=5269507",
+        "https://zh.wikipedia.org/w/index.php?oldid=5293639"
+      ],
+      "timestamps": [
+        "2007-10-04T20:34:31Z",
+        "2007-10-07T14:51:41Z"
+      ],
+      "title": "空氣調節"
+    },
+    {
+      "atom_edit_fraction": 0.1390890218585908,
+      "case_id": "zhwiki-3720-29758130-29862544",
+      "document_id": "zhwiki-3720",
+      "draft_edit_operations": [
+        "insertion",
+        "reorganization"
+      ],
+      "draft_edit_position": "distributed",
+      "language": "zh",
+      "size_band": "medium",
+      "source_features_status": "AI draft description; not audited alignment or formal ER",
+      "source_tokens": [
+        2645,
+        3960
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=29758130",
+        "https://zh.wikipedia.org/w/index.php?oldid=29862544"
+      ],
+      "timestamps": [
+        "2014-01-07T03:29:50Z",
+        "2014-01-16T03:52:26Z"
+      ],
+      "title": "无线电"
+    },
+    {
+      "atom_edit_fraction": 0.0041928721174004195,
+      "case_id": "zhwiki-43886-66350820-66351080",
+      "document_id": "zhwiki-43886",
+      "draft_edit_operations": [
+        "insertion"
+      ],
+      "draft_edit_position": "end",
+      "language": "zh",
+      "size_band": "small",
+      "source_features_status": "AI draft description; not audited alignment or formal ER",
+      "source_tokens": [
+        2557,
+        2578
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=66350820",
+        "https://zh.wikipedia.org/w/index.php?oldid=66351080"
+      ],
+      "timestamps": [
+        "2021-06-30T09:15:36Z",
+        "2021-06-30T09:33:11Z"
+      ],
+      "title": "有軌電車"
+    },
+    {
+      "atom_edit_fraction": 0.5093457943925234,
+      "case_id": "zhwiki-48695-91393310-91393349",
+      "document_id": "zhwiki-48695",
+      "draft_edit_operations": [
+        "deletion",
+        "reorganization"
+      ],
+      "draft_edit_position": "distributed",
+      "language": "zh",
+      "size_band": "extreme",
+      "source_features_status": "AI draft description; not audited alignment or formal ER",
+      "source_tokens": [
+        3938,
+        1261
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=91393310",
+        "https://zh.wikipedia.org/w/index.php?oldid=91393349"
+      ],
+      "timestamps": [
+        "2026-02-04T11:54:56Z",
+        "2026-02-04T11:59:08Z"
+      ],
+      "title": "公共汽車"
+    },
+    {
+      "atom_edit_fraction": 0.26291406069029416,
+      "case_id": "zhwiki-75266-15169185-15175682",
+      "document_id": "zhwiki-75266",
+      "draft_edit_operations": [
+        "deletion",
+        "reorganization"
+      ],
+      "draft_edit_position": "distributed",
+      "language": "zh",
+      "size_band": "large",
+      "source_features_status": "AI draft description; not audited alignment or formal ER",
+      "source_tokens": [
+        2067,
+        1177
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=15169185",
+        "https://zh.wikipedia.org/w/index.php?oldid=15175682"
+      ],
+      "timestamps": [
+        "2010-12-13T03:59:01Z",
+        "2010-12-14T01:37:21Z"
+      ],
+      "title": "电池"
+    },
+    {
+      "atom_edit_fraction": 0.018769551616266946,
+      "case_id": "zhwiki-92322-36440338-36544617",
+      "document_id": "zhwiki-92322",
+      "draft_edit_operations": [
+        "insertion"
+      ],
+      "draft_edit_position": "middle",
+      "language": "zh",
+      "size_band": "small",
+      "source_features_status": "AI draft description; not audited alignment or formal ER",
+      "source_tokens": [
+        2213,
+        2300
+      ],
+      "source_urls": [
+        "https://zh.wikipedia.org/w/index.php?oldid=36440338",
+        "https://zh.wikipedia.org/w/index.php?oldid=36544617"
+      ],
+      "timestamps": [
+        "2015-07-22T07:06:00Z",
+        "2015-07-27T09:36:21Z"
+      ],
+      "title": "電動扶梯"
+    },
+    {
+      "atom_edit_fraction": 0.5896388004086784,
+      "case_id": "enwiki-15368428-1314792748-1316832729",
+      "document_id": "enwiki-15368428",
+      "draft_edit_operations": [
+        "deletion",
+        "insertion",
+        "reorganization"
+      ],
+      "draft_edit_position": "distributed",
+      "language": "en",
+      "size_band": "extreme",
+      "source_features_status": "AI draft description; not audited alignment or formal ER",
+      "source_tokens": [
+        16687,
+        4391
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=1314792748",
+        "https://en.wikipedia.org/w/index.php?oldid=1316832729"
+      ],
+      "timestamps": [
+        "2025-10-03T06:57:05Z",
+        "2025-10-14T19:12:53Z"
+      ],
+      "title": "Radio"
+    },
+    {
+      "atom_edit_fraction": 0.16834924965893588,
+      "case_id": "enwiki-25897-89255789-89256712",
+      "document_id": "enwiki-25897",
+      "draft_edit_operations": [
+        "insertion",
+        "replacement"
+      ],
+      "draft_edit_position": "middle",
+      "language": "en",
+      "size_band": "medium",
+      "source_features_status": "AI draft description; not audited alignment or formal ER",
+      "source_tokens": [
+        1912,
+        2626
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=89255789",
+        "https://en.wikipedia.org/w/index.php?oldid=89256712"
+      ],
+      "timestamps": [
+        "2006-11-21T16:45:20Z",
+        "2006-11-21T16:50:45Z"
+      ],
+      "title": "Road"
+    },
+    {
+      "atom_edit_fraction": 0.12245855489521426,
+      "case_id": "enwiki-29831-19870042-19873864",
+      "document_id": "enwiki-29831",
+      "draft_edit_operations": [
+        "deletion",
+        "replacement"
+      ],
+      "draft_edit_position": "middle",
+      "language": "en",
+      "size_band": "medium",
+      "source_features_status": "AI draft description; not audited alignment or formal ER",
+      "source_tokens": [
+        8540,
+        6656
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=19870042",
+        "https://en.wikipedia.org/w/index.php?oldid=19873864"
+      ],
+      "timestamps": [
+        "2005-07-29T18:35:32Z",
+        "2005-07-29T19:38:31Z"
+      ],
+      "title": "Television"
+    },
+    {
+      "atom_edit_fraction": 0.3620643788241554,
+      "case_id": "enwiki-30003-2463098-2463233",
+      "document_id": "enwiki-30003",
+      "draft_edit_operations": [
+        "insertion",
+        "replacement"
+      ],
+      "draft_edit_position": "distributed",
+      "language": "en",
+      "size_band": "large",
+      "source_features_status": "AI draft description; not audited alignment or formal ER",
+      "source_tokens": [
+        2983,
+        6198
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=2463098",
+        "https://en.wikipedia.org/w/index.php?oldid=2463233"
+      ],
+      "timestamps": [
+        "2004-02-20T22:44:17Z",
+        "2004-02-21T00:09:35Z"
+      ],
+      "title": "Telephone"
+    },
+    {
+      "atom_edit_fraction": 0.3076961295771849,
+      "case_id": "enwiki-37585-1059057995-1059550016",
+      "document_id": "enwiki-37585",
+      "draft_edit_operations": [
+        "deletion",
+        "reorganization"
+      ],
+      "draft_edit_position": "middle",
+      "language": "en",
+      "size_band": "large",
+      "source_features_status": "AI draft description; not audited alignment or formal ER",
+      "source_tokens": [
+        16087,
+        8538
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=1059057995",
+        "https://en.wikipedia.org/w/index.php?oldid=1059550016"
+      ],
+      "timestamps": [
+        "2021-12-07T05:12:42Z",
+        "2021-12-10T03:23:59Z"
+      ],
+      "title": "Museum"
+    },
+    {
+      "atom_edit_fraction": 0.009275507646026573,
+      "case_id": "enwiki-50771-556415803-557593687",
+      "document_id": "enwiki-50771",
+      "draft_edit_operations": [
+        "deletion",
+        "replacement",
+        "format_only"
+      ],
+      "draft_edit_position": "distributed",
+      "language": "en",
+      "size_band": "small",
+      "source_features_status": "AI draft description; not audited alignment or formal ER",
+      "source_tokens": [
+        5133,
+        5041
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=556415803",
+        "https://en.wikipedia.org/w/index.php?oldid=557593687"
+      ],
+      "timestamps": [
+        "2013-05-23T11:52:20Z",
+        "2013-05-30T22:42:54Z"
+      ],
+      "title": "Ferry"
+    },
+    {
+      "atom_edit_fraction": 0.02677058624195188,
+      "case_id": "enwiki-60883-12314644-12317533",
+      "document_id": "enwiki-60883",
+      "draft_edit_operations": [
+        "insertion",
+        "replacement"
+      ],
+      "draft_edit_position": "middle",
+      "language": "en",
+      "size_band": "small",
+      "source_features_status": "AI draft description; not audited alignment or formal ER",
+      "source_tokens": [
+        1780,
+        1882
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=12314644",
+        "https://en.wikipedia.org/w/index.php?oldid=12317533"
+      ],
+      "timestamps": [
+        "2005-04-12T18:02:27Z",
+        "2005-04-14T21:09:36Z"
+      ],
+      "title": "Watch"
+    },
+    {
+      "atom_edit_fraction": 0.15625,
+      "case_id": "enwiki-6449-6649408-6649471",
+      "document_id": "enwiki-6449",
+      "draft_edit_operations": [
+        "insertion"
+      ],
+      "draft_edit_position": "middle",
+      "language": "en",
+      "size_band": "medium",
+      "source_features_status": "AI draft description; not audited alignment or formal ER",
+      "source_tokens": [
+        1098,
+        1489
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=6649408",
+        "https://en.wikipedia.org/w/index.php?oldid=6649471"
+      ],
+      "timestamps": [
+        "2004-10-02T11:48:50Z",
+        "2004-10-17T13:42:04Z"
+      ],
+      "title": "Clock"
+    },
+    {
+      "atom_edit_fraction": 0.7121046892039259,
+      "case_id": "enwiki-9096372-48546531-48901166",
+      "document_id": "enwiki-9096372",
+      "draft_edit_operations": [
+        "insertion",
+        "deletion",
+        "replacement",
+        "reorganization"
+      ],
+      "draft_edit_position": "distributed",
+      "language": "en",
+      "size_band": "extreme",
+      "source_features_status": "AI draft description; not audited alignment or formal ER",
+      "source_tokens": [
+        1139,
+        2278
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=48546531",
+        "https://en.wikipedia.org/w/index.php?oldid=48901166"
+      ],
+      "timestamps": [
+        "2006-04-15T09:22:44Z",
+        "2006-04-17T21:49:09Z"
+      ],
+      "title": "Zoo"
+    },
+    {
+      "atom_edit_fraction": 0.3305687203791469,
+      "case_id": "enwiki-49105-90805088-90805153",
+      "document_id": "enwiki-49105",
+      "draft_edit_operations": [
+        "deletion",
+        "reorganization"
+      ],
+      "draft_edit_position": "middle",
+      "language": "en",
+      "size_band": "large",
+      "source_features_status": "AI draft description; not audited alignment or formal ER",
+      "source_tokens": [
+        2757,
+        1365
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=90805088",
+        "https://en.wikipedia.org/w/index.php?oldid=90805153"
+      ],
+      "timestamps": [
+        "2006-11-29T01:45:44Z",
+        "2006-11-29T01:46:00Z"
+      ],
+      "title": "Vacuum cleaner"
+    },
+    {
+      "atom_edit_fraction": 0.005758157389635317,
+      "case_id": "enwiki-4146-1362796613-1364003944",
+      "document_id": "enwiki-4146",
+      "draft_edit_operations": [
+        "insertion",
+        "replacement",
+        "deletion"
+      ],
+      "draft_edit_position": "distributed",
+      "language": "en",
+      "size_band": "small",
+      "source_features_status": "AI draft description; not audited alignment or formal ER",
+      "source_tokens": [
+        1884,
+        1903
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=1362796613",
+        "https://en.wikipedia.org/w/index.php?oldid=1364003944"
+      ],
+      "timestamps": [
+        "2026-07-06T07:05:22Z",
+        "2026-07-13T21:59:34Z"
+      ],
+      "title": "Bus"
+    },
+    {
+      "atom_edit_fraction": 0.015985790408525755,
+      "case_id": "enwiki-81036-1301585486-1328104276",
+      "document_id": "enwiki-81036",
+      "draft_edit_operations": [
+        "insertion",
+        "replacement"
+      ],
+      "draft_edit_position": "distributed",
+      "language": "en",
+      "size_band": "small",
+      "source_features_status": "AI draft description; not audited alignment or formal ER",
+      "source_tokens": [
+        5672,
+        5849
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/w/index.php?oldid=1301585486",
+        "https://en.wikipedia.org/w/index.php?oldid=1328104276"
+      ],
+      "timestamps": [
+        "2025-07-20T16:31:23Z",
+        "2025-12-17T22:12:57Z"
+      ],
+      "title": "Dishwasher"
+    }
+  ],
+  "source_quality_exclusions": [
+    {
+      "case_id": "enwiki-25897-971777801-971777987",
+      "reason": "direct child reverted it within 6 seconds; excluded by source metadata",
+      "source_file": "runs/revision_supplement_sources_001/en/cases/enwiki-25897-971777801-971777987.json"
+    },
+    {
+      "case_id": "enwiki-30733-40158853-40220416",
+      "reason": "direct child reverted it within 19 seconds; destructive replacement also found in body",
+      "source_file": "runs/revision_supplement_sources_001/en/cases/enwiki-30733-40158853-40220416.json"
+    },
+    {
+      "case_id": "enwiki-4146-104852415-105649822",
+      "reason": "unrelated_chocolate_replacement_confirmed_by_Luna",
+      "source_file": "runs/revision_supplement_sources_002/en/cases/enwiki-4146-104852415-105649822.json"
+    },
+    {
+      "case_id": "enwiki-19174720-55250712-55254939",
+      "reason": "truncated_new_text_unclosed_wikilink_confirmed_by_Luna",
+      "source_file": "runs/revision_supplement_sources_002/en/cases/enwiki-19174720-55250712-55254939.json"
+    },
+    {
+      "case_id": "enwiki-163395-149267923-149268014",
+      "reason": "truncated_introduction_confirmed_by_Luna",
+      "source_file": "runs/revision_supplement_sources_002/en/cases/enwiki-163395-149267923-149268014.json"
+    },
+    {
+      "case_id": "enwiki-243718-1279396710-1279396917",
+      "reason": "new_text_begins_midarticle_with_dots_and_has_no_explanatory_edit_summary_source_quality_exclusion",
+      "source_file": "runs/revision_supplement_sources_002/en/cases/enwiki-243718-1279396710-1279396917.json"
+    },
+    {
+      "case_id": "enwiki-77819-18626005-18736612",
+      "reason": "off_topic_old_version_text_confirmed_by_Luna",
+      "source_file": "runs/revision_supplement_sources_003/en/cases/enwiki-77819-18626005-18736612.json"
+    },
+    {
+      "case_id": "enwiki-243718-321196658-324295382",
+      "reason": "new text contains unrelated I like APPLESAUCE, identified by Luna",
+      "source_file": "runs/revision_supplement_sources_003/en/cases/enwiki-243718-321196658-324295382.json"
+    },
+    {
+      "case_id": "enwiki-4146-91121420-91157664",
+      "reason": "new body contains unrelated personal vandalism text, identified by parent source inspection",
+      "source_file": "runs/revision_supplement_sources_004/en/cases/enwiki-4146-91121420-91157664.json"
+    }
+  ],
+  "source_scope": "Canonical prose excludes tables/images/references; HTML is rendered at fetch time, and exact version wikitext is retained.",
+  "status": "ai_review_complete_human_pending",
+  "verification": {
+    "all_exact_evidence_bindings_and_review_input_hashes_verified": true,
+    "browser_fixture_and_real_delivery": "passed",
+    "development_topic_isolation_verified": true,
+    "documents": 24,
+    "frontend_build": "passed",
+    "historical_report_files_unchanged": 27,
+    "mutable_index_updated": "reports/README.md",
+    "new_human_files": 0,
+    "new_method_runs": 0,
+    "old_human_event_files_unchanged": 6,
+    "questions": 48,
+    "raw_acquisition_counts": {
+      "en": {
+        "distinct_pairs": 46,
+        "maximum_per_article": 5
+      },
+      "zh": {
+        "distinct_pairs": 63,
+        "maximum_per_article": 8
+      }
+    },
+    "relevant_python_tests": {
+      "passed": 50
+    },
+    "source_pair_adjacency_and_cutoff_verified": true,
+    "status": "passed",
+    "targeted_ruff": "passed",
+    "version_labels": 96
+  },
+  "version_labels": 96
+}

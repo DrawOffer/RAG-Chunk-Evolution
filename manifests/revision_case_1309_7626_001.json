@@ -1,0 +1,195 @@
+{
+  "canonical_sha256": {
+    "1": "ea7a3c6f524475d1e20f67081fa331f0b938e91dc3a86ea3c4dc16bc8a43e3e3",
+    "2": "b7b7f3bd408140aeb9437d3aa17aea2e52376380f19614ccb676dbdace53157a"
+  },
+  "chunking_config": {
+    "cache_policy": "potential reuse under unchanged future embedding configuration; previous version of same document and method; exact UTF-8 payload",
+    "cohort": "arxivedits_dev_pilot_001_five_smoke_candidates",
+    "document_ids": [
+      "1210.1859",
+      "0907.1345",
+      "hep-ph-9812485",
+      "1309.7626",
+      "hep-lat-0108006"
+    ],
+    "fixed_policy": "greedy token-offset windows; retain all Unicode characters; recount literal slice and retreat if oversized",
+    "implementation_version": "source_preserving_chunkers_v1",
+    "input_sha256": {
+      "smoke_documents.jsonl": "e64c6a5d5c1236e68592c29c27fab7f3142a8da130cb6637602e9b35b6c02cd8",
+      "smoke_transitions.jsonl": "672c1a372c402a8abdb3b5d223c0785a91b9aa9b6f3526af7e43ff3470cb4e2f"
+    },
+    "methods": [
+      "fixed",
+      "recursive"
+    ],
+    "overlap_tokens": 0,
+    "payload_template": "exact canonical source slice; no title, instruction, metadata or generated text",
+    "recursive_policy": "paragraph, newline, punctuation-plus-whitespace sentence heuristic, fixed fallback; retain separators on left; greedy adjacent packing",
+    "schema": "chunking_pilot_config_v1",
+    "source_pack_manifest_sha256": "c4d6956069d9cb7d14b2baae7d1ba00545353aca3b576efdc9802e4cb125dcbd",
+    "statistics": "per-document descriptions; equal-weight document macro mean; no significance claims",
+    "target_content_tokens": 512,
+    "tokenizer": {
+      "path": ".cache/tokenizers/bge-m3.json",
+      "repository": "BAAI/bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "sha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+      "url": "https://huggingface.co/BAAI/bge-m3/resolve/5617a9f61b028005a4858fdac845db406aefb181/tokenizer.json"
+    },
+    "workload_counting": "unique miss payloads, tokenize literal payload with special tokens; no padding or truncation; no model execution"
+  },
+  "code_sha256": {
+    "scripts/chunking_pilot.py": "6c61ba0dd450105999b140c0b49b06294e72c3f09fcc0e85d9e29fbf558904a5",
+    "scripts/dataset_pilot.py": "aaecc74daf5447627248733880d523610ee2c0f10f9aa3eda5d43b856887cbb5",
+    "scripts/pilot_sources.py": "4535bcda52fcb6cf66331f9d7e2c4829a889d1e2a8ec569f10ed275cd47ed695",
+    "scripts/revision_case_audit.py": "007e473c96f80c87fbe7293aba885f602acaaf4c58597b1dd6356c39b6a11020",
+    "scripts/update_amplification_pilot.py": "3fb6600b3ed7920d42a4a71782079e1db504be78efce3fb16bb27ad0fcfa022f"
+  },
+  "config": {
+    "chunking_config": "configs/chunking_pilot_001.json",
+    "controlled_replacements": [
+      {
+        "id": "first_edit_only",
+        "label": "仅保留摘要的一处措辞修改",
+        "new_span": [
+          910,
+          936
+        ],
+        "old_span": [
+          910,
+          911
+        ]
+      },
+      {
+        "id": "abstract_only",
+        "label": "仅替换为新版摘要，其余保持旧版",
+        "new_span": [
+          0,
+          1891
+        ],
+        "old_span": [
+          0,
+          1840
+        ]
+      }
+    ],
+    "document_id": "1309.7626",
+    "pdf_assets": "manifests/pilot_source_assets_001.json",
+    "pdf_pages_to_render": [
+      1,
+      12,
+      14
+    ],
+    "recorded_agent_review": {
+      "date": "2026-09-07",
+      "eligible_for_formal_g2": false,
+      "human_reviewers": 0,
+      "observations": [
+        "两版第 1 页摘要存在真实措辞修改；作者名单与关键词也有变化，但未进入本次 canonical 正文。",
+        "两版第 1 页都保留温室气体缩写；新版将其放入带文献引用的括号中，canonical 正文却没有保留该缩写。",
+        "新版第 12 页增加了允许提前报废设备时可更快减排、但可能增加成本的讨论，旧版对应位置没有这句。",
+        "两版第 14 页均有结论正文，未发现先前隔离样本那样的引言截断；这不证明公式、引用等全部内容均被保留。"
+      ],
+      "reviewed_pdf_pages_per_version": [
+        1,
+        12,
+        14
+      ],
+      "reviewer_type": "agent",
+      "scope": "六页原 PDF 的代理视觉核查及局部文本检查；不是全文逐字审核或双人人工金标准"
+    },
+    "schema": "revision_case_config_v1",
+    "source_spans": {
+      "abstract_sentence": {
+        "new": [
+          910,
+          1141
+        ],
+        "old": [
+          910,
+          1088
+        ]
+      },
+      "late_insert": {
+        "new": [
+          47807,
+          47963
+        ],
+        "old_anchor": 47453
+      },
+      "omitted_acronym": {
+        "new_anchor": 1983,
+        "old": [
+          1933,
+          1937
+        ]
+      }
+    }
+  },
+  "config_sha256": "1ded2ac4ded451726fa7a7a661cb1ed7360a95d0dd3db6d41f1114b860251600",
+  "dependency_lock_sha256": "f715f7c9f8c038a4df824f2ccfd95149866092b57d6495eca4a71922f9a1e347",
+  "dirty_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "execution": "tokenization_and_pdf_extraction_only_no_models_or_index",
+  "git_dirty": true,
+  "git_sha": "bb19065fb2adb91e8bc9ceba92cdcd7aebc6614b",
+  "measurement": "development_character_diagnostic_and_exact_substring_witnesses",
+  "metric_version": "v0.2 (not implemented here)",
+  "output_sha256": {
+    "alignment.json": "5445d0e613034cd3f65ffbee5987189517c7bc165d4882cbb788c6c653e415bb",
+    "chunks.json": "50ed6a28ae73eb01dfdd11efc58f85f507392193fd1d160ad183f58971ba5a6e",
+    "control-abstract_only.txt": "79a8c3f30eaef2e5c6c0a9000a9a8b9fdc59ccc6e594202b935ac38e5e72c8dc",
+    "control-first_edit_only.txt": "0f4e91478188651a1c19650ae33372737be12364676da1de4788fd30de5eb604",
+    "control-noop.txt": "ea7a3c6f524475d1e20f67081fa331f0b938e91dc3a86ea3c4dc16bc8a43e3e3",
+    "review.html": "537afb5803472bfe498df7a5b4fee0fe6d547406b887d844478467a96605d0bb",
+    "summary.json": "dcd52025b5bc7e3e0960f4b541cf305be7bfed7a5e6525724bcd7ac6603e4c08",
+    "v1-page-01.png": "958086656ba71965094a055a744d7a362b7128cbaf560f32e2fe24daaffd2dfd",
+    "v1-page-12.png": "4c42cd6716cc1e69ea3fa9e4f9e48c7d94943ece44347ad0730e2cad54cacfb7",
+    "v1-page-14.png": "23b80807099b348b8cea96025f7374cbe115f65bbdf5128bfb2adfa86acea012",
+    "v1-pdf.txt": "a9f35aeedd504e30c4067e869b0d13276c9d538a64abbbb43b857ec44659ff45",
+    "v2-page-01.png": "b838652431ac4cd17b95f2d1f6810a0851f322c1ff6d948b9c1ae659719d7059",
+    "v2-page-12.png": "fafc78731142d525b514665f353a1b68f4380da91cee8cde7c62db1e33ce7b07",
+    "v2-page-14.png": "04b2fdd5646dcdc8fe288f6de5377d996664eb6e3202472e48f97e0f0d42373d",
+    "v2-pdf.txt": "71e96e5426aa74baf5752d2c8b60d4716bf97d1c1cf1966fa9910dbbba5eca8e"
+  },
+  "pack_manifest_sha256": "c4d6956069d9cb7d14b2baae7d1ba00545353aca3b576efdc9802e4cb125dcbd",
+  "pdf_assets": [
+    {
+      "bytes": 748962,
+      "document_id": "1309.7626",
+      "expected_arxiv_id": "1309.7626v1",
+      "path": "data/raw/pilot_sources_001/1309.7626_v1.pdf",
+      "resolved_url": "https://arxiv.org/pdf/1309.7626v1",
+      "sha256": "c2d20fe6c8b1582fbdfc52b28adfded7cacaa8240090a93673095a28767fadc6",
+      "status": "downloaded",
+      "url": "https://arxiv.org/pdf/1309.7626v1",
+      "version": 1
+    },
+    {
+      "bytes": 753984,
+      "document_id": "1309.7626",
+      "expected_arxiv_id": "1309.7626v2",
+      "path": "data/raw/pilot_sources_001/1309.7626_v2.pdf",
+      "resolved_url": "https://arxiv.org/pdf/1309.7626v2",
+      "sha256": "f1aaa4841886fac788a73e45717ca2f07d717419a244917d7ab2776d13feb295",
+      "status": "downloaded",
+      "url": "https://arxiv.org/pdf/1309.7626v2",
+      "version": 2
+    }
+  ],
+  "pdf_assets_manifest_sha256": "f099a10987ea22461cb937fd93256231d020e4a7a688942cdf7232082c6b936f",
+  "pdf_tools": {
+    "pdftoppm": "pdftoppm version 26.04.0",
+    "pdftotext": "pdftotext version 26.04.0"
+  },
+  "platform": "macOS-26.5-arm64-arm-64bit",
+  "protocol_version": "v0.2",
+  "python_version": "3.12.13",
+  "schema": "revision_case_manifest_v1",
+  "seed": null,
+  "seed_na_reason": "deterministic_methods_and_controls",
+  "split_registry_sha256": "f72c60430771edc0d6da4b2730617ceb02344c3ffbad03db910a773672d8a348",
+  "status": "success",
+  "tokenizers_version": "0.22.2",
+  "working_tree_status_sha256": "e4c8f2f2f377662b3ad9f41de43d3dc30e90cc51df3f588339b2f9a55819500e"
+}

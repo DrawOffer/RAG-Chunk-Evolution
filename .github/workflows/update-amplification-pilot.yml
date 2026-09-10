@@ -27,14 +27,37 @@ jobs:
         run: uv run python scripts/dataset_pilot.py validate --output data/processed/ci_pilot_001
       - name: Run update amplification diagnostic
         run: uv run python scripts/update_amplification_pilot.py --pack data/processed/ci_pilot_001 --output runs/update_amplification_ci_001
+      - name: Validate core metric contracts
+        run: uv run --locked python scripts/metric_contract_validation.py --output runs/core_metric_contracts_ci_001
       - name: Test
         run: uv run pytest -q
       - name: Lint
-        run: uv run ruff check scripts/update_amplification_pilot.py tests/test_update_amplification_pilot.py
+        run: uv run ruff check scripts/update_amplification_pilot.py tests/test_update_amplification_pilot.py scripts/core_metrics.py scripts/metric_contract_validation.py tests/test_core_metrics.py scripts/review_workbench.py scripts/review_server.py scripts/review_frontend.py tests/test_review_workbench.py scripts/comparison_sources.py scripts/curate_comparison_sources.py scripts/length_calibration.py scripts/comparison_run.py scripts/comparison_questions.py scripts/comparison_review.py scripts/comparison_delivery.py scripts/dense_retrieval.py scripts/calibrated_coverage.py scripts/kara_assessment.py tests/test_comparison_pipeline.py
       - name: Upload diagnostic report
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: update-amplification-pilot
           path: |
             runs/update_amplification_ci_001/summary.json
             runs/update_amplification_ci_001/report.md
+            runs/core_metric_contracts_ci_001/
+
+  review-frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web/review
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/review/package-lock.json
+      - name: Install frontend dependencies
+        run: npm ci --ignore-scripts
+      - name: Type-check and build review frontend
+        run: npm run build
+      - name: Test display conversion and review record compatibility
+        run: npm run test:display

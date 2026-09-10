@@ -1,0 +1,182 @@
+{
+  "schema": "ai_evidence_review_manifest_v1",
+  "date": "2026-09-09",
+  "protocol_version": "0.8",
+  "metric_version": "0.2",
+  "packet_id": "5165743fed7a1fbbfe7204f9c2596246b47d481df0bfbbe1f2fb14eb9f9c2958",
+  "requested_model": "gpt-5.6-luna",
+  "subagent_task": "/root/luna_evidence_review",
+  "fork_turns": "none",
+  "subagent_count": 1,
+  "review_passes": 1,
+  "bounded_output_correction_passes": 1,
+  "input_sha256": "9741e0ca9864c27e1216d352953cfd55f8926bd9ba9d08b46000484b5a4ead2e",
+  "contains_source_text": "Local ignored input only; published report omits full source text.",
+  "reviewer_input_excludes": [
+    "Original conversation",
+    "Individual human decisions",
+    "Per-method retrieval outputs"
+  ],
+  "strictly_blinded": false,
+  "general_project_documents_read": [
+    "README.md",
+    "docs/research_protocol.md",
+    "docs/decision_log.md"
+  ],
+  "scope": "Frozen-version evidence faithfulness and sufficiency; not external fact-checking or retrieval evaluation.",
+  "human_gold": false,
+  "counts_as_independent_human_alignment_audit": false,
+  "labels_or_scores_updated": false,
+  "human_state_unchanged": true,
+  "human_event_files": 6,
+  "human_latest_records": 5,
+  "validation": "runs/ai_review_batch_001/validation_final.json",
+  "initial_errors_retained": "runs/ai_review_batch_001/validation_initial.json",
+  "actual_token_usage": null,
+  "usage_note": "Agent tools did not return actual token usage; no savings measurement.",
+  "sources": [
+    {
+      "task_id": "zhwiki-221907:v1:evidence",
+      "revision_id": 20940632,
+      "source_url": "https://zh.wikipedia.org/w/index.php?oldid=20940632",
+      "canonical_sha256": "e5e278d6dd2c2b688866d6650157ae75b68720bf328a5a4dc403170e6ad1ff94",
+      "evidence_span": [
+        85,
+        119
+      ],
+      "path": "runs/review_comparison_next_002/sources/zhwiki-221907-20940632.txt"
+    },
+    {
+      "task_id": "zhwiki-221907:v2:evidence",
+      "revision_id": 20943246,
+      "source_url": "https://zh.wikipedia.org/w/index.php?oldid=20943246",
+      "canonical_sha256": "1991216dbdd960b2b4ca19f35c3eda17bacb0b5c30173bdebeab9797b5e26355",
+      "evidence_span": [
+        85,
+        140
+      ],
+      "path": "runs/review_comparison_next_002/sources/zhwiki-221907-20943246.txt"
+    },
+    {
+      "task_id": "zhwiki-9441:v1:evidence",
+      "revision_id": 6952830,
+      "source_url": "https://zh.wikipedia.org/w/index.php?oldid=6952830",
+      "canonical_sha256": "7d279e1525a1e1eb6fb17c787588ee5224fee5f2ad54977b66c52fec1018614b",
+      "evidence_span": [
+        322,
+        384
+      ],
+      "path": "runs/review_comparison_next_002/sources/zhwiki-9441-6952830.txt"
+    },
+    {
+      "task_id": "zhwiki-9441:v2:evidence",
+      "revision_id": 6952847,
+      "source_url": "https://zh.wikipedia.org/w/index.php?oldid=6952847",
+      "canonical_sha256": "c358f29a3eedde7abf895bb31f92528f3ddecb7927528404b7d57748adb8738c",
+      "evidence_span": [
+        322,
+        384
+      ],
+      "path": "runs/review_comparison_next_002/sources/zhwiki-9441-6952847.txt"
+    },
+    {
+      "task_id": "enwiki-24508:v1:evidence",
+      "revision_id": 853656419,
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=853656419",
+      "canonical_sha256": "d689a776881fdc7dbd800f51d2bb098955acb0ccb7a17416003b8ab76a51970f",
+      "evidence_span": [
+        97,
+        303
+      ],
+      "path": "runs/review_comparison_next_002/sources/enwiki-24508-853656419.txt"
+    },
+    {
+      "task_id": "enwiki-24508:v2:evidence",
+      "revision_id": 855298761,
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=855298761",
+      "canonical_sha256": "12cfcad45cd426d2708fbc5337b60bfcbf45ce58d9ef324adfb2c4e4ef5b0a18",
+      "evidence_span": [
+        9,
+        215
+      ],
+      "path": "runs/review_comparison_next_002/sources/enwiki-24508-855298761.txt"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "configs/ai_evidence_review_001.json",
+      "sha256": "0ca82e2b6b39655f5d69abcbb51278b1250d74a5d6c727b1e3c4314ef9581470",
+      "local_only": false
+    },
+    {
+      "path": "runs/review_comparison_next_002/packet.json",
+      "sha256": "969ebe075aec87b15916bf7b84b6d0f089b7aeb5fc7b06519c174c0b57493154",
+      "local_only": true
+    },
+    {
+      "path": "runs/ai_review_batch_001/input.json",
+      "sha256": "9741e0ca9864c27e1216d352953cfd55f8926bd9ba9d08b46000484b5a4ead2e",
+      "local_only": true
+    },
+    {
+      "path": "runs/ai_review_batch_001/mechanical_checks.json",
+      "sha256": "3b3eb214fe5750cde8c5c57a4e2e8b469ad49ddfdebebd32c97809a9f94759f6",
+      "local_only": true
+    },
+    {
+      "path": "runs/ai_review_batch_001/pair_string_checks.json",
+      "sha256": "c6261eba331e458ddf88b4af207814a46aaa39e0cde42a9d5830f68e9db8332c",
+      "local_only": true
+    },
+    {
+      "path": "runs/ai_review_batch_001/human_state_before.json",
+      "sha256": "2d49f71e8786b1f59b5f22736b63150ab195bdbf98ea68e81165ff566c7ac366",
+      "local_only": true
+    },
+    {
+      "path": "runs/ai_review_batch_001/human_review_snapshot.json",
+      "sha256": "65ac25506923d1c4ec861e1386661e0e032a9cd12014625c2e525f140cca6492",
+      "local_only": true
+    },
+    {
+      "path": "runs/ai_review_batch_001/luna_review.json",
+      "sha256": "455d1069aa25bd3b96ff56c82aade401df5023d286adcd947fb6cd52126edbcd",
+      "local_only": true
+    },
+    {
+      "path": "runs/ai_review_batch_001/luna_review.md",
+      "sha256": "64cf2ab89992d015e4a2f879dad5d93d976695e1f51eeaabfec2cd4e54a3d337",
+      "local_only": true
+    },
+    {
+      "path": "runs/ai_review_batch_001/luna_review_v2.json",
+      "sha256": "ebe5ca0236dc27bdff11abf9bc620837e81b0697220394ea95afefc048c3271d",
+      "local_only": true
+    },
+    {
+      "path": "runs/ai_review_batch_001/luna_review_v2.md",
+      "sha256": "6cc1d60c3236e8b060b3cdbd9d8524072a38d746eae6e4abc909b013e3a31076",
+      "local_only": true
+    },
+    {
+      "path": "runs/ai_review_batch_001/validation_initial.json",
+      "sha256": "413224b9873b4e50437f8cb0dac1b9bd8b2162cd55dc524a3180bf1e2285e1fd",
+      "local_only": true
+    },
+    {
+      "path": "runs/ai_review_batch_001/validation_final.json",
+      "sha256": "da23ce55079f3ba4f71637cc7ed4a7853637395420ab2a18dc6082d94eb0ffeb",
+      "local_only": true
+    },
+    {
+      "path": "reports/ai_evidence_review_001.md",
+      "sha256": "660a30e9bf4397b7f4144a8aef4a6864dcca69cd6c1c5f239ee20ce9c41764f3",
+      "local_only": false
+    },
+    {
+      "path": "reports/ai_evidence_review_001.json",
+      "sha256": "4ab928c7810449da42409f9139811be5a7557e7277c1ff18bf6e01a38494a572",
+      "local_only": false
+    }
+  ]
+}

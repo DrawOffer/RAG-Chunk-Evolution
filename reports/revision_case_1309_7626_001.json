@@ -1,0 +1,683 @@
+{
+  "changed_groups": 26,
+  "character_edit_runs": 84,
+  "controls": [
+    {
+      "chars": 55013,
+      "cohort": "no_edit_control",
+      "constructed_not_natural_version": true,
+      "id": "noop",
+      "input_sha256": "ea7a3c6f524475d1e20f67081fa331f0b938e91dc3a86ea3c4dc16bc8a43e3e3",
+      "label": "无修改对照",
+      "methods": {
+        "fixed": {
+          "cache_miss_occurrences": 0,
+          "full_new_input_tokens_estimated": 12186,
+          "initial_input_tokens_estimated": 12186,
+          "miss_input_tokens_estimated": 0,
+          "new_chunk_tokens": {
+            "p10": 512.0,
+            "p50": 512.0,
+            "p90": 512.0
+          },
+          "new_chunks": 24,
+          "new_unique_payloads": 24,
+          "old_chunks": 24,
+          "old_unique_payloads": 24,
+          "reusable_new_occurrences": 24,
+          "saved_input_fraction": 1.0,
+          "saved_input_fraction_na_reason": null,
+          "unique_miss_payloads": 0
+        },
+        "recursive": {
+          "cache_miss_occurrences": 0,
+          "full_new_input_tokens_estimated": 12223,
+          "initial_input_tokens_estimated": 12223,
+          "miss_input_tokens_estimated": 0,
+          "new_chunk_tokens": {
+            "p10": 317.3,
+            "p50": 418.5,
+            "p90": 487.8
+          },
+          "new_chunks": 30,
+          "new_unique_payloads": 30,
+          "old_chunks": 30,
+          "old_unique_payloads": 30,
+          "reusable_new_occurrences": 30,
+          "saved_input_fraction": 1.0,
+          "saved_input_fraction_na_reason": null,
+          "unique_miss_payloads": 0
+        }
+      },
+      "replacement": null
+    },
+    {
+      "chars": 55038,
+      "cohort": "controlled_edit",
+      "constructed_not_natural_version": true,
+      "id": "first_edit_only",
+      "input_sha256": "0f4e91478188651a1c19650ae33372737be12364676da1de4788fd30de5eb604",
+      "label": "仅保留摘要的一处措辞修改",
+      "methods": {
+        "fixed": {
+          "cache_miss_occurrences": 24,
+          "full_new_input_tokens_estimated": 12188,
+          "initial_input_tokens_estimated": 12186,
+          "miss_input_tokens_estimated": 12188,
+          "new_chunk_tokens": {
+            "p10": 512.0,
+            "p50": 512.0,
+            "p90": 512.0
+          },
+          "new_chunks": 24,
+          "new_unique_payloads": 24,
+          "old_chunks": 24,
+          "old_unique_payloads": 24,
+          "reusable_new_occurrences": 0,
+          "saved_input_fraction": 0.0,
+          "saved_input_fraction_na_reason": null,
+          "unique_miss_payloads": 24
+        },
+        "recursive": {
+          "cache_miss_occurrences": 1,
+          "full_new_input_tokens_estimated": 12227,
+          "initial_input_tokens_estimated": 12223,
+          "miss_input_tokens_estimated": 391,
+          "new_chunk_tokens": {
+            "p10": 317.3,
+            "p50": 418.5,
+            "p90": 487.8
+          },
+          "new_chunks": 30,
+          "new_unique_payloads": 30,
+          "old_chunks": 30,
+          "old_unique_payloads": 30,
+          "reusable_new_occurrences": 29,
+          "saved_input_fraction": 0.968021591559663,
+          "saved_input_fraction_na_reason": null,
+          "unique_miss_payloads": 1
+        }
+      },
+      "replacement": {
+        "id": "first_edit_only",
+        "label": "仅保留摘要的一处措辞修改",
+        "new_span": [
+          910,
+          936
+        ],
+        "old_span": [
+          910,
+          911
+        ]
+      }
+    },
+    {
+      "chars": 55064,
+      "cohort": "controlled_edit",
+      "constructed_not_natural_version": true,
+      "id": "abstract_only",
+      "input_sha256": "79a8c3f30eaef2e5c6c0a9000a9a8b9fdc59ccc6e594202b935ac38e5e72c8dc",
+      "label": "仅替换为新版摘要，其余保持旧版",
+      "methods": {
+        "fixed": {
+          "cache_miss_occurrences": 24,
+          "full_new_input_tokens_estimated": 12196,
+          "initial_input_tokens_estimated": 12186,
+          "miss_input_tokens_estimated": 12196,
+          "new_chunk_tokens": {
+            "p10": 512.0,
+            "p50": 512.0,
+            "p90": 512.0
+          },
+          "new_chunks": 24,
+          "new_unique_payloads": 24,
+          "old_chunks": 24,
+          "old_unique_payloads": 24,
+          "reusable_new_occurrences": 0,
+          "saved_input_fraction": 0.0,
+          "saved_input_fraction_na_reason": null,
+          "unique_miss_payloads": 24
+        },
+        "recursive": {
+          "cache_miss_occurrences": 1,
+          "full_new_input_tokens_estimated": 12233,
+          "initial_input_tokens_estimated": 12223,
+          "miss_input_tokens_estimated": 397,
+          "new_chunk_tokens": {
+            "p10": 317.3,
+            "p50": 418.5,
+            "p90": 487.8
+          },
+          "new_chunks": 30,
+          "new_unique_payloads": 30,
+          "old_chunks": 30,
+          "old_unique_payloads": 30,
+          "reusable_new_occurrences": 29,
+          "saved_input_fraction": 0.9675467996403172,
+          "saved_input_fraction_na_reason": null,
+          "unique_miss_payloads": 1
+        }
+      },
+      "replacement": {
+        "id": "abstract_only",
+        "label": "仅替换为新版摘要，其余保持旧版",
+        "new_span": [
+          0,
+          1891
+        ],
+        "old_span": [
+          0,
+          1840
+        ]
+      }
+    }
+  ],
+  "document_id": "1309.7626",
+  "exact_common_suffix_chars": 7561,
+  "first_new_edit_start": 910,
+  "last_new_edit_end": 47963,
+  "natural": {
+    "fixed": {
+      "diagnostic": {
+        "changed_new_chars": 638,
+        "changed_old_chars": 128,
+        "diagnostic_edit_fraction": 0.006929869001954115,
+        "equal_chars": 54885,
+        "new_chars": 55523,
+        "new_chars_in_cache_miss_chunks": 55523,
+        "old_chars": 55013,
+        "recompute_char_fraction": 1.0,
+        "unchanged_amplification_vs_changed_new": 86.02664576802508,
+        "unchanged_in_miss_fraction": 1.0,
+        "unchanged_new_chars_in_cache_miss_chunks": 54885
+      },
+      "exact_unchanged_miss_chars": 18753,
+      "exact_unchanged_miss_witnesses": [
+        {
+          "chars": 2305,
+          "new_chunk_number": 6,
+          "new_span": [
+            12365,
+            14670
+          ],
+          "occurrence_count": 1,
+          "old_chunk_intersections": [
+            [
+              {
+                "chars": 268,
+                "old_chunk_number": 5,
+                "old_span": [
+                  12122,
+                  12390
+                ]
+              },
+              {
+                "chars": 2037,
+                "old_chunk_number": 6,
+                "old_span": [
+                  12390,
+                  14427
+                ]
+              }
+            ]
+          ],
+          "old_occurrences": [
+            [
+              12122,
+              14427
+            ]
+          ],
+          "payload_sha256": "e1067c5d2485d2b4479e35b405fdedc768637936bcf760d9b0708c06b70102eb"
+        },
+        {
+          "chars": 2314,
+          "new_chunk_number": 9,
+          "new_span": [
+            19212,
+            21526
+          ],
+          "occurrence_count": 1,
+          "old_chunk_intersections": [
+            [
+              {
+                "chars": 267,
+                "old_chunk_number": 8,
+                "old_span": [
+                  18942,
+                  19209
+                ]
+              },
+              {
+                "chars": 2047,
+                "old_chunk_number": 9,
+                "old_span": [
+                  19209,
+                  21256
+                ]
+              }
+            ]
+          ],
+          "old_occurrences": [
+            [
+              18942,
+              21256
+            ]
+          ],
+          "payload_sha256": "dc99a1f09f7b2d7cbdae85aa6af5a127400d3765120323659e7c5647408bdbbf"
+        },
+        {
+          "chars": 1988,
+          "new_chunk_number": 15,
+          "new_span": [
+            32244,
+            34232
+          ],
+          "occurrence_count": 1,
+          "old_chunk_intersections": [
+            [
+              {
+                "chars": 221,
+                "old_chunk_number": 14,
+                "old_span": [
+                  31948,
+                  32169
+                ]
+              },
+              {
+                "chars": 1767,
+                "old_chunk_number": 15,
+                "old_span": [
+                  32169,
+                  33936
+                ]
+              }
+            ]
+          ],
+          "old_occurrences": [
+            [
+              31948,
+              33936
+            ]
+          ],
+          "payload_sha256": "a531289abbb551fdb63135cea31413c6eafd4256aedd037e2a90a0b1394942bf"
+        },
+        {
+          "chars": 2250,
+          "new_chunk_number": 18,
+          "new_span": [
+            38604,
+            40854
+          ],
+          "occurrence_count": 1,
+          "old_chunk_intersections": [
+            [
+              {
+                "chars": 286,
+                "old_chunk_number": 17,
+                "old_span": [
+                  38282,
+                  38568
+                ]
+              },
+              {
+                "chars": 1964,
+                "old_chunk_number": 18,
+                "old_span": [
+                  38568,
+                  40532
+                ]
+              }
+            ]
+          ],
+          "old_occurrences": [
+            [
+              38282,
+              40532
+            ]
+          ],
+          "payload_sha256": "e5b528872ffdc7e5bbaa73c29f3507c07c8dcd02b7d2eb46c52cea67092b0f53"
+        },
+        {
+          "chars": 2403,
+          "new_chunk_number": 19,
+          "new_span": [
+            40854,
+            43257
+          ],
+          "occurrence_count": 1,
+          "old_chunk_intersections": [
+            [
+              {
+                "chars": 351,
+                "old_chunk_number": 18,
+                "old_span": [
+                  40532,
+                  40883
+                ]
+              },
+              {
+                "chars": 2052,
+                "old_chunk_number": 19,
+                "old_span": [
+                  40883,
+                  42935
+                ]
+              }
+            ]
+          ],
+          "old_occurrences": [
+            [
+              40532,
+              42935
+            ]
+          ],
+          "payload_sha256": "99930c59693684fe5d13b76c9f71a21a96bb5ca552310fb51f4edee10d2a9c36"
+        },
+        {
+          "chars": 2555,
+          "new_chunk_number": 22,
+          "new_span": [
+            48030,
+            50585
+          ],
+          "occurrence_count": 1,
+          "old_chunk_intersections": [
+            [
+              {
+                "chars": 641,
+                "old_chunk_number": 21,
+                "old_span": [
+                  47520,
+                  48161
+                ]
+              },
+              {
+                "chars": 1914,
+                "old_chunk_number": 22,
+                "old_span": [
+                  48161,
+                  50075
+                ]
+              }
+            ]
+          ],
+          "old_occurrences": [
+            [
+              47520,
+              50075
+            ]
+          ],
+          "payload_sha256": "78fb188ed6d59f8ad225bfab5b00f95459b72bee4b903ab610beafee9d3ca1e4"
+        },
+        {
+          "chars": 2482,
+          "new_chunk_number": 23,
+          "new_span": [
+            50585,
+            53067
+          ],
+          "occurrence_count": 1,
+          "old_chunk_intersections": [
+            [
+              {
+                "chars": 572,
+                "old_chunk_number": 22,
+                "old_span": [
+                  50075,
+                  50647
+                ]
+              },
+              {
+                "chars": 1910,
+                "old_chunk_number": 23,
+                "old_span": [
+                  50647,
+                  52557
+                ]
+              }
+            ]
+          ],
+          "old_occurrences": [
+            [
+              50075,
+              52557
+            ]
+          ],
+          "payload_sha256": "400e0550fbd9c8f5219ad70e6192312774fd2c31a436e17504a58e7ef013c672"
+        },
+        {
+          "chars": 2456,
+          "new_chunk_number": 24,
+          "new_span": [
+            53067,
+            55523
+          ],
+          "occurrence_count": 1,
+          "old_chunk_intersections": [
+            [
+              {
+                "chars": 598,
+                "old_chunk_number": 23,
+                "old_span": [
+                  52557,
+                  53155
+                ]
+              },
+              {
+                "chars": 1858,
+                "old_chunk_number": 24,
+                "old_span": [
+                  53155,
+                  55013
+                ]
+              }
+            ]
+          ],
+          "old_occurrences": [
+            [
+              52557,
+              55013
+            ]
+          ],
+          "payload_sha256": "0fb6dab88e7d9f8bfa7e9d0959e52430c2793fb6ad9efd6c1967fe87d9989fcd"
+        }
+      ],
+      "reuse": {
+        "cache_miss_occurrences": 24,
+        "full_new_input_tokens_estimated": 12308,
+        "initial_input_tokens_estimated": 12186,
+        "miss_input_tokens_estimated": 12308,
+        "new_chunk_tokens": {
+          "p10": 512.0,
+          "p50": 512.0,
+          "p90": 512.0
+        },
+        "new_chunks": 24,
+        "new_unique_payloads": 24,
+        "old_chunks": 24,
+        "old_unique_payloads": 24,
+        "reusable_new_occurrences": 0,
+        "saved_input_fraction": 0.0,
+        "saved_input_fraction_na_reason": null,
+        "unique_miss_payloads": 24
+      }
+    },
+    "recursive": {
+      "diagnostic": {
+        "changed_new_chars": 638,
+        "changed_old_chars": 128,
+        "diagnostic_edit_fraction": 0.006929869001954115,
+        "equal_chars": 54885,
+        "new_chars": 55523,
+        "new_chars_in_cache_miss_chunks": 36370,
+        "old_chars": 55013,
+        "recompute_char_fraction": 0.6550438556994399,
+        "unchanged_amplification_vs_changed_new": 56.00626959247649,
+        "unchanged_in_miss_fraction": 0.6510339801402933,
+        "unchanged_new_chars_in_cache_miss_chunks": 35732
+      },
+      "exact_unchanged_miss_chars": 0,
+      "exact_unchanged_miss_witnesses": [],
+      "reuse": {
+        "cache_miss_occurrences": 20,
+        "full_new_input_tokens_estimated": 12347,
+        "initial_input_tokens_estimated": 12223,
+        "miss_input_tokens_estimated": 8173,
+        "new_chunk_tokens": {
+          "p10": 317.3,
+          "p50": 417.0,
+          "p90": 501.3
+        },
+        "new_chunks": 30,
+        "new_unique_payloads": 30,
+        "old_chunks": 30,
+        "old_unique_payloads": 30,
+        "reusable_new_occurrences": 10,
+        "saved_input_fraction": 0.33805782781242405,
+        "saved_input_fraction_na_reason": null,
+        "unique_miss_payloads": 20
+      }
+    }
+  },
+  "natural_cohort": "arxivedits_development_v1_to_v2",
+  "new_chars": 55523,
+  "old_chars": 55013,
+  "recorded_agent_review": {
+    "date": "2026-09-07",
+    "eligible_for_formal_g2": false,
+    "human_reviewers": 0,
+    "observations": [
+      "两版第 1 页摘要存在真实措辞修改；作者名单与关键词也有变化，但未进入本次 canonical 正文。",
+      "两版第 1 页都保留温室气体缩写；新版将其放入带文献引用的括号中，canonical 正文却没有保留该缩写。",
+      "新版第 12 页增加了允许提前报废设备时可更快减排、但可能增加成本的讨论，旧版对应位置没有这句。",
+      "两版第 14 页均有结论正文，未发现先前隔离样本那样的引言截断；这不证明公式、引用等全部内容均被保留。"
+    ],
+    "reviewed_pdf_pages_per_version": [
+      1,
+      12,
+      14
+    ],
+    "reviewer_type": "agent",
+    "scope": "六页原 PDF 的代理视觉核查及局部文本检查；不是全文逐字审核或双人人工金标准"
+  },
+  "schema": "revision_case_summary_v1",
+  "source_checks": {
+    "abstract_anchors": {
+      "new": {
+        "matched": true,
+        "matched_pages": [
+          1
+        ],
+        "normalized_probe_sha256": "dca24e4fa76a88bc2ca5f039a99d556041453218eac32043c2187144e33ea79e",
+        "word_count": 13
+      },
+      "old": {
+        "matched": true,
+        "matched_pages": [
+          1
+        ],
+        "normalized_probe_sha256": "2c80ad2081b45177e7049c12a60176d040b73893885a7d4808cf985531f42fc6",
+        "word_count": 12
+      }
+    },
+    "late_insert": {
+      "new": {
+        "matched": true,
+        "matched_pages": [
+          12
+        ],
+        "normalized_probe_sha256": "3abbf62a13a45d42ea138d2fe6ad83fc47701b525194fbca2fe227b0d9d325c8",
+        "word_count": 22
+      },
+      "old": {
+        "matched": false,
+        "matched_pages": [],
+        "normalized_probe_sha256": "3abbf62a13a45d42ea138d2fe6ad83fc47701b525194fbca2fe227b0d9d325c8",
+        "word_count": 22
+      }
+    },
+    "omitted_acronym": {
+      "interpretation": "agent_reviewed_extraction_difference_not_author_deletion",
+      "new_anchor": 1983,
+      "new_canonical_occurrences": 0,
+      "new_pdf": {
+        "matched": true,
+        "matched_pages": [
+          1
+        ],
+        "normalized_probe_sha256": "2dc289f4a60432dc86edfb399f1d4a7318519784214184018450a6373a262033",
+        "word_count": 1
+      },
+      "old_canonical_occurrences": 1,
+      "old_pdf": {
+        "matched": true,
+        "matched_pages": [
+          1
+        ],
+        "normalized_probe_sha256": "2dc289f4a60432dc86edfb399f1d4a7318519784214184018450a6373a262033",
+        "word_count": 1
+      },
+      "old_span": [
+        1933,
+        1937
+      ]
+    },
+    "suffix_probes": {
+      "1": [
+        {
+          "matched": false,
+          "matched_pages": [],
+          "normalized_probe_sha256": "6eb53873e74799847e41aa956d6f886bc8378d37b41ab94de5db4deea2eea150",
+          "start_word": 0,
+          "word_count": 12
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            14
+          ],
+          "normalized_probe_sha256": "a0ba3b8cc79856efc3b36f80432634deb4cfc8e99da8f61489dec44e8d4179a4",
+          "start_word": 174,
+          "word_count": 12
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            14
+          ],
+          "normalized_probe_sha256": "6e7ac9c7f21d120d7c78dbcfbcba7bc2fc3392a38f537f4d6c5e0e8141e29622",
+          "start_word": 336,
+          "word_count": 12
+        }
+      ],
+      "2": [
+        {
+          "matched": false,
+          "matched_pages": [],
+          "normalized_probe_sha256": "6eb53873e74799847e41aa956d6f886bc8378d37b41ab94de5db4deea2eea150",
+          "start_word": 0,
+          "word_count": 12
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            14
+          ],
+          "normalized_probe_sha256": "a0ba3b8cc79856efc3b36f80432634deb4cfc8e99da8f61489dec44e8d4179a4",
+          "start_word": 174,
+          "word_count": 12
+        },
+        {
+          "matched": true,
+          "matched_pages": [
+            14
+          ],
+          "normalized_probe_sha256": "6e7ac9c7f21d120d7c78dbcfbcba7bc2fc3392a38f537f4d6c5e0e8141e29622",
+          "start_word": 336,
+          "word_count": 12
+        }
+      ]
+    }
+  },
+  "status": "agent_reviewed_development_case_not_human_gold"
+}

@@ -1,0 +1,514 @@
+{
+  "documents": 6,
+  "formal_comparison_eligible": false,
+  "human_reviews_at_build": 0,
+  "packet_id": "ea0cf776e0d065495e6a31c0f77b2cc2475ef6b5908de4b350c7558a84f7bf2b",
+  "samples": [
+    {
+      "adjacent": true,
+      "answer_relation": "stable_agent_draft",
+      "canonical_sha256": [
+        "1dddfeed53c41c620bb7b3357498be6ec074fc95d7b230820c7fa5dc300a58e6",
+        "be50fdda5ea66dc5a4f6c874a21643793844e37906755cbbf4fd9e2f6e22f4cf"
+      ],
+      "change_groups": 1,
+      "document_id": "zhwiki-214499",
+      "edit_tags": [
+        "unit_annotation_addition"
+      ],
+      "language": "zh",
+      "offset_audits": [
+        {
+          "canonical_sha256": "1dddfeed53c41c620bb7b3357498be6ec074fc95d7b230820c7fa5dc300a58e6",
+          "document_id": "zhwiki-214499",
+          "formal_attribution_available": false,
+          "na_reason": "source:overlapping_or_unordered_offsets",
+          "overlap_examples": [
+            {
+              "span": [
+                0,
+                2
+              ],
+              "token_index": 1
+            }
+          ],
+          "overlapping_tokens": 1,
+          "source_chars": 1635,
+          "source_tokens": 1150,
+          "uncovered_nonwhitespace_ranges": [],
+          "uncovered_whitespace_chars": 25,
+          "version_id": "1"
+        },
+        {
+          "canonical_sha256": "be50fdda5ea66dc5a4f6c874a21643793844e37906755cbbf4fd9e2f6e22f4cf",
+          "document_id": "zhwiki-214499",
+          "formal_attribution_available": false,
+          "na_reason": "source:overlapping_or_unordered_offsets",
+          "overlap_examples": [
+            {
+              "span": [
+                0,
+                2
+              ],
+              "token_index": 1
+            }
+          ],
+          "overlapping_tokens": 1,
+          "source_chars": 1645,
+          "source_tokens": 1156,
+          "uncovered_nonwhitespace_ranges": [],
+          "uncovered_whitespace_chars": 25,
+          "version_id": "2"
+        }
+      ],
+      "revision_ids": [
+        88353220,
+        88353347
+      ],
+      "source_tokens": [
+        1150,
+        1156
+      ],
+      "topic": "冰箱",
+      "wiki": "zhwiki"
+    },
+    {
+      "adjacent": true,
+      "answer_relation": "stable_agent_draft",
+      "canonical_sha256": [
+        "4c151a5183e8c8d46a552a79414f4057619bd53c2268a266c294926cea1d11a3",
+        "f0b507360befd93684aef626086aac2f172e829da2fa2dff8d4e54123f3a06a7"
+      ],
+      "change_groups": 2,
+      "document_id": "zhwiki-86694",
+      "edit_tags": [
+        "name_gloss_addition",
+        "multiple_locations"
+      ],
+      "language": "zh",
+      "offset_audits": [
+        {
+          "canonical_sha256": "4c151a5183e8c8d46a552a79414f4057619bd53c2268a266c294926cea1d11a3",
+          "document_id": "zhwiki-86694",
+          "formal_attribution_available": false,
+          "na_reason": "source:overlapping_or_unordered_offsets",
+          "overlap_examples": [
+            {
+              "span": [
+                0,
+                3
+              ],
+              "token_index": 1
+            }
+          ],
+          "overlapping_tokens": 1,
+          "source_chars": 8234,
+          "source_tokens": 5602,
+          "uncovered_nonwhitespace_ranges": [],
+          "uncovered_whitespace_chars": 139,
+          "version_id": "1"
+        },
+        {
+          "canonical_sha256": "f0b507360befd93684aef626086aac2f172e829da2fa2dff8d4e54123f3a06a7",
+          "document_id": "zhwiki-86694",
+          "formal_attribution_available": false,
+          "na_reason": "source:overlapping_or_unordered_offsets",
+          "overlap_examples": [
+            {
+              "span": [
+                0,
+                3
+              ],
+              "token_index": 1
+            }
+          ],
+          "overlapping_tokens": 1,
+          "source_chars": 8261,
+          "source_tokens": 5624,
+          "uncovered_nonwhitespace_ranges": [],
+          "uncovered_whitespace_chars": 139,
+          "version_id": "2"
+        }
+      ],
+      "revision_ids": [
+        93786306,
+        94041919
+      ],
+      "source_tokens": [
+        5602,
+        5624
+      ],
+      "topic": "自行车",
+      "wiki": "zhwiki"
+    },
+    {
+      "adjacent": true,
+      "answer_relation": "stable_agent_draft",
+      "canonical_sha256": [
+        "e8976a4a7be471c7925b5ccfa2952de3303032ea9416dab1e210f91757529bc6",
+        "229a040d4d0be7f900a41d916d35eaaeda7d9c2aa8183fd4622f53f6209d90d6"
+      ],
+      "change_groups": 1,
+      "document_id": "zhwiki-1128316",
+      "edit_tags": [
+        "prose_addition",
+        "prose_rewrite",
+        "multiple_locations"
+      ],
+      "language": "zh",
+      "offset_audits": [
+        {
+          "canonical_sha256": "e8976a4a7be471c7925b5ccfa2952de3303032ea9416dab1e210f91757529bc6",
+          "document_id": "zhwiki-1128316",
+          "formal_attribution_available": false,
+          "na_reason": "source:overlapping_or_unordered_offsets",
+          "overlap_examples": [
+            {
+              "span": [
+                0,
+                2
+              ],
+              "token_index": 1
+            }
+          ],
+          "overlapping_tokens": 1,
+          "source_chars": 8273,
+          "source_tokens": 6137,
+          "uncovered_nonwhitespace_ranges": [],
+          "uncovered_whitespace_chars": 101,
+          "version_id": "1"
+        },
+        {
+          "canonical_sha256": "229a040d4d0be7f900a41d916d35eaaeda7d9c2aa8183fd4622f53f6209d90d6",
+          "document_id": "zhwiki-1128316",
+          "formal_attribution_available": false,
+          "na_reason": "source:overlapping_or_unordered_offsets",
+          "overlap_examples": [
+            {
+              "span": [
+                0,
+                2
+              ],
+              "token_index": 1
+            }
+          ],
+          "overlapping_tokens": 1,
+          "source_chars": 8323,
+          "source_tokens": 6172,
+          "uncovered_nonwhitespace_ranges": [],
+          "uncovered_whitespace_chars": 102,
+          "version_id": "2"
+        }
+      ],
+      "revision_ids": [
+        92781982,
+        92987054
+      ],
+      "source_tokens": [
+        6137,
+        6172
+      ],
+      "topic": "电梯",
+      "wiki": "zhwiki"
+    },
+    {
+      "adjacent": true,
+      "answer_relation": "stable_agent_draft",
+      "canonical_sha256": [
+        "4969f3b5d9e15e94d3e88d78733dc63e732b802a11cf4b8c1310e431f5d98015",
+        "d5069c5cff119902c8b3e2fe11a1800f861ede8a85996ab8ab1f385ac427c6c8"
+      ],
+      "change_groups": 1,
+      "document_id": "enwiki-143689",
+      "edit_tags": [
+        "lead_rewrite"
+      ],
+      "language": "en",
+      "offset_audits": [
+        {
+          "canonical_sha256": "4969f3b5d9e15e94d3e88d78733dc63e732b802a11cf4b8c1310e431f5d98015",
+          "document_id": "enwiki-143689",
+          "formal_attribution_available": true,
+          "na_reason": null,
+          "overlap_examples": [],
+          "overlapping_tokens": 0,
+          "source_chars": 8982,
+          "source_tokens": 2044,
+          "uncovered_nonwhitespace_ranges": [],
+          "uncovered_whitespace_chars": 22,
+          "version_id": "1"
+        },
+        {
+          "canonical_sha256": "d5069c5cff119902c8b3e2fe11a1800f861ede8a85996ab8ab1f385ac427c6c8",
+          "document_id": "enwiki-143689",
+          "formal_attribution_available": true,
+          "na_reason": null,
+          "overlap_examples": [],
+          "overlapping_tokens": 0,
+          "source_chars": 9046,
+          "source_tokens": 2058,
+          "uncovered_nonwhitespace_ranges": [],
+          "uncovered_whitespace_chars": 22,
+          "version_id": "2"
+        }
+      ],
+      "revision_ids": [
+        1210431465,
+        1217851470
+      ],
+      "source_tokens": [
+        2044,
+        2058
+      ],
+      "topic": "保温瓶",
+      "wiki": "enwiki"
+    },
+    {
+      "adjacent": true,
+      "answer_relation": "stable_agent_draft",
+      "canonical_sha256": [
+        "26a52580aa005f9683543eff8809a321c1eb7dfb75577494d285f07b8bc06686",
+        "60bb487b460e1db89dc027dcf08e43cfa7c60c0f3774a1e26a63b721b5055189"
+      ],
+      "change_groups": 1,
+      "document_id": "enwiki-67028",
+      "edit_tags": [
+        "sentence_deletion"
+      ],
+      "language": "en",
+      "offset_audits": [
+        {
+          "canonical_sha256": "26a52580aa005f9683543eff8809a321c1eb7dfb75577494d285f07b8bc06686",
+          "document_id": "enwiki-67028",
+          "formal_attribution_available": true,
+          "na_reason": null,
+          "overlap_examples": [],
+          "overlapping_tokens": 0,
+          "source_chars": 38877,
+          "source_tokens": 9984,
+          "uncovered_nonwhitespace_ranges": [],
+          "uncovered_whitespace_chars": 144,
+          "version_id": "1"
+        },
+        {
+          "canonical_sha256": "60bb487b460e1db89dc027dcf08e43cfa7c60c0f3774a1e26a63b721b5055189",
+          "document_id": "enwiki-67028",
+          "formal_attribution_available": true,
+          "na_reason": null,
+          "overlap_examples": [],
+          "overlapping_tokens": 0,
+          "source_chars": 38785,
+          "source_tokens": 9957,
+          "uncovered_nonwhitespace_ranges": [],
+          "uncovered_whitespace_chars": 144,
+          "version_id": "2"
+        }
+      ],
+      "revision_ids": [
+        1347337604,
+        1350075026
+      ],
+      "source_tokens": [
+        9984,
+        9957
+      ],
+      "topic": "雨伞",
+      "wiki": "enwiki"
+    },
+    {
+      "adjacent": true,
+      "answer_relation": "expanded_agent_draft",
+      "canonical_sha256": [
+        "90b73a839c741742e1650e190bce7ae6f44e4ff556c071666bb6af193772268f",
+        "c1de3f245e810d7c37ee8a609ccc168fa4632bd09e328ff8fa70fec4705f0854"
+      ],
+      "change_groups": 1,
+      "document_id": "enwiki-375313",
+      "edit_tags": [
+        "prose_addition",
+        "answer_change"
+      ],
+      "language": "en",
+      "offset_audits": [
+        {
+          "canonical_sha256": "90b73a839c741742e1650e190bce7ae6f44e4ff556c071666bb6af193772268f",
+          "document_id": "enwiki-375313",
+          "formal_attribution_available": true,
+          "na_reason": null,
+          "overlap_examples": [],
+          "overlapping_tokens": 0,
+          "source_chars": 6375,
+          "source_tokens": 1481,
+          "uncovered_nonwhitespace_ranges": [],
+          "uncovered_whitespace_chars": 20,
+          "version_id": "1"
+        },
+        {
+          "canonical_sha256": "c1de3f245e810d7c37ee8a609ccc168fa4632bd09e328ff8fa70fec4705f0854",
+          "document_id": "enwiki-375313",
+          "formal_attribution_available": true,
+          "na_reason": null,
+          "overlap_examples": [],
+          "overlapping_tokens": 0,
+          "source_chars": 6438,
+          "source_tokens": 1496,
+          "uncovered_nonwhitespace_ranges": [],
+          "uncovered_whitespace_chars": 20,
+          "version_id": "2"
+        }
+      ],
+      "revision_ids": [
+        1298685429,
+        1306758582
+      ],
+      "source_tokens": [
+        1481,
+        1496
+      ],
+      "topic": "电饭锅",
+      "wiki": "enwiki"
+    }
+  ],
+  "tasks": 18,
+  "versions": 12,
+  "scope": "bilingual_development_readability_not_formal_comparison",
+  "protocol_version": "v0.5",
+  "metric_version": "v0.2",
+  "languages": {
+    "zh": 3,
+    "en": 3
+  },
+  "unique_queries": 6,
+  "answer_relations": {
+    "stable_agent_draft": 5,
+    "expanded_agent_draft": 1,
+    "unanswerable": 0
+  },
+  "methods_run": [],
+  "offset_eligible_versions": {
+    "zh": 0,
+    "en": 6
+  },
+  "source_review": "Agent inspected selected raw wikitext deltas and extracted prose; not a full extraction audit, human review, alignment gold, or real-world fact check.",
+  "exclusions": [
+    {
+      "language": "zh",
+      "title": "保溫瓶",
+      "revisions": [
+        76063860,
+        78850072
+      ],
+      "tokens": [
+        502,
+        501
+      ],
+      "reason": "below_1024_source_tokens",
+      "parse_sha256": {
+        "76063860": "7f27d5496b606fc317cf9ef98a7b6a0079750150308ef851a4874b1c9918d179",
+        "78850072": "ba1e3179f10c3ab421c4a66defc6ae5af2427f79a3775571c4d67dce4173fb3d"
+      }
+    },
+    {
+      "language": "zh",
+      "title": "傘",
+      "revisions": [
+        91579843,
+        92654766
+      ],
+      "tokens": [
+        994,
+        1010
+      ],
+      "reason": "below_1024_source_tokens",
+      "parse_sha256": {
+        "91579843": "63485ae128bbd1e63d907a2aee0f39b260dea4b4be18c2ec9a79e33725e1e470",
+        "92654766": "e91252badc093a33c34938253b196ee06dec8ac41965b139d6a2dddbbe11cbb2"
+      }
+    },
+    {
+      "language": "zh",
+      "title": "电饭煲",
+      "revisions": [
+        92723261,
+        92723266
+      ],
+      "tokens": [
+        723,
+        723
+      ],
+      "reason": "below_1024_and_no_visible_prose_change",
+      "parse_sha256": {
+        "92723261": "cb76fe2e0ad8dd8729b218e2035dd27610bdea12dab4667ada89f6ea39a75358",
+        "92723266": "4429481afc78c444c4b7b25ca28172e053a426bf5443a0e625efde8125fa6acb"
+      }
+    },
+    {
+      "language": "zh",
+      "title": "冰箱",
+      "revisions": [
+        88379878,
+        90908682
+      ],
+      "reason": "no_visible_prose_change",
+      "parse_sha256": {
+        "88379878": "dd38256ece48f03c8e79ee7918a9ce0b4f1c19ab6c3d9cea5b57d986ed2ad35a",
+        "90908682": "502a28d26155ac27001820ecce4abc052b270e9592d379b269bf51bb1057147e"
+      }
+    },
+    {
+      "language": "en",
+      "title": "Vacuum flask",
+      "revisions": [
+        1350965990,
+        1351213208
+      ],
+      "reason": "no_visible_prose_change",
+      "parse_sha256": {
+        "1350965990": "acf96ffb2cd6a616fcd69421bb6b14e118c43cdc95b9e9b151f12e530cb074d7",
+        "1351213208": "92ec77b13ba9c7f98926bf1544adc4ad06a1e40136ccf59344eded2067b92a46"
+      }
+    },
+    {
+      "language": "en",
+      "title": "Vacuum flask",
+      "revisions": [
+        1356376168,
+        1367794083
+      ],
+      "reason": "single_question_mark_insertion_not_selected_for_this_purposive_readability_pilot; retained_as_punctuation_probe_not_general_exclusion_rule",
+      "parse_sha256": {
+        "1356376168": "e52dab0ae8492a33b1a87d4f4f67c2107b619a308c0ea38aeaec085784fb8e12",
+        "1367794083": "b0e03356b46623de8bbbf7f76671fa78e77d26b101b87f0bb395365d82f3b8bb"
+      }
+    }
+  ],
+  "validation": {
+    "pytest_passed": 145,
+    "frontend_build": "passed",
+    "browser": {
+      "status": "passed",
+      "human_reviews_created": 0,
+      "checks": [
+        "No preselected judgments; all changes and exact full-text code points are accessible",
+        "Explicit choices and confirmation required; save-next works; evidence offsets, saved issues and drafts survive reload",
+        "Language filter shows three articles in each cohort",
+        "All-document/task navigation, version-specific answers, final boundary, export/import and paired source hashes are correct",
+        "Help, 390px layout, all source files and browser error check passed"
+      ],
+      "packet_id": "ea0cf776e0d065495e6a31c0f77b2cc2475ef6b5908de4b350c7558a84f7bf2b",
+      "browser_errors": []
+    },
+    "replay_nonmanifest_files_identical": 16,
+    "history_notes": [
+      "Initial materials_001 had a v0.4 protocol document while the manifest declared v0.5; retained and superseded by materials_002, plus a new mismatch guard.",
+      "Browser qa_001 incorrectly required an old-side highlight for a pure insertion; retained, assertion corrected, qa_002 passed."
+    ]
+  },
+  "remaining": [
+    "Chinese token source-position mapping and CDC language applicability",
+    "Full extraction validation and natural alignment human audit",
+    "Unanswerable, paragraph move and larger rewrite coverage",
+    "Independent calibration and comparison sampling with language/topic grouping",
+    "Embedding and retrieval quality"
+  ]
+}

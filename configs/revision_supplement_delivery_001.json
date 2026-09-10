@@ -1,0 +1,155 @@
+{
+  "coverage_note_zh": "四档修改都已有真实材料。特大修改每语言各2篇，仍各缺1篇；答案改变和原句搬移的覆盖还不足。这是刻意补充不同情况的开发材料，不能代表维基百科中各种修改的自然比例。",
+  "date": "2026-09-09",
+  "documents": [
+    {
+      "case_id": "zhwiki-132197-58239065-58239457",
+      "draft_specification": "runs/revision_supplement_work_001/drafts_zh/zhwiki-132197_v2.json",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/zhwiki-132197_v2.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_zh/zhwiki-132197_v2.json"
+    },
+    {
+      "case_id": "zhwiki-144880-47452905-47472398",
+      "draft_specification": "runs/revision_supplement_work_001/drafts_zh/zhwiki-144880_v2.json",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/zhwiki-144880_v2.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_zh/zhwiki-144880_v2.json"
+    },
+    {
+      "case_id": "zhwiki-147863-19697990-20717537",
+      "draft_specification": "runs/revision_supplement_work_001/drafts_zh/zhwiki-147863_v2.json",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/zhwiki-147863_v2.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_zh/zhwiki-147863_v2.json"
+    },
+    {
+      "case_id": "zhwiki-2107-12777143-12793436",
+      "draft_specification": "runs/revision_supplement_work_001/drafts_zh/zhwiki-2107_v3.json",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/zhwiki-2107_v3.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_zh/zhwiki-2107_v3.json"
+    },
+    {
+      "case_id": "zhwiki-238767-71667022-71988781",
+      "draft_specification": "runs/revision_supplement_work_001/drafts_zh/zhwiki-238767.json",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/zhwiki-238767.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_zh/zhwiki-238767.json"
+    },
+    {
+      "case_id": "zhwiki-2793-26606486-26615538",
+      "draft_specification": "runs/revision_supplement_work_001/drafts_zh/zhwiki-2793_v2.json",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/zhwiki-2793_v2.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_zh/zhwiki-2793_v2.json"
+    },
+    {
+      "case_id": "zhwiki-287735-5269507-5293639",
+      "draft_specification": "runs/revision_supplement_work_001/drafts_zh/zhwiki-287735_v2.json",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/zhwiki-287735_v2.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_zh/zhwiki-287735_v2.json"
+    },
+    {
+      "case_id": "zhwiki-3720-29758130-29862544",
+      "draft_specification": "runs/revision_supplement_work_001/drafts_zh/zhwiki-3720_v2.json",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/zhwiki-3720_v2.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_zh/zhwiki-3720_v2.json"
+    },
+    {
+      "case_id": "zhwiki-43886-66350820-66351080",
+      "draft_specification": "runs/revision_supplement_work_001/drafts_zh/zhwiki-43886_v2.json",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/zhwiki-43886_v2.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_zh/zhwiki-43886_v2.json"
+    },
+    {
+      "case_id": "zhwiki-48695-91393310-91393349",
+      "draft_specification": "runs/revision_supplement_work_001/drafts_zh/zhwiki-48695.json",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/zhwiki-48695.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_zh/zhwiki-48695.json"
+    },
+    {
+      "case_id": "zhwiki-75266-15169185-15175682",
+      "draft_specification": "runs/revision_supplement_work_001/drafts_zh/zhwiki-75266.json",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/zhwiki-75266.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_zh/zhwiki-75266.json"
+    },
+    {
+      "case_id": "zhwiki-92322-36440338-36544617",
+      "draft_specification": "runs/revision_supplement_work_001/drafts_zh/zhwiki-92322.json",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/zhwiki-92322.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_zh/zhwiki-92322.json"
+    },
+    {
+      "case_id": "enwiki-15368428-1314792748-1316832729",
+      "draft_specification": "runs/revision_supplement_work_001/drafts_en/enwiki-15368428.json",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/enwiki-15368428.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_en/enwiki-15368428.json"
+    },
+    {
+      "case_id": "enwiki-25897-89255789-89256712",
+      "draft_specification": "runs/revision_supplement_work_001/drafts_en/enwiki-25897.json",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/enwiki-25897.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_en/enwiki-25897.json"
+    },
+    {
+      "case_id": "enwiki-29831-19870042-19873864",
+      "draft_specification": "runs/revision_supplement_work_001/drafts_en/enwiki-29831.json",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/enwiki-29831.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_en/enwiki-29831.json"
+    },
+    {
+      "case_id": "enwiki-30003-2463098-2463233",
+      "draft_specification": "runs/revision_supplement_work_001/drafts_en/enwiki-30003_v3.json",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/enwiki-30003_v3.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_en/enwiki-30003_v3.json"
+    },
+    {
+      "case_id": "enwiki-37585-1059057995-1059550016",
+      "draft_specification": "runs/revision_supplement_work_001/drafts_en/enwiki-37585.json",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/enwiki-37585.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_en/enwiki-37585.json"
+    },
+    {
+      "case_id": "enwiki-50771-556415803-557593687",
+      "draft_specification": "runs/revision_supplement_work_001/drafts_en/enwiki-50771.json",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/enwiki-50771.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_en/enwiki-50771.json"
+    },
+    {
+      "case_id": "enwiki-60883-12314644-12317533",
+      "draft_specification": "runs/revision_supplement_work_001/drafts_en/enwiki-60883_v2.json",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/enwiki-60883_v2.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_en/enwiki-60883_v2.json"
+    },
+    {
+      "case_id": "enwiki-6449-6649408-6649471",
+      "draft_specification": "runs/revision_supplement_work_001/drafts_en/enwiki-6449.json",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/enwiki-6449.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_en/enwiki-6449.json"
+    },
+    {
+      "case_id": "enwiki-9096372-48546531-48901166",
+      "draft_specification": "runs/revision_supplement_work_001/drafts_en/enwiki-9096372_v2.json",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/enwiki-9096372_v2.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_en/enwiki-9096372_v2.json"
+    },
+    {
+      "case_id": "enwiki-49105-90805088-90805153",
+      "draft_specification": "runs/revision_supplement_work_001/drafts_en/enwiki-49105.json",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/enwiki-49105.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_en/enwiki-49105.json"
+    },
+    {
+      "case_id": "enwiki-4146-1362796613-1364003944",
+      "draft_specification": "runs/revision_supplement_work_001/drafts_en/enwiki-4146_v2.json",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/enwiki-4146_v2.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_en/enwiki-4146_v2.json"
+    },
+    {
+      "case_id": "enwiki-81036-1301585486-1328104276",
+      "draft_specification": "runs/revision_supplement_work_001/drafts_en/enwiki-81036.json",
+      "review_input": "runs/revision_supplement_work_001/review_inputs/enwiki-81036.json",
+      "review_output": "runs/revision_supplement_work_001/reviews_en/enwiki-81036.json"
+    }
+  ],
+  "frontend": "web/review/dist",
+  "human_note_zh": "我已修正能确认的引文、版本和分类问题，并完成独立 AI 复核。前几批保留来源判断有分歧的项目，请先看第1批；不必一次审核全部材料。拿不准就选“不确定”，AI 意见没有替你勾选。",
+  "output_directory": "runs/revision_supplement_001",
+  "schema": "supplement_delivery_plan_v1",
+  "source_run": "runs/revision_supplement_sources_curated_001"
+}

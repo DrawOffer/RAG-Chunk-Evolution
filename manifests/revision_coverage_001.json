@@ -1,0 +1,38 @@
+{
+  "git_remote_operations": false,
+  "human_reviews_generated": 0,
+  "input_and_result_sha256": {
+    "configs/revision_coverage_001.json": "74fd64a3d54bfd4c9be28bf12077ac07f91b327dff2052cd94c7fef1344616e8",
+    "configs/revision_coverage_notes_001.json": "6e0e9357853f0d91a12d38ed60268262befe3a1bab8a4ada4565916d4c6b6c18",
+    "docs/decision_log.md": "5aa9bf963b4f4d7410bf094d078cc9d48951268764b4bc798e172052fedabff5",
+    "docs/research_protocol.md": "fe6addae63a7e24ba6cd97019d747f305bf96c9039e00eed6979fcd66425472d",
+    "manifests/steadlith_runtime_001.json": "680be5ee96761a49c835484b16df2d1d11a9e2541f7bb82b65bc119c87bae5ba",
+    "reports/revision_coverage_001.json": "ec5fa3f8bdf73f9bbc83e856c523cf4253637c8e49b9726e3287620ab89edd0b",
+    "reports/revision_coverage_001.md": "1340c13db05a55545e57744284a283b26fa1b3bef24fc8f359cb18fe7d51f7ff",
+    "runs/review_wikipedia_coverage_003/manifest.json": "948cb9d3f398f23c026d6e7fdfbe240025e40474336301be5ee30067c7b41764",
+    "runs/revision_coverage_001/manifest.json": "e249ce13ef1d7c7f11f4a1fc149bdd1a831141cddfcae1bec99d859c243dca3a",
+    "runs/revision_coverage_002/manifest.json": "c443263ec4f2f21da7046822870310a51bc81f321713af20428851e41cc8d6de",
+    "runs/revision_coverage_003/manifest.json": "32fc87a1beafb84b944ceb6f08f221f5be0606dd4327588f1650b9da6d5169c2",
+    "runs/revision_coverage_003_replay/manifest.json": "32fc87a1beafb84b944ceb6f08f221f5be0606dd4327588f1650b9da6d5169c2",
+    "runs/revision_coverage_browser_002/result.json": "ec5e84078bd4e6029c683ef02611ea368266e814dd364b025945d432285e6a5d",
+    "runs/revision_coverage_shared_regression_002/result.json": "b0f081b3edff9efa8b2407e7c8f11641263a71eb56a44b27105371784fce7ae8",
+    "runs/revision_coverage_sources_001/manifest.json": "858821bedb5012ac25c4bd9f1617d827ae0dca8f8d4a07b6bf4131408488b54f",
+    "runs/revision_coverage_sources_002/manifest.json": "6b3f817d7ab986ec41e84ce7e5a56a4a8331fa8ad1e8a1d5cf98bee02b2019b0",
+    "scripts/revision_coverage.py": "cc496e2015587bbb05e825ff14ef503299614cb5fe63f5963aefe62e8fbf53ef",
+    "scripts/revision_coverage_sources.py": "31f7ef79e1029b05beb955e8f91b002b2faa48335b8c33ae0bd20bd259b8c8e9",
+    "scripts/steadlith_adapter.py": "c082d0b39895eec55935abdec5416ba2aabc595210fb141ca379adbdba329553",
+    "web/review/README.md": "51ee9169d460ba45e82d99f57a59f26c754b4f94f95ac69ec12625459278f90e"
+  },
+  "live_service_verification": {
+    "case_count": 402,
+    "mode": "human",
+    "progress_scope": "shared",
+    "quality_notes": 1,
+    "saved_review_rows": 0
+  },
+  "metric_version": "v0.2",
+  "old_shared_packet_preserved": true,
+  "packet_id": "ea0cf776e0d065495e6a31c0f77b2cc2475ef6b5908de4b350c7558a84f7bf2b",
+  "protocol_version": "v0.6",
+  "schema": "revision_coverage_delivery_v1"
+}

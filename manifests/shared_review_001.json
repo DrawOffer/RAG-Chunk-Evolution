@@ -1,0 +1,19 @@
+{
+  "schema": "shared_review_delivery_v1",
+  "status": "success",
+  "packet_id": "ea0cf776e0d065495e6a31c0f77b2cc2475ef6b5908de4b350c7558a84f7bf2b",
+  "protocol_version": "v0.5",
+  "metric_version": "v0.2",
+  "human_reviews_generated": 0,
+  "tests_passed": 151,
+  "files": {
+    "scripts/review_server.py": "cef720d95f12f0413a7f3e864d3b029c9b2890fb48483e481580b1a1d2cb2255",
+    "tests/test_review_workbench.py": "08e40f1d1a39c22e05ba3967290f28e4757cae6567672ae1054f57f3c8be4c3d",
+    "tests/browser/shared_review.py": "0338d5e32a755345908967984496b44d94c8930bb08fb4fcc8f46c41a4aecfd0",
+    "tests/browser/simplewiki_review.py": "0c26cf5928ab8ff6249035d140d30b0a38009cfe97902a64573dad29f12f577d",
+    "runs/review_wikipedia_shared_001/manifest.json": "ac340fd5347519fa7ac7abd66d6e612fb228275468adc3aa9b9d02a100f7474d",
+    "runs/shared_review_browser_regression_001/result.json": "b0f081b3edff9efa8b2407e7c8f11641263a71eb56a44b27105371784fce7ae8",
+    "runs/shared_review_browser_concurrency_001/result.json": "f9569bcb9fe95863e14a2d42d4ba0e85f02734944985d2080f3aaaa5fccf4aed",
+    "reports/shared_review_001.md": "c280f5d4c960c84246130f7e42b9ffd8e36d760b4fd9255c1809eab91d2bd4b3"
+  }
+}
