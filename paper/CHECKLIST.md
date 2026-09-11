@@ -1,42 +1,42 @@
 # 写作检查表
 
-每写完一节勾一次。来源：`docs/paper_plan.md` 3.1、3.2、3.4。
+每写完一节勾一次。来源：`docs/paper_plan.md` 3.1、3.2、3.4。2026-09-11 全文核对一遍：数字逐项对到 `reports/paper_summary_001.json`、`basic_experiments_001.md` §5、`supplement_experiment_001.md`、`update_amplification_pilot_001.md`、`paper/figures_data.json`。
 
 ## 禁用表述（一处不留）
 
-- [ ] "更新放大率 / update amplification factor" 作为本文结果指标（正式 UAF 为 NA；只说 recompute fraction）
-- [ ] "质量不下降 / no quality loss / non-inferior"（只说 "no systematic quality loss observed"）
-- [ ] 不加条件的 "CDC 不如 recursive"（须限定英文主组，中文标注块长比 1.232）
-- [ ] "首次系统研究 / first systematic study"
-- [ ] "显著 / significant"（区间只描述不确定性）
-- [ ] 任何不加"在冻结参数下"限定的方法级排名（recursive < CDC 之类）；敏感性实验证明它随参数翻转
+- [x] "更新放大率 / update amplification factor" 作为本文结果指标（正式 UAF 为 NA；只说 recompute fraction）
+- [x] "质量不下降 / no quality loss / non-inferior"（只说 "no systematic quality loss observed"）
+- [x] 不加条件的 "CDC 不如 recursive"（须限定"冻结参数下"并紧跟敏感性范围；块长比 1.17 已在 Setup 与 Limitations 说明）
+- [x] "首次系统研究 / first systematic study"
+- [x] "显著 / significant"（区间只描述不确定性）
+- [x] 任何不加"在冻结参数下"限定的方法级排名（recursive < CDC 之类）；敏感性实验证明它随参数翻转
 
 ## 主张与证据
 
 | 主张 | 证据来源 | 强度 | 已核 |
 | --- | --- | --- | --- |
-| fixed 重算最多，所有块长匹配英文条件下都最差 | paper_summary table2；basic_validation groups.ranges | 强 | [ ] |
-| 冻结参数下 recursive < CDC < fixed | paper_summary table2 | 中 | [ ] |
-| CDC 与 recursive 排序随参数翻转 | basic_validation_001 §4 例子；basic_experiments_001 附录 | 强 | [ ] |
-| 未命中块一半逐字存在于旧文（fixed） | basic_experiments_001 §5 | 强 | [ ] |
-| 小改动可牵连大量输入 | calibrated_coverage 受控编辑；图 2 | 强 | [ ] |
-| 三方法找回率接近，漏检可逐条归因 | paper_summary table1；漏检诊断 | 中 | [ ] |
-| 测量可靠 | core_metric_contracts_001 | 强 | [ ] |
-| CDC 在文本上不占优 | table2 英文；中文标块长偏差 | 中 | [ ] |
-| 按幅度分层 | by_size_band，仅描述 | 弱 | [ ] |
-| 编辑量与重算量关系 | 图 1（atom edit fraction） | 中 | [ ] |
+| fixed 重算最多，所有块长匹配英文条件下都最差 | paper_summary table2；basic_validation groups.ranges | 强 | [x] |
+| 冻结参数下 recursive < CDC < fixed | paper_summary table2 | 中 | [x] |
+| CDC 与 recursive 排序随参数翻转 | basic_validation_001 §4 例子；basic_experiments_001 附录 | 强 | [x] |
+| 未命中块一半逐字存在于旧文（fixed） | basic_experiments_001 §5 | 强 | [x] |
+| 小改动可牵连大量输入 | calibrated_coverage 受控编辑；图 2 | 强 | [x] |
+| 三方法找回率接近，漏检可逐条归因 | paper_summary table1；漏检诊断 | 中 | [x] |
+| 测量可靠 | core_metric_contracts_001 | 强 | [x] |
+| CDC 在文本上不占优 | table2 英文；中文标块长偏差 | 中 | [x] |
+| 按幅度分层 | by_size_band，仅描述 | 弱 | [x] |
+| 编辑量与重算量关系 | 图 1（atom edit fraction） | 中 | [x] |
 
 ## 每节必含
 
-- [ ] Intro：开场例子、三个 RQ、三条贡献
-- [ ] Metrics：复用定义、重算比例公式、atom edit fraction 非正式 ER 声明、无编辑对照
-- [ ] Setup：语言 × 幅度小表、三方法参数、BGE-M3、2048 预算、按文档自助
-- [ ] Results：表 1、表 2（含敏感性范围行）、图 1、参数翻转例子、中文天花板效应
-- [ ] Mechanisms：图 2、字面存在比例、CDC 失败原因
-- [ ] Limitations：样本量、逐篇块长通过比例、AI 标签与抽查一致率、UAF 未报、新参数下未测质量、单模型单语料、KARA 缺席
-- [ ] 每个数字可追溯到 `reports/paper_summary_001.json` 字段或阶段 3 报告
+- [x] Intro：开场例子、三个 RQ、三条贡献
+- [x] Metrics：复用定义、重算比例公式、atom edit fraction 非正式 ER 声明、无编辑对照
+- [x] Setup：语言 × 幅度小表、三方法参数、BGE-M3、2048 预算、按文档自助
+- [x] Results：表 1、表 2（含敏感性范围行）、图 1、参数翻转例子、中文天花板效应
+- [x] Mechanisms：图 2、字面存在比例、CDC 失败原因
+- [ ] Limitations：样本量、逐篇块长通过比例、AI 标签与抽查一致率（**抽查一致率待填**）、UAF 未报、新参数下未测质量、单模型单语料、KARA 缺席
+- [x] 每个数字可追溯到 `reports/paper_summary_001.json` 字段或阶段 3 报告
 
 ## 页数
 
-- [ ] 含参考文献 ≤ 6 页（IEEE 双栏）
-- [ ] 两表两图全部被引用，单栏宽度
+- [x] 含参考文献 = 6 页（IEEE 双栏；2026-09-11 本地 Tectonic 编译 6 页、0 条 Overfull）
+- [x] 三表两图全部被引用；表 2 跨双栏，其余单栏
