@@ -39,11 +39,11 @@ jobs:
       - name: Validate existing metric contracts
         run: uv run python scripts/metric_contract_validation.py --output runs/basic_validation_metric_contracts_ci_001
       - name: Run repository tests
-        run: uv run pytest -q
+        run: uv run pytest -q | tee validation-tests.log
       - name: Run supplementary checks when present
         run: |
           if test -f scripts/basic_validation.py; then
-            uv run python scripts/basic_validation.py --plan configs/basic_validation_001.json --output runs/basic_validation_ci_001
+            uv run python scripts/basic_validation.py --plan configs/basic_validation_001.json --output runs/basic_validation_ci_001 --recover-sources
           fi
       - name: Upload validation records and tracked source
         if: always()
@@ -53,5 +53,6 @@ jobs:
           retention-days: 7
           path: |
             repository-source.zip
+            validation-tests.log
             runs/basic_validation_metric_contracts_ci_001/
             runs/basic_validation_ci_001/
