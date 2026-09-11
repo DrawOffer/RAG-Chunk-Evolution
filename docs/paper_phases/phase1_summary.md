@@ -2,7 +2,7 @@
 
 ## 作用
 
-产出论文所有数字的唯一来源 `reports/paper_summary_001.json`。表 1、表 2、图 1、附录分层表都从它读取，不再从两份旧报告手抄。
+产出论文所有数字的唯一来源 `reports/paper_summary_001.json`。表 1、表 2、图 1、补充材料分层表都从它读取，不再从两份旧报告手抄。
 
 ## 为什么需要
 
@@ -20,7 +20,7 @@
 | `runs/supplement_comparison_001_primary_ai_consistent/summary.json` | 18 篇 × 3 方法 | 同 comparison rows 结构 |
 | `runs/supplement_comparison_001_primary_ai_consistent/cases.json` | 18 篇原文与 atom_edit_fraction | 已带 `atom_edit_fraction`、`size_band` |
 | `runs/supplement_retrieval_001_primary_ai_consistent/results.json` | 18 篇检索 | 同 dense_retrieval 结构 |
-| `runs/supplement_comparison_001_source_uncertain_diagnostic/...`、`runs/supplement_retrieval_001_source_uncertain_diagnostic/...` | 疑点组 6 篇 | 只进附录 |
+| `runs/supplement_comparison_001_source_uncertain_diagnostic/...`、`runs/supplement_retrieval_001_source_uncertain_diagnostic/...` | 疑点组 6 篇 | 只进补充材料 |
 
 可复用的现成函数：
 
@@ -51,7 +51,7 @@ uv run --locked python scripts/paper_summary.py \
 1. 对每个输入目录调 `verify_run`，任一失败即退出。
 2. 读两批 `summary.json` 的 rows，给每行加 `batch`（"comparison" / "supplement_primary" / "supplement_diagnostic"）和 `recompute_fraction = 1 − saved_input_fraction`（失败行为 None，`na_reason` 记录错误类型）。
 3. 对 comparison 批的 26 篇，从 `cases.json` 读 old_text/new_text，调 `revision_coverage` 里的 atom 编辑量函数得到 `atom_edit_fraction`；supplement 批直接读 cases.json 已有值。两批的 size_band 分档规则相同（≤5% 小、≤20% 中、≤50% 大、>50% 特大），核对一致。
-4. 读两批检索 `results.json`，用 `document_scores` 得到每篇每方法的 evidence recall；只取 `pool == "common_success"` 的行做正文，`pool == "full"` 的行做附录。
+4. 读两批检索 `results.json`，用 `document_scores` 得到每篇每方法的 evidence recall；只取 `pool == "common_success"` 的行做正文，`pool == "full"` 的行做补充材料。
 5. 生成**逐篇明细表** `per_document`：每篇每方法一行，字段 batch, document_id, title, language, size_band, atom_edit_fraction, method, status, recompute_fraction, chunk_p50, evidence_recall, common_success。这是图 1 的数据源。
 6. 生成**表 1 数据** `table1`：合并两批主组（26 + 18 = 44 篇），按语言 × 方法给：篇数、共同成功篇数、平均重算比例、平均 evidence recall、中位块长、CDC 失败数。同时给"共同成功子集"与"全集含 NA"两版。
 7. 生成**表 2 数据** `table2`：按语言，CDC − fixed、CDC − recursive 两个对照，重算比例与 evidence recall 两个指标，用 `paired_interval` 在共同成功子集上算，seed 固定为 20260911，2000 次。另外给 recursive − fixed 一组，正文可能用到。

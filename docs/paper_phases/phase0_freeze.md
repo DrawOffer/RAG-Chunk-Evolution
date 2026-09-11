@@ -18,7 +18,7 @@
 
 ### 步骤 1：定会议与页数规则（半天）
 
-1. 选定目标会议，记录：正文页数上限、参考文献是否计页、附录是否允许、双栏模板名、截止日期。
+1. 选定目标会议，记录：正文页数上限、参考文献是否计页、补充材料是否允许、双栏模板名、截止日期。
 2. 若参考文献计页，启用 `paper_plan.md` 第 5 节的降级方案：Related Work 压到半栏，机制节删去一段。
 3. 把以上写入本阶段冻结记录（见产出）。
 
@@ -48,8 +48,8 @@
 - 汇总方式：每篇一个值，按语言宏平均；token 加权值另列不进正文。
 - 编辑量横轴用 `atom_edit_fraction`（`scripts/revision_coverage.py` 已实现，按词/汉字 diff），论文里称 character-level edit fraction 或 atom edit fraction，明确标 `is_formal_ER: False`。
 - 质量指标叫 **AI-reviewed evidence recall@2048**，每篇先对问题和版本平均再按语言宏平均，无答案版本记 NA 不进分母。
-- CDC 失败的 2 篇：同时给"三方法共同成功子集"和"全集，CDC 该篇记 NA"两种口径，正文用共同子集，全集进附录。
-- 疑点组 6 篇不进主表，只进附录。
+- CDC 失败的 2 篇：同时给"三方法共同成功子集"和"全集，CDC 该篇记 NA"两种口径，正文用共同子集，全集进补充材料。
+- 疑点组 6 篇不进主表，只进补充材料。
 
 ### 步骤 4：建论文骨架（半天）
 
@@ -59,7 +59,6 @@ paper/
   refs.bib          # 从 references.bib 复制，后续按需增补 Caspari、Shaukat、Steadlith
   figures/          # 阶段 2 产出
   tables/           # 阶段 2 产出
-  appendix.tex
 ```
 
 每节标题下用注释写篇幅上限和"本节引用的 paper_summary 字段"，写作时对照。

@@ -33,18 +33,18 @@
 
 - 表中每个数字与 `reports/paper_summary_001.md` 对得上。
 - 图 1 的点数 = 共同成功篇数 × 3。
-- 图 2 每条线的点数 = 位置档数；每档篇数在图注或附录表给出。
+- 图 2 每条线的点数 = 位置档数；每档篇数在图注或补充材料表给出。
 - 在模板里以单栏宽度插入，字号不小于正文脚注。
 
-### 步骤 3：附录表（半天）
+### 步骤 3：补充材料表（半天）
 
-同脚本生成附录用：全集含 NA 版表 1、疑点组表、按幅度分层表、402 例完整分层表。
+同脚本生成补充材料用：全集含 NA 版表 1、疑点组表、按幅度分层表、402 例完整分层表。
 
 ## 产出
 
 - `scripts/paper_figures.py`
 - `paper/figures/fig1_edit_vs_recompute.pdf`、`fig2_position.pdf`
-- `paper/tables/tab1_main.tex`、`tab2_paired.tex`、附录表
+- `paper/tables/tab1_main.tex`、`tab2_paired.tex`、补充材料表
 
 ## 完成标准
 

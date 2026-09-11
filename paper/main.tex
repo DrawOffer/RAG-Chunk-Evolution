@@ -1,0 +1,93 @@
+% AIBDCC 2026 — IEEE conference template (IEEEtran). Replace with the official template file if the venue ships its own class.
+% Page budget: 6 pages TOTAL including references. See docs/paper_plan.md §5 and paper/CHECKLIST.md.
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{xcolor}
+\graphicspath{{figures/}}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\begin{document}
+
+\title{Chunk Recomputation under Real Document Revisions:\\ Measuring Update Cost and Retrieval Quality of Fixed, Recursive, and Content-Defined Chunking}
+% Working title; ≤ 2 lines in IEEE format.
+
+\author{\IEEEauthorblockN{\todo{authors}}
+\IEEEauthorblockA{\todo{affiliation}}}
+
+\maketitle
+
+\begin{abstract}
+% 0.15 page, ≤150 words. Write last. Fields: 50 revision pairs, zh/en, three chunkers, recompute fraction, evidence recall@2048.
+\todo{abstract}
+\end{abstract}
+
+\begin{IEEEkeywords}
+retrieval-augmented generation, chunking, document revision, embedding reuse, incremental indexing
+\end{IEEEkeywords}
+
+%--------------------------------------------------------------
+\section{Introduction}
+% 0.65 page. Opening example: 0.69% edit -> 86x fixed-window recomputation (update_amplification_pilot_001).
+% Then: problem definition (independent chunk embeddings, boundary shift), three RQs, three contributions (plan §3.3).
+\todo{introduction}
+
+%--------------------------------------------------------------
+\section{Related Work}
+% 0.4 page, two paragraphs: (1) static chunking evaluations (Qu 2025, Wang 2025, Shaukat 2026, Caspari 2026);
+% (2) content-defined reuse (LBFS, FastCDC, KARA, Steadlith) + dynamic ANN (FreshDiskANN, SPFresh) + revision corpora (arXivEdits, IteraTeR, ARIES).
+% Insert snippets/kara.tex sentences here.
+\todo{related work}
+
+%--------------------------------------------------------------
+\section{Measuring Update Cost}
+% 0.6 page. Reuse definition (byte-identical full embedding input + model config), recompute fraction,
+% atom-level edit fraction (NOT formal ER), no-op control, one sentence on 20 hand-computed contracts.
+% Fields: paper_summary_001.json -> per_document.recompute_fraction, atom_edit_fraction.
+\todo{metrics}
+
+%--------------------------------------------------------------
+\section{Benchmark and Setup}
+% 0.9 page. Source selection + size bands (small table: language x band counts), question/evidence binding,
+% AI review (ai_reviewed_not_human_gold), chunker configs (fixed 304 / recursive 400 / CDC 176-352, cap 512, overlap 0),
+% BGE-M3 frozen, 2048-token budget, per-document bootstrap.
+\todo{setup}
+
+%--------------------------------------------------------------
+\section{Results}
+% 1.6 pages. Table 1, Table 2, Figure 1, size-band paragraph (descriptive only), miss diagnosis + zh ceiling effect.
+\input{tables/tab1_main}
+\input{tables/tab2_paired}
+\begin{figure}[t]
+  \centering
+  % \includegraphics[width=\columnwidth]{fig1_edit_vs_recompute}
+  \caption{Atom-level edit fraction versus recompute fraction, 44 primary-cohort articles, three chunkers. \todo{}}
+  \label{fig:edit}
+\end{figure}
+\todo{results}
+
+%--------------------------------------------------------------
+\section{Why Recomputation Happens}
+% 0.6 page. Figure 2 (controlled insertion position vs recompute fraction), boundary propagation vs paragraph isolation, CDC failure cause.
+\begin{figure}[t]
+  \centering
+  % \includegraphics[width=\columnwidth]{fig2_position}
+  \caption{Controlled 1\% insertions at different positions: recompute fraction by chunker. \todo{}}
+  \label{fig:position}
+\end{figure}
+\todo{mechanisms}
+
+%--------------------------------------------------------------
+\section{Limitations and Conclusion}
+% 0.45 page. Six limitations in one paragraph; two-sentence conclusion + one practical recommendation.
+\todo{limitations and conclusion}
+
+%--------------------------------------------------------------
+% 0.4 page.
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
