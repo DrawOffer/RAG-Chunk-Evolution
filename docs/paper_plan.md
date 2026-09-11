@@ -298,7 +298,7 @@ RAG 系统的知识库不是静态的。一次很小的编辑可能改变后面�
 
 接下来按顺序：
 
-1. 本地重新编译 `paper/main.tex`，报告页数与剩余 Overfull 警告。目标正好 6 页含参考文献；若仍不足，下一步是把补充表"全集含失败"升为正文表，若超出则先压 Reproducibility 段。
+1. 第二次编译 6 页、0 条 Overfull，但第 6 页只用了四分之一。已再补真实内容：表 4（全集含失败 + 疑点组）、Results 加"全集与疑点组"和"实践中的代价"两段。请第三次编译；若溢到第 7 页，先删"Cost in practice"段，再压 Reproducibility 段。
 2. 逐节过 `paper/CHECKLIST.md`：禁用表述、每条主张的证据来源、每个数字对应的 JSON 字段。
 3. 阶段 3 任务 A：在本地跑 `label_spot_check.py sample`，按 `form.md` 逐项判断 20 项，再跑 `summarise`；一致率填进 Limitations 的一句话（见 `docs/paper_phases/phase3_credibility.md`）。
 4. 作者、单位与两条参考文献已填好；仍待填投稿截止日期（冻结记录）和作者邮箱（如会议要求）。

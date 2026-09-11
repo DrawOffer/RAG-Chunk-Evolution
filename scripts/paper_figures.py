@@ -127,6 +127,21 @@ def supplementary_tables(summary):
                          f"{pct(t['mean_recompute_fraction'])} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}", ""]
     out["tab_s_full.tex"] = "\n".join(lines)
+    diag = {(t["language"], t["method"]): t for t in summary["diagnostic"]["table_common"]}
+    diag_lines = [r"\addlinespace"]
+    for i, method in enumerate(METHODS):
+        t = diag.get(("zh", method))
+        if t and t["documents_used"]:
+            lang = "Chinese (diag.)" if i == 0 else ""
+            diag_lines.append(f"{lang} & {LABELS[method]} & {t['documents_used']} & {t['chunk_failures']} & "
+                              f"{pct(t['mean_recompute_fraction'])} \\\\")
+    out["tab4_full.tex"] = "\n".join([
+        r"\begin{table}[t]", r"\centering",
+        r"\caption{Mean recompute fraction on the full primary cohort, with chunking failures counted as missing rather "
+        r"than zero, and on the six-article Chinese diagnostic cohort (unresolved source reservations; separate retrieval "
+        r"pool, so its absolute values are not comparable with the primary rows).}",
+        r"\label{tab:full}", r"\footnotesize", r"\setlength{\tabcolsep}{4pt}", *lines[:-3], *diag_lines,
+        r"\bottomrule", r"\end{tabular}", r"\end{table}", ""])
 
     bands = summary["primary"]["by_size_band"]
     by = {(b["language"], b["size_band"], b["method"]): b for b in bands}

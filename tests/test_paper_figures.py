@@ -50,7 +50,7 @@ def test_run_is_deterministic_and_traceable(tmp_path):
     write_json(cov, coverage_fixture())
     first = run(SUMMARY, VALIDATION, tmp_path / "out1", cov)
     run(SUMMARY, VALIDATION, tmp_path / "out2", cov)
-    for name in ("tables/tab1_main.tex", "tables/tab2_paired.tex", "tables/tab3_bands.tex", "tables/tab_s_full.tex",
+    for name in ("tables/tab1_main.tex", "tables/tab2_paired.tex", "tables/tab3_bands.tex", "tables/tab4_full.tex", "tables/tab_s_full.tex",
                  "tables/tab_s_bands.tex", "tables/tab_s_diagnostic.tex", "figures_data.json",
                  "figures/fig1_edit_vs_recompute.pdf", "figures/fig2_position.pdf"):
         assert (tmp_path / "out1" / name).read_bytes() == (tmp_path / "out2" / name).read_bytes(), name
@@ -64,6 +64,8 @@ def test_run_is_deterministic_and_traceable(tmp_path):
     assert "Grid range" in tab2 and "CDC minus recursive" in tab2 and r"\begin{table*}" in tab2
     tab3 = (tmp_path / "out1/tables/tab3_bands.tex").read_text()
     assert r"\label{tab:bands}" in tab3 and "extreme" in tab3
+    tab4 = (tmp_path / "out1/tables/tab4_full.tex").read_text()
+    assert r"\label{tab:full}" in tab4 and "Chinese (diag.)" in tab4 and "& 15 & 2 &" in tab4
 
 
 @pytest.mark.skipif(not (SUMMARY.exists() and VALIDATION.exists()), reason="reports missing")
