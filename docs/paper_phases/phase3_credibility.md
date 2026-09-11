@@ -19,6 +19,18 @@
 3. 计算与 AI 判断的一致率，分语言与答案状态列出；不一致的项逐条记录原因。
 4. 抽查结果**不用于**修改标签或重跑实验；只作为论文里报告的一致率。
 
+**脚本已就绪**（`scripts/label_spot_check.py`，测试 `tests/test_label_spot_check.py`），在有 `runs/` 的本地机器上分两步：
+
+```bash
+# 1. 抽样：主组 72 个版本标签中按语言各抽 10 项，按答案变化与可答性分层轮转；写 items.json 与可读的 form.md
+uv run --locked python scripts/label_spot_check.py sample --seed 20260911 --output runs/label_spot_check_001
+# 2. 对照 form.md 逐项读原文，把 yes / no / uncertain 填进 runs/label_spot_check_001/items.json 的 judgment（note 写理由）
+# 3. 汇总：拒绝任何空判断；写 reports/label_spot_check_001.md 与 .json
+uv run --locked python scripts/label_spot_check.py summarise
+```
+
+默认只抽主组（论文主结果用的标签）；如要把疑点组也算进总体，加 `--cohort primary_ai_consistent --cohort source_uncertain_diagnostic`。判断标准只有一条："这个标签写得对吗"：有答案的项看引文能否支持草拟答案的每个要点，无答案的项要翻全文确认确实没有。
+
 **产出**：`reports/label_spot_check_001.md/json`（种子、抽样清单、逐项判断、一致率）。
 
 **完成标准**：20 项全部有判断；一致率有分语言数字；写入 Limitations 一句话。

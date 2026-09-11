@@ -61,8 +61,9 @@ def table1(summary):
     lines = [r"\begin{table}[t]", r"\centering", r"\caption{Mean recompute fraction and AI-reviewed evidence recall@2048 "
              r"on the primary cohort, documents where all three chunkers succeeded. Frozen parameters "
              r"(fixed 304, recursive 400, CDC 176--352 tokens). CDC failed on two Chinese articles; see supplement.}",
-             r"\label{tab:main}", r"\small", r"\begin{tabular}{llrrrr}", r"\toprule",
-             r"Lang. & Chunker & $n$ & Recompute (\%) & Recall (\%) & Med. len. \\", r"\midrule"]
+             r"\label{tab:main}", r"\footnotesize", r"\setlength{\tabcolsep}{4pt}",
+             r"\begin{tabular}{llrrrr}", r"\toprule",
+             r"Lang. & Chunker & $n$ & Recomp.\ (\%) & Recall (\%) & Med.\ len. \\", r"\midrule"]
     for language in LANGUAGES:
         for i, method in enumerate(METHODS):
             t = rows[(language, method)]
@@ -94,12 +95,12 @@ def sensitivity_ranges(validation):
 def table2(summary, validation):
     paired = {(d["language"], d["contrast"], d["metric"]): d for d in summary["primary"]["table2_paired"]}
     ranges = sensitivity_ranges(validation)
-    lines = [r"\begin{table}[t]", r"\centering",
+    lines = [r"\begin{table*}[t]", r"\centering",
              r"\caption{Paired per-document differences at the frozen parameters (mean and 95\% bootstrap "
-             r"interval over documents, percentage points) and the range of the same difference across "
-             r"length-matched parameter settings in the sensitivity grid (a spread, not an interval).}",
+             r"interval over documents, percentage points) and the range of the same recompute difference across "
+             r"length-matched parameter settings in the sensitivity grid (a spread over settings, not an interval).}",
              r"\label{tab:paired}", r"\small", r"\begin{tabular}{llrrr}", r"\toprule",
-             r"Lang. & Contrast & $\Delta$Recompute [95\% CI] & $\Delta$Recall [95\% CI] & Grid range \\", r"\midrule"]
+             r"Lang. & Contrast & $\Delta$Recompute [95\% CI] & $\Delta$Recall [95\% CI] & Grid range of $\Delta$Recompute \\", r"\midrule"]
     for language in LANGUAGES:
         for i, contrast in enumerate(CONTRASTS):
             rc = paired[(language, contrast, "recompute_fraction")]
@@ -111,7 +112,7 @@ def table2(summary, validation):
                          f"{pp(qu['mean'])} [{pp(qu['ci95'][0])}, {pp(qu['ci95'][1])}] & {rng_text} \\\\")
         if language == "zh":
             lines.append(r"\addlinespace")
-    lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
+    lines += [r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""]
     return "\n".join(lines), ranges
 
 
@@ -139,6 +140,12 @@ def supplementary_tables(summary):
                          + " & ".join(pct(c["mean_recompute_fraction"]) for c in cells) + r" \\")
     lines += [r"\bottomrule", r"\end{tabular}", ""]
     out["tab_s_bands.tex"] = "\n".join(lines)
+    out["tab3_bands.tex"] = "\n".join([
+        r"\begin{table}[t]", r"\centering",
+        r"\caption{Mean recompute fraction (\%) by edit-size band on the common-success pool, frozen parameters. "
+        r"Bands are assigned on the atom-level edit fraction before chunking (small $\le 5\%$, medium $\le 20\%$, "
+        r"large $\le 50\%$, extreme above). With one to sixteen articles per band the rows are descriptive only.}",
+        r"\label{tab:bands}", r"\footnotesize", r"\setlength{\tabcolsep}{4pt}", *lines[:-1], r"\end{table}", ""])
 
     diag = {(t["language"], t["method"]): t for t in summary["diagnostic"]["table_common"]}
     lines = [r"\begin{tabular}{lrrr}", r"\toprule", r"Chunker & $n$ & Recompute (\%) & Recall (\%) \\", r"\midrule"]

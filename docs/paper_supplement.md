@@ -48,7 +48,7 @@ Six native-behaviour probes and the integration blockers: `docs/kara_integration
 
 ## S11. Label spot check
 
-To be added from phase 3: `reports/label_spot_check_001.md`.
+Sampling and summary script: `scripts/label_spot_check.py` (seed 20260911, 10 version-labels per language from the primary cohort, stratified by answer state and answerability). Result: `reports/label_spot_check_001.md` (pending the author's judgments). The check reports an agreement rate only; labels are not modified and no experiment is rerun.
 
 ## S12. Reproduction
 

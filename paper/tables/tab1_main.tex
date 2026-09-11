@@ -2,10 +2,11 @@
 \centering
 \caption{Mean recompute fraction and AI-reviewed evidence recall@2048 on the primary cohort, documents where all three chunkers succeeded. Frozen parameters (fixed 304, recursive 400, CDC 176--352 tokens). CDC failed on two Chinese articles; see supplement.}
 \label{tab:main}
-\small
+\footnotesize
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{llrrrr}
 \toprule
-Lang. & Chunker & $n$ & Recompute (\%) & Recall (\%) & Med. len. \\
+Lang. & Chunker & $n$ & Recomp.\ (\%) & Recall (\%) & Med.\ len. \\
 \midrule
 Chinese & Fixed & 15 & 58.1 & 100.0 & 304 \\
  & Recursive & 15 & 41.4 & 100.0 & 356 \\

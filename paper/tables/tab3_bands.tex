@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{Mean recompute fraction (\%) by edit-size band on the common-success pool, frozen parameters. Bands are assigned on the atom-level edit fraction before chunking (small $\le 5\%$, medium $\le 20\%$, large $\le 50\%$, extreme above). With one to sixteen articles per band the rows are descriptive only.}
+\label{tab:bands}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrr}
+\toprule
+Lang. & Band & $n$ & Fixed & Recursive & CDC \\
+\midrule
+Chinese & small & 7 & 54.0 & 25.7 & 32.2 \\
+Chinese & medium & 7 & 56.1 & 48.7 & 56.4 \\
+Chinese & large & 1 & 100.0 & 100.0 & 100.0 \\
+English & small & 16 & 39.8 & 16.4 & 22.8 \\
+English & medium & 6 & 61.0 & 35.3 & 46.4 \\
+English & large & 3 & 69.2 & 33.5 & 57.8 \\
+English & extreme & 2 & 55.0 & 54.0 & 55.0 \\
+\bottomrule
+\end{tabular}
+\end{table}

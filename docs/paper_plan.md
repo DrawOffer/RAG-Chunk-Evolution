@@ -292,12 +292,14 @@ RAG 系统的知识库不是静态的。一次很小的编辑可能改变后面�
 
 ## 9. 当前状态与接下来的事（2026-09-11）
 
-已完成：阶段 0 全部；阶段 1 全部；阶段 2 全部（表 1、表 2、三张补充表、图 1、图 2 已入库）；阶段 3 的块长敏感性（PR #8/#9）与 KARA 段落；阶段 4 全文初稿（摘要、九节正文、两表两图全部引用）；补充材料骨架。
+已完成：阶段 0 全部；阶段 1 全部；阶段 2 全部（表 1、表 2、表 3、三张补充表、图 1、图 2 已入库）；阶段 3 的块长敏感性（PR #8/#9）与 KARA 段落，抽查脚本 `scripts/label_spot_check.py`；阶段 4 全文初稿（摘要、九节正文）；补充材料骨架。
+
+第一次本地编译（Tectonic + IEEEtran）：5 页，无错误，无未解析引用；表 1 超宽 44 pt、表 2 超宽 148 pt。已处理：表 1 改 `\footnotesize` 并缩列距、表 2 改跨双栏 `table*`、参考文献 URL 允许断行；页数不足按既定顺序扩充：分层表升为正文表 3 并加一段解读、Related Work 第二段拆为两段、Limitations 前加"Reproducibility"一段。
 
 接下来按顺序：
 
-1. 本地编译 `paper/main.tex`，看实际页数。初稿正文约 2,600 词加两表两图，估计 5 到 5.5 页；会议要求"至少 6 页（含参考文献）"时，优先把补充表"按幅度分层"移回正文，再把 Related Work 第二段拆成两段，不要加空话。
+1. 本地重新编译 `paper/main.tex`，报告页数与剩余 Overfull 警告。目标正好 6 页含参考文献；若仍不足，下一步是把补充表"全集含失败"升为正文表，若超出则先压 Reproducibility 段。
 2. 逐节过 `paper/CHECKLIST.md`：禁用表述、每条主张的证据来源、每个数字对应的 JSON 字段。
-3. 阶段 3 任务 A：20 项 AI 标签人工抽查，结果填进 Limitations 的一句话。
+3. 阶段 3 任务 A：在本地跑 `label_spot_check.py sample`，按 `form.md` 逐项判断 20 项，再跑 `summarise`；一致率填进 Limitations 的一句话（见 `docs/paper_phases/phase3_credibility.md`）。
 4. 填作者、单位、投稿截止日期；参考文献里 Caspari 与 Shaukat 的作者名按 arXiv 记录核实。
 5. 阶段 5：风险自查、审稿人模拟、复现包说明 `docs/paper_reproduction.md`。
