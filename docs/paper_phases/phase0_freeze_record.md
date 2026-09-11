@@ -56,5 +56,5 @@ uv run --locked python scripts/paper_freeze_check.py --output runs/paper_freeze_
 - [x] 会议与页数规则
 - [ ] 九个目录 hash 核对（需本地 `runs/`）
 - [x] 口径六条
-- [x] 骨架与检查表
+- [x] 骨架与检查表（Related Work 与 Metrics 两节已有初稿；KARA 段落在 `paper/snippets/kara.tex`）
 - [ ] `main.tex` 空编译通过

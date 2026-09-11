@@ -1,0 +1,51 @@
+# Supplementary Material (not part of the six-page PDF)
+
+Companion to the AIBDCC 2026 submission. Everything here is derived from files already in this repository; the six-page paper cites this document by URL (anonymised during review). Sections are filled in during phase 4 (see `docs/paper_phases/phase4_writing.md`).
+
+## S1. Metric definitions (v0.2)
+
+Full definitions of ER, RER_compute, RER_coverage, UAF, URBC and propagation radius, and which of them are reported as NA and why: `docs/metric_definitions.md`. Hand-computed contract results: `reports/core_metric_contracts_001.md`.
+
+## S2. Source selection and contamination handling
+
+Selection rules, size bands, isolation between comparison, calibration and earlier exposed articles: `docs/revision_dataset_requirements.md`, `reports/comparison_001.md` (§样本与参数), `docs/decision_log.md` D030–D032 (source contamination timeline) and D036 (supplement acquisition).
+
+## S3. Chunker configuration and length calibration
+
+Parameters chosen on six independent calibration articles (fixed 304, recursive 400, CDC 176/352, cap 512, no overlap); calibration and comparison-cohort median chunk-length ratios: `reports/comparison_001.md`, `reports/supplement_experiment_001.md`.
+
+## S4. Full-cohort results including CDC failures
+
+Table 1 with all documents (failed CDC rows as NA) and the two CDC failure cases (whitespace-free units of 461 and 403 tokenizer units exceeding the 352 internal cap): to be generated from `reports/paper_summary_001.json` (`primary.table1_full`, `primary.chunk_failures`).
+
+## S5. Source-uncertain diagnostic cohort
+
+Six Chinese articles with unresolved source reservations, separate retrieval pool: `reports/paper_summary_001.json` (`diagnostic`), `reports/supplement_experiment_001.md` (§来源疑点组).
+
+## S6. Size-band strata
+
+Language × band × method recompute fractions with document counts (descriptive only): `reports/paper_summary_001.json` (`primary.by_size_band`).
+
+## S7. Controlled edits (402 cases)
+
+Design of the 384 controlled edits and 6 no-op controls on six articles; per-position and per-size results behind Figure 2: `reports/revision_coverage_001.md`; calibrated rerun recorded in `reports/comparison_001.md` (§方法运行与失败).
+
+## S8. Mechanism case studies
+
+Three arXiv revision pairs audited chunk by chunk (boundary propagation, deletion seams, extraction loss): `reports/revision_case_1309_7626_001.md`, `reports/revision_followup_002.md`, `reports/update_amplification_pilot_001.md`.
+
+## S9. Retrieval miss diagnosis
+
+The 11 misses in the common pool mapped to 4 question versions with budget and rank explanations: `reports/supplement_experiment_001.md` (§检索漏检检查) and its JSON.
+
+## S10. KARA integration probes
+
+Six native-behaviour probes and the integration blockers: `docs/kara_integration_assessment_001.md`, `manifests/kara_assessment_001.json`.
+
+## S11. Label spot check and length sensitivity
+
+To be added from phase 3: `reports/label_spot_check_001.md`, `reports/length_sensitivity_001.md`.
+
+## S12. Reproduction
+
+Run folders, manifest hashes and commands: `docs/paper_phases/phase0_freeze_record.md`, `docs/retrieval_diagnostic_001.md`, `docs/automatic_evaluation_002.md`. Paper tables and figures regenerate from `reports/paper_summary_001.json` with `scripts/paper_summary.py` and `scripts/paper_figures.py`. Full texts, PDFs, model weights and bulk run products are not distributed with the repository.

@@ -278,8 +278,13 @@ RAG 系统的知识库不是静态的。一次很小的编辑可能改变后面�
 
 已定：**AIBDCC 2026**，IEEE 双栏模板，含参考文献共六页，超页每页 50 美元。附录按计入页数处理，待向会议秘书确认；本规划不依赖附录，补充材料放仓库。
 
-## 9. 接下来立即做的三件事
+## 9. 当前状态与接下来的事（2026-09-11）
 
-1. 收尾阶段 0：在本地跑 `scripts/paper_freeze_check.py` 核对九个运行目录，把结果填进 `docs/paper_phases/phase0_freeze_record.md`；本地空编译 `paper/main.tex`。
-2. 启动阶段 1：写 `scripts/paper_summary.py`，合并两批为 44 篇主组总表并带 atom_edit_fraction。
-3. 同步先写 Metrics 与 Related Work 两节，它们不依赖阶段 1 的数字。
+已完成、不依赖本地数据的部分：阶段 0 的口径、骨架、检查表；阶段 1 的 `scripts/paper_summary.py` 与 7 项测试（含用 supplement 报告逐篇数据重建汇总的回归测试）；阶段 3 任务 C 的 KARA 段落；阶段 4 的 Related Work 与 Metrics 两节初稿；补充材料骨架 `docs/paper_supplement.md`。
+
+等待本地完成：
+
+1. 跑 `scripts/paper_freeze_check.py`，把九个目录的 hash 填进冻结记录；本地空编译 `paper/main.tex`。
+2. 在有 `runs/` 的机器上跑 `scripts/paper_summary.py`（命令见 `docs/paper_phases/phase1_summary.md`），把 `summary.json` 复制为 `reports/paper_summary_001.json`。
+
+拿到 `reports/paper_summary_001.json` 后可继续：阶段 2 的 `paper_figures.py`、Results 与 Setup 两节、阶段 3 任务 A/B。

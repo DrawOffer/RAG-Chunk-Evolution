@@ -37,17 +37,42 @@ retrieval-augmented generation, chunking, document revision, embedding reuse, in
 
 %--------------------------------------------------------------
 \section{Related Work}
-% 0.4 page, two paragraphs: (1) static chunking evaluations (Qu 2025, Wang 2025, Shaukat 2026, Caspari 2026);
-% (2) content-defined reuse (LBFS, FastCDC, KARA, Steadlith) + dynamic ANN (FreshDiskANN, SPFresh) + revision corpora (arXivEdits, IteraTeR, ARIES).
-% Insert snippets/kara.tex sentences here.
-\todo{related work}
+% 0.4 page. Two paragraphs. Bib keys: qu-etal-2025-semantic, wang-etal-2025-document, shaukat-etal-2026-chunking-sensitivity,
+% caspari-etal-2026-complex-chunking, muthitacharoen-etal-2001-lbfs, xia-etal-2016-fastcdc, kara-software, steadlith-software,
+% singh-etal-2021-freshdiskann, xu-etal-2023-spfresh, jiang-etal-2022-arxivedits, du-etal-2022-understanding-iterative, darcy-etal-2024-aries.
+\textbf{Chunking for retrieval.}
+Recent evaluations compare chunking strategies on static corpora. Qu et al.~\cite{qu-etal-2025-semantic} ask whether semantic chunking justifies its cost; Wang et al.~\cite{wang-etal-2025-document} show that segmentation choices change downstream answer quality; Shaukat et al.~\cite{shaukat-etal-2026-chunking-sensitivity} sweep 36 methods across domains and embedding models; Caspari et al.~\cite{caspari-etal-2026-complex-chunking} weigh retrieval gains against indexing and query cost as the corpus grows. All of these index each document once. We keep their evaluation discipline (one frozen embedding model, one token budget) but ask what happens when the \emph{same} document is indexed again after a real revision.
+
+\textbf{Reuse across versions.}
+Content-defined chunking was introduced for file synchronisation and deduplication~\cite{muthitacharoen-etal-2001-lbfs,xia-etal-2016-fastcdc}: boundaries chosen from local content survive insertions elsewhere in the stream. Steadlith~\cite{steadlith-software} applies word-level Rabin fingerprints to text and reports reuse on synthetic edits with hashed representations; we run its pinned implementation on real revisions with a dense encoder and count exact embedding-input tokens rather than chunks. KARA~\cite{kara-software} carries the same idea into text pipelines: it keeps the previous chunk layout, builds a candidate-boundary graph, and chooses a shortest path that maximises reuse of existing chunks. Its objective counts chunks and padding penalties rather than the exact embedding-input tokens we measure, and it requires the previous layout as state, whereas the chunkers we compare are stateless functions of the current version. Dynamic vector indexes such as FreshDiskANN~\cite{singh-etal-2021-freshdiskann} and SPFresh~\cite{xu-etal-2023-spfresh} update the index once vectors have changed; our question is upstream of theirs, namely which vectors have to change at all. Revision corpora such as arXivEdits~\cite{jiang-etal-2022-arxivedits}, IteraTeR~\cite{du-etal-2022-understanding-iterative} and ARIES~\cite{darcy-etal-2024-aries} provide sentence-level edit labels; because chunk reuse depends on exact text rather than sentence alignment, and because extraction artefacts inflate apparent edits, we build our benchmark directly from adjacent Wikipedia revisions and report edit size from the raw text.
 
 %--------------------------------------------------------------
 \section{Measuring Update Cost}
-% 0.6 page. Reuse definition (byte-identical full embedding input + model config), recompute fraction,
-% atom-level edit fraction (NOT formal ER), no-op control, one sentence on 20 hand-computed contracts.
-% Fields: paper_summary_001.json -> per_document.recompute_fraction, atom_edit_fraction.
-\todo{metrics}
+% 0.6 page. Fields: paper_summary_001.json -> definitions, per_document.recompute_fraction, atom_edit_fraction.
+\textbf{Setting.}
+A document $D$ has an old version $D_{\mathrm{old}}$ and a new version $D_{\mathrm{new}}$. A chunker $c$ maps a version to an ordered partition of its text into chunks; every chunk is embedded independently with a frozen model, so the embedding input of a chunk is its exact text plus the model's special tokens. All three chunkers studied here are stateless: they see only the current version and fixed parameters, never the previous layout, alignment labels or questions.
+
+\textbf{Reuse.}
+An embedding is reused only if its complete input is byte-identical to one produced for $D_{\mathrm{old}}$ under the same model configuration. This is the strictest possible rule and needs no alignment heuristics: two chunks that differ by a single character are two inputs. The cache holds the previous version of the same document only; we do not count matches across documents.
+
+\textbf{Recompute fraction.}
+Let $T(x)$ be the number of input tokens of chunk $x$ under the frozen tokenizer, including special tokens. For chunker $c$ the recompute fraction of a revision is
+\begin{equation}
+  R_c = \frac{\sum_{x \in M_c} T(x)}{\sum_{x \in c(D_{\mathrm{new}})} T(x)},
+\end{equation}
+where $M_c$ is the set of distinct new-version chunks whose input is not in the cache. $R_c=0$ means every chunk of the new version was already embedded; $R_c=1$ means the whole document is re-embedded. Every method is normalised by its own full re-indexing cost, so methods with different chunk counts are comparable. $R_c$ counts model input, not wall-clock time or price.
+
+\textbf{No-edit control.}
+Chunking $D_{\mathrm{old}}$ twice must give $R_c=0$; we run this check for every document and method and treat any non-zero result as a pipeline failure rather than a measurement.
+
+\textbf{Edit size.}
+Formal token-level edit ratios require an audited character alignment that we do not yet have (Sec.~\ref{sec:limits}). As a proxy we report the \emph{atom-level edit fraction}: the text is split into atoms (words for Latin script, single characters for CJK, punctuation), a longest-common-subsequence diff is taken between versions, and the fraction is $(\text{removed}+\text{added})/(|A_{\mathrm{old}}|+|A_{\mathrm{new}}|)$. Moves count as a deletion plus an insertion, so the proxy overstates edits that only relocate text. Size bands (small $\le 5\%$, medium $\le 20\%$, large $\le 50\%$, extreme $> 50\%$) are defined on this proxy before any method is run.
+
+\textbf{Retrieval quality.}
+For each question and version we retrieve chunks from a fixed multi-document pool with the same frozen encoder, rank by exact dot product, and pack whole chunks in rank order into a 2048-input-token budget. Evidence recall is 1 if the packed chunks cover at least one sufficient evidence set of the label and 0 otherwise; labels whose version has no answer are excluded rather than scored. Labels were drafted by an agent, checked programmatically against the frozen text, and independently reviewed by a second model; they are not human gold (Sec.~\ref{sec:limits}).
+
+\textbf{Validation.}
+The reuse and recompute computations pass 20 hand-computed contracts covering insertions, deletions, replacements, moves, repeated text and empty documents, and 13 tokenizer checks against the frozen model.
 
 %--------------------------------------------------------------
 \section{Benchmark and Setup}
@@ -81,7 +106,7 @@ retrieval-augmented generation, chunking, document revision, embedding reuse, in
 \todo{mechanisms}
 
 %--------------------------------------------------------------
-\section{Limitations and Conclusion}
+\section{Limitations and Conclusion}\label{sec:limits}
 % 0.45 page. Six limitations in one paragraph; two-sentence conclusion + one practical recommendation.
 \todo{limitations and conclusion}
 
