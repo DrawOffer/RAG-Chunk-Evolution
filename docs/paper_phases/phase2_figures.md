@@ -25,7 +25,7 @@
 
 **表 1 `tab1_main.tex`**：行 = 语言 × 方法，列 = 篇数、平均重算比例、平均 evidence recall、中位块长。脚注写 CDC 失败数与共同子集口径。
 
-**表 2 `tab2_paired.tex`**：行 = 语言 × 对照，列 = 重算比例差值 [95% 区间]、evidence recall 差值 [95% 区间]。单位百分点。
+**表 2 `tab2_paired.tex`**：行 = 语言 × 对照，列 = 重算比例差值 [95% 区间]、evidence recall 差值 [95% 区间]、参数敏感范围（来自 `reports/basic_validation_001.json` 的 `groups[].ranges`，取 `aggregate_length_pass` 条件的 CDC − fixed 与 CDC − recursive 范围；recursive − fixed 无现成范围则留空）。单位百分点。脚注写明区间与范围的区别。
 
 脚本从 JSON 读数、格式化为 booktabs 表格，直接 `\input` 进 main.tex。
 

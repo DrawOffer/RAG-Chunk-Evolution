@@ -23,19 +23,14 @@
 
 **完成标准**：20 项全部有判断；一致率有分语言数字；写入 Limitations 一句话。
 
-## 任务 B：块长偏差敏感性（1–2 天）
+## 任务 B：块长偏差敏感性（已完成，改为引用）
 
-**输入**：`runs/calibrated_coverage_001`（402 例）或 `runs/calibration_sources_002`（6 篇校准集）。
+已由合并进 main 的两个 PR 完成，规模比原计划大得多，直接引用即可：
 
-**步骤**：
+- `reports/basic_validation_001.md`（PR #9）：24 篇历史原文逐字节重放，三法各四档（304/352/400/448），288 条运行；给出"只调 recursive 400→448，重算 42.3%→61.5%，CDC 46.9% 不变"的翻转例子；逐篇块长门槛原实验中文 1/5、英文 5/12 通过。出处最干净，论文正文引用它。
+- `reports/basic_experiments_001.md`（PR #8）：同 24 篇新快照，三法各六档（256–496），432 条；附录列出全部长度匹配条件；第 5 节字面存在检查供机制节使用。
 
-1. 不动主实验参数。另起运行目录，把 recursive 的 target 从 400 调到使其在校准集上的中位块长接近 fixed 的 304（在校准网格里挑最近的一档，`runs/length_calibration_001/calibration.json` 里有 6 个候选）。
-2. 用 `scripts/calibrated_coverage.py` 的方式在 402 例上重跑 recursive，与已有 fixed / CDC 结果并列。
-3. 报告：中位块长比是否降到 1.15 以内；recursive 的平均重算比例变化多少；三方法排序是否翻转。
-
-**产出**：`reports/length_sensitivity_001.md/json`。
-
-**完成标准**：明确一句话结论——排序是否随块长调整而改变，附数字。
+论文里的写法：Results 表 2 加一行"敏感性范围"（英文 CDC − recursive −15 至 +15 个百分点，CDC − fixed −11 至 −25），一段文字给翻转例子；Limitations 写逐篇块长通过比例。不需要新运行。
 
 ## 任务 C：KARA 说明整理（半天）
 

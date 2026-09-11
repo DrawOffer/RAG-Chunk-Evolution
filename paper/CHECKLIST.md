@@ -9,12 +9,16 @@
 - [ ] 不加条件的 "CDC 不如 recursive"（须限定英文主组，中文标注块长比 1.232）
 - [ ] "首次系统研究 / first systematic study"
 - [ ] "显著 / significant"（区间只描述不确定性）
+- [ ] 任何不加"在冻结参数下"限定的方法级排名（recursive < CDC 之类）；敏感性实验证明它随参数翻转
 
 ## 主张与证据
 
 | 主张 | 证据来源 | 强度 | 已核 |
 | --- | --- | --- | --- |
-| recursive < CDC < fixed 重算比例，两批方向一致 | paper_summary table1 / table2 | 强 | [ ] |
+| fixed 重算最多，所有块长匹配英文条件下都最差 | paper_summary table2；basic_validation groups.ranges | 强 | [ ] |
+| 冻结参数下 recursive < CDC < fixed | paper_summary table2 | 中 | [ ] |
+| CDC 与 recursive 排序随参数翻转 | basic_validation_001 §4 例子；basic_experiments_001 附录 | 强 | [ ] |
+| 未命中块一半逐字存在于旧文（fixed） | basic_experiments_001 §5 | 强 | [ ] |
 | 小改动可牵连大量输入 | calibrated_coverage 受控编辑；图 2 | 强 | [ ] |
 | 三方法找回率接近，漏检可逐条归因 | paper_summary table1；漏检诊断 | 中 | [ ] |
 | 测量可靠 | core_metric_contracts_001 | 强 | [ ] |
@@ -27,9 +31,9 @@
 - [ ] Intro：开场例子、三个 RQ、三条贡献
 - [ ] Metrics：复用定义、重算比例公式、atom edit fraction 非正式 ER 声明、无编辑对照
 - [ ] Setup：语言 × 幅度小表、三方法参数、BGE-M3、2048 预算、按文档自助
-- [ ] Results：表 1、表 2、图 1、分层"仅描述"、中文天花板效应
-- [ ] Mechanisms：图 2、CDC 失败原因
-- [ ] Limitations：样本量、块长偏差、AI 标签与抽查一致率、UAF 未报、单模型单语料、KARA 缺席
+- [ ] Results：表 1、表 2（含敏感性范围行）、图 1、参数翻转例子、中文天花板效应
+- [ ] Mechanisms：图 2、字面存在比例、CDC 失败原因
+- [ ] Limitations：样本量、逐篇块长通过比例、AI 标签与抽查一致率、UAF 未报、新参数下未测质量、单模型单语料、KARA 缺席
 - [ ] 每个数字可追溯到 `reports/paper_summary_001.json` 字段或阶段 3 报告
 
 ## 页数

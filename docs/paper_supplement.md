@@ -14,6 +14,10 @@ Selection rules, size bands, isolation between comparison, calibration and earli
 
 Parameters chosen on six independent calibration articles (fixed 304, recursive 400, CDC 176/352, cap 512, no overlap); calibration and comparison-cohort median chunk-length ratios: `reports/comparison_001.md`, `reports/supplement_experiment_001.md`.
 
+## S3b. Chunk-length sensitivity
+
+Two independent parameter grids on the 24 supplement articles: `reports/basic_validation_001.md` (byte-identical replay of the frozen texts, four targets per method, 288 runs, per-document length checks) and `reports/basic_experiments_001.md` (re-rendered snapshots, six targets per method, 432 runs, full list of length-matched conditions). Both show the CDC-versus-recursive order flipping with parameters while fixed-window remains worst in every length-matched English condition.
+
 ## S4. Full-cohort results including CDC failures
 
 Table 1 with all documents (failed CDC rows as NA) and the two CDC failure cases (whitespace-free units of 461 and 403 tokenizer units exceeding the 352 internal cap): to be generated from `reports/paper_summary_001.json` (`primary.table1_full`, `primary.chunk_failures`).
@@ -30,9 +34,9 @@ Language × band × method recompute fractions with document counts (descriptive
 
 Design of the 384 controlled edits and 6 no-op controls on six articles; per-position and per-size results behind Figure 2: `reports/revision_coverage_001.md`; calibrated rerun recorded in `reports/comparison_001.md` (§方法运行与失败).
 
-## S8. Mechanism case studies
+## S8. Mechanism evidence
 
-Three arXiv revision pairs audited chunk by chunk (boundary propagation, deletion seams, extraction loss): `reports/revision_case_1309_7626_001.md`, `reports/revision_followup_002.md`, `reports/update_amplification_pilot_001.md`.
+Literal-existence check (whole new chunks found verbatim in the old text but absent from the old chunk cache): `reports/basic_experiments_001.md` §5. Three arXiv revision pairs audited chunk by chunk (boundary propagation, deletion seams, extraction loss): `reports/revision_case_1309_7626_001.md`, `reports/revision_followup_002.md`, `reports/update_amplification_pilot_001.md`.
 
 ## S9. Retrieval miss diagnosis
 
@@ -42,9 +46,9 @@ The 11 misses in the common pool mapped to 4 question versions with budget and r
 
 Six native-behaviour probes and the integration blockers: `docs/kara_integration_assessment_001.md`, `manifests/kara_assessment_001.json`.
 
-## S11. Label spot check and length sensitivity
+## S11. Label spot check
 
-To be added from phase 3: `reports/label_spot_check_001.md`, `reports/length_sensitivity_001.md`.
+To be added from phase 3: `reports/label_spot_check_001.md`.
 
 ## S12. Reproduction
 
