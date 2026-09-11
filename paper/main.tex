@@ -16,11 +16,19 @@
 \title{Chunk Recomputation under Real Document Revisions:\\ Measuring Update Cost and Retrieval Quality of Fixed, Recursive, and Content-Defined Chunking}
 % Working title; ≤ 2 lines in IEEE format.
 
+% AIBDCC 2026 is double-blind. Review submissions must carry no author block; the
+% camera-ready restores it. Toggle with \anonymoustrue / \anonymousfalse.
+\newif\ifanonymous
+\anonymoustrue
+\ifanonymous
+\author{\IEEEauthorblockN{Anonymous authors}
+\IEEEauthorblockA{Paper submitted for double-blind review}}
+\else
 \author{\IEEEauthorblockN{Yuning Bian\textsuperscript{$\dagger$}, Lele Xu\textsuperscript{$\dagger$}, Yifan Yuan\textsuperscript{$\dagger$}, Xinyu Yin\textsuperscript{$\ddagger$}, and Chengyan Zhan\textsuperscript{$\ddagger$}\thanks{\textsuperscript{$\dagger$}Joint first authors. \textsuperscript{$\ddagger$}Joint second authors.}}
-\IEEEauthorblockA{Anhui University of Technology\\
-Ma'anshan, China\\
-% Add e-mail addresses here if the venue requires them, e.g. \{first.last\}@ahut.edu.cn
-}}
+\IEEEauthorblockA{Anhui University of Technology, Ma'anshan, China\\
+% Camera-ready: list an e-mail address for every author, as the submission guidelines require.
+\{email1, email2, email3, email4, email5\}@ahut.edu.cn}}
+\fi
 
 \maketitle
 
@@ -152,7 +160,7 @@ CDC fingerprints whitespace-delimited units, so a long run of Chinese text witho
 \section{Limitations and Conclusion}\label{sec:limits}
 % 0.45 page.
 \textbf{Reproducibility.}
-% If the venue is not double-blind, insert the public repository URL here before submission.
+% Double-blind review: no repository URL in the submission. Camera-ready: add the public repository URL here.
 Every number in this paper is read from one summary file produced from nine frozen run directories, each with a manifest that hashes its inputs, configuration and outputs; the summary refuses to build if any hash differs. Chunkers never see labels, the encoder is pinned by repository revision and file hash, the CDC implementation by commit, and the bootstrap by seed. The generating scripts, per-article rows, the full parameter grids, the six diagnostic-cohort articles and the failure records are released with the code; the article texts are not redistributed but are identified by revision id and content hash.
 
 \textbf{Limitations.}

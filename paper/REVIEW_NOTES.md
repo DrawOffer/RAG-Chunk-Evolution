@@ -40,7 +40,7 @@
 
 1. 20 项标签抽查，一致率写进 Limitations（脚本与步骤见 `docs/paper_phases/phase3_credibility.md`）。
 2. 请一位没参与写作的合作者只读 PDF 30 分钟，按"最想质疑的三点 / 看不懂的三处 / 多余的三处"记录，回填本文件 B 节。
-3. 对照 AIBDCC 的 CFP 与投稿系统逐项核对：是否双盲（若是，去掉作者块与仓库链接）、关键词数量、是否要求 IEEE 版权声明、是否要求邮箱、参考文献格式是否必须 IEEEtran。用会议提供的模板文件替换 `\documentclass`。
+3. （已完成，见 `docs/paper_phases/phase5_submission.md` 末节）对照 AIBDCC 的 CFP 与投稿系统逐项核对：是否双盲（若是，去掉作者块与仓库链接）、关键词数量、是否要求 IEEE 版权声明、是否要求邮箱、参考文献格式是否必须 IEEEtran。用会议提供的模板文件替换 `\documentclass`。
 4. 英文润色一遍，只改语法与用词，不改数字与限定语。
 5. 提前至少两天提交，记录提交版本的 commit、PDF sha256 和时间到 `docs/decision_log.md`。
 
