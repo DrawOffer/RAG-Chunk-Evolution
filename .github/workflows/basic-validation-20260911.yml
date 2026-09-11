@@ -1,0 +1,57 @@
+name: basic-validation-20260911
+
+on:
+  push:
+    branches: [exp/basic-validation-20260911]
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/basic-validation-20260911.yml'
+      - 'scripts/basic_validation.py'
+      - 'tests/test_basic_validation.py'
+      - 'configs/basic_validation_001.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: basic-validation-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Export tracked source for the authorized review workspace
+        run: git archive --format=zip --output=repository-source.zip HEAD
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Install locked dependencies
+        run: uv sync --locked
+      - name: Fetch pinned metric-validation assets
+        run: uv run python scripts/dataset_pilot.py fetch
+      - name: Validate existing metric contracts
+        run: uv run python scripts/metric_contract_validation.py --output runs/basic_validation_metric_contracts_ci_001
+      - name: Run repository tests
+        run: uv run pytest -q
+      - name: Run supplementary checks when present
+        run: |
+          if test -f scripts/basic_validation.py; then
+            uv run python scripts/basic_validation.py --plan configs/basic_validation_001.json --output runs/basic_validation_ci_001
+          fi
+      - name: Upload validation records and tracked source
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: basic-validation-records-${{ github.run_id }}
+          retention-days: 7
+          path: |
+            repository-source.zip
+            runs/basic_validation_metric_contracts_ci_001/
+            runs/basic_validation_ci_001/
