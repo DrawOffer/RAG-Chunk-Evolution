@@ -16,7 +16,7 @@
 \title{Chunk Recomputation under Real Document Revisions:\\ Measuring Update Cost and Retrieval Quality of Fixed, Recursive, and Content-Defined Chunking}
 % Working title; ≤ 2 lines in IEEE format.
 
-\author{\IEEEauthorblockN{Lele Xu, Xinyu Yin\textsuperscript{$\dagger$}, Chengyan Zhan\textsuperscript{$\dagger$}, Yuning Bian, and Yifan Yuan\thanks{\textsuperscript{$\dagger$}Xinyu Yin and Chengyan Zhan are joint second authors.}}
+\author{\IEEEauthorblockN{Xinyu Yin, Lele Xu, Yifan Yuan, Chengyan Zhan, and Yuning Bian}
 \IEEEauthorblockA{Anhui University of Technology\\
 Ma'anshan, China\\
 % Add e-mail addresses here if the venue requires them, e.g. \{first.last\}@ahut.edu.cn
@@ -34,7 +34,7 @@ retrieval-augmented generation, chunking, document revision, embedding reuse, in
 %--------------------------------------------------------------
 \section{Introduction}
 % 0.65 page.
-A retrieval-augmented generation (RAG) pipeline splits each document into chunks, embeds every chunk independently, and retrieves chunks by vector similarity. The chunking step is usually tuned and compared on a fixed corpus~\cite{qu-etal-2025-semantic,wang-etal-2025-document,shaukat-etal-2026-chunking-sensitivity,caspari-etal-2026-complex-chunking}. Knowledge bases, however, are revised continuously, and a revision touches the index through the chunker: if a boundary moves, the chunk on either side of it is a new embedding input even when its words did not change. In an early diagnostic on an arXiv paper whose second version changed 0.69\% of its characters, fixed-size windows re-embedded the entire document, an amplification of about 86 times the edited text.
+A retrieval-augmented generation (RAG) pipeline splits each document into chunks, embeds every chunk independently, and retrieves chunks by vector similarity. The chunking step is usually tuned and compared on a fixed corpus~\cite{qu-etal-2025-semantic,wang-etal-2025-document,shaukat-etal-2026-chunking-sensitivity,caspari-etal-2026-complex-chunking}. Knowledge bases, however, are revised continuously, and a revision touches the index through the chunker: if a boundary moves, the chunk on either side of it is a new embedding input even when its words did not change. In our benchmark, one English article whose revision changed 0.13\% of its words forced fixed-size windows to re-embed 49\% of the document, while paragraph-first chunking re-embedded 8\%: the same edit, a 370-fold difference in what one chunker calls new.
 
 How large this effect is on real revisions, whether it differs between chunking paradigms, and whether a chunker that re-embeds less also loses evidence at retrieval time are empirical questions that, to our knowledge, have not been answered on natural edits with a dense encoder. Content-defined chunking (CDC) was designed for exactly this problem in file systems~\cite{muthitacharoen-etal-2001-lbfs,xia-etal-2016-fastcdc}, and text adaptations such as Steadlith~\cite{steadlith-software} and KARA~\cite{kara-software} report reuse on synthetic edits, but the comparison to ordinary paragraph-first chunking on real revisions, with the retrieval side held fixed, is missing.
 
@@ -158,6 +158,7 @@ CDC fingerprints whitespace-delimited units, so a long run of Chinese text witho
 \section{Limitations and Conclusion}\label{sec:limits}
 % 0.45 page.
 \textbf{Reproducibility.}
+% If the venue is not double-blind, insert the public repository URL here before submission.
 Every number in this paper is read from one summary file produced from nine frozen run directories, each with a manifest that hashes its inputs, configuration and outputs; the summary refuses to build if any hash differs. Chunkers never see labels, the encoder is pinned by repository revision and file hash, the CDC implementation by commit, and the bootstrap by seed. The generating scripts, per-article rows, the full parameter grids, the six diagnostic-cohort articles and the failure records are released with the code; the article texts are not redistributed but are identified by revision id and content hash.
 
 \textbf{Limitations.}
