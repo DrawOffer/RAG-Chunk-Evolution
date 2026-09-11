@@ -29,12 +29,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--output", type=Path, required=True, help="new JSON file, must not exist")
+    parser.add_argument("--extra", action="append", default=[], metavar="ROLE=PATH",
+                        help="additional frozen run folders (third batch, external checks)")
     args = parser.parse_args()
+    frozen = dict(FROZEN)
+    for spec in args.extra:
+        role, _, rel = spec.partition("=")
+        if not role or not rel or role in frozen:
+            raise SystemExit(f"Bad or duplicate --extra {spec!r}")
+        frozen[role] = rel
     if args.output.exists():
         raise SystemExit(f"{args.output} exists; use a new name")
     recorded = read_json(args.root / "manifests/comparison_001.json")["run_manifests"]
     record, ok = {}, True
-    for role, rel in FROZEN.items():
+    for role, rel in frozen.items():
         folder = args.root / rel
         entry = {"folder": rel}
         try:

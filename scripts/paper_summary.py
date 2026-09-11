@@ -55,12 +55,16 @@ def document_recall(retrieval_rows, pool):
 
 
 def load_batch(name, chunking, retrieval, role):
+    """retrieval=None marks a cost-only batch: recompute rows are kept, recall stays NA."""
     verify_run(chunking)
-    verify_run(retrieval)
     summary = read_json(chunking / "summary.json")
     cases = {c["document_id"]: c for c in read_json(chunking / "cases.json")}
-    results = read_json(retrieval / "results.json")
-    recall = {pool: document_recall(results["rows"], pool) for pool in ("common_success", "full")}
+    if retrieval is None:
+        recall = {"common_success": {}, "full": {}}
+    else:
+        verify_run(retrieval)
+        results = read_json(retrieval / "results.json")
+        recall = {pool: document_recall(results["rows"], pool) for pool in ("common_success", "full")}
     by_document = defaultdict(dict)
     for row in summary["rows"]:
         by_document[row["document_id"]][row["method"]] = row
@@ -210,9 +214,10 @@ def run(batches, output, seed=DEFAULT_SEED):
         for name, chunking, retrieval, role in batches:
             rows = load_batch(name, chunking, retrieval, role)
             (primary if role == "primary" else diagnostic).extend(rows)
-            manifest["inputs"][name] = {"role": role,
+            manifest["inputs"][name] = {"role": role, "cost_only": retrieval is None,
                                         "chunking": str(chunking), "chunking_manifest_sha256": digest((chunking / "manifest.json").read_bytes()),
-                                        "retrieval": str(retrieval), "retrieval_manifest_sha256": digest((retrieval / "manifest.json").read_bytes())}
+                                        "retrieval": str(retrieval) if retrieval else None,
+                                        "retrieval_manifest_sha256": digest((retrieval / "manifest.json").read_bytes()) if retrieval else None}
         summary = summarise(primary, diagnostic, seed)
         write_json(output / "summary.json", summary)
         write_csv(output / "per_document.csv", summary["per_document"])
@@ -227,22 +232,42 @@ def run(batches, output, seed=DEFAULT_SEED):
     return summary
 
 
+def parse_batch(spec):
+    """NAME=CHUNKING_DIR,RETRIEVAL_DIR_OR_none,ROLE  (role: primary | diagnostic)."""
+    try:
+        name, rest = spec.split("=", 1)
+        chunking, retrieval, role = rest.split(",")
+    except ValueError as exc:
+        raise ValueError(f"Bad --batch spec {spec!r}; expected NAME=CHUNK_DIR,RETRIEVAL_DIR|none,ROLE") from exc
+    if role not in ("primary", "diagnostic"):
+        raise ValueError("Batch role must be primary or diagnostic")
+    return name, Path(chunking), None if retrieval.lower() in ("none", "-", "") else Path(retrieval), role
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--comparison", type=Path, required=True)
-    parser.add_argument("--retrieval", type=Path, required=True)
-    parser.add_argument("--supplement-primary-comparison", type=Path, required=True)
-    parser.add_argument("--supplement-primary-retrieval", type=Path, required=True)
+    parser.add_argument("--comparison", type=Path)
+    parser.add_argument("--retrieval", type=Path)
+    parser.add_argument("--supplement-primary-comparison", type=Path)
+    parser.add_argument("--supplement-primary-retrieval", type=Path)
     parser.add_argument("--supplement-diagnostic-comparison", type=Path)
     parser.add_argument("--supplement-diagnostic-retrieval", type=Path)
+    parser.add_argument("--batch", action="append", default=[], type=parse_batch,
+                        help="repeatable: NAME=CHUNK_DIR,RETRIEVAL_DIR|none,ROLE; 'none' makes a cost-only batch")
     parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
     parser.add_argument("--output", type=Path, required=True, help="new folder, must not exist")
     args = parser.parse_args()
-    batches = [("comparison", args.comparison, args.retrieval, "primary"),
-               ("supplement_primary", args.supplement_primary_comparison, args.supplement_primary_retrieval, "primary")]
+    batches = []
+    if args.comparison and args.retrieval:
+        batches.append(("comparison", args.comparison, args.retrieval, "primary"))
+    if args.supplement_primary_comparison and args.supplement_primary_retrieval:
+        batches.append(("supplement_primary", args.supplement_primary_comparison, args.supplement_primary_retrieval, "primary"))
     if args.supplement_diagnostic_comparison and args.supplement_diagnostic_retrieval:
         batches.append(("supplement_diagnostic", args.supplement_diagnostic_comparison,
                         args.supplement_diagnostic_retrieval, "diagnostic"))
+    batches.extend(args.batch)
+    if not batches or len({b[0] for b in batches}) != len(batches):
+        parser.error("Give at least one batch; batch names must be unique")
     summary = run(batches, args.output, args.seed)
     for line in summary["primary"]["table1_common"]:
         print(line["language"], line["method"], line["documents_used"],

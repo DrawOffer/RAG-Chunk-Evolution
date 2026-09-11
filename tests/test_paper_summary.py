@@ -170,3 +170,18 @@ def test_reproduces_supplement_report_aggregates(tmp_path):
         if d["metric"] == "recompute_input_fraction":
             assert paired[(d["language"], d["contrast"])]["mean"] == pytest.approx(d["mean"], abs=1e-6)
     assert json.loads((tmp_path / "out/summary.json").read_text())["primary"]["common_documents"] == 17
+
+
+def test_cost_only_batch_keeps_recompute_and_leaves_recall_na(tmp_path):
+    from paper_summary import parse_batch
+    chunking, retrieval = small_fixture(tmp_path)
+    summary = run([("q", chunking, retrieval, "primary"), ("cost", chunking, None, "diagnostic")], tmp_path / "out")
+    rows = [r for r in summary["per_document"] if r["batch"] == "cost"]
+    assert rows and all(r["evidence_recall_common"] is None for r in rows)
+    assert all(r["recompute_fraction"] is not None for r in rows if r["status"] == "success")
+    manifest = read_json(tmp_path / "out/manifest.json")
+    assert manifest["inputs"]["cost"]["cost_only"] is True and manifest["inputs"]["cost"]["retrieval"] is None
+    assert parse_batch("b3=runs/c,none,primary") == ("b3", Path("runs/c"), None, "primary")
+    assert parse_batch("b3=runs/c,runs/r,diagnostic")[2] == Path("runs/r")
+    with pytest.raises(ValueError):
+        parse_batch("b3=runs/c,runs/r,other")

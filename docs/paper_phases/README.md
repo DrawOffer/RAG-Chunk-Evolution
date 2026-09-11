@@ -13,3 +13,4 @@
 
 一个贯穿所有阶段的规则：**历史 runs 与 reports 不覆盖，新产物用新编号目录；所有论文数字只从阶段 1 的 `reports/paper_summary_001.json` 读取。**
 - `phase6_external_check.md`：选样清单发布与 arXivEdits 外部一致性检查（投稿前两周加做）。
+- `phase7_scale_up.md`：第三批扩样（成本与检索质量各扩五倍），与阶段 6 并行。
