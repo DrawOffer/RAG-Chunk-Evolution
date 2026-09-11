@@ -296,7 +296,7 @@ RAG 系统的知识库不是静态的。一次很小的编辑可能改变后面�
 
 接下来按顺序：
 
-1. 阶段 2：写 `scripts/paper_figures.py`，从 `reports/paper_summary_001.json` 生成表 1、表 2（含敏感性范围行）、图 1；图 2 需本地 `runs/calibrated_coverage_001`。
+1. 阶段 2 已完成脚本、表 1、表 2、补充表和图 1；图 2 需在本地跑一次 `scripts/paper_figures.py --png`（需要 `runs/calibrated_coverage_001`），生成后提交 `paper/figures/fig2_position.pdf` 与更新的 `paper/figures_data.json`。
 2. 阶段 4：写 Setup、Results（含参数翻转例子）、Mechanisms（用字面存在表）、Introduction、Limitations。
 3. 阶段 3 任务 A：20 项 AI 标签人工抽查，需要你本地操作。
 4. 阶段 0 遗留：投稿截止日期待填。

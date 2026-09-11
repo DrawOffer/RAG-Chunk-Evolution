@@ -1,5 +1,13 @@
 # 阶段 2：图表制作
 
+**状态（2026-09-11）**：`scripts/paper_figures.py` 已完成并生成表 1、表 2（含敏感性范围列）、三张补充表和图 1；4 项测试通过，两次运行逐字节一致。图 2 需要本地 `runs/calibrated_coverage_001/coverage.json`，在有该目录的机器上运行同一命令即可生成：
+
+```
+uv run --locked --extra paper python scripts/paper_figures.py --png
+```
+
+matplotlib 放在可选依赖 `paper` 里，普通 `uv sync --locked` 不安装。PNG 预览不入 Git，PDF 与 `paper/figures_data.json` 入 Git。
+
 ## 作用
 
 把阶段 1 的数字变成论文里的两张表、两张图，全部单栏宽度，风格统一，每个数字可追溯到 JSON 字段。
