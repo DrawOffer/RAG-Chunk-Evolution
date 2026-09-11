@@ -21,19 +21,22 @@
 \maketitle
 
 \begin{abstract}
-% 0.15 page, ≤150 words. Write last. Fields: 50 revision pairs, zh/en, three chunkers, recompute fraction, evidence recall@2048.
-\todo{abstract}
+Chunking strategies for retrieval-augmented generation are almost always evaluated on a static snapshot, yet the documents behind a knowledge base keep changing. Because chunks are embedded independently, a boundary that moves after an edit forces unchanged text to be re-embedded. We measure this update cost on 44 pairs of adjacent Chinese and English Wikipedia revisions for three stateless chunkers (fixed-size, recursive paragraph-first, and content-defined chunking) under a strict byte-identical reuse rule and a frozen dense encoder. At frozen, length-calibrated parameters, fixed-size chunking re-embeds 49--58\% of the new version's input tokens, recursive 25--41\% and content-defined 34--48\%, while evidence recall under a fixed 2048-token retrieval budget differs by less than four points. A parameter grid shows that the order of the two content-aware chunkers flips with chunk-length settings, whereas fixed-size chunking remains worst in every length-matched condition. Controlled edits and a verbatim-presence check attribute most of the excess to boundary drift rather than to edited text. Update cost is therefore a large, parameter-sensitive dimension that static retrieval evaluations do not expose and that should be reported alongside retrieval quality.
 \end{abstract}
-
 \begin{IEEEkeywords}
 retrieval-augmented generation, chunking, document revision, embedding reuse, incremental indexing
 \end{IEEEkeywords}
 
 %--------------------------------------------------------------
 \section{Introduction}
-% 0.65 page. Opening example: 0.69% edit -> 86x fixed-window recomputation (update_amplification_pilot_001).
-% Then: problem definition (independent chunk embeddings, boundary shift), three RQs, three contributions (plan §3.3).
-\todo{introduction}
+% 0.65 page.
+A retrieval-augmented generation (RAG) pipeline splits each document into chunks, embeds every chunk independently, and retrieves chunks by vector similarity. The chunking step is usually tuned and compared on a fixed corpus~\cite{qu-etal-2025-semantic,wang-etal-2025-document,shaukat-etal-2026-chunking-sensitivity,caspari-etal-2026-complex-chunking}. Knowledge bases, however, are revised continuously, and a revision touches the index through the chunker: if a boundary moves, the chunk on either side of it is a new embedding input even when its words did not change. In an early diagnostic on an arXiv paper whose second version changed 0.69\% of its characters, fixed-size windows re-embedded the entire document, an amplification of about 86 times the edited text.
+
+How large this effect is on real revisions, whether it differs between chunking paradigms, and whether a chunker that re-embeds less also loses evidence at retrieval time are empirical questions that, to our knowledge, have not been answered on natural edits with a dense encoder. Content-defined chunking (CDC) was designed for exactly this problem in file systems~\cite{muthitacharoen-etal-2001-lbfs,xia-etal-2016-fastcdc}, and text adaptations such as Steadlith~\cite{steadlith-software} and KARA~\cite{kara-software} report reuse on synthetic edits, but the comparison to ordinary paragraph-first chunking on real revisions, with the retrieval side held fixed, is missing.
+
+We ask three questions. \textbf{RQ1} How much of a revised document's embedding input must be recomputed under fixed-size, recursive and content-defined chunking? \textbf{RQ2} What drives the difference: edit size, edit position, or boundary rules? \textbf{RQ3} Does a chunker that recomputes less retrieve less evidence under the same encoder and token budget?
+
+Our contributions are: (i)~a measurement procedure for update cost based on byte-identical reuse of complete embedding inputs, validated by hand-computed contracts and a no-edit control; (ii)~a bilingual benchmark of 44 adjacent Wikipedia revision pairs stratified by edit size, with 88 questions whose evidence is bound to character offsets in both versions; and (iii)~an empirical comparison showing that update cost separates chunkers by tens of percentage points while retrieval recall does not, that the cost ranking of the two content-aware chunkers is parameter-dependent, and that most of the excess recomputation comes from boundary drift over unchanged text.
 
 %--------------------------------------------------------------
 \section{Related Work}
@@ -76,14 +79,25 @@ The reuse and recompute computations pass 20 hand-computed contracts covering in
 
 %--------------------------------------------------------------
 \section{Benchmark and Setup}
-% 0.9 page. Source selection + size bands (small table: language x band counts), question/evidence binding,
-% AI review (ai_reviewed_not_human_gold), chunker configs (fixed 304 / recursive 400 / CDC 176-352, cap 512, overlap 0),
-% BGE-M3 frozen, 2048-token budget, per-document bootstrap.
-\todo{setup}
+% 0.9 page.
+\textbf{Documents.}
+We use adjacent revision pairs of Chinese and English Wikipedia articles, collected in two batches with the same rules: both versions between 1{,}024 and 20{,}000 tokenizer units of body text (paragraphs, headings, lists; no tables, figures or references); the pair must be adjacent in the article history; pairs that were reverted shortly afterwards, truncated, or contained inserted off-topic text were excluded on inspection of the raw wikitext, and two candidates in the first batch were replaced for such contamination before the final run. Articles are assigned to size bands on the atom-level edit fraction before any chunker runs: small ($\le 5\%$), medium ($\le 20\%$), large ($\le 50\%$) and extreme. The primary cohort has 44 articles: 17 Chinese (8 small, 8 medium, 1 large) and 27 English (16 small, 6 medium, 3 large, 2 extreme). Six further Chinese articles with unresolved source reservations (mixed-language insertions, spam removal, broken markup) form a separate diagnostic cohort reported only in the supplement. Six additional articles from disjoint topic groups were used solely to calibrate chunk lengths.
+
+\textbf{Questions and evidence.}
+Each article carries two questions (88 in total, 176 version labels). For every question and version a label records whether the version answers it and, if so, one or more sets of character spans that together constitute sufficient evidence; a set may span several passages, and alternative sets are allowed. Labels were drafted by a language-model agent from the frozen text and checked programmatically (every span must exist in the stated version). In the second batch (18 articles, 36 questions) each label was additionally reviewed by a separate model instance that never reviewed its own drafts; first-batch labels were program-checked only. We therefore call the labels \emph{AI-reviewed}, not gold. Three quarters of second-batch questions concern edited or relocated evidence, and answers that change, appear or disappear between versions are represented.
+
+\textbf{Chunkers.}
+We compare three stateless chunkers, each seeing only the current version and fixed parameters: \emph{fixed}-size token windows; \emph{recursive} splitting that prefers paragraph, then sentence, then character boundaries; and \emph{CDC}, the pinned Steadlith implementation, whose word-level Rabin fingerprints select cut points that we project back onto the original text so that every chunker partitions the same string losslessly. No chunker uses overlap, and no chunk may exceed 512 content tokens. Targets were chosen on the six calibration articles so that the document-balanced median chunk length was within 15\% across methods: fixed 304, recursive 400, CDC internal minimum/maximum 176/352. Parameters were then frozen; on the primary cohort the realised median ratio is 1.17 in both languages, which we treat as a limitation. CDC raises an error, rather than truncating, when a whitespace-free unit exceeds its internal maximum; this happened on two Chinese articles, which are excluded from the common-success pool and reported in the supplement.
+
+\textbf{Retrieval.}
+Chunks and queries are embedded with a frozen BGE-M3 checkpoint (CLS pooling, unit-normalised, exact dot product). For each question and version the pool contains every article of the batch in its old version except the queried article, which appears in the queried version; the pool is fixed across chunkers. Ranked chunks are packed whole, in rank order, into a 2048-input-token budget, skipping chunks that do not fit, over at most 100 candidates. Evidence recall is 1 if the packed chunks cover a sufficient evidence set. Unanswerable versions are excluded from the denominator.
+
+\textbf{Statistics.}
+Recompute fraction and evidence recall are averaged within each article first, then across articles per language. Paired differences between chunkers are bootstrapped over articles (2{,}000 resamples, 95\% percentile interval). Intervals describe uncertainty in this development sample; we do not test hypotheses or claim non-inferiority.
 
 %--------------------------------------------------------------
 \section{Results}
-% 1.6 pages. Table 1, Table 2, Figure 1, size-band paragraph (descriptive only), miss diagnosis + zh ceiling effect.
+% 1.6 pages.
 \input{tables/tab1_main}
 \input{tables/tab2_paired}
 \begin{figure}[t]
@@ -92,23 +106,47 @@ The reuse and recompute computations pass 20 hand-computed contracts covering in
   \caption{Atom-level edit fraction (log scale) versus recompute fraction for the 42 primary-cohort articles on which all three chunkers succeeded, frozen parameters. Each article contributes one point per chunker.}
   \label{fig:edit}
 \end{figure}
-\todo{results}
+
+\textbf{Update cost (RQ1).}
+Table~\ref{tab:main} gives the mean recompute fraction on the 42 articles that all three chunkers processed. At the frozen parameters, fixed-size windows re-embed 58\% of the new version's input in Chinese and 49\% in English; recursive chunking 41\% and 25\%; CDC 48\% and 34\%. The per-article paired differences in Table~\ref{tab:paired} are all negative for recursive versus fixed and CDC versus fixed, with English intervals excluding zero by a wide margin ($-23.6$ and $-14.6$ points). Chinese intervals are wider and the CDC-versus-fixed interval includes zero; Chinese results are also affected by the larger chunk-length spread discussed below. The no-edit control produced zero recomputation for all 130 successful article-method pairs.
+
+The differences are largest where edits are small. Figure~\ref{fig:edit} plots every article: for English articles with edit fraction below 5\% (16 articles), fixed-size chunking re-embeds 40\% of the input on average and 100\% at worst, recursive 16\% and CDC 23\%. Averages by size band are in the supplement; with one to sixteen articles per band they are descriptive only.
+
+\textbf{The content-aware ranking is parameter-dependent.}
+At the frozen parameters recursive chunking recomputes less than CDC (English difference $+9.1$ points, interval $[+3.1, +16.4]$). Two independent parameter grids on the second batch (four and six targets per chunker, 288 and 432 runs, reported in full in the supplement) show that this order is not a property of the methods. The last column of Table~\ref{tab:paired} gives, over all grid settings whose document-balanced median lengths are within 15\% of each other, the range of the same paired difference: for English the CDC-minus-recursive difference spans $-14.6$ to $+14.2$ points, and it changes sign in both languages. A single example: on the same twelve English articles, keeping fixed at 352 and CDC at 448 tokens, raising the recursive target from 400 to 448 moves its recompute fraction from 42.3\% to 61.5\% while CDC stays at 46.9\%; both settings pass the aggregate length check. In contrast, fixed-size chunking is worst in every length-matched English setting, by 11.0 to 24.6 points against CDC. We therefore report fixed-size chunking as robustly most expensive and the two content-aware chunkers as separated by less than their own parameter sensitivity.
+
+\textbf{Retrieval quality (RQ3).}
+Under the same encoder, pool and budget, the chunkers retrieve sufficient evidence for 94.8\%, 94.4\% and 93.5\% of scorable English labels (fixed, recursive, CDC) and for 100\% of Chinese labels. All paired recall differences lie within four points and every interval contains zero. The Chinese ceiling shows that the Chinese questions are easy for this pool, not that the chunkers are equivalent; it limits the quality comparison to English. In the second batch the eleven English misses in the common pool correspond to four question versions. One requires 2{,}434 input tokens of relevant chunks under recursive chunking, more than the budget, so it is a budget effect of chunk layout; the others fit in the budget but were not ranked high enough by the frozen encoder under one or more chunkers. No miss pattern favours the chunker that recomputes most.
+
+Taken together, the update-cost differences (tens of points, sign-stable for fixed versus the rest) are an order of magnitude larger than the retrieval differences (a few points, intervals containing zero) at the frozen parameters, and the cost side is additionally sensitive to parameters in a way a static evaluation would not reveal.
 
 %--------------------------------------------------------------
 \section{Why Recomputation Happens}
-% 0.6 page. Figure 2 (controlled insertion position vs recompute fraction), boundary propagation vs paragraph isolation, CDC failure cause.
+% 0.6 page.
 \begin{figure}[t]
   \centering
   \includegraphics[width=\columnwidth]{fig2_position}
-  \caption{Controlled 1\% insertions at the start, middle and end of six development articles (three per language): mean recompute fraction by chunker. Cases where any chunker failed are excluded.}
+  \caption{Controlled 1\% insertions at the start, middle and end of two Chinese and three English development articles: mean recompute fraction by chunker. Cases where any chunker failed are excluded.}
   \label{fig:position}
 \end{figure}
-\todo{mechanisms}
+
+\textbf{Position (RQ2).}
+Figure~\ref{fig:position} isolates one variable. The same 1\% synthetic insertion is placed at the start, middle or end of a development article and each chunker re-runs. For fixed-size windows the result is a straight line from 100\% recomputation at the start to about 12\% at the end: every window after the insertion shifts by the inserted length, so nothing downstream is reusable. Paragraph-first recursive chunking and CDC stay below 30\% regardless of position, because a paragraph boundary or a content-defined cut point resynchronises the partition shortly after the edit. This is the mechanism behind the large-versus-small edit pattern in Figure~\ref{fig:edit}: for fixed-size chunking the cost of an edit is governed by how much text follows it, not by how much text it changes.
+
+\textbf{Verbatim presence.}
+On the real revisions we checked, for every recomputed chunk, whether its complete text occurs verbatim in the old version. It does for 50\% of fixed-size recomputed input tokens in English and 47\% in Chinese, for 33\% and 45\% under CDC, and for 12\% and 37\% under recursive chunking. These chunks contain no edited text at all; they were recomputed only because the old partition did not cut at the same places. The remainder are chunks that straddle an edited or deleted span, which any partition-based scheme must recompute. Because the check does not establish alignment, we report it as a lower bound on layout-induced recomputation rather than as a formal amplification factor.
+
+\textbf{CDC failures.}
+CDC fingerprints whitespace-delimited units, so a long run of Chinese text without whitespace is a single unit; two articles contained units of 461 and 403 tokenizer units, above the 352 maximum, and the chunker refused rather than truncated. The same constraint, together with the length cap, is what keeps CDC from behaving like its file-system ancestor: its cut points must also satisfy minimum and maximum lengths, so after an edit it can drift for several chunks before a fingerprint boundary that satisfies both bounds is found.
 
 %--------------------------------------------------------------
 \section{Limitations and Conclusion}\label{sec:limits}
-% 0.45 page. Six limitations in one paragraph; two-sentence conclusion + one practical recommendation.
-\todo{limitations and conclusion}
+% 0.45 page.
+\textbf{Limitations.}
+The cohort is 44 articles from one source with adjacent versions only; size bands hold few articles and are descriptive. Chunk lengths were calibrated on separate articles but the realised median ratio on the cohort is 1.17, and on a per-article basis only one of five Chinese and five of twelve English second-batch articles fall within 15\%, so part of the Chinese cost difference may reflect length rather than boundary rules. Evidence labels are program-checked and model-reviewed, not human gold, and Chinese recall is at ceiling. The formal token-level edit ratio and amplification factor defined in our protocol remain unreported because the natural character alignment they require has not been independently audited; we report a proxy and a verbatim-presence lower bound instead. Retrieval quality was measured only at the frozen parameters, so the parameter grid speaks to cost alone. A single encoder and single retrieval budget were used. \input{snippets/kara}
+
+\textbf{Conclusion.}
+On real bilingual revisions, the choice of chunker changes how much of a document must be re-embedded by tens of percentage points, changes retrieval recall under a fixed budget by a few points at most, and the cost ranking of content-aware chunkers moves with chunk-length settings. Fixed-size windows are consistently the most expensive because their cost depends on where an edit falls, not on its size. Practitioners who evaluate chunkers on static retrieval should add the recompute fraction, measured under byte-identical reuse and across chunk-length settings, before choosing a chunker for a knowledge base that will be edited.
 
 %--------------------------------------------------------------
 % 0.4 page.

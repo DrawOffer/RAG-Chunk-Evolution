@@ -1,5 +1,7 @@
 # 阶段 4：论文撰写
 
+**状态（2026-09-11）**：全文初稿已写入 `paper/main.tex`（摘要、Introduction、Related Work、Measuring Update Cost、Benchmark and Setup、Results、Why Recomputation Happens、Limitations and Conclusion），两表两图全部引用，KARA 限制句通过 `snippets/kara.tex` 引入。待做：本地编译看页数、按 CHECKLIST 逐节核对、填作者信息、插入抽查一致率。
+
 ## 作用
 
 按 `docs/paper_plan.md` 第 5 节的六页分配写出全文与补充材料。

@@ -1,8 +1,3 @@
-% Sentences on KARA for Related Work and Limitations. Source: docs/kara_integration_assessment_001.md,
-% docs/literature_audit.md (KARA row), manifests/kara_assessment_001.json. Pinned SHA 99a568de.
-
-% --- Related Work sentences are already inlined in main.tex; kept here for reference ---
-KARA~\cite{kara-software} carries the same idea into text pipelines: it keeps the previous chunk layout, builds a candidate-boundary graph, and chooses a shortest path that maximises reuse of existing chunks. Its objective counts chunks and padding penalties rather than the exact embedding-input tokens we measure, and it requires the previous layout as state, whereas the chunkers we compare are stateless functions of the current version.
-
+% Limitations sentences on KARA (the Related Work sentences are inlined in main.tex).
 % --- Limitations (one to two sentences) ---
 We did not obtain a comparable KARA run: in our probes its token-level chunker did not reproduce the source text byte-for-byte after decoding, a 600-character Chinese paragraph without whitespace exceeded its 64-unit split limit, and its cache scope and cost model differ from the exact single-document payload cache used here (details in the supplement). Its absence therefore bounds our claims to the three stateless chunkers and is not evidence about KARA's cost or quality.

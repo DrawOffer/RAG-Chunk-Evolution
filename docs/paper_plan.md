@@ -292,11 +292,12 @@ RAG 系统的知识库不是静态的。一次很小的编辑可能改变后面�
 
 ## 9. 当前状态与接下来的事（2026-09-11）
 
-已完成：阶段 0 全部（会议规则、九个目录 hash 核对、口径、骨架、本地 IEEEtran 编译）；阶段 1 全部（`scripts/paper_summary.py`、`reports/paper_summary_001.md/json`、D041）；阶段 3 中的块长敏感性（PR #8/#9 已合并，D042）与 KARA 段落；阶段 4 的 Related Work 与 Metrics 两节初稿；补充材料骨架。
+已完成：阶段 0 全部；阶段 1 全部；阶段 2 全部（表 1、表 2、三张补充表、图 1、图 2 已入库）；阶段 3 的块长敏感性（PR #8/#9）与 KARA 段落；阶段 4 全文初稿（摘要、九节正文、两表两图全部引用）；补充材料骨架。
 
 接下来按顺序：
 
-1. 阶段 2 已完成脚本、表 1、表 2、补充表和图 1；图 2 需在本地跑一次 `scripts/paper_figures.py --png`（需要 `runs/calibrated_coverage_001`），生成后提交 `paper/figures/fig2_position.pdf` 与更新的 `paper/figures_data.json`。
-2. 阶段 4：写 Setup、Results（含参数翻转例子）、Mechanisms（用字面存在表）、Introduction、Limitations。
-3. 阶段 3 任务 A：20 项 AI 标签人工抽查，需要你本地操作。
-4. 阶段 0 遗留：投稿截止日期待填。
+1. 本地编译 `paper/main.tex`，看实际页数。初稿正文约 2,600 词加两表两图，估计 5 到 5.5 页；会议要求"至少 6 页（含参考文献）"时，优先把补充表"按幅度分层"移回正文，再把 Related Work 第二段拆成两段，不要加空话。
+2. 逐节过 `paper/CHECKLIST.md`：禁用表述、每条主张的证据来源、每个数字对应的 JSON 字段。
+3. 阶段 3 任务 A：20 项 AI 标签人工抽查，结果填进 Limitations 的一句话。
+4. 填作者、单位、投稿截止日期；参考文献里 Caspari 与 Shaukat 的作者名按 arXiv 记录核实。
+5. 阶段 5：风险自查、审稿人模拟、复现包说明 `docs/paper_reproduction.md`。
