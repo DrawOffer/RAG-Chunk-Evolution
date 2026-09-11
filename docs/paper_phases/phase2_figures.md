@@ -1,0 +1,60 @@
+# 阶段 2：图表制作
+
+## 作用
+
+把阶段 1 的数字变成论文里的两张表、两张图，全部单栏宽度，风格统一，每个数字可追溯到 JSON 字段。
+
+## 为什么需要
+
+六页短文只放得下两表两图，它们承担了 Results 与 Mechanisms 两节的全部证据。手工画图无法复现，审稿返修时改一个数字要全部重画。
+
+## 输入
+
+- `reports/paper_summary_001.json`（表 1、表 2、图 1）
+- `runs/calibrated_coverage_001/coverage.json`（图 2；本地）。结构：`cases[]` 每例含 `operation`、`position`、`size_band`、`display_type`、`atom_edit_fraction`、`results[]`（每方法 status 与 `recompute_input_fraction`）。
+
+## 具体步骤
+
+### 步骤 1：写 `scripts/paper_figures.py`（1 天）
+
+依赖：matplotlib（加入 `pyproject.toml` 的可选 extra `paper`，不进默认依赖）。输出目录 `paper/figures/`、`paper/tables/`。
+
+**图 1 `fig1_edit_vs_recompute.pdf`**：横轴 atom_edit_fraction（对数刻度，范围约 0.001–1），纵轴重算比例（0–1）。三方法三种标记与颜色，中英文左右两面板。只画主组共同成功篇。图注写明 44 篇、代理编辑量、CDC 失败 2 篇不在图内。
+
+**图 2 `fig2_position.pdf`**：来自 402 例中的受控编辑。横轴为编辑位置（按 `position` 字段的离散档，如文首/四分之一/中部/四分之三/文末；具体取值以 coverage.json 为准），纵轴为平均重算比例，三方法三条线，固定一种编辑幅度（建议用 1% 插入，与报告里的例子一致）。两个面板：中文三篇、英文三篇各自平均。图注写明这是受控编辑、6 篇来源、CDC 失败例不计入。
+
+**表 1 `tab1_main.tex`**：行 = 语言 × 方法，列 = 篇数、平均重算比例、平均 evidence recall、中位块长。脚注写 CDC 失败数与共同子集口径。
+
+**表 2 `tab2_paired.tex`**：行 = 语言 × 对照，列 = 重算比例差值 [95% 区间]、evidence recall 差值 [95% 区间]。单位百分点。
+
+脚本从 JSON 读数、格式化为 booktabs 表格，直接 `\input` 进 main.tex。
+
+### 步骤 2：核对（半天）
+
+- 表中每个数字与 `reports/paper_summary_001.md` 对得上。
+- 图 1 的点数 = 共同成功篇数 × 3。
+- 图 2 每条线的点数 = 位置档数；每档篇数在图注或附录表给出。
+- 在模板里以单栏宽度插入，字号不小于正文脚注。
+
+### 步骤 3：附录表（半天）
+
+同脚本生成附录用：全集含 NA 版表 1、疑点组表、按幅度分层表、402 例完整分层表。
+
+## 产出
+
+- `scripts/paper_figures.py`
+- `paper/figures/fig1_edit_vs_recompute.pdf`、`fig2_position.pdf`
+- `paper/tables/tab1_main.tex`、`tab2_paired.tex`、附录表
+
+## 完成标准
+
+- 一条命令重新生成全部图表，输出确定（关闭随机与时间戳）。
+- 每个图表在 main.tex 里被引用。
+- 图注自带样本数与口径说明。
+
+## 常见坑
+
+- 图 1 若不用对数横轴，小改动会挤在左侧看不清。
+- 图 2 不要把不同幅度的受控编辑混在一条线上；幅度固定，位置变化。
+- 中文字体：图里避免中文文字，用 zh/en 标签。
+- 表格里的百分比统一保留一位小数，区间用方括号。
