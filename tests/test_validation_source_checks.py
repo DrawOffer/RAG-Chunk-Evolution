@@ -39,8 +39,8 @@ def test_literal_check_is_not_source_approval(tmp_path):
 def test_unavailable_sources_are_not_silently_dropped(tmp_path):
     make_run(tmp_path)
     result = inspect(tmp_path)
-    assert len(result["cases"]) == 3
-    assert sum(c["status"] == "source_unavailable" for c in result["cases"]) == 2
+    assert len(result["cases"]) == 6
+    assert sum(c["status"] == "source_unavailable" for c in result["cases"]) == 5
 
 
 def test_modified_cases_are_rejected(tmp_path):

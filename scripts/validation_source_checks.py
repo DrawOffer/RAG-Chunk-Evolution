@@ -1,6 +1,6 @@
 """Reproduce limited literal source checks; this does not approve source quality.
 
-The probes were chosen after inspecting these three restored development examples.
+The probes were chosen after inspecting these restored development examples.
 They are not a blind audit, an alignment metric, or rules for selecting articles.
 """
 
@@ -14,6 +14,9 @@ PROBES = {
     "zhwiki-144880": ["or killing"],
     "zhwiki-147863": ["1088年"],
     "zhwiki-2793": ["[[斯福罗金[]"],
+    "zhwiki-3720": ["Amplitude modulation"],
+    "zhwiki-48695": ["發展歷史"],
+    "zhwiki-75266": ["全球电池网"],
 }
 
 

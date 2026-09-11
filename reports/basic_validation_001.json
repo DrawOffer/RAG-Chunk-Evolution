@@ -1,0 +1,414 @@
+{
+  "schema": "basic_validation_report_v1",
+  "date": "2026-09-11",
+  "protocol_version": "0.9",
+  "metric_version": "0.2",
+  "scope": "completed_source_identity_replay_and_workload_sensitivity_stage_not_full_research_acceptance",
+  "experiment_run_id": 34612578050,
+  "experiment_commit": "19fb34722e84bcfb6f852a98ad834b9270d485f7",
+  "verification_run_id": 34613763273,
+  "documents": 24,
+  "method_parameter_rows": 288,
+  "successful_rows": 285,
+  "failed_rows": 3,
+  "no_op_zero_checks": 285,
+  "historical_baseline_rows": 72,
+  "historical_successful_workload_matches": 71,
+  "historical_baseline_mismatches": 0,
+  "tests": {
+    "run_id": 34613763273,
+    "passed": 261,
+    "skipped": 3,
+    "existing_warnings": 1,
+    "added_test_cases": 64,
+    "local_added_passed": 64
+  },
+  "core_metric_contracts": {
+    "toy_passed": 20,
+    "families": 14,
+    "tokenizer_passed": 13
+  },
+  "all_cohorts_unchanged": true,
+  "new_source_approvals": 0,
+  "final_held_out_used": false,
+  "human_gold": false,
+  "new_retrieval_run": false,
+  "natural_ER": null,
+  "natural_UAF": null,
+  "foundational_research_acceptance_complete": false,
+  "source_identity_audit": {
+    "documents": 24,
+    "primary_documents": 18,
+    "source_uncertain_documents": 6,
+    "historical_excluded_pairs_checked": 9,
+    "canonical_versions_hash_matched": 48,
+    "formal_source_quality_approvals": 0
+  },
+  "historical_per_document_length_pass": {
+    "primary_zh": [
+      1,
+      5
+    ],
+    "primary_en": [
+      5,
+      12
+    ],
+    "diagnostic_zh": [
+      4,
+      6
+    ]
+  },
+  "groups": [
+    {
+      "cohort": "primary_ai_consistent",
+      "language": "en",
+      "recovered_documents": 12,
+      "constant_pool_document_ids": [
+        "enwiki-15368428",
+        "enwiki-25897",
+        "enwiki-29831",
+        "enwiki-30003",
+        "enwiki-37585",
+        "enwiki-4146",
+        "enwiki-49105",
+        "enwiki-50771",
+        "enwiki-60883",
+        "enwiki-6449",
+        "enwiki-81036",
+        "enwiki-9096372"
+      ],
+      "constant_pool_documents": 12,
+      "excluded_from_constant_pool": [],
+      "applicability_failures": [],
+      "ranges": [
+        {
+          "condition_filter": "all_conditions",
+          "conditions": 64,
+          "CDC_minus_fixed_range_pp": [
+            -28.699287906974913,
+            -10.971621119834863
+          ],
+          "CDC_minus_recursive_range_pp": [
+            -15.110885916355377,
+            15.471467661843013
+          ]
+        },
+        {
+          "condition_filter": "aggregate_length_pass",
+          "conditions": 8,
+          "CDC_minus_fixed_range_pp": [
+            -24.611482546418312,
+            -10.971621119834863
+          ],
+          "CDC_minus_recursive_range_pp": [
+            -14.6165149996285,
+            14.15386657974827
+          ]
+        },
+        {
+          "condition_filter": "all_documents_length_pass",
+          "conditions": 0,
+          "CDC_minus_fixed_range_pp": null,
+          "CDC_minus_recursive_range_pp": null
+        }
+      ],
+      "length_eligible_condition_count": 8
+    },
+    {
+      "cohort": "primary_ai_consistent",
+      "language": "zh",
+      "recovered_documents": 6,
+      "constant_pool_document_ids": [
+        "zhwiki-132197",
+        "zhwiki-2107",
+        "zhwiki-238767",
+        "zhwiki-287735",
+        "zhwiki-92322"
+      ],
+      "constant_pool_documents": 5,
+      "excluded_from_constant_pool": [
+        "zhwiki-43886"
+      ],
+      "applicability_failures": [
+        {
+          "document_id": "zhwiki-43886",
+          "method": "steadlith_projected",
+          "target": 304,
+          "error": "word at index 47 has token count 403, which exceeds max_tokens=304"
+        },
+        {
+          "document_id": "zhwiki-43886",
+          "method": "steadlith_projected",
+          "target": 352,
+          "error": "word at index 47 has token count 403, which exceeds max_tokens=352"
+        },
+        {
+          "document_id": "zhwiki-43886",
+          "method": "steadlith_projected",
+          "target": 400,
+          "error": "word at index 47 has token count 403, which exceeds max_tokens=400"
+        }
+      ],
+      "ranges": [
+        {
+          "condition_filter": "all_conditions",
+          "conditions": 64,
+          "CDC_minus_fixed_range_pp": [
+            -14.000548789888335,
+            2.971820060274377
+          ],
+          "CDC_minus_recursive_range_pp": [
+            -5.777623383278807,
+            12.204931575465727
+          ]
+        },
+        {
+          "condition_filter": "aggregate_length_pass",
+          "conditions": 10,
+          "CDC_minus_fixed_range_pp": [
+            -11.398803716243044,
+            2.971820060274377
+          ],
+          "CDC_minus_recursive_range_pp": [
+            -4.008348363104347,
+            9.166770150137005
+          ]
+        },
+        {
+          "condition_filter": "all_documents_length_pass",
+          "conditions": 1,
+          "CDC_minus_fixed_range_pp": [
+            -3.913662437964993,
+            -3.913662437964993
+          ],
+          "CDC_minus_recursive_range_pp": [
+            9.166770150137005,
+            9.166770150137005
+          ]
+        }
+      ],
+      "length_eligible_condition_count": 10
+    },
+    {
+      "cohort": "source_uncertain_diagnostic",
+      "language": "zh",
+      "recovered_documents": 6,
+      "constant_pool_document_ids": [
+        "zhwiki-144880",
+        "zhwiki-147863",
+        "zhwiki-2793",
+        "zhwiki-3720",
+        "zhwiki-48695",
+        "zhwiki-75266"
+      ],
+      "constant_pool_documents": 6,
+      "excluded_from_constant_pool": [],
+      "applicability_failures": [],
+      "ranges": [
+        {
+          "condition_filter": "all_conditions",
+          "conditions": 64,
+          "CDC_minus_fixed_range_pp": [
+            -19.194745100337386,
+            5.094408170874287
+          ],
+          "CDC_minus_recursive_range_pp": [
+            -19.61366365017603,
+            12.565869396794527
+          ]
+        },
+        {
+          "condition_filter": "aggregate_length_pass",
+          "conditions": 7,
+          "CDC_minus_fixed_range_pp": [
+            -10.004227518359999,
+            4.327161264007906
+          ],
+          "CDC_minus_recursive_range_pp": [
+            -19.61366365017603,
+            1.542535136851375
+          ]
+        },
+        {
+          "condition_filter": "all_documents_length_pass",
+          "conditions": 2,
+          "CDC_minus_fixed_range_pp": [
+            -1.9248833394392428,
+            4.327161264007906
+          ],
+          "CDC_minus_recursive_range_pp": [
+            -5.282274867808123,
+            0.35519731093187623
+          ]
+        }
+      ],
+      "length_eligible_condition_count": 7
+    }
+  ],
+  "literal_source_checks": {
+    "schema": "literal_source_diagnostic_v1",
+    "independent_blind_review": false,
+    "source_quality_approved": false,
+    "new_source_approvals": 0,
+    "cases": [
+      {
+        "document_id": "zhwiki-144880",
+        "title": "交通號誌",
+        "status": "literal_check_completed",
+        "old_revision": 47452905,
+        "new_revision": 47472398,
+        "source_sha256": [
+          "968e8890b08f88991107bbc20ced24887539aab7db975b39c7e0cee77e30d02e",
+          "8c603dbc4827a636a6a34f44a43129e2bdfdce0c15c7b7529df5a20e7aeee677"
+        ],
+        "metadata_sha256": "70a2ac91701ef6b80607baca966a4016371f9e8ca2b34945df41520c568f1486",
+        "new_edit_comment": "",
+        "original_cohort": "source_uncertain_diagnostic",
+        "cohort_changed": false,
+        "checks": [
+          {
+            "literal": "or killing",
+            "old_wikitext_count": 0,
+            "old_canonical_count": 0,
+            "new_wikitext_count": 1,
+            "new_canonical_count": 1
+          }
+        ]
+      },
+      {
+        "document_id": "zhwiki-147863",
+        "title": "時鐘",
+        "status": "literal_check_completed",
+        "old_revision": 19697990,
+        "new_revision": 20717537,
+        "source_sha256": [
+          "e42a57e86c72563bacd56d5a6964433e95e90aa810f6f1b275312ea89c7c3ce8",
+          "ecbea108575392f426c3abf3dd59d2d819f573d99670cd33868b97ea373bb7b0"
+        ],
+        "metadata_sha256": "7835b8037e3924a09c4bea90705806837a8ef9dc6635838f3164e58c09891960",
+        "new_edit_comment": "历史中已有介绍",
+        "original_cohort": "source_uncertain_diagnostic",
+        "cohort_changed": false,
+        "checks": [
+          {
+            "literal": "1088年",
+            "old_wikitext_count": 2,
+            "old_canonical_count": 2,
+            "new_wikitext_count": 1,
+            "new_canonical_count": 1
+          }
+        ]
+      },
+      {
+        "document_id": "zhwiki-2793",
+        "title": "电视",
+        "status": "literal_check_completed",
+        "old_revision": 26606486,
+        "new_revision": 26615538,
+        "source_sha256": [
+          "5d1d9e037541018f1bd91f818e943b75d6604177ba210f78a710dbd5dec3d009",
+          "77ca63a559b72f9a168d3c88f2cfdccfd879860925574a4ed8dbe15f6b80c7d9"
+        ],
+        "metadata_sha256": "8a378a2c85d38c61008058e5fc7a8dd32d4e0962c2a5884015a16fd6774616b9",
+        "new_edit_comment": "",
+        "original_cohort": "source_uncertain_diagnostic",
+        "cohort_changed": false,
+        "checks": [
+          {
+            "literal": "[[斯福罗金[]",
+            "old_wikitext_count": 0,
+            "old_canonical_count": 0,
+            "new_wikitext_count": 1,
+            "new_canonical_count": 1
+          }
+        ]
+      },
+      {
+        "document_id": "zhwiki-3720",
+        "title": "无线电",
+        "status": "literal_check_completed",
+        "old_revision": 29758130,
+        "new_revision": 29862544,
+        "source_sha256": [
+          "ecd8032e5712b002ca81824b907cb36b52a59556f186bcb1a80ad0818c6d7939",
+          "a0300d90a538221cfcb04dcd1d31280c02241ddfc30b71ee52cbc2e312486f7f"
+        ],
+        "metadata_sha256": "85e2fc3a225fc4e81ac6858717fbde2a314fcbcfd8bcddf168a417cadab704bc",
+        "new_edit_comment": "/* 无线电的用途 */ 內容擴充, 激勵自[[Wikipedia:條目質量提升計劃/基礎條目攻堅戰]]",
+        "original_cohort": "source_uncertain_diagnostic",
+        "cohort_changed": false,
+        "checks": [
+          {
+            "literal": "Amplitude modulation",
+            "old_wikitext_count": 0,
+            "old_canonical_count": 0,
+            "new_wikitext_count": 1,
+            "new_canonical_count": 1
+          }
+        ]
+      },
+      {
+        "document_id": "zhwiki-48695",
+        "title": "公共汽車",
+        "status": "literal_check_completed",
+        "old_revision": 91393310,
+        "new_revision": 91393349,
+        "source_sha256": [
+          "b659285ed7f80e276126cbc9f24c1711b3e1093a6e8a1f71f4298bf216906c17",
+          "a8b314c1811e50297c96238b70d43d0ddf4edb81373d53487ceb4a18591c3694"
+        ],
+        "metadata_sha256": "fc66d6053031de3483ab84d64861a99b389f685bb5a396975c1b31eeedb7bddb",
+        "new_edit_comment": "",
+        "original_cohort": "source_uncertain_diagnostic",
+        "cohort_changed": false,
+        "checks": [
+          {
+            "literal": "發展歷史",
+            "old_wikitext_count": 1,
+            "old_canonical_count": 1,
+            "new_wikitext_count": 0,
+            "new_canonical_count": 0
+          }
+        ]
+      },
+      {
+        "document_id": "zhwiki-75266",
+        "title": "电池",
+        "status": "literal_check_completed",
+        "old_revision": 15169185,
+        "new_revision": 15175682,
+        "source_sha256": [
+          "23bef5b3133fe4653730614313d117a3d326f725b090ffe4cfaaf08dc73e151b",
+          "cc9b3918d62f594cb1a96a6d8ad9cfcfbe3c8c5ed887e1047a2c0ba2b5c9eec8"
+        ],
+        "metadata_sha256": "6448e5210fbb4f07403ede95ed638ffacd0f26d4ebad9e8556127b1f0a305b53",
+        "new_edit_comment": "spam",
+        "original_cohort": "source_uncertain_diagnostic",
+        "cohort_changed": false,
+        "checks": [
+          {
+            "literal": "全球电池网",
+            "old_wikitext_count": 1,
+            "old_canonical_count": 1,
+            "new_wikitext_count": 0,
+            "new_canonical_count": 0
+          }
+        ]
+      }
+    ]
+  },
+  "raw_grid_rows_sha256": "ffb0ed185cc488f9e7792d919abb5675667c250715b0b822273e3f0030d87c9e",
+  "full_constant_pool_summary_sha256": "1f34e9d627c02be86511dea9b62212454c8c6a85ea5f2bb6e9867f13eece6b69",
+  "postprocessing_code_sha256": {
+    "scripts/summarize_validation_grid.py": "f47a34e22b2ba1b485116ee90c1ae48f862c99be5865b4ab23a2b9e8e9e68307",
+    "scripts/validation_source_checks.py": "e1c0f70549b8989f5d34a6327aac88b297c7c6610cbb8957aaf87ae5f8bf471a"
+  },
+  "claim_limits": [
+    "Input workload is not measured latency or embedding cost in currency",
+    "Grid quality not measured; old qrels and old scores were not reused as new quality results",
+    "Source eligibility reservations remain; Chinese large edits still absent from primary",
+    "Parameter conditions are exploratory and not a new final test or model selection",
+    "No English parameter triple in this grid meets per-document 15-percent matching for all 12 primary articles"
+  ],
+  "full_condition_results": "Rebuild all 64 conditions per cohort/language with scripts/summarize_validation_grid.py from the hash-bound grid_rows.json in Actions artifact 10269755753. Full derived JSON is included in the conversation delivery bundle."
+}

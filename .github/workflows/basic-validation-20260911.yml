@@ -59,6 +59,17 @@ jobs:
           uv run python scripts/basic_validation.py
           --plan configs/basic_validation_001.json
           --output runs/basic_validation_audit_ci_001
+      - name: Verify committed report identities
+        run: |
+          uv run python - <<'PYCODE'
+          import hashlib, json
+          from pathlib import Path
+          manifest = json.loads(Path('manifests/basic_validation_001.json').read_text())
+          for suffix in ('json', 'md'):
+              path = Path(f'reports/basic_validation_001.{suffix}')
+              assert hashlib.sha256(path.read_bytes()).hexdigest() == manifest[f'report_{suffix}_sha256'], path
+          print('Committed report hashes verified')
+          PYCODE
       - name: Retrieve previously verified source input cache
         if: github.event_name == 'workflow_dispatch' && inputs.recover_original_sources
         uses: actions/download-artifact@v4
