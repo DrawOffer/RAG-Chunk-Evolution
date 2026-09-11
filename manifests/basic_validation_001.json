@@ -1,0 +1,58 @@
+{
+  "schema": "basic_validation_report_provenance_v1",
+  "date": "2026-09-11",
+  "base_commit": "bd2babb70ce38e06102fcb0123cb8655465bfd51",
+  "runs": [
+    {
+      "run_id": 34611663337,
+      "commit": "331385e1e87a86b5e670003365714e91fdfe68c3",
+      "artifact_id": 10268113854,
+      "artifact_sha256": "01dc9fb11c1608e22548987b5cb51acd021ef8a641fdc71b9cf78e5c43dbe974",
+      "status": "partial_recovery_3_documents_36_rows_then_429",
+      "manifest_sha256": "e7d12a763d0a8508e75dc3b4bc89a775c5dbc8ddc11cbbd344ed7ae8e58889a5"
+    },
+    {
+      "run_id": 34612578050,
+      "commit": "19fb34722e84bcfb6f852a98ad834b9270d485f7",
+      "artifact_id": 10269755753,
+      "artifact_sha256": "bee90f68d422553736350d2581a0b8cb2e8f3a59507fc7987c83b24301021438",
+      "status": "completed_24_documents_288_rows",
+      "manifest_sha256": "9897a15f615d746997d565eb3c97c7c31270227f16e5e108f226ce6024766e09",
+      "record_directory": "runs/basic_validation_ci_002"
+    },
+    {
+      "run_id": 34613763273,
+      "commit": "8f8247c6331b876eba98b4245c35373836e3caf3",
+      "artifact_id": 10269981031,
+      "artifact_sha256": "7ec809eecba34c93faa8089c8729a664224ade013c5feb443f300f98e4430470",
+      "status": "tests_and_offline_audit_passed"
+    }
+  ],
+  "native_run_code_sha256": {
+    "scripts/basic_validation.py": "e17c41b430b0f423193f11c50dff62714ff3ebed9f8633a1d84c75e7768ae5a7",
+    "scripts/resume_basic_validation.py": "ab020f6d95ff396729494fea53f561cfdbd6c624638add2dd78be346b88cdbb3"
+  },
+  "report_json_sha256": "e9b2baa37b133f98afa4cba2027f523e6eefbbfba618eb7a30f2b5a7c1dc12c1",
+  "full_derived_summary_sha256": "1f34e9d627c02be86511dea9b62212454c8c6a85ea5f2bb6e9867f13eece6b69",
+  "source_check_sha256": "3446945a5633237132ef5aa098c76b16d366506bef4bc94081878a77642218c4",
+  "raw_data_in_git": false,
+  "original_inputs_and_method_outputs_unchanged": true,
+  "legacy_reports_not_relabelled": true,
+  "method_grid_parameters_selected_before_first_grid_result": true,
+  "posthoc_source_probes_and_constant_pool_summarization": true,
+  "all_foundational_research_gates_passed": false,
+  "selected_native_output_sha256": {
+    "audit/grid_summary.json": "c2aeab12dac858c4c5d14b4e6922913ea73c6ee5b890486f6da6af781bbfadb6",
+    "audit/length_audit.json": "3c47515cfea83f744d11332e4ee9e4772e1daeed1f1d0880bb10cf09aec2fa31",
+    "audit/manifest.json": "e007bf129bdd3caa1fa5e8f5f2511bce80860000f46b2a0256587a676dc2e62d",
+    "audit/plan.json": "65c8ae9dc6233000fb095696cff20150593c2d7c59a2719876176281db6cd034",
+    "audit/recovery.json": "90d7e1f50e08a6902a3e5cdca59d3c0b509439ad9ea14163fa49baa55ec8b451",
+    "audit/source_audit.json": "b3b8159cce06418b47f1382c02f81adc5270308ac32b6b81b3ab925903003a6a",
+    "grid_rows.json": "ffb0ed185cc488f9e7792d919abb5675667c250715b0b822273e3f0030d87c9e",
+    "grid_summary.json": "843f9955ed3bbf70d38862b8543ca6f44e9759fb3d4f9023e9aca9297cfda603",
+    "recovery.json": "770626f286fe4fe6b4df40f5798b1c93c3a3549877edd824e32f5c53722ab4a5",
+    "restored_cases.json": "aefc57f1e68550c1a3c4f36eb6925c03cf101ac6a7c96fcf74cc64563130cd67"
+  },
+  "full_native_manifest_retains_all_raw_asset_hashes": true,
+  "report_md_sha256": "b6ce1bb795e4e038517dbbd019f1d35a90854cfaf9205bea029c9478f8803ef1"
+}

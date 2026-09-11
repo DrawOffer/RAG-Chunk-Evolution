@@ -1,0 +1,25 @@
+{
+  "schema": "research_workflow_v1",
+  "date": "2026-09-11",
+  "stage": "basic_cost_sensitivity_completed",
+  "protocol_version": "0.9",
+  "metric_version": "0.2",
+  "manual_annotation_required": false,
+  "human_gold": false,
+  "report": "reports/basic_experiments_001.md",
+  "previous_workflow": "configs/research_workflow_002.json",
+  "new_articles": 0,
+  "document_pairs": 24,
+  "method_setting_runs": 432,
+  "successes": 426,
+  "retained_failures": 6,
+  "ranking_conclusion": "CDC versus recursive ranking changes within the predeclared group-length-matched sensitivity conditions.",
+  "natural_ER_UAF": "NA",
+  "new_settings_retrieval": "not_run_missing_original_version_bound_label_pack",
+  "source_concerns_cleared": 0,
+  "research_acceptance": "not_complete",
+  "next_steps_zh": [
+    "恢复原始版本绑定的问题和依据包，再冻结新条件的检索质量实验。",
+    "如保留更新放大贡献，完成自然对齐独立验证；中文可信大改动仍需按来源规则补足。"
+  ]
+}
