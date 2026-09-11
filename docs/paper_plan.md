@@ -300,6 +300,6 @@ RAG 系统的知识库不是静态的。一次很小的编辑可能改变后面�
 
 1. 阶段 5 已开：`paper/REVIEW_NOTES.md`（风险表逐条对应、审稿人模拟、投稿前人做的五件事）与 `docs/paper_reproduction.md` 已写。Intro 开场例子已从旧 arXiv 诊断换成基准内的 enwiki-3397。请第四次编译确认页数。
 2. 逐节过 `paper/CHECKLIST.md`：禁用表述、每条主张的证据来源、每个数字对应的 JSON 字段。
-3. 阶段 3 任务 A：在本地跑 `label_spot_check.py sample`，按 `form.md` 逐项判断 20 项，再跑 `summarise`；一致率填进 Limitations 的一句话（见 `docs/paper_phases/phase3_credibility.md`）。
+3. 阶段 3 任务 A 已完成：`reports/label_spot_check_001.md`，18/20 一致，已写进 Limitations。
 4. 作者、单位与两条参考文献已填好；仍待填投稿截止日期（冻结记录）和作者邮箱（如会议要求）。
 5. 阶段 5：风险自查、审稿人模拟、复现包说明 `docs/paper_reproduction.md`。
