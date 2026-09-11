@@ -1,0 +1,110 @@
+name: basic-experiments
+
+on:
+  push:
+    branches: [codex/basic-experiments-20260911]
+    paths:
+      - '.github/workflows/basic-experiments.yml'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'configs/basic_experiments_*.json'
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: 'Run containing the frozen basic-experiments-source-recheck artifact'
+        default: '34611185580'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  foundation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Install locked dependencies
+        run: uv sync --locked
+      - name: Fetch hash-pinned development assets
+        run: uv run python scripts/dataset_pilot.py fetch
+      - name: Preserve code and offline dependencies
+        run: |
+          mkdir -p runs/basic_ci_bundle/offline
+          git archive --format=tar.gz HEAD > runs/basic_ci_bundle/source.tar.gz
+          git rev-parse HEAD > runs/basic_ci_bundle/source_commit.txt
+          uv run python - <<'PY'
+          import sys, json, subprocess
+          from pathlib import Path
+          sys.path.insert(0, 'scripts')
+          from basic_source_recheck import bootstrap_assets
+          bundle = Path('runs/basic_ci_bundle/offline')
+          result = bootstrap_assets(bundle)
+          (bundle / 'assets.json').write_text(json.dumps(result, indent=2))
+          paths = [result['tokenizer']['path']] + [a['path'] for a in result['steadlith_assets']]
+          subprocess.run(['tar', '-czf', str(bundle / 'assets.tar.gz'), *paths], check=True)
+          PY
+      - name: Validate existing core metric contracts
+        run: uv run --locked python scripts/metric_contract_validation.py --output runs/basic_metric_contracts_001
+      - name: Run regression tests
+        run: |
+          set -o pipefail
+          uv run pytest -q 2>&1 | tee runs/basic_ci_bundle/pytest.txt
+      - name: Lint new experiment code
+        run: uv run ruff check scripts/basic_source_recheck.py scripts/basic_length_sensitivity.py tests/test_basic_experiments.py
+      - name: Upload foundation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: basic-experiments-foundation
+          path: |
+            runs/basic_ci_bundle/
+            runs/basic_metric_contracts_001/
+          retention-days: 90
+
+  length-sensitivity:
+    needs: foundation
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - name: Restore fixed source artifact, never silently re-fetch
+        uses: actions/download-artifact@v4
+        with:
+          name: basic-experiments-source-recheck
+          run-id: ${{ inputs.source_run_id || '34611185580' }}
+          github-token: ${{ github.token }}
+          path: runs/basic_sources_001
+      - name: Restore pinned runtime and run all lengths
+        run: |
+          tar -xzf runs/basic_sources_001/assets.tar.gz
+          uv run python scripts/basic_length_sensitivity.py --plan configs/basic_experiments_001.json --sources runs/basic_sources_001 --output runs/basic_lengths_001
+      - name: Confirm real sources were measured
+        run: |
+          uv run python - <<'PY'
+          import json
+          from pathlib import Path
+          summary = json.loads(Path('runs/basic_lengths_001/summary.json').read_text())
+          assert summary['rows'] > 0, 'No eligible real sources: experiment incomplete'
+          print({k: summary[k] for k in ('source_documents_fetched', 'rows', 'successes', 'failures')})
+          PY
+      - name: Upload measurements and immutable source copy
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: basic-experiments-measurements
+          path: |
+            runs/basic_sources_001/
+            runs/basic_lengths_001/
+          retention-days: 90
