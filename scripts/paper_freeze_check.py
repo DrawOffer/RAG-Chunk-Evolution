@@ -5,7 +5,6 @@ repository manifest records the run manifest hash (comparison batch), that it st
 Nothing is modified; output is one JSON record.
 """
 import argparse
-import json
 import sys
 from pathlib import Path
 
