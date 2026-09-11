@@ -1,0 +1,50 @@
+{
+  "schema": "basic_experiments_delivery_v1",
+  "date": "2026-09-11",
+  "base_commit": "bd2babb70ce38e06102fcb0123cb8655465bfd51",
+  "method_run_commit": "9c5bc40f2fc040a9eccd23e7f7bf3da0a0e9f7b7",
+  "source_run_commit": "607af90a31c704eb814130de0d15d28b05d0ef2d",
+  "github_runs": {
+    "initial_foundation": 34610498504,
+    "source_recheck": 34611185580,
+    "cost_and_tests": 34612285988
+  },
+  "artifacts": {
+    "foundation": 10268553162,
+    "measurements": 10268978420,
+    "source_recheck": 10268567415
+  },
+  "artifact_retention": "foundation and measurements: 90 days; not permanent dataset publication",
+  "sha256": {
+    "foundation_test_log": "87447218257061130516f601545c966c6ca70dd1343d434885beb386890b5d8f",
+    "measurement_manifest": "2ffb336c3f18c7fd39258e1e5a7438f46a930f13f703d3403efa4543f2f660ec",
+    "measurement_summary": "5ad76f7ef6eaa5e97424be37670b42e8f1a8566ae5eadf503d372a16744290fc",
+    "plan": "b0b98f7a0188df89dae4ca5e7797d45f0b6de6d9dac31add670d764c75defb60",
+    "source_manifest": "7673f7719eb302268b0a8cc3331dfc183939e1786d312cc2ec8a3f0ffe5efa39"
+  },
+  "replay": {
+    "schema": "basic_replay_validation_v1",
+    "byte_equal_files": 434,
+    "ci_commit": "9c5bc40f2fc040a9eccd23e7f7bf3da0a0e9f7b7",
+    "ci_run_id": 34612285988,
+    "differences": [],
+    "files_compared": 434,
+    "platforms": ["GitHub Actions Linux Python 3.12.3", "local Linux Python 3.13.5"],
+    "scope": "Same frozen source snapshots; not a replay of original Sept09 missing snapshots."
+  },
+  "new_source_requests": {"fixed_revision_pairs": 24, "successful_response_files": 78},
+  "new_embeddings": 0,
+  "new_human_review_records": 0,
+  "new_question_labels": 0,
+  "source_replacement": false,
+  "local_test_attempts": {
+    "initial": {"passed": 211, "failed": 3, "reason": "git archive has no .git; existing integration tests require git metadata"},
+    "after_local_snapshot_initialization": {"passed": 214, "failed": 0, "skipped": 0},
+    "local_snapshot_commit": "acb6f799ed0de2a287eb8594c57c38bcd3876b04",
+    "not_remote_git_commit": true
+  },
+  "local_test_log_sha256": {
+    "initial_failure": "9670136d6d183e07e7736c9e5e0e109a1fe9928ae108f05cc827ee193730b11a",
+    "after_snapshot_setup": "8fd5e6dbd82ad02781b5c1e9a99c86b839d19e7b6cc7505e54309a9fd5d8e7c7"
+  }
+}

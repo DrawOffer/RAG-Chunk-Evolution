@@ -1,0 +1,70 @@
+{
+  "schema": "basic_experiments_public_summary_v1",
+  "date": "2026-09-11",
+  "execution_status": "cost_sensitivity_completed",
+  "research_acceptance": "not_complete",
+  "protocol_version": "0.9",
+  "metric_version": "0.2",
+  "new_snapshot_of_existing_revisions": true,
+  "source_pairs": 24,
+  "source_versions": 48,
+  "primary_documents": 18,
+  "uncertain_documents": 6,
+  "source_promotions": 0,
+  "new_articles": 0,
+  "targets": [256, 304, 352, 400, 448, 496],
+  "rows": 432,
+  "successes": 426,
+  "failures": 6,
+  "no_op_zero_recompute": 426,
+  "baseline_recompute_percent": {
+    "primary_zh_5": [48.9269216158, 38.4482341013, 44.3140680284],
+    "primary_en_12": [67.4358615703, 42.3103738707, 56.4642404505],
+    "uncertain_zh_6": [65.2871731743, 61.819754698, 63.3622898349]
+  },
+  "method_order": ["fixed", "recursive", "steadlith_projected"],
+  "matched_sensitivity": {
+    "primary_zh": {
+      "documents": 5, "conditions": 18,
+      "cdc_minus_recursive_pp": [-4.0083483631, 9.1667701501],
+      "cdc_minus_fixed_pp": [-12.3227359853, 2.9718200603],
+      "individually_matched_documents_range": [1, 5]
+    },
+    "primary_en": {
+      "documents": 12, "conditions": 10,
+      "cdc_minus_recursive_pp": [-14.6165149996, 10.4497802866],
+      "cdc_minus_fixed_pp": [-24.6114825464, -10.9716211198],
+      "individually_matched_documents_range": [2, 9]
+    },
+    "uncertain_zh": {
+      "documents": 4, "conditions": 13,
+      "cdc_minus_recursive_pp": [-10.2629092238, 10.0898015003]
+    }
+  },
+  "sensitivity_ranges_are_confidence_intervals": false,
+  "failure_records": [
+    ["zhwiki-144880", 256, 266], ["zhwiki-48695", 256, 268],
+    ["zhwiki-43886", 256, 403], ["zhwiki-43886", 304, 403],
+    ["zhwiki-43886", 352, 403], ["zhwiki-43886", 400, 403]
+  ],
+  "failure_record_columns": ["document_id", "cdc_max_tokens", "long_unit_tokens"],
+  "validation": {
+    "ci_tests_passed": 213, "ci_tests_skipped": 1, "local_tests_passed": 214,
+    "local_initial_git_metadata_failures": 3, "new_tests_passed": 14,
+    "toy_cases": 20, "toy_families": 14, "tokenizer_probes": 13,
+    "json_files_replayed_identically": 434, "new_code_lint": "passed"
+  },
+  "source_token_offset_checks": {
+    "zh_versions_with_overlap": 24, "zh_versions_checked": 24,
+    "en_versions_with_offset_errors": 0, "en_versions_checked": 24
+  },
+  "formal_natural_ER": null,
+  "formal_natural_UAF": null,
+  "new_settings_retrieval": null,
+  "independent_natural_alignment_audit": false,
+  "human_reviews_generated": 0,
+  "final_held_out_used": false,
+  "workflow_run_ids": [34610498504, 34611185580, 34612285988],
+  "complete_measurements_artifact_id": 10268978420,
+  "complete_measurements_summary_sha256": "5ad76f7ef6eaa5e97424be37670b42e8f1a8566ae5eadf503d372a16744290fc"
+}
