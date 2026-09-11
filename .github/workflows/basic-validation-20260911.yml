@@ -1,0 +1,98 @@
+name: basic-validation-20260911
+
+on:
+  push:
+    branches: [exp/basic-validation-20260911]
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/basic-validation-20260911.yml'
+      - 'scripts/*validation*.py'
+      - 'tests/test_*validation*.py'
+      - 'configs/basic_validation_*.json'
+  workflow_dispatch:
+    inputs:
+      recover_original_sources:
+        description: 'Explicitly resume original inputs and rerun the frozen grid (requires retained run 34611663337 artifact)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: basic-validation-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Install locked dependencies
+        run: uv sync --locked
+      - name: Fetch pinned metric-validation assets
+        run: uv run python scripts/dataset_pilot.py fetch
+      - name: Validate existing metric contracts
+        run: uv run python scripts/metric_contract_validation.py --output runs/basic_validation_metric_contracts_ci_003
+      - name: Run repository tests
+        run: uv run pytest -q | tee validation-tests.log
+      - name: Lint added validation code
+        run: >-
+          uv run ruff check
+          scripts/basic_validation.py scripts/resume_basic_validation.py
+          scripts/summarize_validation_grid.py scripts/validation_source_checks.py
+          tests/test_basic_validation.py tests/test_resume_basic_validation.py
+          tests/test_validation_summary.py tests/test_validation_source_checks.py
+      - name: Reproduce committed-metadata and length diagnostics without fetching articles
+        run: >-
+          uv run python scripts/basic_validation.py
+          --plan configs/basic_validation_001.json
+          --output runs/basic_validation_audit_ci_001
+      - name: Verify committed report identities
+        run: |
+          uv run python - <<'PYCODE'
+          import hashlib, json
+          from pathlib import Path
+          manifest = json.loads(Path('manifests/basic_validation_001.json').read_text())
+          for suffix in ('json', 'md'):
+              path = Path(f'reports/basic_validation_001.{suffix}')
+              assert hashlib.sha256(path.read_bytes()).hexdigest() == manifest[f'report_{suffix}_sha256'], path
+          print('Committed report hashes verified')
+          PYCODE
+      - name: Retrieve previously verified source input cache
+        if: github.event_name == 'workflow_dispatch' && inputs.recover_original_sources
+        uses: actions/download-artifact@v4
+        with:
+          name: basic-validation-records-34611663337
+          run-id: 34611663337
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: restore-artifact
+      - name: Explicit source recovery and fixed-grid rerun
+        if: github.event_name == 'workflow_dispatch' && inputs.recover_original_sources
+        run: >-
+          uv run python scripts/resume_basic_validation.py
+          --plan configs/basic_validation_002.json
+          --resume-from restore-artifact/runs/basic_validation_ci_001
+          --output runs/basic_validation_manual_resume_001
+      - name: Upload validation records
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: basic-validation-records-${{ github.run_id }}
+          retention-days: 30
+          path: |
+            validation-tests.log
+            runs/basic_validation_metric_contracts_ci_003/
+            runs/basic_validation_audit_ci_001/
+            runs/basic_validation_manual_resume_001/
