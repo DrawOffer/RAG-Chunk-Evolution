@@ -177,19 +177,29 @@ def supplementary_tables(summary):
 # ---------------------------------------------------------------- figures
 def figure1(summary, path):
     rows = [r for r in summary["per_document"] if r["role"] == "primary" and r["common_success"]]
-    fig, axes = plt.subplots(1, 2, figsize=(COLUMN_WIDTH_IN, 1.9), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(COLUMN_WIDTH_IN, 2.3), sharey=True)
     data = {}
     for ax, language in zip(axes, LANGUAGES):
         ax.set_title(LANG_TITLE[language], loc="left")
         ax.set_xscale("log")
         ax.grid(True, axis="y")
+        # One thin grey connector per article joins its three chunker points, so the
+        # within-article spread is visible even where markers overlap.
+        per_doc = defaultdict(list)
+        for r in rows:
+            if r["language"] == language:
+                per_doc[(r["batch"], r["document_id"])].append(r)
+        for group in per_doc.values():
+            ys = [r["recompute_fraction"] for r in group]
+            ax.plot([group[0]["atom_edit_fraction"]] * 2, [min(ys), max(ys)], color="#b9b9b6",
+                    linewidth=0.7, solid_capstyle="round", zorder=1)
         for method in METHODS:
             pts = sorted((r["atom_edit_fraction"], r["recompute_fraction"]) for r in rows
                          if r["language"] == language and r["method"] == method)
             data[f"{language}/{method}"] = pts
-            ax.scatter([p[0] for p in pts], [p[1] for p in pts], s=14, marker=MARKERS[method],
-                       facecolors=COLORS[method], edgecolors="#fcfcfb", linewidths=0.5,
-                       label=LABELS[method], alpha=0.9, zorder=3)
+            ax.scatter([p[0] for p in pts], [p[1] for p in pts], s=22, marker=MARKERS[method],
+                       facecolors=COLORS[method], edgecolors="white", linewidths=0.6,
+                       label=LABELS[method], alpha=0.85, zorder=3)
         ax.set_xlabel("Atom-level edit fraction")
         ax.set_ylim(0, 1.02)
         ax.set_xlim(0.002, 1.2)
