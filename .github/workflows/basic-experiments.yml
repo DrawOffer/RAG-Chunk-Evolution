@@ -48,6 +48,15 @@ jobs:
         run: |
           set -o pipefail
           uv run pytest -q 2>&1 | tee runs/basic_ci_bundle/pytest.txt
+      - name: Recheck fixed supplement sources without method scores
+        run: uv run python scripts/basic_source_recheck.py --plan configs/basic_experiments_001.json --output runs/basic_sources_001
+      - name: Upload frozen source recheck
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: basic-experiments-source-recheck
+          path: runs/basic_sources_001/
+          retention-days: 7
       - name: Preserve tokenizer for reproducibility
         if: always()
         run: |

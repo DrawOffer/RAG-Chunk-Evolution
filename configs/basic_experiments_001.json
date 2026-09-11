@@ -1,0 +1,40 @@
+{
+  "schema": "basic_experiments_plan_v1",
+  "date": "2026-09-11",
+  "base_commit": "bd2babb70ce38e06102fcb0123cb8655465bfd51",
+  "purpose": "Source recheck, predeclared length-sensitivity, measurement validation; no new retrieval or labels",
+  "input_sha256": {
+    "reports/revision_supplement_001.json": "0025b1e4df15ba27eb5dc7670606e0ea68a448b4bf43455631d69390a23f57de",
+    "configs/research_workflow_002.json": "41b07357c0cfd13efab234290c1907bdf729a382111e7646e9da8cd7486a33ad",
+    "reports/supplement_experiment_001.json": "3d7da6b3b869f8abb23e3aedf71afffb24ddb1573f286b91cb968219aab44467",
+    "manifests/steadlith_runtime_001.json": "680be5ee96761a49c835484b16df2d1d11a9e2541f7bb82b65bc119c87bae5ba",
+    "scripts/chunking_pilot.py": "6c61ba0dd450105999b140c0b49b06294e72c3f09fcc0e85d9e29fbf558904a5",
+    "scripts/steadlith_adapter.py": "480b851278d3fdd4af56f5556de46106e7e22339b6fd47b7b06bd2174f037b23",
+    "scripts/simplewiki_pilot.py": "a6cc794610e74f39a0abe54c12118581525d699e1964713a93f3cb1cd1390038",
+    "scripts/revision_coverage.py": "cc496e2015587bbb05e825ff14ef503299614cb5fe63f5963aefe62e8fbf53ef"
+  },
+  "source_policy": {
+    "no_replacement_selection": true,
+    "keep_prior_cohorts": true,
+    "rendering": "new snapshot; never assert old hash equality from token count",
+    "uncertain_sources": "remain diagnostic unless separately reviewed",
+    "min_tokens": 1024,
+    "max_tokens": 20000
+  },
+  "sensitivity": {
+    "targets": [256, 304, 352, 400, 448, 496],
+    "hard_content_limit": 512,
+    "overlap": 0,
+    "length_ratio_gate": 1.15,
+    "selection": "No best-score selection. Report all target settings; compare pairs on same successful documents and actual length gate.",
+    "unit": "original_document",
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 20260911
+  },
+  "natural_ER_UAF": "remain_NA",
+  "human_reviews_generated": 0,
+  "final_held_out_used": false,
+  "source_records": "reports/revision_supplement_001.json",
+  "cohort_records": "configs/research_workflow_002.json",
+  "expected_documents": 24
+}
