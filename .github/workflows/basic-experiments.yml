@@ -1,0 +1,65 @@
+name: basic-experiments
+
+on:
+  push:
+    branches: [codex/basic-experiments-20260911]
+    paths:
+      - '.github/workflows/basic-experiments.yml'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'configs/basic_experiments_*.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: basic-experiments-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  foundation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Preserve exact tracked source
+        run: |
+          mkdir -p runs/basic_ci_bundle
+          git archive --format=tar.gz HEAD > runs/basic_ci_bundle/source.tar.gz
+          git rev-parse HEAD > runs/basic_ci_bundle/source_commit.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: basic-experiments-source
+          path: runs/basic_ci_bundle/
+          retention-days: 7
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Install locked dependencies
+        run: uv sync --locked
+      - name: Fetch hash-pinned development assets
+        run: uv run python scripts/dataset_pilot.py fetch
+      - name: Validate existing core metric contracts
+        run: uv run --locked python scripts/metric_contract_validation.py --output runs/basic_metric_contracts_001
+      - name: Run regression tests
+        run: |
+          set -o pipefail
+          uv run pytest -q 2>&1 | tee runs/basic_ci_bundle/pytest.txt
+      - name: Preserve tokenizer for reproducibility
+        if: always()
+        run: |
+          if test -f .cache/tokenizers/bge-m3.json; then
+            tar -czf runs/basic_ci_bundle/tokenizer.tar.gz .cache/tokenizers/bge-m3.json
+          fi
+      - name: Upload foundation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: basic-experiments-foundation
+          path: |
+            runs/basic_ci_bundle/
+            runs/basic_metric_contracts_001/
+          retention-days: 7
