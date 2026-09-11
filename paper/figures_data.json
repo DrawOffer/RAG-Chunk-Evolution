@@ -522,7 +522,81 @@
   },
   "figure2": {
     "coverage": "runs/calibrated_coverage_001/coverage.json",
-    "status": "skipped_no_coverage_run"
+    "fraction": 0.01,
+    "points": {
+      "en/head/fixed": {
+        "documents": 3,
+        "mean": 1.0
+      },
+      "en/head/recursive": {
+        "documents": 3,
+        "mean": 0.14939651261958395
+      },
+      "en/head/steadlith_projected": {
+        "documents": 3,
+        "mean": 0.13132498274335191
+      },
+      "en/middle/fixed": {
+        "documents": 3,
+        "mean": 0.5572532822626326
+      },
+      "en/middle/recursive": {
+        "documents": 3,
+        "mean": 0.2928481564630108
+      },
+      "en/middle/steadlith_projected": {
+        "documents": 3,
+        "mean": 0.18415938344674757
+      },
+      "en/tail/fixed": {
+        "documents": 3,
+        "mean": 0.11454464037692764
+      },
+      "en/tail/recursive": {
+        "documents": 3,
+        "mean": 0.09356921816520443
+      },
+      "en/tail/steadlith_projected": {
+        "documents": 3,
+        "mean": 0.09874958124353683
+      },
+      "zh/head/fixed": {
+        "documents": 2,
+        "mean": 1.0
+      },
+      "zh/head/recursive": {
+        "documents": 2,
+        "mean": 0.2715236600133211
+      },
+      "zh/head/steadlith_projected": {
+        "documents": 2,
+        "mean": 0.2832256484810926
+      },
+      "zh/middle/fixed": {
+        "documents": 2,
+        "mean": 0.627512636758071
+      },
+      "zh/middle/recursive": {
+        "documents": 2,
+        "mean": 0.23604353245071813
+      },
+      "zh/middle/steadlith_projected": {
+        "documents": 2,
+        "mean": 0.2228940985990352
+      },
+      "zh/tail/fixed": {
+        "documents": 2,
+        "mean": 0.12378006975086853
+      },
+      "zh/tail/recursive": {
+        "documents": 2,
+        "mean": 0.04481204652437526
+      },
+      "zh/tail/steadlith_projected": {
+        "documents": 2,
+        "mean": 0.1627228669138696
+      }
+    }
   },
   "inputs": {
     "summary": "reports/paper_summary_001.json",
