@@ -299,7 +299,8 @@ RAG 系统的知识库不是静态的。一次很小的编辑可能改变后面�
 接下来按顺序：
 
 1. 第四次编译（提交 `1abb1df`）：6 页、0 条 Overfull、0 错误。页数与格式项完成；阶段 5 剩余为合作者盲读、CFP 格式核对、英文润色、提交记录。
-2. 逐节过 `paper/CHECKLIST.md`：禁用表述、每条主张的证据来源、每个数字对应的 JSON 字段。
+2. 逐节过 `paper/CHECKLIST.md`：已完成。
+2b. 阶段 6（截止前两周内做）：A 发布基准文章清单 `scripts/paper_benchmark_ids.py`；B arXivEdits 成本一致性检查 `scripts/arxivedits_cost_check.py`。步骤见 `docs/paper_phases/phase6_external_check.md`。
 3. 阶段 3 任务 A 已完成：`reports/label_spot_check_001.md`，18/20 一致，已写进 Limitations。
 4. 作者、单位与两条参考文献已填好；仍待填投稿截止日期（冻结记录）和作者邮箱（如会议要求）。
 5. 阶段 5：风险自查、审稿人模拟、复现包说明 `docs/paper_reproduction.md`。

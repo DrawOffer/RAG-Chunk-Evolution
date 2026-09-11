@@ -12,3 +12,4 @@
 | 5 内审与投稿 | [phase5_submission.md](phase5_submission.md) | 3–5 天 | 阶段 3、4 |
 
 一个贯穿所有阶段的规则：**历史 runs 与 reports 不覆盖，新产物用新编号目录；所有论文数字只从阶段 1 的 `reports/paper_summary_001.json` 读取。**
+- `phase6_external_check.md`：选样清单发布与 arXivEdits 外部一致性检查（投稿前两周加做）。
