@@ -326,3 +326,11 @@ acquisition_001/002 因来源筛查规则修订中止并封存：大幅修改容
 82 项实验/指标/标签测试、4 项集合构建测试、前端构建、专项 lint 与只读浏览器检查通过。两组分片 78 份 JSON 逐字节重放一致；564 条检索结果与运行参数/探针/问题重放一致，工程缓存复用了向量，仅编码计数/计时不同。原始片段、16 组 packet_id 和 8 个既有人工事件保留，未新增人工判断。报告索引追加导航，旧执行报告不改。
 
 报告为 reports/supplement_experiment_001.md/json，复现说明为 docs/automatic_evaluation_002.md，校验记录为 manifests/supplement_experiment_001.json。当前本地页面包 review_comparison_005 / review_supplement_results_001，默认直接展示结果、数字折叠；旧表单仍可选。当前状态另存 research_workflow_002，原计划不改。下一步先核查中文大改动来源与块长偏差，另立条件再运行，不恢复用户逐题填写。无新 Git 远端操作。
+
+### D041 — 论文口径统一与两批主组合并（2026-09-11）
+
+为撰写六页会议短文（AIBDCC 2026），把 comparison_002（26 篇）与 supplement 主组（18 篇）合并为一个 44 篇主组，统一用"重算比例 = 1 − saved_input_fraction"报告，编辑量用 `atom_edit_fraction` 作代理并标非正式 ER，质量用 AI 复核标签下的 evidence recall@2048。共同成功池 42 篇为正文口径，全集含 NA 进补充材料；疑点组 6 篇单列。配对差值 seed 改为 20260911。脚本 `scripts/paper_summary.py`，产物 `reports/paper_summary_001.md/json`，与两份旧报告的回归核对通过。历史运行、标签与报告不改。
+
+### D042 — 合并两次块长敏感性实验并据此收窄论文论点（2026-09-11）
+
+PR #8（`basic_experiments_001`，新快照、三法六档）与 PR #9（`basic_validation_001`，历史原文逐字节重放、三法四档）已合并进 main。两次独立运行都表明：在整体块长接近的条件下，CDC 与 recursive 的平均重算排名随参数翻转（英文 12 篇 CDC − recursive 范围约 −15 至 +15 个百分点），只有 fixed 在所有长度匹配英文条件下最差（CDC − fixed 约 −11 至 −25 个百分点）。逐篇块长门槛在原实验中中文 1/5、英文 5/12 通过。据此论文不再写"recursive 比 CDC 少重算 6–14 个百分点"这类方法级排名，只写：固定长度显著最差；CDC 与 recursive 的差距小于参数敏感范围；冻结参数下质量差异（<3 个百分点）远小于重算差异；参数敏感性是必须单独报告更新代价的又一理由。`basic_experiments_001` 第 5 节的字面存在检查（英文 fixed 未命中输入中 50% 的完整新块在旧文逐字存在，recursive 12%，CDC 33%）作为机制节主要证据。新参数下未运行检索，质量结论仍限于冻结参数。
