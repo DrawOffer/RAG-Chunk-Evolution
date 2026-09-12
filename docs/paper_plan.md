@@ -302,6 +302,7 @@ RAG 系统的知识库不是静态的。一次很小的编辑可能改变后面�
 2. 逐节过 `paper/CHECKLIST.md`：已完成。
 2a. 阶段 7（与阶段 6 并行，截止前两周）：第三批扩样，成本与检索质量各扩五倍，步骤见 `docs/paper_phases/phase7_scale_up.md`；采集计划 `configs/revision_supplement_acquisition_006.json` 已写好，`paper_summary.py` 已支持任意批次与成本专用批次。
 2b. 阶段 6 A、B 已完成（issue #13，PR #14，D043）：`reports/paper_benchmark_ids_001.md/json`（56 篇）与 `reports/arxivedits_cost_check_001.md`（30 篇，方向一致）已入库，论文 Results 加 "External check on arXivEdits" 段与小表，Related Work 的 future work 句改为指向该段，重新编译仍为 6 页；第三批采集计划的排除清单已补全。剩余 C：第一批 52 题独立模型复核（issue #12）。
+2c. 阶段 8（为下一站 CCF-C 版本准备，若本周跑完也可进 AIBDCC 稿）：锚定打包方法 `scripts/anchored_chunking.py` 与实验脚本 `scripts/anchored_experiment.py`（校准、成本、网格）已实现并有测试；`dense_retrieval.py` 加 `--methods`。步骤与预登记成功标准见 `docs/paper_phases/phase8_anchored_packing.md`。
 3. 阶段 3 任务 A 已完成：`reports/label_spot_check_001.md`，18/20 一致，已写进 Limitations。
 4. 作者、单位与两条参考文献已填好；仍待填投稿截止日期（冻结记录）和作者邮箱（如会议要求）。
 5. 阶段 5：风险自查、审稿人模拟、复现包说明 `docs/paper_reproduction.md`。

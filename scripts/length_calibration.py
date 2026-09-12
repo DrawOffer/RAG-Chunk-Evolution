@@ -7,6 +7,7 @@ import statistics
 from collections import defaultdict
 from pathlib import Path
 
+from anchored_chunking import chunk_anchored, settings_for_target
 from chunking_pilot import TokenMeter, chunk_text
 from dataset_pilot import digest, read_json, write_json
 from revision_coverage import verify_run
@@ -17,7 +18,11 @@ METHODS = ("fixed", "recursive", "steadlith_projected")
 REVISION = "74c5b55b2285ab2a51b796f5d5f8b8c82969ef2c"
 
 
-def settings_for(method, target):
+def settings_for(method, target, mask_bits=None):
+    if method == "anchored":
+        if mask_bits is None:
+            raise ValueError("Anchored packing needs calibrated mask_bits")
+        return settings_for_target(target, mask_bits)
     if method != "steadlith_projected":
         return {"target": target, "overlap": 0}
     return {"revision": REVISION, "window_words": 48, "min_tokens": target//2,
@@ -28,6 +33,8 @@ def settings_for(method, target):
 def split_text(text, meter, method, settings, root=None):
     if method == "steadlith_projected":
         return chunk_projected(text, meter, settings, root)
+    if method == "anchored":
+        return chunk_anchored(text, meter, settings)
     return chunk_text(text, meter, method, settings["target"])
 
 

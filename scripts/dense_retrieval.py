@@ -219,7 +219,8 @@ class Encoder:
                          "cache_scope": "engineering only; update accounting remains per previous document version"}
 
 
-def run(root, comparison, question_path, output, device):
+def run(root, comparison, question_path, output, device, methods=METHODS):
+    methods = tuple(methods)
     comparison_manifest = verify_run(comparison)
     cases = read_json(comparison / "cases.json")
     questions = read_json(question_path)["questions"]
@@ -232,14 +233,15 @@ def run(root, comparison, question_path, output, device):
                 "comparison_manifest_sha256": digest((comparison / "manifest.json").read_bytes()),
                 "question_file_sha256": digest(question_path.read_bytes()),
                 "code_sha256": {"scripts/dense_retrieval.py": digest(Path(__file__).read_bytes())},
-                "budget_tokens": 2048, "candidate_cap": 100, "final_held_out_used": False}
+                "budget_tokens": 2048, "candidate_cap": 100, "final_held_out_used": False,
+                "methods": list(methods)}
     manifest["label_provenance"] = provenance
     manifest["scoring"] = "Float32 normalized embeddings, explicit float64 dot-product accumulation"
     try:
         registry, chunks = {}, {}
         by_case = {c["id"]: c for c in cases}
         for case in cases:
-            for method in METHODS:
+            for method in methods:
                 data = read_json(comparison / "chunks" / f"{case['id']}--{method}.json")
                 if data["row"]["status"] != "success":
                     continue
@@ -262,7 +264,7 @@ def run(root, comparison, question_path, output, device):
                                           "unit_norm": True, "repeat_max_absolute_difference": difference})
         vectors, encoding = encoder.cached(registry, root / ".cache/embeddings/comparison_001")
         common_cases = [c for c in cases if all((c["id"], m, side) in chunks
-                        for m in METHODS for side in ("old", "new"))]
+                        for m in methods for side in ("old", "new"))]
         pools = {"full": cases, "common_success": common_cases}
         rows = []
         for pool_name, pool_cases in pools.items():
@@ -272,7 +274,7 @@ def run(root, comparison, question_path, output, device):
                     continue
                 case = by_case[q["case_id"]]
                 for side in ("old", "new"):
-                    for method in METHODS:
+                    for method in methods:
                         row = {"pool": pool_name, "question_id": q["id"], "document_id": q["document_id"],
                                "language": case["language"], "topic_group": case["topic_group"],
                                "side": side, "method": method, "answerable": q["labels"][side]["answerable"]}
@@ -301,7 +303,7 @@ def run(root, comparison, question_path, output, device):
         for pool_name in pools:
             for language in ("zh", "en"):
                 for side in ("old", "new"):
-                    for method in METHODS:
+                    for method in methods:
                         group = [r for r in rows if (r["pool"], r["language"], r["side"], r["method"]) == (pool_name, language, side, method)]
                         values = [r["evidence_recall"] for r in group if r["evidence_recall"] is not None]
                         summaries.append({"pool": pool_name, "language": language, "side": side, "method": method,
@@ -336,5 +338,8 @@ if __name__ == "__main__":
     parser.add_argument("--questions", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--device", choices=("mps", "cpu"), default="mps")
+    parser.add_argument("--methods", default=",".join(METHODS),
+                        help="Comma-separated chunker names whose chunks/<case>--<method>.json files are scored")
     args = parser.parse_args()
-    run(Path(__file__).resolve().parents[1], args.comparison, args.questions, args.output, args.device)
+    run(Path(__file__).resolve().parents[1], args.comparison, args.questions, args.output, args.device,
+        [m for m in args.methods.split(",") if m])
