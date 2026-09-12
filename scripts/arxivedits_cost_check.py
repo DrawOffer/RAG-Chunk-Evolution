@@ -13,6 +13,7 @@ import argparse
 import random
 import statistics
 import sys
+from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -23,6 +24,7 @@ from revision_coverage import edit_profile  # noqa: E402
 METHODS = ("fixed", "recursive", "steadlith_projected")
 LABELS = {"fixed": "fixed", "recursive": "recursive", "steadlith_projected": "CDC"}
 CONTRASTS = (("recursive", "fixed"), ("steadlith_projected", "fixed"), ("steadlith_projected", "recursive"))
+EXPERIMENT_ID = "arxivedits_cost_check_001"
 
 
 def reconstruct(sentences):
@@ -137,10 +139,12 @@ def summarise(rows, seed):
 def render(summary, meta):
     t = {r["method"]: r for r in summary["table"]}
     pct = lambda v: f"{100 * v:.1f}%" if v is not None else "NA"  # noqa: E731
-    lines = [f"# arXivEdits 外部一致性检查 {meta['run_name']}", "",
+    rejected = "、".join(f"{reason}={count}" for reason, count in meta["rejection_reasons"].items()) or "无"
+    lines = [f"# arXivEdits 外部一致性检查 {meta['experiment_id']}", "",
              f"来源：arXivEdits 本地 JSON（sha256 `{meta['input_sha256'][:16]}…`），{meta['papers_in_file']} 篇，"
              f"{meta['eligible']} 篇满足长度与可见修改条件，按 seed {meta['seed']} 抽 {summary['documents']} 篇，"
-             f"三法共同成功 {summary['common_success_documents']} 篇。只测重算比例，无问题、标签或检索；冻结参数与论文相同。", "",
+             f"三法共同成功 {summary['common_success_documents']} 篇。拒绝 {meta['rejected']} 篇（{rejected}）。"
+             "只测重算比例，无问题、标签或检索；冻结参数与论文相同。", "",
              "每篇由句子文本按 id 顺序拼回，`#` 行作标题；语料没有段落边界，段内句子以空格连接，节间空行。抽取噪声（占位符、引用清理）未刻画，结果只作方向检查，不并入主表。", "",
              "| 方法 | 篇数 | 失败 | 平均重算比例 | 新版中位块长 |", "| --- | ---: | ---: | ---: | ---: |"]
     lines += [f"| {LABELS[m]} | {t[m]['documents']} | {t[m]['chunk_failures']} | {pct(t[m]['mean_recompute_fraction'])} | "
@@ -180,8 +184,10 @@ def run(root: Path, input_path: Path, output: Path, size: int, seed: int, report
     rows = run_chunkers(chosen, lambda text, m: split_text(text, meter, m, settings[m], root), compare_payloads)
     summary = summarise(rows, seed)
     output.mkdir(parents=True)
-    meta = {"run_name": output.name, "input_sha256": digest(raw), "input_bytes": len(raw), "papers_in_file": len(documents),
-            "eligible": len(cases), "rejected": len(rejected), "seed": seed, "sample_size": size, "settings": settings,
+    rejection_reasons = dict(sorted(Counter(r["reason"] for r in rejected).items()))
+    meta = {"experiment_id": EXPERIMENT_ID, "input_sha256": digest(raw), "input_bytes": len(raw), "papers_in_file": len(documents),
+            "eligible": len(cases), "rejected": len(rejected), "rejection_reasons": rejection_reasons,
+            "seed": seed, "sample_size": size, "settings": settings,
             "tokenizer_sha256": cfg["sha256"], "article_text_included": False, "questions_or_retrieval": False,
             "code_sha256": {p: digest((root / p).read_bytes()) for p in (
                 "scripts/arxivedits_cost_check.py", "scripts/chunking_pilot.py", "scripts/length_calibration.py",

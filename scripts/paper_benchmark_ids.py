@@ -21,6 +21,8 @@ ROLES = {
     "runs/length_calibration_001": "calibration",
 }
 
+CALIBRATION_SOURCES = "runs/calibration_sources_002"
+
 
 def rows_from_cases(cases, role, batch):
     rows = []
@@ -46,12 +48,23 @@ def collect(root: Path, folders=ROLES):
         cases_path = path / "cases.json"
         if cases_path.exists():
             rows.extend(rows_from_cases(read_json(cases_path), role, folder))
-        else:  # calibration runs keep their sources in calibration.json
+        else:  # calibration results bind the separate frozen source run by hash
             calib = read_json(path / "calibration.json")
-            rows.extend({"document_id": d, "language": None, "title": None, "role": role, "batch": folder,
-                         "size_band": None, "old_revision": None, "new_revision": None, "old_url": None,
-                         "new_url": None, "source_sha256": None, "topic_group": None}
-                        for d in calib.get("source_document_ids", []))
+            source_path = root / CALIBRATION_SOURCES
+            verify_run(source_path)
+            expected = read_json(path / "manifest.json").get("source_manifest_sha256")
+            actual = digest((source_path / "manifest.json").read_bytes())
+            if expected != actual:
+                raise ValueError("Calibration source manifest does not match the frozen calibration run")
+            source_cases = {
+                c["document_id"]: c for c in read_json(source_path / "cases.json")
+                if c.get("selected_for_split")
+            }
+            ids = calib.get("source_document_ids", [])
+            if set(ids) != set(source_cases):
+                raise ValueError("Calibration source identities do not match the frozen calibration run")
+            rows.extend(rows_from_cases([source_cases[d] for d in ids], role, folder))
+            manifests[CALIBRATION_SOURCES] = digest((source_path / "manifest.json").read_bytes())
     seen = {}
     for r in rows:
         if r["document_id"] in seen and seen[r["document_id"]] != r["role"]:
@@ -63,7 +76,7 @@ def collect(root: Path, folders=ROLES):
 
 def render(rows):
     lines = ["# 论文基准文章清单", "",
-             "每行一个修订对：文档 id、标题、新旧 revision id、来源 URL 与内容哈希。不含文章正文；按 revision id 可从维基百科取回逐字节相同的文本。",
+             "每行一个修订对：文档 id、标题、新旧 revision id、来源 URL 与冻结正文表示的内容哈希。不含文章正文；revision id 用于复取来源版本，哈希用于核对重建后的正文表示。",
              "筛选在任何分块器运行前完成，不参考方法输出。", "",
              "| 角色 | 语言 | 文档 | 标题 | 幅度 | 旧 revision | 新 revision |", "| --- | --- | --- | --- | --- | ---: | ---: |"]
     lines += [f"| {r['role']} | {r['language'] or ''} | `{r['document_id']}` | {r['title'] or ''} | {r['size_band'] or ''} | "

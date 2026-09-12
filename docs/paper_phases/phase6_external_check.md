@@ -51,9 +51,9 @@ git add reports/arxivedits_cost_check_001.md && git commit -m "reports: arXivEdi
 
 ## 完成标准
 
-- `reports/paper_benchmark_ids_001.md/json` 入库，篇数 = 44 + 6 + 6。
-- `reports/arxivedits_cost_check_001.md` 入库，重放一致。
-- 论文对应段落更新并重新编译仍为 6 页。
+- [x] `reports/paper_benchmark_ids_001.md/json` 已生成，篇数 = 44 + 6 + 6；第三批排除清单已同步。
+- [x] `reports/arxivedits_cost_check_001.md` 已生成，正式运行与重放的 `summary.json` 逐字节一致。
+- [x] 论文对应段落已更新；Tectonic 重新编译为 6 页，未出现 overfull、未定义引用或未定义 citation。
 
 ## C. 第一批 52 题的独立模型复核（半天到一天）
 
