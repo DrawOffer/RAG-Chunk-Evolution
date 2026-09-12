@@ -20,7 +20,7 @@
 1. **"结论就是 fixed 最差，这不是常识吗？"**
    回应在 Results 末段与 Conclusion：新东西不是排序本身，而是（a）代价差是找回率差的一个量级以上，（b）内容感知两法的顺序随参数翻转，静态评测看不到这两点。Intro 的贡献 (iii) 已按这三点写。
 2. **"44 篇维基百科能推广吗？"**
-   不推广。全文没有跨领域声明；Limitations 第一句限定"one source, adjacent versions only"。审稿人若要求更多语料，回复为"本文给出的是测量程序与一个可复现的基准，语料扩展是后续工作"。
+   不推广。全文没有跨领域声明；Limitations 第一句限定"one source, adjacent versions only"。审稿人若要求更多语料，回复为"本文给出的是测量程序与一个可复现的基准，语料扩展是后续工作"。对"自建语料按结果构建"的质疑，现有两项证据：56 篇的 revision 身份清单已公开（`reports/paper_benchmark_ids_001.md`），选样先于任何分块器运行；arXivEdits 上 30 篇成本方向检查（`reports/arxivedits_cost_check_001.md`）与主结论一致，已写入 Results。
 3. **"AI 标签可信吗？"**
    已把标签描述成"程序校验 + 独立模型复核"，并给出漏检可逐条归因的例子。仍缺人工一致率，这是投稿前最后一项必做。
 

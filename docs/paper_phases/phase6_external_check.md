@@ -54,3 +54,18 @@ git add reports/arxivedits_cost_check_001.md && git commit -m "reports: arXivEdi
 - [x] `reports/paper_benchmark_ids_001.md/json` 已生成，篇数 = 44 + 6 + 6；第三批排除清单已同步。
 - [x] `reports/arxivedits_cost_check_001.md` 已生成，正式运行与重放的 `summary.json` 逐字节一致。
 - [x] 论文对应段落已更新；Tectonic 重新编译为 6 页，未出现 overfull、未定义引用或未定义 citation。
+
+## C. 第一批 52 题的独立模型复核（半天到一天）
+
+第一批（`comparison_002`）标签只有程序校验，第二、三批有独立模型复核。三批合并前用同一合同给第一批补一次复核，只记录接受率，不改标签。脚本 `scripts/batch1_label_review.py`。
+
+```bash
+# 1. 打包：每篇一个 packet（问题、两版全文、引文摘录、草拟答案、推导的答案状态）和复核说明 README.md
+uv run --locked python scripts/batch1_label_review.py packets
+# 2. 让一个未参与起草的模型实例按 packets/README.md 逐题逐版复核，输出 runs/comparison_label_review_001/reviews.json
+# 3. 汇总：按第二批合同校验（每题必须覆盖、三项维度、题级三项），写接受率报告
+uv run --locked python scripts/batch1_label_review.py summarise --reviewer-model <模型名>
+git add reports/comparison_label_review_001.md reports/comparison_label_review_001.json && git commit -m "reports: batch-one label review 001" && git push origin claude/lucid-bell-yme10b
+```
+
+论文里的用法：Setup 的标签段改为"三批均经独立模型复核"，并给第一批接受率；若有 revise 项，不改标签，只在补充材料列出。
