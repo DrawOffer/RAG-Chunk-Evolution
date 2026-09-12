@@ -1,7 +1,9 @@
 import pytest
 from arxivedits_cost_check import (
+    EXPERIMENT_ID,
     eligible_cases,
     reconstruct,
+    render,
     run_chunkers,
     sample_cases,
     summarise,
@@ -78,3 +80,19 @@ def test_reconstruct_skips_blank_sentences():
     assert reconstruct({"1": "  ", "2": "Only."}) == "Only."
     with pytest.raises(TypeError):
         reconstruct(None)
+
+
+def test_experiment_identity_does_not_depend_on_output_directory():
+    assert EXPERIMENT_ID == "arxivedits_cost_check_001"
+
+
+def test_report_keeps_rejection_reason_counts():
+    summary = {"documents": 0, "common_success_documents": 0, "table": [
+        {"method": m, "documents": 0, "chunk_failures": 0, "mean_recompute_fraction": None,
+         "median_chunk_p50": None} for m in ("fixed", "recursive", "steadlith_projected")
+    ], "paired": [], "by_size_band": []}
+    meta = {"experiment_id": EXPERIMENT_ID, "input_sha256": "a" * 64, "papers_in_file": 2,
+            "eligible": 0, "seed": 1, "rejected": 2,
+            "rejection_reasons": {"length": 1, "no_visible_edit": 1}}
+    report = render(summary, meta)
+    assert "拒绝 2 篇（length=1、no_visible_edit=1）" in report

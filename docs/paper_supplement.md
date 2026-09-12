@@ -6,6 +6,8 @@ Companion to the AIBDCC 2026 submission. Everything here is derived from files a
 
 Full definitions of ER, RER_compute, RER_coverage, UAF, URBC and propagation radius, and which of them are reported as NA and why: `docs/metric_definitions.md`. Hand-computed contract results: `reports/core_metric_contracts_001.md`.
 
+The public benchmark identity list is `reports/paper_benchmark_ids_001.md/json`: 56 revision pairs (44 primary, 6 source-diagnostic and 6 calibration), with revision URLs and frozen canonical-text hashes but no article text.
+
 ## S2. Source selection and contamination handling
 
 Selection rules, size bands, isolation between comparison, calibration and earlier exposed articles: `docs/revision_dataset_requirements.md`, `reports/comparison_001.md` (§样本与参数), `docs/decision_log.md` D030–D032 (source contamination timeline) and D036 (supplement acquisition).
@@ -53,3 +55,7 @@ Sampling and summary script: `scripts/label_spot_check.py` (seed 20260911, 10 ve
 ## S12. Reproduction
 
 Run folders, manifest hashes and commands: `docs/paper_phases/phase0_freeze_record.md`, `docs/retrieval_diagnostic_001.md`, `docs/automatic_evaluation_002.md`. Paper tables and figures regenerate from `reports/paper_summary_001.json` with `scripts/paper_summary.py` and `scripts/paper_figures.py`. Full texts, PDFs, model weights and bulk run products are not distributed with the repository.
+
+## S13. Cost-only external check
+
+The arXivEdits check uses the first numerically consecutive version pair per paper, the frozen tokenizer and chunker settings, and a seeded sample of 30 among 63 eligible development papers. Aggregate results, rejection reasons and limitations are in `reports/arxivedits_cost_check_001.md`; the local run contains per-paper rows and a byte-identical replay. It measures recompute fraction only and is not pooled with the Wikipedia benchmark.
