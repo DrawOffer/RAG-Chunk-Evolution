@@ -1,0 +1,16 @@
+{
+  "schema": "revision_supplement_refill_repair_plan_v1",
+  "date": "2026-09-12",
+  "base_run": "runs/revision_supplement_sources_curated_008",
+  "base_manifest_sha256": "96e3fac73cf9777e7c3791e5649fa375a1f86ad3bfa308d592ba63552ce31b69",
+  "candidate_run": "runs/revision_supplement_sources_014",
+  "candidate_manifest_sha256": "d4b7795e17ceeac94ff0c3d5a8b280c028ad0c763e6ead094a7ff3afffe72b16",
+  "source_audit": "reports/phase7_source_reaudit_003.json",
+  "source_audit_sha256": "9e0ee59720594e32a0392db76a2eb8019975f50cb52fa1bb00d764380cebf533",
+  "output_directory": "runs/revision_supplement_sources_curated_009",
+  "minimum_source_tokens": 1024,
+  "maximum_source_tokens": 20000,
+  "reextract_same_snapshots": [],
+  "method_results_used": false,
+  "human_review": false
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "phase7_question_spec_repair_plan_v1",
+  "input_spec": "data/raw/revision_supplement_010/specs_001/batch-001.json",
+  "input_spec_sha256": "966f6182b6d5994f1bc9b923b7d0f2aa35e87798cf2141917a6190f5a77f30ab",
+  "document_id": "zhwiki-78590",
+  "query_text": "球网如何分隔网球场？",
+  "repairs": [
+    {
+      "side": "old",
+      "field": "answer_draft",
+      "expected": "球网的长度与底线平行",
+      "replacement": "球网穿越整个球场，并将球场分为相等的两个部分。"
+    },
+    {
+      "side": "new",
+      "field": "answer_draft",
+      "expected": "球网的长度与底线平行",
+      "replacement": "球网穿越整个球场，并将球场分为相等的两个部分。"
+    }
+  ],
+  "output": "data/raw/revision_supplement_018/specs_001/batch-001.json"
+}

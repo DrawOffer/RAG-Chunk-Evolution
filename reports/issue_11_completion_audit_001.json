@@ -1,0 +1,98 @@
+{
+  "schema": "issue_completion_audit_v1",
+  "issue": 11,
+  "date": "2026-09-13",
+  "status": "pending_human_review_and_final_delivery",
+  "scope_change": {
+    "source_expansion_stopped": true,
+    "original_primary_threshold": 150,
+    "actual_primary_documents": 120,
+    "common_success_documents": 116,
+    "diagnostic_documents": 23,
+    "shortfall_preserved": true,
+    "paper_update_authorized_before_completion": false,
+    "github_issue_acceptance_synced": true
+  },
+  "criteria": [
+    {
+      "id": "benchmark_ids_001",
+      "status": "artifact_ready_not_committed",
+      "evidence": [
+        "reports/paper_benchmark_ids_001.md",
+        "reports/paper_benchmark_ids_001.json"
+      ]
+    },
+    {
+      "id": "source_acquisition_and_shortfall",
+      "status": "complete",
+      "evidence": [
+        "runs/revision_supplement_sources_006/manifest.json",
+        "runs/revision_supplement_sources_curated_009/manifest.json",
+        "reports/phase7_refill_summary_003.json"
+      ],
+      "final_documents": 93,
+      "target_documents": 160,
+      "shortfall_documents": 67
+    },
+    {
+      "id": "questions_frozen_and_reviewed",
+      "status": "complete_ai_review_not_human_gold",
+      "evidence": [
+        "runs/revision_supplement_questions_016",
+        "runs/revision_supplement_007/manifest.json",
+        "reports/phase7_question_audit_004.json"
+      ],
+      "documents": 93,
+      "questions": 186,
+      "version_labels": 372
+    },
+    {
+      "id": "paper_summary_002",
+      "status": "artifact_ready_not_committed_scope_threshold_changed",
+      "evidence": [
+        "reports/paper_summary_002.json",
+        "reports/paper_summary_002.md"
+      ],
+      "primary_documents": 120,
+      "common_success_documents": 116,
+      "diagnostic_documents": 23,
+      "chunk_failures_preserved_as_na": 4
+    },
+    {
+      "id": "label_spot_check_002",
+      "status": "blocked_on_real_human_judgments",
+      "evidence": [
+        "runs/label_spot_check_002/items.json",
+        "runs/label_spot_check_002/form.md"
+      ],
+      "sampled_items": 40,
+      "completed_judgments": 0,
+      "missing_report": "reports/label_spot_check_002.md"
+    },
+    {
+      "id": "paper_freeze_check_002",
+      "status": "passed",
+      "evidence": [
+        "runs/paper_freeze_check_002.json"
+      ]
+    },
+    {
+      "id": "paper_recompiled_from_002",
+      "status": "intentionally_not_started_until_issue_inputs_complete",
+      "current_paper_primary_documents": 44
+    },
+    {
+      "id": "arxivedits_cost_check_001",
+      "status": "artifact_ready_not_committed",
+      "evidence": [
+        "reports/arxivedits_cost_check_001.md"
+      ]
+    }
+  ],
+  "next_required_actions": [
+    "A real reviewer fills all 40 judgments in runs/label_spot_check_002/items.json.",
+    "Generate reports/label_spot_check_002.md and .json with scripts/label_spot_check.py summarise.",
+    "Regenerate paper figures and update the paper only after the preceding checks pass.",
+    "Run final tests and traceability checks, then commit the report artifacts without committing raw sources or caches."
+  ]
+}

@@ -16,7 +16,7 @@ from revision_coverage_sources import flagged, load_pair
 from tokenizers import Tokenizer
 
 
-def fetch(language, params, destination):
+def fetch(language, params, destination, resolve_ip=None):
     """Official API through curl; strict TLS, frozen responses, bounded backoff.
 
     The native urllib transport had repeated TLS EOFs in this environment. The
@@ -34,12 +34,16 @@ def fetch(language, params, destination):
         time.sleep(3)
         with tempfile.TemporaryDirectory() as directory:
             body, headers = Path(directory)/"body", Path(directory)/"headers"
-            result = subprocess.run([
+            command = [
                 "curl", "--silent", "--show-error", "--location", "--connect-timeout", "20",
                 "--max-time", "90", "--user-agent", "RAG-Chunk-Evolution/0.1 (research; small revision sample)",
                 "--dump-header", str(headers), "--output", str(body), "--write-out", "%{http_code}",
-                "--url", url,
-            ], capture_output=True, text=True)
+            ]
+            if resolve_ip:
+                command.extend(["--noproxy", "*", "--resolve",
+                                f"{language}.wikipedia.org:443:{resolve_ip}"])
+            command.extend(["--url", url])
+            result = subprocess.run(command, capture_output=True, text=True)
             status = result.stdout.strip()
             if result.returncode == 0 and status == "200":
                 data = body.read_bytes()

@@ -1,0 +1,2664 @@
+{
+  "schema": "phase7_source_reaudit_v1",
+  "status": "pass",
+  "method_results_used": false,
+  "human_review": false,
+  "source_summary": {
+    "path": "runs/revision_supplement_sources_010",
+    "documents": 61,
+    "manifest_sha256": "d2daca412e983da671cd1230e2246e46e401a6422ba2bb0f67c065c2656b2b50"
+  },
+  "programmatic_checks": {
+    "checked_documents": 61,
+    "errors": []
+  },
+  "review_summary": {
+    "files": [
+      "data/raw/revision_supplement_010/source_reviews_001/batch-001.json",
+      "data/raw/revision_supplement_010/source_reviews_001/batch-002.json",
+      "data/raw/revision_supplement_010/source_reviews_001/batch-003.json",
+      "data/raw/revision_supplement_010/source_reviews_001/batch-004.json"
+    ],
+    "reviewed_documents": 61,
+    "verdict_counts": {
+      "accept": 20,
+      "exclude": 37,
+      "revise": 1,
+      "uncertain": 3
+    },
+    "repair_action_counts": {
+      "exclude_pair": 37,
+      "inspect_source_history": 3,
+      "none": 20,
+      "reextract_same_snapshots": 1
+    },
+    "missing_case_ids": [],
+    "extra_case_ids": [],
+    "errors": []
+  },
+  "items": [
+    {
+      "document_id": "enwiki-11100",
+      "case_id": "enwiki-11100-69851246-69852323",
+      "verdict": "exclude",
+      "reason_zh": "新版插入大段风筝网站式材料，直接后继明确以 fighter-kite copyvio 回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版插入大段风筝网站式材料，直接后继明确以 fighter-kite copyvio 回退。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版插入大段风筝网站式材料，直接后继明确以 fighter-kite copyvio 回退。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：rvt insertion of fighter kite copyvio。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: /* Practical & cultural uses */",
+        "following: rvt insertion of fighter kite copyvio",
+        "tokens: 3675->2824",
+        "-Photo by François Gonnet, January 1997."
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-1147423",
+      "case_id": "enwiki-1147423-108806410-109003819",
+      "verdict": "exclude",
+      "reason_zh": "新版注入大量 IPA 字符和破损图片标记，直接后继回退该编辑。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版注入大量 IPA 字符和破损图片标记，直接后继回退该编辑。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版注入大量 IPA 字符和破损图片标记，直接后继回退该编辑。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：Revert edit(s) by [[Special:Contributions/Missashley45|Missashley45]] to last version by [[Special:Contributions/141.158.241.111|141.158.241.111]]。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: ",
+        "following: Revert edit(s) by [[Special:Contributions/Missashley45|Missashley45]] to last version by [[Special:Contributions/141.158.241.111|141.158.241.111]]",
+        "tokens: 1727->5558",
+        "+[[Image:"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-11749910",
+      "case_id": "enwiki-11749910-25405269-25417634",
+      "verdict": "exclude",
+      "reason_zh": "新版以重复 Ost 内容大幅替换奶酪正文，随后被回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版以重复 Ost 内容大幅替换奶酪正文，随后被回退。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版以重复 Ost 内容大幅替换奶酪正文，随后被回退。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：Reverted edits by [[Special:Contributions/193.112.229.150|193.112.229.150]] to last version by Bunchofgrapes。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost Ost",
+        "following: Reverted edits by [[Special:Contributions/193.112.229.150|193.112.229.150]] to last version by Bunchofgrapes",
+        "tokens: 4283->11535",
+        "-History"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-11846",
+      "case_id": "enwiki-11846-12024149-12024174",
+      "verdict": "accept",
+      "reason_zh": "新版删除一段有争议的吉他历史叙述，后继继续正常编辑且没有回退信号。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新版删除一段有争议的吉他历史叙述，后继继续正常编辑且没有回退信号。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新版删除一段有争议的吉他历史叙述，后继继续正常编辑且没有回退信号。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "直接后继注释：/* Machine heads or tuners or tuning keys */。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: /* History */",
+        "following: /* Machine heads or tuners or tuning keys */",
+        "tokens: 6542->6223",
+        "-Instruments like the guitar have been popular for at least 5,000 years; murals in Egypt show women playing instruments like the guitar from the time of the Pharaohs, but the name guitar appears first in Spain in the 13th century. It probab"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-137327",
+      "case_id": "enwiki-137327-83015591-83084227",
+      "verdict": "exclude",
+      "reason_zh": "新版无说明删除游乐园的大段正常章节，直接后继恢复旧版。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版无说明删除游乐园的大段正常章节，直接后继恢复旧版。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版无说明删除游乐园的大段正常章节，直接后继恢复旧版。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：Reverted edits by [[Special:Contributions/131.91.142.221|131.91.142.221]] ([[User talk:131.91.142.221|talk]]) to last version by Mjrmtg。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: ",
+        "following: Reverted edits by [[Special:Contributions/131.91.142.221|131.91.142.221]] ([[User talk:131.91.142.221|talk]]) to last version by Mjrmtg",
+        "tokens: 4170->1830",
+        "-For a remarkable example of a European park, dating from 1843 and still existing, see Tivoli Gardens, Copenhagen. Even older is the Oktoberfest which is not only a beer festival but also provides a lot of amusement park features, dating ba"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-13802",
+      "case_id": "enwiki-13802-162741975-163220301",
+      "verdict": "exclude",
+      "reason_zh": "新版整页替换正常锤子正文，直接后继回退该匿名编辑。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版整页替换正常锤子正文，直接后继回退该匿名编辑。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版整页替换正常锤子正文，直接后继回退该匿名编辑。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：Reverted edits by [[Special:Contributions/24.165.57.132|24.165.57.132]] ([[User talk:24.165.57.132|talk]]) to last version by 130.253.22.173。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: ",
+        "following: Reverted edits by [[Special:Contributions/24.165.57.132|24.165.57.132]] ([[User talk:24.165.57.132|talk]]) to last version by 130.253.22.173",
+        "tokens: 2235->11232",
+        "-A hammer is a tool meant to deliver blows to an object. The most common uses are for driving nails, fitting parts, and breaking up objects. Hammers are often designed for a specific purpose, and vary widely in their shape and structure. Us"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-14276",
+      "case_id": "enwiki-14276-26030690-26430371",
+      "verdict": "accept",
+      "reason_zh": "新版新增网络友好酒店小节，内容仍围绕酒店设施，后继继续该小节编辑。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新版新增网络友好酒店小节，内容仍围绕酒店设施，后继继续该小节编辑。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新版新增网络友好酒店小节，内容仍围绕酒店设施，后继继续该小节编辑。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "直接后继注释：/* Internet friendly hotels */。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: ",
+        "following: /* Internet friendly hotels */",
+        "tokens: 1567->1660",
+        "-Basic accommodation of a room with a bed, a cupboard, a small table and a washstand only has largely been replaced by rooms with en-suite bathrooms and climate control. Other features found may be a telephone, an alarm clock, a TV, and bro"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-165767",
+      "case_id": "enwiki-165767-113296794-113940903",
+      "verdict": "accept",
+      "reason_zh": "新版按注释移除偏离毛巾主题的银河系漫游指南长段，未出现回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新版按注释移除偏离毛巾主题的银河系漫游指南长段，未出现回退。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新版按注释移除偏离毛巾主题的银河系漫游指南长段，未出现回退。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "直接后继注释：/* Types of towels */。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: /* Pop culture trivia */  This article is about Towels not about The Hitchhiker's Guide",
+        "following: /* Types of towels */",
+        "tokens: 2130->1605",
+        "-Hitchhiker's Guide to the Galaxy"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-16861908",
+      "case_id": "enwiki-16861908-31194101-31194120",
+      "verdict": "exclude",
+      "reason_zh": "新版清空造纸 Manufacture 主体，直接后继标记 rvv。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版清空造纸 Manufacture 主体，直接后继标记 rvv。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版清空造纸 Manufacture 主体，直接后继标记 rvv。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：rvv。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: /* Manufacture */",
+        "following: rvv",
+        "tokens: 1531->1054",
+        "-Manufacture"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-17160",
+      "case_id": "enwiki-17160-103931349-104357062",
+      "verdict": "accept",
+      "reason_zh": "新版删除刀刃材料长节，版本相邻且后继转入正常 Functions 编辑，无回退证据。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新版删除刀刃材料长节，版本相邻且后继转入正常 Functions 编辑，无回退证据。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新版删除刀刃材料长节，版本相邻且后继转入正常 Functions 编辑，无回退证据。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "直接后继注释：/* Functions */。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: /* Blades */",
+        "following: /* Functions */",
+        "tokens: 6357->4880",
+        "-Blades"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-173759",
+      "case_id": "enwiki-173759-134875704-134940132",
+      "verdict": "exclude",
+      "reason_zh": "新版大幅删除太阳镜用途内容，直接后继明确撤销该修订。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版大幅删除太阳镜用途内容，直接后继明确撤销该修订。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版大幅删除太阳镜用途内容，直接后继明确撤销该修订。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：[[WP:UNDO|Undid]] revision 134940132 by [[Special:Contributions/Abbaroo10|Abbaroo10]] ([[User talk:Abbaroo10|talk]])。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: /* Uses */",
+        "following: [[WP:UNDO|Undid]] revision 134940132 by [[Special:Contributions/Abbaroo10|Abbaroo10]] ([[User talk:Abbaroo10|talk]])",
+        "tokens: 4563->3754",
+        "-Uses"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-18842002",
+      "case_id": "enwiki-18842002-269189972-269190129",
+      "verdict": "exclude",
+      "reason_zh": "新版删除洗发水历史主体，直接后继回退该匿名编辑。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版删除洗发水历史主体，直接后继回退该匿名编辑。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版删除洗发水历史主体，直接后继回退该匿名编辑。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：Reverted edits by [[Special:Contributions/68.206.73.126|68.206.73.126]] to last revision by Juliancolton ([[WP:HG|HG]])。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: /* History */",
+        "following: Reverted edits by [[Special:Contributions/68.206.73.126|68.206.73.126]] to last revision by Juliancolton ([[WP:HG|HG]])",
+        "tokens: 2852->2363",
+        "-Shampoo originally meant head massage in several North Indian languages. Both the word and the concept were introduced to Britain from colonial India. The word shampoo in English is derived from Hindi chāmpo (चाँपो /tʃãːpoː/). Its English "
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-18994221",
+      "case_id": "enwiki-18994221-235098454-238303698",
+      "verdict": "accept",
+      "reason_zh": "新版恢复医院早期史的正反论述，注释解释争议，后继继续正常章节编辑。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新版恢复医院早期史的正反论述，注释解释争议，后继继续正常章节编辑。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新版恢复医院早期史的正反论述，注释解释争议，后继继续正常章节编辑。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "直接后继注释：/* Modern era */。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: You deleted asection unconnected to the dispute / the claim should come before the contrary opinion / you included whom he disagrees with, but excised the WHY",
+        "following: /* Modern era */",
+        "tokens: 4651->4857",
+        "+First examples"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-192013",
+      "case_id": "enwiki-192013-71629343-71633772",
+      "verdict": "accept",
+      "reason_zh": "新版按注释补充锯齿材料说明，改动局部且后继正常。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新版按注释补充锯齿材料说明，改动局部且后继正常。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新版按注释补充锯齿材料说明，改动局部且后继正常。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "直接后继注释：add to saw list。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: /* Types of saw blades and the cuts they make */   Described types of teeth, added stacked and variable cam dado blades",
+        "following: add to saw list",
+        "tokens: 1805->1834",
+        "+Blade teeth are of two general types: Tool steel or carbide. Carbide is harder and holds a sharp edge much longer."
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-19714",
+      "case_id": "enwiki-19714-38397184-38397205",
+      "verdict": "accept",
+      "reason_zh": "新版扩充牛奶营养成分，正文仍同题且未见即时回退或破坏信号。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新版扩充牛奶营养成分，正文仍同题且未见即时回退或破坏信号。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新版扩充牛奶营养成分，正文仍同题且未见即时回退或破坏信号。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "直接后继注释：。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: ",
+        "following: ",
+        "tokens: 1201->3945",
+        "+Iodine - a mineral essential for thyroid function"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-20545",
+      "case_id": "enwiki-20545-93692188-93944974",
+      "verdict": "exclude",
+      "reason_zh": "新版注明并复制 Encyclopedia Britannica 长段，直接后继以 copyvio 回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版注明并复制 Encyclopedia Britannica 长段，直接后继以 copyvio 回退。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版注明并复制 Encyclopedia Britannica 长段，直接后继以 copyvio 回退。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：rv copyvio by [[User talk:84.39.93.234]]。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: ",
+        "following: rv copyvio by [[User talk:84.39.93.234]]",
+        "tokens: 4083->5449",
+        "+History"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-22112840",
+      "case_id": "enwiki-22112840-100143590-100208066",
+      "verdict": "exclude",
+      "reason_zh": "新版将报纸正文几乎清空为 plagiarism and fabrication，属于破坏性替换。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版将报纸正文几乎清空为 plagiarism and fabrication，属于破坏性替换。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版将报纸正文几乎清空为 plagiarism and fabrication，属于破坏性替换。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: ",
+        "following: ",
+        "tokens: 4109->1235",
+        "-A newspaper is a publication containing news, information and advertising, usually printed on low-cost paper called newsprint. It may be general or special interest, most often published daily or weekly."
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-228744",
+      "case_id": "enwiki-228744-543562941-543563177",
+      "verdict": "exclude",
+      "reason_zh": "新版重复注入 Boadonkadonks 垃圾文本，直接后继撤销。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版重复注入 Boadonkadonks 垃圾文本，直接后继撤销。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版重复注入 Boadonkadonks 垃圾文本，直接后继撤销。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：Undid revision 543563177 by [[Special:Contributions/180.148.68.150|180.148.68.150]] ([[User talk:180.148.68.150|talk]])。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: /* Etymology */",
+        "following: Undid revision 543563177 by [[Special:Contributions/180.148.68.150|180.148.68.150]] ([[User talk:180.148.68.150|talk]])",
+        "tokens: 1188->2063",
+        "-Boadonkadonks"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-23034",
+      "case_id": "enwiki-23034-64974497-65861644",
+      "verdict": "exclude",
+      "reason_zh": "新版无说明删除钢琴的大部分正常章节，直接后继回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版无说明删除钢琴的大部分正常章节，直接后继回退。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版无说明删除钢琴的大部分正常章节，直接后继回退。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：Reverted edits by [[Special:Contributions/213.103.209.163|213.103.209.163]] ([[User talk:213.103.209.163|talk]]) to last version by Dbolton。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: ",
+        "following: Reverted edits by [[Special:Contributions/213.103.209.163|213.103.209.163]] ([[User talk:213.103.209.163|talk]]) to last version by Dbolton",
+        "tokens: 6701->2314",
+        "-As a keyboard stringed instrument, the piano is similar to the clavichord and harpsichord. These three instruments differ in their mechanisms of sound production. In a harpsichord, strings are plucked by quills or something similar. In the"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-24346064",
+      "case_id": "enwiki-24346064-153932515-154018719",
+      "verdict": "exclude",
+      "reason_zh": "新版无说明删除筷子条目的显著内容，直接后继以 unexplained removal 回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版无说明删除筷子条目的显著内容，直接后继以 unexplained removal 回退。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版无说明删除筷子条目的显著内容，直接后继以 unexplained removal 回退。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：Reverted 1 edit by [[Special:Contributions/58.169.195.122|58.169.195.122]]  to last revision by  [[User:68.107.94.1|68.107.94.1]]; Rv unexplained removal of signifanct amounts - including refs, interwiki links. using [[WP:TWINKLE|TW]]。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: ",
+        "following: Reverted 1 edit by [[Special:Contributions/58.169.195.122|58.169.195.122]]  to last revision by  [[User:68.107.94.1|68.107.94.1]]; Rv unexplained removal of signifanct amounts - including refs, interwiki links. using [[WP:TWINKLE|TW]]",
+        "tokens: 3839->1606",
+        "-The Mandarin Chinese word for chopsticks is kuàizi (筷子) or kuài'er (筷儿/筷兒). 筷 is a semantic-phonetic (xíngshēng) compound with a phonetic part of \"快\", which means quick, and a semantic part, 竹, meaning bamboo. In Chinese, the old word for "
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-256015",
+      "case_id": "enwiki-256015-4045061-4046443",
+      "verdict": "accept",
+      "reason_zh": "新版按注释补充楼梯人体工学公式和实例，后继继续细化同一内容。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新版按注释补充楼梯人体工学公式和实例，后继继续细化同一内容。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新版按注释补充楼梯人体工学公式和实例，后继继续细化同一内容。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "直接后继注释：/* Ergonomics and Building Code Requirements */ refinement。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: /* Ergonomics and Building Code Requirements */ Added formula and Winchester house Easy Risers",
+        "following: /* Ergonomics and Building Code Requirements */ refinement",
+        "tokens: 4051->4280",
+        "+Riser-Tread formula: Sometimes the stair parameters will be something like 2 times riser + tread equals 24 inches. Thus a 7 inch rise and a ten inch tread exactly meets this code. If only a 2 inch rise is used then a 20 inch tread is requi"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-27178",
+      "case_id": "enwiki-27178-45043254-45043461",
+      "verdict": "exclude",
+      "reason_zh": "新版注入超长重复字母，随后恢复旧版本。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版注入超长重复字母，随后恢复旧版本。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版注入超长重复字母，随后恢复旧版本。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：reverted to 44896660 version。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: /* Casual Shoes */",
+        "following: reverted to 44896660 version",
+        "tokens: 3833->10141",
+        "+OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-29773",
+      "case_id": "enwiki-29773-31132793-31133066",
+      "verdict": "exclude",
+      "reason_zh": "新版清空网球单分规则章节，直接后继回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版清空网球单分规则章节，直接后继回退。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版清空网球单分规则章节，直接后继回退。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：Reverted edits by [[Special:Contributions/67.138.189.56|67.138.189.56]] ([[User talk:67.138.189.56|talk]]) to last version by TonySt。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: /* Play of a single point */",
+        "following: Reverted edits by [[Special:Contributions/67.138.189.56|67.138.189.56]] ([[User talk:67.138.189.56|talk]]) to last version by TonySt",
+        "tokens: 5431->5124",
+        "-Play of a single point"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-30993",
+      "case_id": "enwiki-30993-268603070-268603204",
+      "verdict": "exclude",
+      "reason_zh": "新版大幅清空温度计正文，直接后继明确按 vandalism 回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版大幅清空温度计正文，直接后继明确按 vandalism 回退。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版大幅清空温度计正文，直接后继明确按 vandalism 回退。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：Reverted 3 edits by [[Special:Contributions/24.141.88.151|24.141.88.151]] identified as [[WP:VAND|vandalism]] to last revision by [[User:J.delanoy|J.delanoy]]. ([[WP:TW|TW]])。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: ",
+        "following: Reverted 3 edits by [[Special:Contributions/24.141.88.151|24.141.88.151]] identified as [[WP:VAND|vandalism]] to last revision by [[User:J.delanoy|J.delanoy]]. ([[WP:TW|TW]])",
+        "tokens: 2045->1412",
+        "-The thermometer is a device that measures temperature or temperature gradient using a variety of different principles; it comes from the Greek roots thermo, heat, and meter, to measure. A thermometer has two important elements: the tempera"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-32427",
+      "case_id": "enwiki-32427-32069011-32069135",
+      "verdict": "accept",
+      "reason_zh": "该修订明确恢复到既有版本并补回连贯的小提琴演奏章节，未见后继回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "该修订明确恢复到既有版本并补回连贯的小提琴演奏章节，未见后继回退。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "该修订明确恢复到既有版本并补回连贯的小提琴演奏章节，未见后继回退。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "直接后继注释：。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: [[:en:Wikipedia:Tools/Navigation_popups|Popups]]-assisted reversion to revision 32006415",
+        "following: ",
+        "tokens: 3621->10652",
+        "-A special timbre results from playing a note without touching its string with a finger, thus soundin"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-32558",
+      "case_id": "enwiki-32558-54710016-54994080",
+      "verdict": "exclude",
+      "reason_zh": "新版清空排球比赛主体，直接后继恢复旧版本。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版清空排球比赛主体，直接后继恢复旧版本。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版清空排球比赛主体，直接后继恢复旧版本。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：Revert to revision 54273693 using [[:en:Wikipedia:Tools/Navigation_popups|popups]]。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: ",
+        "following: Revert to revision 54273693 using [[:en:Wikipedia:Tools/Navigation_popups|popups]]",
+        "tokens: 9208->1156",
+        "-The team courts are surrounded by an area called the free zone which is a minimum of 2 metres wide and which the players may enter and play within after the service of the ball. All lines denoting the boundaries of the team court and the a"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-32961",
+      "case_id": "enwiki-32961-3369093-3369108",
+      "verdict": "accept",
+      "reason_zh": "新版增加葡萄酒定义和本文范围，内容连贯且后继继续正常编辑。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新版增加葡萄酒定义和本文范围，内容连贯且后继继续正常编辑。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新版增加葡萄酒定义和本文范围，内容连贯且后继继续正常编辑。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "直接后继注释：=Regional wine names= names of regions。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: =Wine grape species=",
+        "following: =Regional wine names= names of regions",
+        "tokens: 2642->2754",
+        "+Wine is an alcoholic beverage typically made by fermentation of grapes. The word comes from the Latin word vinum, meaning vine. Wine can also be made from other fruits or from flowers or many other ingredients. In this sense the word wine "
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-36581",
+      "case_id": "enwiki-36581-21311743-21590750",
+      "verdict": "accept",
+      "reason_zh": "编辑注释明确为完整重写，新版形成连贯的捕鱼历史与方法正文，后继正常。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "编辑注释明确为完整重写，新版形成连贯的捕鱼历史与方法正文，后继正常。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "编辑注释明确为完整重写，新版形成连贯的捕鱼历史与方法正文，后继正常。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "直接后继注释：/* Food */ dab korean ([[Wikipedia:Disambiguation pages with links|You can help!]])。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: COMPLETE REWRITE see [[Talk:Fishing]]",
+        "following: /* Food */ dab korean ([[Wikipedia:Disambiguation pages with links|You can help!]])",
+        "tokens: 2026->4887",
+        "-Fishing is a term applied to any activity which aims to capture fish or shellfish for subsistence, scientific, commercial or recreational purposes. An enormously diverse range of approaches can be taken to this, from a large, open-water tr"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-373775",
+      "case_id": "enwiki-373775-704639380-708826135",
+      "verdict": "accept",
+      "reason_zh": "新版按注释补充梳子说明和来源，内容同题且后继继续补引文。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新版按注释补充梳子说明和来源，内容同题且后继继续补引文。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新版按注释补充梳子说明和来源，内容同题且后继继续补引文。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "直接后继注释：added final ref to complete the article。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: /* Description */ added references to all unreferenced info",
+        "following: added final ref to complete the article",
+        "tokens: 1106->1173",
+        "-Combs can vary in shape according to function. Hairdressing combs may have a thin, tapered handle for parting hair and close teeth. Common hair combs usually have wider teeth half way and finer teeth for the rest of the comb."
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-3956",
+      "case_id": "enwiki-3956-30498923-30541049",
+      "verdict": "exclude",
+      "reason_zh": "新版大幅清空羽毛球场地和装备内容，直接后继标记 partial blanking。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版大幅清空羽毛球场地和装备内容，直接后继标记 partial blanking。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版大幅清空羽毛球场地和装备内容，直接后继标记 partial blanking。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：rv partial blanking。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: ",
+        "following: rv partial blanking",
+        "tokens: 3531->1174",
+        "-The service court"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-41395970",
+      "case_id": "enwiki-41395970-951526988-952870189",
+      "verdict": "exclude",
+      "reason_zh": "新版把杯子正文破坏为 muffin、YOU KNOW 等乱码并留下引用错误。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版把杯子正文破坏为 muffin、YOU KNOW 等乱码并留下引用错误。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版把杯子正文破坏为 muffin、YOU KNOW 等乱码并留下引用错误。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：fixed mistakes。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: fixed mistakes",
+        "following: fixed mistakes",
+        "tokens: 1682->1073",
+        "-A cup is an open-top container used to hold liquids for pouring or drinking; it also can be used to store solids for pouring (e.g., sugar, flour, grains). Cups may be made of glass, metal, china, clay, wood, stone, polystyrene, plastic, al"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-46847",
+      "case_id": "enwiki-46847-92744219-92744288",
+      "verdict": "uncertain",
+      "reason_zh": "新版删除勺子历史长节但没有明确理由或即时后继，需检查更长修订历史。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "unsure",
+          "reason_zh": "新版删除勺子历史长节但没有明确理由或即时后继，需检查更长修订历史。"
+        },
+        "contamination": {
+          "status": "unsure",
+          "reason_zh": "新版删除勺子历史长节但没有明确理由或即时后继，需检查更长修订历史。"
+        },
+        "following_revert": {
+          "status": "unsure",
+          "reason_zh": "直接后继注释：。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: /* History */",
+        "following: ",
+        "tokens: 2585->1990",
+        "-Spoons have been used by many cultures since the dawn of time as a vital eating tool. Achaemenid Persian spoon at right illustrates."
+      ],
+      "repair_action": "inspect_source_history"
+    },
+    {
+      "document_id": "enwiki-47139",
+      "case_id": "enwiki-47139-41066365-41705538",
+      "verdict": "exclude",
+      "reason_zh": "新版大幅清空白炽灯的卤素灯章节，直接后继恢复旧版。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版大幅清空白炽灯的卤素灯章节，直接后继恢复旧版。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版大幅清空白炽灯的卤素灯章节，直接后继恢复旧版。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：Reverted edits by [[Special:Contributions/69.208.164.203|69.208.164.203]] ([[User talk:69.208.164.203|talk]]) to last version by 216.158.57.50。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: ",
+        "following: Reverted edits by [[Special:Contributions/69.208.164.203|69.208.164.203]] ([[User talk:69.208.164.203|talk]]) to last version by 216.158.57.50",
+        "tokens: 5115->1826",
+        "-The halogen lamp"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-471845",
+      "case_id": "enwiki-471845-47277815-47280875",
+      "verdict": "exclude",
+      "reason_zh": "新版注入大段随机符号和 sorry，直接后继按 vandal 回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版注入大段随机符号和 sorry，直接后继按 vandal 回退。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版注入大段随机符号和 sorry，直接后继按 vandal 回退。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：Rvt vandal by [[special:contributions/161.97.215.129|161.97.215.129]] & [[special:contributions/161.97.215.107|161.97.215.107]] to version by Zeerus。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: œ´®©¨ˆ∑´œ®´†®¥¨†ˆ¥©≥˚˙ƒ…",
+        "following: Rvt vandal by [[special:contributions/161.97.215.129|161.97.215.129]] & [[special:contributions/161.97.215.107|161.97.215.107]] to version by Zeerus",
+        "tokens: 1547->7192",
+        "+wuz up ∆ƒß©ß©˙≈∫…˚åß†≈ç√å˙®ß√˚ƒå¬©ß˜≈∂∆ß≈©ƒ˚©¬˙ßœ…˚¨®†å´ß®©∑ƒ¬∆©¬©∂˚ßƒ¥˚∂ƒˆ©ø˙ˆπåß∂©©®¥∂¬˙†˚ƒ∑¨¬†®≈¨∑®≈∑®†≈øˆ√¨®∫≈ˆ¨∑¥®≈√¨∑¥ø¨†∂∑¥ø¨†∂∑∆ƒß©ß©˙≈∫…˚åß†≈ç√å˙®ß√˚ƒå¬©ß˜≈∂∆ß≈©ƒ˚©¬˙ßœ…˚¨®†å´ß®©∑ƒ¬∆©¬©∂˚ßƒ¥˚∂ƒˆ©ø˙ˆπåß∂©©®¥∂¬˙†˚ƒ∑¨¬†®≈¨∑®≈∑®†≈øˆ√¨"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-49400",
+      "case_id": "enwiki-49400-234630418-234905674",
+      "verdict": "exclude",
+      "reason_zh": "新版在窗户正文反复注入 UNICORN 垃圾，直接后继回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版在窗户正文反复注入 UNICORN 垃圾，直接后继回退。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版在窗户正文反复注入 UNICORN 垃圾，直接后继回退。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：Reverted edits by [[Special:Contributions/75.179.130.76|75.179.130.76]] to last version by 24.87.209.111 ([[WP:HG|HG]])。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: ",
+        "following: Reverted edits by [[Special:Contributions/75.179.130.76|75.179.130.76]] to last version by 24.87.209.111 ([[WP:HG|HG]])",
+        "tokens: 3117->12713",
+        "+The word Window originates from the Old Norse ‘vindauga’, from ‘vindr – wind’ and ‘auga – eye’. In Norwegian Nynorsk and Icelandic the Old Norse form has surviveUNICORN UNICORN I FREAKING LIKE UNICORNS!okmål]] ‘vindu’ however, have lost th"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-525465",
+      "case_id": "enwiki-525465-442874785-443426956",
+      "verdict": "exclude",
+      "reason_zh": "新版将锁具历史长节替换为 ii，直接后继识别为可能破坏。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版将锁具历史长节替换为 ii，直接后继识别为可能破坏。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版将锁具历史长节替换为 ii，直接后继识别为可能破坏。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：Reverting possible vandalism by [[Special:Contributions/72.192.5.28|72.192.5.28]] to version by 109.82.72.85. False positive? [[User:ClueBot NG/FalsePositives|Report it]]. Thanks, [[User:ClueBot NG|ClueBot NG]]. (536247) (Bot)。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: /* History of locks */",
+        "following: Reverting possible vandalism by [[Special:Contributions/72.192.5.28|72.192.5.28]] to version by 109.82.72.85. False positive? [[User:ClueBot NG/FalsePositives|Report it]]. Thanks, [[User:ClueBot NG|ClueBot NG]]. (536247) (Bot)",
+        "tokens: 1809->1335",
+        "-Securing one's property has long been a concern of people throughout the world. Beyond hiding the objects or constantly guarding them the most frequently used option is to secure them with a device. Early solutions included knots to either"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-5272",
+      "case_id": "enwiki-5272-42485974-42486027",
+      "verdict": "exclude",
+      "reason_zh": "新版清空点阵打印机主体，直接后继回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版清空点阵打印机主体，直接后继回退。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版清空点阵打印机主体，直接后继回退。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：Reverted edits by [[Special:Contributions/217.33.207.195|217.33.207.195]] ([[User talk:217.33.207.195|talk]]) to last version by BrownHairedGirl。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: /* Dot-matrix printers */",
+        "following: Reverted edits by [[Special:Contributions/217.33.207.195|217.33.207.195]] ([[User talk:217.33.207.195|talk]]) to last version by BrownHairedGirl",
+        "tokens: 1909->1366",
+        "-In the general sense many printers rely on a matrix of pixels, or dots, that together form the larger image. However, the term dot matrix printer is specifically used for impact printers that use a matrix of small pins to create precise do"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-5377",
+      "case_id": "enwiki-5377-1212843701-1213312173",
+      "verdict": "exclude",
+      "reason_zh": "新增埃及日历段落的直接后继说明其来源是复制维基内容的非可靠出版物并删除。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新增埃及日历段落的直接后继说明其来源是复制维基内容的非可靠出版物并删除。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新增埃及日历段落的直接后继说明其来源是复制维基内容的非可靠出版物并删除。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：rmv non-[[WP:RS]] : publisher of copied Wikipedia articles, see [[WP:CIRCULAR]]。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: ",
+        "following: rmv non-[[WP:RS]] : publisher of copied Wikipedia articles, see [[WP:CIRCULAR]]",
+        "tokens: 4461->4579",
+        "+The Egyptians appear to have been the first to develop a solar calendar, using as a fixed point the annual sunrise reappearance of the Dog Star—Sirius, or Sothis—in the eastern sky, which coincided with the annual flooding of the Nile Rive"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-653173",
+      "case_id": "enwiki-653173-139059995-142404497",
+      "verdict": "exclude",
+      "reason_zh": "新版插入特定中国钱包厂商及品牌宣传，属于商业推广污染。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版插入特定中国钱包厂商及品牌宣传，属于商业推广污染。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版插入特定中国钱包厂商及品牌宣传，属于商业推广污染。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: /* Designers of Wallets */",
+        "following: ",
+        "tokens: 1661->1750",
+        "+Today, there are a certain percentage of wallets in retail stores which are made in China, even the designer's wallets. There are tones of wallet manufacturers in China producing good quality & designs of wallets and exporting to USA, Cana"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-65886",
+      "case_id": "enwiki-65886-55467415-55613112",
+      "verdict": "exclude",
+      "reason_zh": "新版清空麦克风种类主体，直接后继由机器人回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版清空麦克风种类主体，直接后继由机器人回退。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版清空麦克风种类主体，直接后继由机器人回退。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：BOT - rv [[Special:Contributions/212.156.166.204|212.156.166.204]] ([[User talk:212.156.166.204|talk]]) to last version by ILike2BeAnonymous。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: /* Microphone varieties */",
+        "following: BOT - rv [[Special:Contributions/212.156.166.204|212.156.166.204]] ([[User talk:212.156.166.204|talk]]) to last version by ILike2BeAnonymous",
+        "tokens: 8441->6491",
+        "-Microphone varieties"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-6670",
+      "case_id": "enwiki-6670-80524693-80590243",
+      "verdict": "exclude",
+      "reason_zh": "新版大幅清空水泥正文，直接后继标记 blanking。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版大幅清空水泥正文，直接后继标记 blanking。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版大幅清空水泥正文，直接后继标记 blanking。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：rv blanking by 218.208.217.174。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: ",
+        "following: rv blanking by 218.208.217.174",
+        "tokens: 3308->1108",
+        "-Portland cement clinker is a combination of calcium, aluminum, silicon and iron oxides in specific combinations, made from a raw material mix of limestone, chalk, and clay, or their natural blend, lime marl. The iron oxide is either contai"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-7056",
+      "case_id": "enwiki-7056-14955908-14956431",
+      "verdict": "exclude",
+      "reason_zh": "新版注入大量色情网站链接，直接后继回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版注入大量色情网站链接，直接后继回退。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版注入大量色情网站链接，直接后继回退。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：Reverted edits by [[Special:Contributions/81.214.168.42|81.214.168.42]] to last version by Reub2000。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: ",
+        "following: Reverted edits by [[Special:Contributions/81.214.168.42|81.214.168.42]] to last version by Reub2000",
+        "tokens: 5889->16631",
+        "+http://www.crazypussy.info/free-sex-102.html http://www.crazypussy.info/free-sex-103.html http://www.crazypussy.info/free-sex-104.html http://www.crazypussy.info/free-sex-105.html http://www.crazypussy.info/free-sex-106.html http://www.cra"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-7070301",
+      "case_id": "enwiki-7070301-2825544-2825576",
+      "verdict": "exclude",
+      "reason_zh": "新版插入望远镜商店价格、品牌和安全宣传，直接后继回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版插入望远镜商店价格、品牌和安全宣传，直接后继回退。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版插入望远镜商店价格、品牌和安全宣传，直接后继回退。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：Reverted edits by 66.119.33.135 to last version by Fredrik。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: ",
+        "following: Reverted edits by 66.119.33.135 to last version by Fredrik",
+        "tokens: 1673->2779",
+        "+Advanced Product Search Click Here!"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-74844",
+      "case_id": "enwiki-74844-44394898-44522051",
+      "verdict": "exclude",
+      "reason_zh": "新版清空眼镜历史并替换为侮辱性句子，直接后继回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版清空眼镜历史并替换为侮辱性句子，直接后继回退。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版清空眼镜历史并替换为侮辱性句子，直接后继回退。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：Reverted edits by [[Special:Contributions/24.42.161.134|24.42.161.134]] ([[User talk:24.42.161.134|talk]]) to last version by FrenchIsAwesome。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: /* History */",
+        "following: Reverted edits by [[Special:Contributions/24.42.161.134|24.42.161.134]] ([[User talk:24.42.161.134|talk]]) to last version by FrenchIsAwesome",
+        "tokens: 3629->2764",
+        "-History"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-7593",
+      "case_id": "enwiki-7593-23504857-23522145",
+      "verdict": "accept",
+      "reason_zh": "新版扩充计算器舍入误差与误用风险，注释一致且后继继续同段修订。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新版扩充计算器舍入误差与误用风险，注释一致且后继继续同段修订。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新版扩充计算器舍入误差与误用风险，注释一致且后继继续同段修订。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "直接后继注释：/* Drawbacks */ more info, hopefully correct despite simplification。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: /* Drawbacks */ more info, hopefully correct despite simplification",
+        "following: /* Drawbacks */ more info, hopefully correct despite simplification",
+        "tokens: 2825->3014",
+        "-Built-in inaccuracy is a drawback feature of some decimal calculators. Input the number one, divide by three to reach 0.333 (recurring) and then multiply by three to get back to one. On some calculators this operation will not work and, in"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-90267",
+      "case_id": "enwiki-90267-207445286-207664296",
+      "verdict": "exclude",
+      "reason_zh": "新版几乎整页替换面条正文，直接后继恢复旧版本。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版几乎整页替换面条正文，直接后继恢复旧版本。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版几乎整页替换面条正文，直接后继恢复旧版本。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：Reverted edits by [[Special:Contributions/64.39.133.150|64.39.133.150]] ([[User talk:64.39.133.150|talk]]) to last version by 98.17.194.228。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: ",
+        "following: Reverted edits by [[Special:Contributions/64.39.133.150|64.39.133.150]] ([[User talk:64.39.133.150|talk]]) to last version by 98.17.194.228",
+        "tokens: 1132->5355",
+        "-A noodle is made from unleavened dough that can be shaped as cartoon characters,thin flat strips, or round cylinders and cooked in a boiling liquid. Depending upon the type, noodles may be dried or refrigerated before cooking. The word noo"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-951407",
+      "case_id": "enwiki-951407-790913881-791382865",
+      "verdict": "exclude",
+      "reason_zh": "新版向床条目注入美国联邦机构延迟办公公告，直接后继回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版向床条目注入美国联邦机构延迟办公公告，直接后继回退。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版向床条目注入美国联邦机构延迟办公公告，直接后继回退。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：Reverted edits by [[Special:Contribs/MEXXS|MEXXS]] ([[User talk:MEXXS|talk]]) to last version by InternetArchiveBot。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: /* History */",
+        "following: Reverted edits by [[Special:Contribs/MEXXS|MEXXS]] ([[User talk:MEXXS|talk]]) to last version by InternetArchiveBot",
+        "tokens: 5687->16805",
+        "+Federal agencies in the Washington, DC area are OPEN and employees have the OPTION for UNSCHEDULED LEAVE OR UNSCHEDULED TELEWORK. more]]>"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "zhwiki-105803",
+      "case_id": "zhwiki-105803-7712027-7712092",
+      "verdict": "accept",
+      "reason_zh": "新版按注释删除无可靠来源且涉及侵权抄袭的内容，后继继续正常扩充。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新版按注释删除无可靠来源且涉及侵权抄袭的内容，后继继续正常扩充。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新版按注释删除无可靠来源且涉及侵权抄袭的内容，后继继续正常扩充。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "直接后继注释：内容扩充。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: 删除掉无可靠来源并涉及侵权和抄袭的内容",
+        "following: 内容扩充",
+        "tokens: 3022->2991",
+        "-提出版权验证的维基人是：迷茫的卒子 (留言) 2008年8月9日 (六) 16:00 (UTC)"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-11311",
+      "case_id": "zhwiki-11311-47855142-47855146",
+      "verdict": "exclude",
+      "reason_zh": "新版无说明清空乒乓球比赛用具主体，直接后继撤销。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版无说明清空乒乓球比赛用具主体，直接后继撤销。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版无说明清空乒乓球比赛用具主体，直接后继撤销。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：取消[[Special:Contributions/221.126.243.194|221.126.243.194]]（[[User talk:221.126.243.194|对话]]）的编辑；更改回[[Special:Contributions/Wcam|Wcam]]的最后一个版本。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: /* 比赛用具 */",
+        "following: 取消[[Special:Contributions/221.126.243.194|221.126.243.194]]（[[User talk:221.126.243.194|对话]]）的编辑；更改回[[Special:Contributions/Wcam|Wcam]]的最后一个版本",
+        "tokens: 2343->1304",
+        "-乒乓球比賽的用具包括：球拍、膠皮、比賽用球、球桌。"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "zhwiki-132000",
+      "case_id": "zhwiki-132000-39632940-40089643",
+      "verdict": "revise",
+      "reason_zh": "医院管理正文可保留，但书籍与商店链接列表进入正文范围，需用同一快照重抽取。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "医院管理正文可保留，但书籍与商店链接列表进入正文范围，需用同一快照重抽取。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "医院管理正文可保留，但书籍与商店链接列表进入正文范围，需用同一快照重抽取。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "直接后继注释：/* 急診部門 */。"
+        },
+        "rendering_scope": {
+          "status": "issue",
+          "reason_zh": "书籍链接列表进入正文范围。"
+        }
+      },
+      "evidence_signals": [
+        "comment: ",
+        "following: /* 急診部門 */",
+        "tokens: 1219->1366",
+        "+醫院管理"
+      ],
+      "repair_action": "reextract_same_snapshots"
+    },
+    {
+      "document_id": "zhwiki-172477",
+      "case_id": "zhwiki-172477-25366574-28197200",
+      "verdict": "exclude",
+      "reason_zh": "新版加入特定艺术家的长篇宣传式展览名单，直接后继回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版加入特定艺术家的长篇宣传式展览名单，直接后继回退。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版加入特定艺术家的长篇宣传式展览名单，直接后继回退。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：回退[[Special:Contributions/Wahahafactory|Wahahafactory]] ([[User talk:Wahahafactory|讨论]])做出的 1 次编辑，到由Addbot做出的前一个修订版本。  ([[WP:TW|TW]])。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: /* 口紅與社會學 */",
+        "following: 回退[[Special:Contributions/Wahahafactory|Wahahafactory]] ([[User talk:Wahahafactory|讨论]])做出的 1 次编辑，到由Addbot做出的前一个修订版本。  ([[WP:TW|TW]])",
+        "tokens: 1324->1544",
+        "+口紅與藝術"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "zhwiki-19839",
+      "case_id": "zhwiki-19839-13171195-13171207",
+      "verdict": "accept",
+      "reason_zh": "该修订明确撤销前一匿名编辑并恢复篮球正文，后继继续正常历史编辑。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "该修订明确撤销前一匿名编辑并恢复篮球正文，后继继续正常历史编辑。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "该修订明确撤销前一匿名编辑并恢复篮球正文，后继继续正常历史编辑。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "直接后继注释：/* 歷史 */。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: 取消[[Special:Contributions/163.21.57.12|163.21.57.12]] ([[User talk:163.21.57.12|对话]])的编辑；更改回[[Special:Contributions/59.117.141.173|59.117.141.173]]的最后一个版本",
+        "following: /* 歷史 */",
+        "tokens: 2021->3190",
+        "-籃球運動起於1891年，由美國麻塞諸塞州春田市基督教青年會訓練學校體育教師詹姆斯·奈史密斯（James Naismith)博士發明。當時投擲以裝桃的籃子為目標，所以取名為籃球。最初籃球比賽上場人數、場地大小、比賽時間均無嚴格限制，只要人數相等就可比賽。1932年瑞士日內瓦召開第一次國際籃球會議，同年在羅馬成立了國際業餘籃球總會。1948年國際籃總決定從1950年開始每四年舉行一次男子籃球世界錦標賽。女子籃球運動是從1917年興起的，當時上場隊員9人，1920年前後改為每隊6"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-20239",
+      "case_id": "zhwiki-20239-33732751-33930407",
+      "verdict": "accept",
+      "reason_zh": "新版按注释扩充光学望远镜定义、类型和用途，后继只调整链接。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新版按注释扩充光学望远镜定义、类型和用途，后继只调整链接。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新版按注释扩充光学望远镜定义、类型和用途，后继只调整链接。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "直接后继注释：/* 光學望遠鏡 */ 增加或調整內部連結。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: /* 光學望遠鏡 */ 內容擴充",
+        "following: /* 光學望遠鏡 */ 增加或調整內部連結",
+        "tokens: 1427->1709",
+        "+的50公分折射望遠鏡。]]"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-24172",
+      "case_id": "zhwiki-24172-7210338-7210378",
+      "verdict": "accept",
+      "reason_zh": "该修订撤销前一破坏字符串并恢复、扩充排球战术内容，后继为机器人分类编辑。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "该修订撤销前一破坏字符串并恢复、扩充排球战术内容，后继为机器人分类编辑。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "该修订撤销前一破坏字符串并恢复、扩充排球战术内容，后继为机器人分类编辑。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "直接后继注释：機器人  正在新增: [[kk:Волейбол]]。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: 取消由[[Special:Contributions/218.102.79.239|218.102.79.239]] ([[User talk:218.102.79.239|對話]])所作出的修訂 7210338",
+        "following: 機器人  正在新增: [[kk:Волейбол]]",
+        "tokens: 1542->3251",
+        "-dfrghgfdfnhjgrfdbh"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-280914",
+      "case_id": "zhwiki-280914-70680791-70681264",
+      "verdict": "accept",
+      "reason_zh": "新版按注释扩充楼梯构件术语，内容连贯且后继认可该扩充。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新版按注释扩充楼梯构件术语，内容连贯且后继认可该扩充。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新版按注释扩充楼梯构件术语，内容连贯且后继认可该扩充。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "直接后继注释：条目扩充的可以了……。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: /* 組成部分和術語 */ 内容扩充",
+        "following: 条目扩充的可以了……",
+        "tokens: 1250->1524",
+        "-楼梯平台是指连接两梯段之间的水平部分。平台用做楼梯转折、连通某个楼层或供使用者稍事休息。平台的标高有时与某个楼层相一致，有时介于两个楼层之间。与楼层标高相一致的平台称为楼层平台，介于两个楼层之间的平台称之为休息平台或中间平台。"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-33062",
+      "case_id": "zhwiki-33062-1363713-1363740",
+      "verdict": "uncertain",
+      "reason_zh": "新版加入篇幅很长且带作者主观表述的酱油起源论述，需检查来源和后续历史。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "unsure",
+          "reason_zh": "新版加入篇幅很长且带作者主观表述的酱油起源论述，需检查来源和后续历史。"
+        },
+        "contamination": {
+          "status": "unsure",
+          "reason_zh": "新版加入篇幅很长且带作者主观表述的酱油起源论述，需检查来源和后续历史。"
+        },
+        "following_revert": {
+          "status": "unsure",
+          "reason_zh": "直接后继注释：。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: ",
+        "following: ",
+        "tokens: 2006->4328",
+        "+醬油的起源"
+      ],
+      "repair_action": "inspect_source_history"
+    },
+    {
+      "document_id": "zhwiki-5844",
+      "case_id": "zhwiki-5844-12654328-12786756",
+      "verdict": "uncertain",
+      "reason_zh": "新版以价格分组和品牌名单替换钢琴品牌小节，商业性与来源质量需进一步查历史。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "unsure",
+          "reason_zh": "新版以价格分组和品牌名单替换钢琴品牌小节，商业性与来源质量需进一步查历史。"
+        },
+        "contamination": {
+          "status": "unsure",
+          "reason_zh": "新版以价格分组和品牌名单替换钢琴品牌小节，商业性与来源质量需进一步查历史。"
+        },
+        "following_revert": {
+          "status": "unsure",
+          "reason_zh": "直接后继注释：/* 钢琴牌子 */。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: /* 钢琴牌子 */",
+        "following: /* 钢琴牌子 */",
+        "tokens: 3225->3918",
+        "-美国 BALDWIN 鲍德温 MASON & HAMLIN 梅森翰姆林 Steinway & Sons 史坦威 Robin Piano罗宾钢琴 Robin Player Piano罗宾钢琴自动演奏系统"
+      ],
+      "repair_action": "inspect_source_history"
+    },
+    {
+      "document_id": "zhwiki-7850",
+      "case_id": "zhwiki-7850-6038824-6286218",
+      "verdict": "exclude",
+      "reason_zh": "新版把电影苹果的长篇个人影评插入水果条目，直接后继撤销。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版把电影苹果的长篇个人影评插入水果条目，直接后继撤销。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版把电影苹果的长篇个人影评插入水果条目，直接后继撤销。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：取消由[[Special:Contributions/Surpasserster|Surpasserster]] ([[User talk:Surpasserster|對話]])所作出的修訂 6286218。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: ",
+        "following: 取消由[[Special:Contributions/Surpasserster|Surpasserster]] ([[User talk:Surpasserster|對話]])所作出的修訂 6286218",
+        "tokens: 1299->4472",
+        "+题记： 很久没再安静地仔细看完一部片子了，《苹果》是一个意外。我还清晰地记得以前的这种美妙的欣赏体验，还是在看《手机》、《盲井》和《父子》的为数不多的时候了。居然在选择了一个窗外下着雨的安静的夜晚，我静静地沉下心来，细细地看了李玉导演的《苹果》（又名《迷失北京》（Lost in Beijing））之后，那种难以言语的美妙的感觉又重新回来了。于是不吐不快，于是这篇影评产生了。"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "zhwiki-78590",
+      "case_id": "zhwiki-78590-531637-531786",
+      "verdict": "accept",
+      "reason_zh": "新版系统扩充网球局、盘和计分规则，后继继续同一规则章节。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新版系统扩充网球局、盘和计分规则，后继继续同一规则章节。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新版系统扩充网球局、盘和计分规则，后继继续同一规则章节。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "直接后继注释：/* 盘 */。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: /* 记分 */",
+        "following: /* 盘 */",
+        "tokens: 1066->1449",
+        "+一场网球比赛一般由一至五盘比赛构成，而一盘又一般分局。率先赢得规定局数的选手赢得一盘，而率先赢得规定盘数的选手则赢得比赛。"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-89054",
+      "case_id": "zhwiki-89054-41970400-42618950",
+      "verdict": "accept",
+      "reason_zh": "新版重组风筝小节并增加相关题咏，后继仅做分类维护。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新版重组风筝小节并增加相关题咏，后继仅做分类维护。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新版重组风筝小节并增加相关题咏，后继仅做分类维护。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "直接后继注释：机器人: 尚未清空的已重定向分类（[[CAT:中華民國傳統藝術與民俗文物]]→[[CAT:中華民國無形文化資產]]）。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: ",
+        "following: 机器人: 尚未清空的已重定向分类（[[CAT:中華民國傳統藝術與民俗文物]]→[[CAT:中華民國無形文化資產]]）",
+        "tokens: 1415->1901",
+        "-起源与发展"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-96013",
+      "case_id": "zhwiki-96013-38735121-38735132",
+      "verdict": "exclude",
+      "reason_zh": "新版复制带编辑标记的整页内容并插入 123，直接后继撤销。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "冻结案例与 pageid、标题和指定修订绑定。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "采集资产记录的新修订 parentid 等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希交由汇总审计器逐项复算。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版复制带编辑标记的整页内容并插入 123，直接后继撤销。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版复制带编辑标记的整页内容并插入 123，直接后继撤销。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注释：取消[[Special:Contributions/208.87.76.244|208.87.76.244]]（[[User talk:208.87.76.244|对话]]）的编辑；更改回[[Special:Contributions/Lanwi1|Lanwi1]]的最后一个版本。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一抽取范围可比较。"
+        }
+      },
+      "evidence_signals": [
+        "comment: /* 赛制 */",
+        "following: 取消[[Special:Contributions/208.87.76.244|208.87.76.244]]（[[User talk:208.87.76.244|对话]]）的编辑；更改回[[Special:Contributions/Lanwi1|Lanwi1]]的最后一个版本",
+        "tokens: 3905->10770",
+        "-赛制"
+      ],
+      "repair_action": "exclude_pair"
+    }
+  ]
+}

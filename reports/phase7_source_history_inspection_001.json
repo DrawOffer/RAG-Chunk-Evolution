@@ -1,0 +1,45 @@
+{
+  "schema": "phase7_source_history_inspection_v1",
+  "date": "2026-09-12",
+  "method_results_used": false,
+  "human_review": false,
+  "items": [
+    {
+      "case_id": "zhwiki-101341-1257682-1257748",
+      "prior_verdict": "revise",
+      "final_verdict": "exclude",
+      "reason_zh": "新增内容在后续修订中暂时延续，但主体是混入中文条目的长篇英文工序文本，开头还缺失首字母；它不满足中文来源完整性要求。",
+      "history_asset": "data/raw/revision_supplement_007/zh/history-121-1-0.json",
+      "history_asset_sha256": "2835a1452d78cd02e4e05aaf20dd81f9b38033f35b155f72b89c3c3b895d22fb",
+      "signals": ["1257748 后由 1257763、1257766、1257804 连续编辑", "新增英文正文首句为 he basic"]
+    },
+    {
+      "case_id": "zhwiki-105803-22579948-22617847",
+      "prior_verdict": "revise",
+      "final_verdict": "exclude",
+      "reason_zh": "该次扩写及其后两次编辑在 22646121 被明确回退，编辑摘要写明移除侵权，不能作为正常修订来源。",
+      "history_asset": "data/raw/revision_supplement_007/zh/history-69-0-0.json",
+      "history_asset_sha256": "49b1a14e0271ce60cec941a72f051a8de37418f43af20e6cd192e9800bf68125",
+      "signals": ["22646121 回退 3 次编辑", "摘要：移除侵权"]
+    },
+    {
+      "case_id": "zhwiki-132000-21227104-21323935",
+      "prior_verdict": "uncertain",
+      "final_verdict": "uncertain",
+      "reason_zh": "新增医院风险段落被立即小修并延续一段时间，但两个月后出现取消编辑；现有历史元数据不足以确认取消范围是否包含本次新增。",
+      "history_asset": "data/raw/revision_supplement_007/zh/history-82-0-0.json",
+      "history_asset_sha256": "341720e7b9c0244c98b9d41c087803b593c1295f2614d43c7948eab7181a2691",
+      "signals": ["21323968、21323981 继续编辑同一新增内容", "22174549 出现取消编辑摘要"]
+    },
+    {
+      "case_id": "zhwiki-33062-3183880-3183886",
+      "prior_verdict": "uncertain",
+      "final_verdict": "exclude",
+      "reason_zh": "本次大幅新增随后在 3294626 被明确删除，摘要指出为侵权内容；后续还出现恢复旧版和回退原创内容。",
+      "history_asset": "data/raw/revision_supplement_007/zh/history-08-0-0.json",
+      "history_asset_sha256": "02f708194397010a2355c7a97b3e224f712985c136020a14ed2274c41c89af5e",
+      "signals": ["3294626：删除侵权内容", "3337694：恢复旧版", "3337698：回退原创内容"]
+    }
+  ],
+  "summary": {"accept": 0, "exclude": 3, "revise": 0, "uncertain": 1}
+}

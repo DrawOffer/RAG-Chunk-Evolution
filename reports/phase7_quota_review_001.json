@@ -1,0 +1,21 @@
+{
+  "schema": "phase7_quota_review_v1",
+  "date": "2026-09-12",
+  "method_results_used": false,
+  "human_review": false,
+  "reviewer_files": {
+    "data/raw/revision_supplement_007/source_quota_reviews_001/reviewer-a.json": "2e405629d708f7c3e4320a6f95f152a6fd0f20f8369ac77226537324a6d61c62",
+    "data/raw/revision_supplement_007/source_quota_reviews_001/reviewer-b.json": "f34819f98a528bd2dde2c2e830aa1c4a85d2c14892c8cea5f4741e0960ca8426"
+  },
+  "items": [
+    {"case_id": "zhwiki-6039-21861393-21881733", "final_verdict": "exclude", "reason_zh": "两名审阅者均确认冻结正文遗漏 pre 区块中的实质说明；当前抽取合同不安全地泛化 pre 为正文，因此不纳入。"},
+    {"case_id": "zhwiki-233251-5317214-5760190", "final_verdict": "uncertain", "reason_zh": "审阅者对渐进翻译与中英重复污染存在分歧，且后续无摘要缩减；保留待人工确认。"},
+    {"case_id": "enwiki-38940-13216562-13216605", "final_verdict": "exclude", "reason_zh": "两名审阅者一致排除。"},
+    {"case_id": "enwiki-6458-265367144-265367872", "final_verdict": "accept", "reason_zh": "两名审阅者一致接受。"},
+    {"case_id": "enwiki-51258-166257919-166258906", "final_verdict": "exclude", "reason_zh": "两名审阅者一致排除。"},
+    {"case_id": "enwiki-298232-122690777-122833663", "final_verdict": "accept", "reason_zh": "两名审阅者一致接受。"},
+    {"case_id": "enwiki-61260-2305740-2324916", "final_verdict": "revise", "reason_zh": "正文修订正常；补充识别单数 External link 终止标题后，从相同快照重抽取。"},
+    {"case_id": "enwiki-52501-612680001-618410454", "final_verdict": "exclude", "reason_zh": "两名审阅者一致排除。"}
+  ],
+  "summary": {"accept": 2, "revise": 1, "uncertain": 1, "exclude": 4}
+}

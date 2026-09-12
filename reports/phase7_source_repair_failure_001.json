@@ -1,0 +1,8 @@
+{
+  "schema": "phase7_source_repair_failure_v1",
+  "date": "2026-09-12",
+  "status": "failed_before_output_creation",
+  "plan": "configs/revision_supplement_source_repair_001.json",
+  "error": "ValueError: Duplicate JSON key: history_overrides",
+  "effect": "No output directory or source artifact was created; the duplicate configuration keys were removed before retrying."
+}

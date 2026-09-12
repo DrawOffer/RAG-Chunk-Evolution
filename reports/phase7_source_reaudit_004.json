@@ -1,0 +1,73 @@
+{
+  "schema": "phase7_source_reaudit_v1",
+  "status": "pass",
+  "method_results_used": false,
+  "human_review": false,
+  "source_summary": {
+    "path": "runs/revision_supplement_sources_015",
+    "documents": 1,
+    "manifest_sha256": "f65c2ba30545652e03b7893880a1f9a90ddec8e3ec65bdd21dd223ebba7a7e68"
+  },
+  "programmatic_checks": {
+    "checked_documents": 1,
+    "errors": []
+  },
+  "review_summary": {
+    "files": [
+      "data/raw/revision_supplement_015/source_reviews_001/batch-001.json"
+    ],
+    "reviewed_documents": 1,
+    "verdict_counts": {
+      "exclude": 1
+    },
+    "repair_action_counts": {
+      "exclude_pair": 1
+    },
+    "missing_case_ids": [],
+    "extra_case_ids": [],
+    "errors": []
+  },
+  "items": [
+    {
+      "case_id": "enwiki-32558-5185398-5230413",
+      "checks": {
+        "adjacency": {
+          "reason_zh": "新版将九人排球整节替换为疑似侵权临时告示；这不是可直接比较的正常百科正文修订。",
+          "status": "pass"
+        },
+        "completeness": {
+          "reason_zh": "新版将九人排球整节替换为疑似侵权临时告示；这不是可直接比较的正常百科正文修订。",
+          "status": "issue"
+        },
+        "contamination": {
+          "reason_zh": "新版将九人排球整节替换为疑似侵权临时告示；这不是可直接比较的正常百科正文修订。",
+          "status": "pass"
+        },
+        "following_revert": {
+          "reason_zh": "新版将九人排球整节替换为疑似侵权临时告示；这不是可直接比较的正常百科正文修订。",
+          "status": "pass"
+        },
+        "identity": {
+          "reason_zh": "新版将九人排球整节替换为疑似侵权临时告示；这不是可直接比较的正常百科正文修订。",
+          "status": "pass"
+        },
+        "rendering_scope": {
+          "reason_zh": "新版将九人排球整节替换为疑似侵权临时告示；这不是可直接比较的正常百科正文修订。",
+          "status": "issue"
+        },
+        "text_hash": {
+          "reason_zh": "新版将九人排球整节替换为疑似侵权临时告示；这不是可直接比较的正常百科正文修订。",
+          "status": "pass"
+        }
+      },
+      "document_id": "enwiki-32558",
+      "evidence_signals": [
+        "comment: whole section is probably copyvio",
+        "new text contains copyright removal notice"
+      ],
+      "reason_zh": "新版将九人排球整节替换为疑似侵权临时告示；这不是可直接比较的正常百科正文修订。",
+      "repair_action": "exclude_pair",
+      "verdict": "exclude"
+    }
+  ]
+}

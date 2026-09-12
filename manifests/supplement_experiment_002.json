@@ -1,0 +1,43 @@
+{
+  "schema": "supplement_experiment_delivery_v1",
+  "date": "2026-09-12",
+  "protocol_version": "0.9",
+  "metric_version": "0.2",
+  "status": "exploratory_experiments_complete_with_collection_shortfall",
+  "documents": 93,
+  "questions": 186,
+  "human_gold": false,
+  "label_provenance": "ai_reviewed_not_human_gold",
+  "human_reviews_generated": 0,
+  "new_chunk_method_results": 279,
+  "chunk_success": 277,
+  "chunk_failed": 2,
+  "retrieval_rows_including_failed_and_duplicate_pools": 2208,
+  "final_held_out_used": false,
+  "retuning": false,
+  "successful_plan": "configs/supplement_experiment_005.json",
+  "failed_attempts_preserved": [
+    "runs/supplement_retrieval_002_primary_ai_consistent",
+    "runs/supplement_retrieval_003_primary_ai_consistent",
+    "runs/supplement_retrieval_004_primary_ai_consistent"
+  ],
+  "verification": {
+    "freeze_check": "passed",
+    "primary": {"documents": 76, "common_documents": 74, "chunk_failures": 2, "retrieval_misses": 12},
+    "diagnostic": {"documents": 17, "common_documents": 17, "chunk_failures": 0, "retrieval_misses": 0},
+    "budget_and_original_span_checks": "passed",
+    "independent_workload_check": "passed"
+  },
+  "remote_git_operations": false,
+  "artifact_sha256": {
+    "configs/supplement_experiment_005.json": "c31c7bb7510d7d334fdfcad92d1b8864eb34b3f2d885893c55218d3713781da7",
+    "configs/research_workflow_004.json": "48da54724334cb0191e859a807ddba41dfffb37809f8bffaf769a863fa2586c9",
+    "reports/supplement_experiment_002.json": "81b3c8aa42892728fe00ea4456cf2d9cebd49a18e2c12ebcd996bdcac3534cc6",
+    "runs/supplement_experiment_inputs_005/manifest.json": "187925ec39dde07c6ba7f0d3418177a82f783c2c82512a892af2e5cddbc58cd6",
+    "runs/supplement_comparison_005_primary_ai_consistent/manifest.json": "498278df087e601a3f8c5f65e363a2565a4f6d9b35d9f6830e8314352e580726",
+    "runs/supplement_retrieval_005_primary_ai_consistent/manifest.json": "6e2146af4089fd99bb181d4b492256ae0c8655eee9759ddfcc7bc241c1e7896c",
+    "runs/supplement_comparison_005_source_uncertain_diagnostic/manifest.json": "55c6426ace4c06426aec2f37631b1d3eebd21b00e99089fbc0459251381732ed",
+    "runs/supplement_retrieval_005_source_uncertain_diagnostic/manifest.json": "35a07d7097bfc5f23d3fcb82673a45083cef73ad315ee256bd2f8c1acca7291f",
+    "runs/supplement_experiment_results_005/manifest.json": "48c0e5f7a251ae904bf6bb77fbcb75ac8af06b720b6c38f1338d19278a292c18"
+  }
+}

@@ -1,0 +1,2058 @@
+{
+  "ai_source_exclusion": "Source contamination or unsupported/misclassified edits remain flagged; only substitute an already ranked candidate under this plan, retaining both. Never exclude because of method output.",
+  "automatic_contamination_filters": "Third batch is not inspected article-by-article. Exclusions are automatic and logged: revert/disruption hints in comments or tags; parent not in frozen metadata; raw bytes outside limits; prose length outside 1024-20000 units; changed math-node count; a following revision that reverts the pair. Every rejection is kept in failures.json and reported in the paper as automatic filtering.",
+  "band_order": [
+    "extreme",
+    "large",
+    "medium",
+    "small"
+  ],
+  "candidate_order": "For each language, extreme/large/medium/small. Exclude comments or tags with revert/disruption hints; require parent within frozen metadata and both raw sizes within limits. Rank matching byte band first, then closest byte-band midpoint, article list order, newest revision. If needed include same-size rewrite candidates after band-matched candidates. Fetch until three distinct eligible articles in each actual prose band or budget exhausted; do not count a document twice. Candidates with actual band differing from requested band may fill that actual band if it still lacks quota. Preserve every disposition.",
+  "concurrency": "one serial request stream per language; two streams total; at least 3 seconds per request",
+  "cutoff": "2026-09-12T00:00:00Z",
+  "date": "2026-09-11",
+  "excluded_document_ids": [
+    "enwiki-10568",
+    "enwiki-12581",
+    "enwiki-12877572",
+    "enwiki-143689",
+    "enwiki-15368428",
+    "enwiki-166459",
+    "enwiki-172111",
+    "enwiki-17727",
+    "enwiki-24508",
+    "enwiki-25897",
+    "enwiki-27999",
+    "enwiki-29831",
+    "enwiki-29969",
+    "enwiki-30003",
+    "enwiki-30598",
+    "enwiki-3397",
+    "enwiki-36969",
+    "enwiki-375313",
+    "enwiki-37585",
+    "enwiki-4146",
+    "enwiki-43490",
+    "enwiki-44723",
+    "enwiki-49105",
+    "enwiki-50771",
+    "enwiki-51892",
+    "enwiki-52648",
+    "enwiki-57875",
+    "enwiki-58017",
+    "enwiki-604727",
+    "enwiki-60883",
+    "enwiki-6449",
+    "enwiki-67028",
+    "enwiki-7089",
+    "enwiki-81036",
+    "enwiki-9096372",
+    "zhwiki-1128316",
+    "zhwiki-132197",
+    "zhwiki-144880",
+    "zhwiki-147863",
+    "zhwiki-16988",
+    "zhwiki-2107",
+    "zhwiki-214499",
+    "zhwiki-221907",
+    "zhwiki-238767",
+    "zhwiki-24298",
+    "zhwiki-24581",
+    "zhwiki-2793",
+    "zhwiki-286259",
+    "zhwiki-287735",
+    "zhwiki-3720",
+    "zhwiki-38843",
+    "zhwiki-41836",
+    "zhwiki-43886",
+    "zhwiki-4723",
+    "zhwiki-48695",
+    "zhwiki-50203",
+    "zhwiki-64902",
+    "zhwiki-68653",
+    "zhwiki-75266",
+    "zhwiki-80319",
+    "zhwiki-86694",
+    "zhwiki-92322",
+    "zhwiki-9441",
+    "zhwiki-97710"
+  ],
+  "excluded_document_ids_note": "Extended before acquisition with every document_id in reports/paper_benchmark_ids_001.json (phase 6A); 64 unique ids cover the 36 ids recorded in configs plus all additional frozen benchmark ids.",
+  "excluded_topic_groups": [
+    "air_conditioning",
+    "aquarium",
+    "association_football",
+    "battery",
+    "bicycle",
+    "botanical_garden",
+    "bread",
+    "bridge",
+    "bus",
+    "camera",
+    "chocolate",
+    "cinema",
+    "clock",
+    "coffee",
+    "dishwasher",
+    "electric_fan",
+    "elevator",
+    "escalator",
+    "ferry",
+    "flashlight",
+    "glass",
+    "library",
+    "microwave_oven",
+    "museum",
+    "park",
+    "pencil",
+    "post_office",
+    "printing",
+    "radio",
+    "refrigerator",
+    "rice_cooker",
+    "road",
+    "soap",
+    "swimming",
+    "tea",
+    "telephone",
+    "television",
+    "textile",
+    "theatre",
+    "traffic_light",
+    "train",
+    "tram",
+    "umbrella",
+    "vacuum_cleaner",
+    "vacuum_flask",
+    "washing_machine",
+    "watch",
+    "windmill",
+    "zoo"
+  ],
+  "history_windows": [
+    {
+      "direction": "older",
+      "limit": 500,
+      "start": "2026-09-12T00:00:00Z"
+    },
+    {
+      "direction": "newer",
+      "end": "2026-09-12T00:00:00Z",
+      "limit": 1000
+    }
+  ],
+  "human_delivery": "At most 3 questions/6 version tasks per page batch; AI doubts and accepted-item sampling highlighted; no auto-human approval.",
+  "max_http_attempts_per_request": 3,
+  "max_pairs_per_article": 8,
+  "max_pairs_per_language": 400,
+  "max_raw_bytes": 250000,
+  "max_source_tokens": 20000,
+  "metric_version": "v0.2",
+  "min_raw_bytes": 3000,
+  "min_source_tokens": 1024,
+  "on_shortfall": "Report explicit coverage gaps per language and band; no synthetic substitutes, no lowered gates, no silent scope expansion; articles without reviewed questions enter the cost tables only.",
+  "output_directory": "runs/revision_supplement_sources_007",
+  "pair_source_rules": "Verify page/revision/parent, timestamps, raw content and parse identity; same frozen prose extractor. Exclude empty/unchanged/short/overlong prose, changed math-node count and disruption hints. Mark extraction limitations. Initial selection is provisional pending AI source inspection. Do not use chunker/retrieval results.",
+  "protocol_version": "v0.9",
+  "questions": "Two source-derived questions per selected article; target 320. Same drafting/review workflow as batch two (configs/revision_supplement_ai_001.json), in batches of at most 24 articles. Labels stay ai_reviewed_not_human_gold; a seeded human spot check of 40 version labels follows.",
+  "raw_directory": "data/raw/revision_supplement_007",
+  "requirements": "configs/revision_dataset_requirements_001.json",
+  "revert_shorthand_filter": true,
+  "samples": [
+    {
+      "article_order": 0,
+      "language": "zh",
+      "title": "牛奶",
+      "topic": "牛奶",
+      "topic_group": "milk"
+    },
+    {
+      "article_order": 0,
+      "language": "en",
+      "title": "Milk",
+      "topic": "牛奶",
+      "topic_group": "milk"
+    },
+    {
+      "article_order": 1,
+      "language": "zh",
+      "title": "奶酪",
+      "topic": "奶酪",
+      "topic_group": "cheese"
+    },
+    {
+      "article_order": 1,
+      "language": "en",
+      "title": "Cheese",
+      "topic": "奶酪",
+      "topic_group": "cheese"
+    },
+    {
+      "article_order": 2,
+      "language": "zh",
+      "title": "黄油",
+      "topic": "黄油",
+      "topic_group": "butter"
+    },
+    {
+      "article_order": 2,
+      "language": "en",
+      "title": "Butter",
+      "topic": "黄油",
+      "topic_group": "butter"
+    },
+    {
+      "article_order": 3,
+      "language": "zh",
+      "title": "酸奶",
+      "topic": "酸奶",
+      "topic_group": "yogurt"
+    },
+    {
+      "article_order": 3,
+      "language": "en",
+      "title": "Yogurt",
+      "topic": "酸奶",
+      "topic_group": "yogurt"
+    },
+    {
+      "article_order": 4,
+      "language": "zh",
+      "title": "蜂蜜",
+      "topic": "蜂蜜",
+      "topic_group": "honey"
+    },
+    {
+      "article_order": 4,
+      "language": "en",
+      "title": "Honey",
+      "topic": "蜂蜜",
+      "topic_group": "honey"
+    },
+    {
+      "article_order": 5,
+      "language": "zh",
+      "title": "食盐",
+      "topic": "食盐",
+      "topic_group": "salt"
+    },
+    {
+      "article_order": 5,
+      "language": "en",
+      "title": "Salt",
+      "topic": "食盐",
+      "topic_group": "salt"
+    },
+    {
+      "article_order": 6,
+      "language": "zh",
+      "title": "糖",
+      "topic": "糖",
+      "topic_group": "sugar"
+    },
+    {
+      "article_order": 6,
+      "language": "en",
+      "title": "Sugar",
+      "topic": "糖",
+      "topic_group": "sugar"
+    },
+    {
+      "article_order": 7,
+      "language": "zh",
+      "title": "醋",
+      "topic": "醋",
+      "topic_group": "vinegar"
+    },
+    {
+      "article_order": 7,
+      "language": "en",
+      "title": "Vinegar",
+      "topic": "醋",
+      "topic_group": "vinegar"
+    },
+    {
+      "article_order": 8,
+      "language": "zh",
+      "title": "酱油",
+      "topic": "酱油",
+      "topic_group": "soy_sauce"
+    },
+    {
+      "article_order": 8,
+      "language": "en",
+      "title": "Soy sauce",
+      "topic": "酱油",
+      "topic_group": "soy_sauce"
+    },
+    {
+      "article_order": 9,
+      "language": "zh",
+      "title": "豆腐",
+      "topic": "豆腐",
+      "topic_group": "tofu"
+    },
+    {
+      "article_order": 9,
+      "language": "en",
+      "title": "Tofu",
+      "topic": "豆腐",
+      "topic_group": "tofu"
+    },
+    {
+      "article_order": 10,
+      "language": "zh",
+      "title": "面条",
+      "topic": "面条",
+      "topic_group": "noodle"
+    },
+    {
+      "article_order": 10,
+      "language": "en",
+      "title": "Noodle",
+      "topic": "面条",
+      "topic_group": "noodle"
+    },
+    {
+      "article_order": 11,
+      "language": "zh",
+      "title": "比萨",
+      "topic": "比萨",
+      "topic_group": "pizza"
+    },
+    {
+      "article_order": 11,
+      "language": "en",
+      "title": "Pizza",
+      "topic": "比萨",
+      "topic_group": "pizza"
+    },
+    {
+      "article_order": 12,
+      "language": "zh",
+      "title": "汉堡包",
+      "topic": "汉堡包",
+      "topic_group": "hamburger"
+    },
+    {
+      "article_order": 12,
+      "language": "en",
+      "title": "Hamburger",
+      "topic": "汉堡包",
+      "topic_group": "hamburger"
+    },
+    {
+      "article_order": 13,
+      "language": "zh",
+      "title": "三明治",
+      "topic": "三明治",
+      "topic_group": "sandwich"
+    },
+    {
+      "article_order": 13,
+      "language": "en",
+      "title": "Sandwich",
+      "topic": "三明治",
+      "topic_group": "sandwich"
+    },
+    {
+      "article_order": 14,
+      "language": "zh",
+      "title": "饼干",
+      "topic": "饼干",
+      "topic_group": "biscuit"
+    },
+    {
+      "article_order": 14,
+      "language": "en",
+      "title": "Biscuit",
+      "topic": "饼干",
+      "topic_group": "biscuit"
+    },
+    {
+      "article_order": 15,
+      "language": "zh",
+      "title": "蛋糕",
+      "topic": "蛋糕",
+      "topic_group": "cake"
+    },
+    {
+      "article_order": 15,
+      "language": "en",
+      "title": "Cake",
+      "topic": "蛋糕",
+      "topic_group": "cake"
+    },
+    {
+      "article_order": 16,
+      "language": "zh",
+      "title": "啤酒",
+      "topic": "啤酒",
+      "topic_group": "beer"
+    },
+    {
+      "article_order": 16,
+      "language": "en",
+      "title": "Beer",
+      "topic": "啤酒",
+      "topic_group": "beer"
+    },
+    {
+      "article_order": 17,
+      "language": "zh",
+      "title": "葡萄酒",
+      "topic": "葡萄酒",
+      "topic_group": "wine"
+    },
+    {
+      "article_order": 17,
+      "language": "en",
+      "title": "Wine",
+      "topic": "葡萄酒",
+      "topic_group": "wine"
+    },
+    {
+      "article_order": 18,
+      "language": "zh",
+      "title": "果汁",
+      "topic": "果汁",
+      "topic_group": "juice"
+    },
+    {
+      "article_order": 18,
+      "language": "en",
+      "title": "Juice",
+      "topic": "果汁",
+      "topic_group": "juice"
+    },
+    {
+      "article_order": 19,
+      "language": "zh",
+      "title": "苹果",
+      "topic": "苹果",
+      "topic_group": "apple"
+    },
+    {
+      "article_order": 19,
+      "language": "en",
+      "title": "Apple",
+      "topic": "苹果",
+      "topic_group": "apple"
+    },
+    {
+      "article_order": 20,
+      "language": "zh",
+      "title": "香蕉",
+      "topic": "香蕉",
+      "topic_group": "banana"
+    },
+    {
+      "article_order": 20,
+      "language": "en",
+      "title": "Banana",
+      "topic": "香蕉",
+      "topic_group": "banana"
+    },
+    {
+      "article_order": 21,
+      "language": "zh",
+      "title": "番茄",
+      "topic": "番茄",
+      "topic_group": "tomato"
+    },
+    {
+      "article_order": 21,
+      "language": "en",
+      "title": "Tomato",
+      "topic": "番茄",
+      "topic_group": "tomato"
+    },
+    {
+      "article_order": 22,
+      "language": "zh",
+      "title": "马铃薯",
+      "topic": "马铃薯",
+      "topic_group": "potato"
+    },
+    {
+      "article_order": 22,
+      "language": "en",
+      "title": "Potato",
+      "topic": "马铃薯",
+      "topic_group": "potato"
+    },
+    {
+      "article_order": 23,
+      "language": "zh",
+      "title": "洋葱",
+      "topic": "洋葱",
+      "topic_group": "onion"
+    },
+    {
+      "article_order": 23,
+      "language": "en",
+      "title": "Onion",
+      "topic": "洋葱",
+      "topic_group": "onion"
+    },
+    {
+      "article_order": 24,
+      "language": "zh",
+      "title": "大蒜",
+      "topic": "大蒜",
+      "topic_group": "garlic"
+    },
+    {
+      "article_order": 24,
+      "language": "en",
+      "title": "Garlic",
+      "topic": "大蒜",
+      "topic_group": "garlic"
+    },
+    {
+      "article_order": 25,
+      "language": "zh",
+      "title": "冰淇淋",
+      "topic": "冰淇淋",
+      "topic_group": "ice_cream"
+    },
+    {
+      "article_order": 25,
+      "language": "en",
+      "title": "Ice cream",
+      "topic": "冰淇淋",
+      "topic_group": "ice_cream"
+    },
+    {
+      "article_order": 26,
+      "language": "zh",
+      "title": "椅子",
+      "topic": "椅子",
+      "topic_group": "chair"
+    },
+    {
+      "article_order": 26,
+      "language": "en",
+      "title": "Chair",
+      "topic": "椅子",
+      "topic_group": "chair"
+    },
+    {
+      "article_order": 27,
+      "language": "zh",
+      "title": "桌子",
+      "topic": "桌子",
+      "topic_group": "table_furniture"
+    },
+    {
+      "article_order": 27,
+      "language": "en",
+      "title": "Table (furniture)",
+      "topic": "桌子",
+      "topic_group": "table_furniture"
+    },
+    {
+      "article_order": 28,
+      "language": "zh",
+      "title": "床",
+      "topic": "床",
+      "topic_group": "bed"
+    },
+    {
+      "article_order": 28,
+      "language": "en",
+      "title": "Bed",
+      "topic": "床",
+      "topic_group": "bed"
+    },
+    {
+      "article_order": 29,
+      "language": "zh",
+      "title": "沙发",
+      "topic": "沙发",
+      "topic_group": "couch"
+    },
+    {
+      "article_order": 29,
+      "language": "en",
+      "title": "Couch",
+      "topic": "沙发",
+      "topic_group": "couch"
+    },
+    {
+      "article_order": 30,
+      "language": "zh",
+      "title": "书架",
+      "topic": "书架",
+      "topic_group": "bookcase"
+    },
+    {
+      "article_order": 30,
+      "language": "en",
+      "title": "Bookcase",
+      "topic": "书架",
+      "topic_group": "bookcase"
+    },
+    {
+      "article_order": 31,
+      "language": "zh",
+      "title": "门",
+      "topic": "门",
+      "topic_group": "door"
+    },
+    {
+      "article_order": 31,
+      "language": "en",
+      "title": "Door",
+      "topic": "门",
+      "topic_group": "door"
+    },
+    {
+      "article_order": 32,
+      "language": "zh",
+      "title": "窗",
+      "topic": "窗",
+      "topic_group": "window"
+    },
+    {
+      "article_order": 32,
+      "language": "en",
+      "title": "Window",
+      "topic": "窗",
+      "topic_group": "window"
+    },
+    {
+      "article_order": 33,
+      "language": "zh",
+      "title": "楼梯",
+      "topic": "楼梯",
+      "topic_group": "stairs"
+    },
+    {
+      "article_order": 33,
+      "language": "en",
+      "title": "Stairs",
+      "topic": "楼梯",
+      "topic_group": "stairs"
+    },
+    {
+      "article_order": 34,
+      "language": "zh",
+      "title": "屋顶",
+      "topic": "屋顶",
+      "topic_group": "roof"
+    },
+    {
+      "article_order": 34,
+      "language": "en",
+      "title": "Roof",
+      "topic": "屋顶",
+      "topic_group": "roof"
+    },
+    {
+      "article_order": 35,
+      "language": "zh",
+      "title": "烟囱",
+      "topic": "烟囱",
+      "topic_group": "chimney"
+    },
+    {
+      "article_order": 35,
+      "language": "en",
+      "title": "Chimney",
+      "topic": "烟囱",
+      "topic_group": "chimney"
+    },
+    {
+      "article_order": 36,
+      "language": "zh",
+      "title": "白炽灯",
+      "topic": "白炽灯",
+      "topic_group": "light_bulb"
+    },
+    {
+      "article_order": 36,
+      "language": "en",
+      "title": "Incandescent light bulb",
+      "topic": "白炽灯",
+      "topic_group": "light_bulb"
+    },
+    {
+      "article_order": 37,
+      "language": "zh",
+      "title": "蜡烛",
+      "topic": "蜡烛",
+      "topic_group": "candle"
+    },
+    {
+      "article_order": 37,
+      "language": "en",
+      "title": "Candle",
+      "topic": "蜡烛",
+      "topic_group": "candle"
+    },
+    {
+      "article_order": 38,
+      "language": "zh",
+      "title": "镜子",
+      "topic": "镜子",
+      "topic_group": "mirror"
+    },
+    {
+      "article_order": 38,
+      "language": "en",
+      "title": "Mirror",
+      "topic": "镜子",
+      "topic_group": "mirror"
+    },
+    {
+      "article_order": 39,
+      "language": "zh",
+      "title": "梳子",
+      "topic": "梳子",
+      "topic_group": "comb"
+    },
+    {
+      "article_order": 39,
+      "language": "en",
+      "title": "Comb",
+      "topic": "梳子",
+      "topic_group": "comb"
+    },
+    {
+      "article_order": 40,
+      "language": "zh",
+      "title": "牙刷",
+      "topic": "牙刷",
+      "topic_group": "toothbrush"
+    },
+    {
+      "article_order": 40,
+      "language": "en",
+      "title": "Toothbrush",
+      "topic": "牙刷",
+      "topic_group": "toothbrush"
+    },
+    {
+      "article_order": 41,
+      "language": "zh",
+      "title": "牙膏",
+      "topic": "牙膏",
+      "topic_group": "toothpaste"
+    },
+    {
+      "article_order": 41,
+      "language": "en",
+      "title": "Toothpaste",
+      "topic": "牙膏",
+      "topic_group": "toothpaste"
+    },
+    {
+      "article_order": 42,
+      "language": "zh",
+      "title": "毛巾",
+      "topic": "毛巾",
+      "topic_group": "towel"
+    },
+    {
+      "article_order": 42,
+      "language": "en",
+      "title": "Towel",
+      "topic": "毛巾",
+      "topic_group": "towel"
+    },
+    {
+      "article_order": 43,
+      "language": "zh",
+      "title": "剪刀",
+      "topic": "剪刀",
+      "topic_group": "scissors"
+    },
+    {
+      "article_order": 43,
+      "language": "en",
+      "title": "Scissors",
+      "topic": "剪刀",
+      "topic_group": "scissors"
+    },
+    {
+      "article_order": 44,
+      "language": "zh",
+      "title": "刀",
+      "topic": "刀",
+      "topic_group": "knife"
+    },
+    {
+      "article_order": 44,
+      "language": "en",
+      "title": "Knife",
+      "topic": "刀",
+      "topic_group": "knife"
+    },
+    {
+      "article_order": 45,
+      "language": "zh",
+      "title": "叉子",
+      "topic": "叉子",
+      "topic_group": "fork"
+    },
+    {
+      "article_order": 45,
+      "language": "en",
+      "title": "Fork",
+      "topic": "叉子",
+      "topic_group": "fork"
+    },
+    {
+      "article_order": 46,
+      "language": "zh",
+      "title": "汤匙",
+      "topic": "汤匙",
+      "topic_group": "spoon"
+    },
+    {
+      "article_order": 46,
+      "language": "en",
+      "title": "Spoon",
+      "topic": "汤匙",
+      "topic_group": "spoon"
+    },
+    {
+      "article_order": 47,
+      "language": "zh",
+      "title": "筷子",
+      "topic": "筷子",
+      "topic_group": "chopsticks"
+    },
+    {
+      "article_order": 47,
+      "language": "en",
+      "title": "Chopsticks",
+      "topic": "筷子",
+      "topic_group": "chopsticks"
+    },
+    {
+      "article_order": 48,
+      "language": "zh",
+      "title": "碗",
+      "topic": "碗",
+      "topic_group": "bowl"
+    },
+    {
+      "article_order": 48,
+      "language": "en",
+      "title": "Bowl",
+      "topic": "碗",
+      "topic_group": "bowl"
+    },
+    {
+      "article_order": 49,
+      "language": "zh",
+      "title": "杯子",
+      "topic": "杯子",
+      "topic_group": "cup"
+    },
+    {
+      "article_order": 49,
+      "language": "en",
+      "title": "Cup",
+      "topic": "杯子",
+      "topic_group": "cup"
+    },
+    {
+      "article_order": 50,
+      "language": "zh",
+      "title": "瓶子",
+      "topic": "瓶子",
+      "topic_group": "bottle"
+    },
+    {
+      "article_order": 50,
+      "language": "en",
+      "title": "Bottle",
+      "topic": "瓶子",
+      "topic_group": "bottle"
+    },
+    {
+      "article_order": 51,
+      "language": "zh",
+      "title": "烤箱",
+      "topic": "烤箱",
+      "topic_group": "oven"
+    },
+    {
+      "article_order": 51,
+      "language": "en",
+      "title": "Oven",
+      "topic": "烤箱",
+      "topic_group": "oven"
+    },
+    {
+      "article_order": 52,
+      "language": "zh",
+      "title": "炉灶",
+      "topic": "炉灶",
+      "topic_group": "kitchen_stove"
+    },
+    {
+      "article_order": 52,
+      "language": "en",
+      "title": "Kitchen stove",
+      "topic": "炉灶",
+      "topic_group": "kitchen_stove"
+    },
+    {
+      "article_order": 53,
+      "language": "zh",
+      "title": "水壶",
+      "topic": "水壶",
+      "topic_group": "kettle"
+    },
+    {
+      "article_order": 53,
+      "language": "en",
+      "title": "Kettle",
+      "topic": "水壶",
+      "topic_group": "kettle"
+    },
+    {
+      "article_order": 54,
+      "language": "zh",
+      "title": "吹风机",
+      "topic": "吹风机",
+      "topic_group": "hair_dryer"
+    },
+    {
+      "article_order": 54,
+      "language": "en",
+      "title": "Hair dryer",
+      "topic": "吹风机",
+      "topic_group": "hair_dryer"
+    },
+    {
+      "article_order": 55,
+      "language": "zh",
+      "title": "熨斗",
+      "topic": "熨斗",
+      "topic_group": "clothes_iron"
+    },
+    {
+      "article_order": 55,
+      "language": "en",
+      "title": "Clothes iron",
+      "topic": "熨斗",
+      "topic_group": "clothes_iron"
+    },
+    {
+      "article_order": 56,
+      "language": "zh",
+      "title": "缝纫机",
+      "topic": "缝纫机",
+      "topic_group": "sewing_machine"
+    },
+    {
+      "article_order": 56,
+      "language": "en",
+      "title": "Sewing machine",
+      "topic": "缝纫机",
+      "topic_group": "sewing_machine"
+    },
+    {
+      "article_order": 57,
+      "language": "zh",
+      "title": "钉子",
+      "topic": "钉子",
+      "topic_group": "nail"
+    },
+    {
+      "article_order": 57,
+      "language": "en",
+      "title": "Nail (fastener)",
+      "topic": "钉子",
+      "topic_group": "nail"
+    },
+    {
+      "article_order": 58,
+      "language": "zh",
+      "title": "螺丝",
+      "topic": "螺丝",
+      "topic_group": "screw"
+    },
+    {
+      "article_order": 58,
+      "language": "en",
+      "title": "Screw",
+      "topic": "螺丝",
+      "topic_group": "screw"
+    },
+    {
+      "article_order": 59,
+      "language": "zh",
+      "title": "锤子",
+      "topic": "锤子",
+      "topic_group": "hammer"
+    },
+    {
+      "article_order": 59,
+      "language": "en",
+      "title": "Hammer",
+      "topic": "锤子",
+      "topic_group": "hammer"
+    },
+    {
+      "article_order": 60,
+      "language": "zh",
+      "title": "锯",
+      "topic": "锯",
+      "topic_group": "saw"
+    },
+    {
+      "article_order": 60,
+      "language": "en",
+      "title": "Saw",
+      "topic": "锯",
+      "topic_group": "saw"
+    },
+    {
+      "article_order": 61,
+      "language": "zh",
+      "title": "梯子",
+      "topic": "梯子",
+      "topic_group": "ladder"
+    },
+    {
+      "article_order": 61,
+      "language": "en",
+      "title": "Ladder",
+      "topic": "梯子",
+      "topic_group": "ladder"
+    },
+    {
+      "article_order": 62,
+      "language": "zh",
+      "title": "绳索",
+      "topic": "绳索",
+      "topic_group": "rope"
+    },
+    {
+      "article_order": 62,
+      "language": "en",
+      "title": "Rope",
+      "topic": "绳索",
+      "topic_group": "rope"
+    },
+    {
+      "article_order": 63,
+      "language": "zh",
+      "title": "锁",
+      "topic": "锁",
+      "topic_group": "lock"
+    },
+    {
+      "article_order": 63,
+      "language": "en",
+      "title": "Lock (security device)",
+      "topic": "锁",
+      "topic_group": "lock"
+    },
+    {
+      "article_order": 64,
+      "language": "zh",
+      "title": "钥匙",
+      "topic": "钥匙",
+      "topic_group": "key"
+    },
+    {
+      "article_order": 64,
+      "language": "en",
+      "title": "Key (lock)",
+      "topic": "钥匙",
+      "topic_group": "key"
+    },
+    {
+      "article_order": 65,
+      "language": "zh",
+      "title": "鞋",
+      "topic": "鞋",
+      "topic_group": "shoe"
+    },
+    {
+      "article_order": 65,
+      "language": "en",
+      "title": "Shoe",
+      "topic": "鞋",
+      "topic_group": "shoe"
+    },
+    {
+      "article_order": 66,
+      "language": "zh",
+      "title": "帽子",
+      "topic": "帽子",
+      "topic_group": "hat"
+    },
+    {
+      "article_order": 66,
+      "language": "en",
+      "title": "Hat",
+      "topic": "帽子",
+      "topic_group": "hat"
+    },
+    {
+      "article_order": 67,
+      "language": "zh",
+      "title": "手套",
+      "topic": "手套",
+      "topic_group": "glove"
+    },
+    {
+      "article_order": 67,
+      "language": "en",
+      "title": "Glove",
+      "topic": "手套",
+      "topic_group": "glove"
+    },
+    {
+      "article_order": 68,
+      "language": "zh",
+      "title": "袜子",
+      "topic": "袜子",
+      "topic_group": "sock"
+    },
+    {
+      "article_order": 68,
+      "language": "en",
+      "title": "Sock",
+      "topic": "袜子",
+      "topic_group": "sock"
+    },
+    {
+      "article_order": 69,
+      "language": "zh",
+      "title": "牛仔裤",
+      "topic": "牛仔裤",
+      "topic_group": "jeans"
+    },
+    {
+      "article_order": 69,
+      "language": "en",
+      "title": "Jeans",
+      "topic": "牛仔裤",
+      "topic_group": "jeans"
+    },
+    {
+      "article_order": 70,
+      "language": "zh",
+      "title": "T恤",
+      "topic": "T恤",
+      "topic_group": "t_shirt"
+    },
+    {
+      "article_order": 70,
+      "language": "en",
+      "title": "T-shirt",
+      "topic": "T恤",
+      "topic_group": "t_shirt"
+    },
+    {
+      "article_order": 71,
+      "language": "zh",
+      "title": "领带",
+      "topic": "领带",
+      "topic_group": "necktie"
+    },
+    {
+      "article_order": 71,
+      "language": "en",
+      "title": "Necktie",
+      "topic": "领带",
+      "topic_group": "necktie"
+    },
+    {
+      "article_order": 72,
+      "language": "zh",
+      "title": "眼镜",
+      "topic": "眼镜",
+      "topic_group": "glasses"
+    },
+    {
+      "article_order": 72,
+      "language": "en",
+      "title": "Glasses",
+      "topic": "眼镜",
+      "topic_group": "glasses"
+    },
+    {
+      "article_order": 73,
+      "language": "zh",
+      "title": "太阳镜",
+      "topic": "太阳镜",
+      "topic_group": "sunglasses"
+    },
+    {
+      "article_order": 73,
+      "language": "en",
+      "title": "Sunglasses",
+      "topic": "太阳镜",
+      "topic_group": "sunglasses"
+    },
+    {
+      "article_order": 74,
+      "language": "zh",
+      "title": "背包",
+      "topic": "背包",
+      "topic_group": "backpack"
+    },
+    {
+      "article_order": 74,
+      "language": "en",
+      "title": "Backpack",
+      "topic": "背包",
+      "topic_group": "backpack"
+    },
+    {
+      "article_order": 75,
+      "language": "zh",
+      "title": "钱包",
+      "topic": "钱包",
+      "topic_group": "wallet"
+    },
+    {
+      "article_order": 75,
+      "language": "en",
+      "title": "Wallet",
+      "topic": "钱包",
+      "topic_group": "wallet"
+    },
+    {
+      "article_order": 76,
+      "language": "zh",
+      "title": "出租车",
+      "topic": "出租车",
+      "topic_group": "taxi"
+    },
+    {
+      "article_order": 76,
+      "language": "en",
+      "title": "Taxi",
+      "topic": "出租车",
+      "topic_group": "taxi"
+    },
+    {
+      "article_order": 77,
+      "language": "zh",
+      "title": "机场",
+      "topic": "机场",
+      "topic_group": "airport"
+    },
+    {
+      "article_order": 77,
+      "language": "en",
+      "title": "Airport",
+      "topic": "机场",
+      "topic_group": "airport"
+    },
+    {
+      "article_order": 78,
+      "language": "zh",
+      "title": "港口",
+      "topic": "港口",
+      "topic_group": "port"
+    },
+    {
+      "article_order": 78,
+      "language": "en",
+      "title": "Port",
+      "topic": "港口",
+      "topic_group": "port"
+    },
+    {
+      "article_order": 79,
+      "language": "zh",
+      "title": "隧道",
+      "topic": "隧道",
+      "topic_group": "tunnel"
+    },
+    {
+      "article_order": 79,
+      "language": "en",
+      "title": "Tunnel",
+      "topic": "隧道",
+      "topic_group": "tunnel"
+    },
+    {
+      "article_order": 80,
+      "language": "zh",
+      "title": "停车场",
+      "topic": "停车场",
+      "topic_group": "parking_lot"
+    },
+    {
+      "article_order": 80,
+      "language": "en",
+      "title": "Parking lot",
+      "topic": "停车场",
+      "topic_group": "parking_lot"
+    },
+    {
+      "article_order": 81,
+      "language": "zh",
+      "title": "加油站",
+      "topic": "加油站",
+      "topic_group": "filling_station"
+    },
+    {
+      "article_order": 81,
+      "language": "en",
+      "title": "Filling station",
+      "topic": "加油站",
+      "topic_group": "filling_station"
+    },
+    {
+      "article_order": 82,
+      "language": "zh",
+      "title": "医院",
+      "topic": "医院",
+      "topic_group": "hospital"
+    },
+    {
+      "article_order": 82,
+      "language": "en",
+      "title": "Hospital",
+      "topic": "医院",
+      "topic_group": "hospital"
+    },
+    {
+      "article_order": 83,
+      "language": "zh",
+      "title": "学校",
+      "topic": "学校",
+      "topic_group": "school"
+    },
+    {
+      "article_order": 83,
+      "language": "en",
+      "title": "School",
+      "topic": "学校",
+      "topic_group": "school"
+    },
+    {
+      "article_order": 84,
+      "language": "zh",
+      "title": "银行",
+      "topic": "银行",
+      "topic_group": "bank"
+    },
+    {
+      "article_order": 84,
+      "language": "en",
+      "title": "Bank",
+      "topic": "银行",
+      "topic_group": "bank"
+    },
+    {
+      "article_order": 85,
+      "language": "zh",
+      "title": "超级市场",
+      "topic": "超级市场",
+      "topic_group": "supermarket"
+    },
+    {
+      "article_order": 85,
+      "language": "en",
+      "title": "Supermarket",
+      "topic": "超级市场",
+      "topic_group": "supermarket"
+    },
+    {
+      "article_order": 86,
+      "language": "zh",
+      "title": "餐厅",
+      "topic": "餐厅",
+      "topic_group": "restaurant"
+    },
+    {
+      "article_order": 86,
+      "language": "en",
+      "title": "Restaurant",
+      "topic": "餐厅",
+      "topic_group": "restaurant"
+    },
+    {
+      "article_order": 87,
+      "language": "zh",
+      "title": "咖啡馆",
+      "topic": "咖啡馆",
+      "topic_group": "coffeehouse"
+    },
+    {
+      "article_order": 87,
+      "language": "en",
+      "title": "Coffeehouse",
+      "topic": "咖啡馆",
+      "topic_group": "coffeehouse"
+    },
+    {
+      "article_order": 88,
+      "language": "zh",
+      "title": "酒店",
+      "topic": "酒店",
+      "topic_group": "hotel"
+    },
+    {
+      "article_order": 88,
+      "language": "en",
+      "title": "Hotel",
+      "topic": "酒店",
+      "topic_group": "hotel"
+    },
+    {
+      "article_order": 89,
+      "language": "zh",
+      "title": "邮票",
+      "topic": "邮票",
+      "topic_group": "postage_stamp"
+    },
+    {
+      "article_order": 89,
+      "language": "en",
+      "title": "Postage stamp",
+      "topic": "邮票",
+      "topic_group": "postage_stamp"
+    },
+    {
+      "article_order": 90,
+      "language": "zh",
+      "title": "报纸",
+      "topic": "报纸",
+      "topic_group": "newspaper"
+    },
+    {
+      "article_order": 90,
+      "language": "en",
+      "title": "Newspaper",
+      "topic": "报纸",
+      "topic_group": "newspaper"
+    },
+    {
+      "article_order": 91,
+      "language": "zh",
+      "title": "杂志",
+      "topic": "杂志",
+      "topic_group": "magazine"
+    },
+    {
+      "article_order": 91,
+      "language": "en",
+      "title": "Magazine",
+      "topic": "杂志",
+      "topic_group": "magazine"
+    },
+    {
+      "article_order": 92,
+      "language": "zh",
+      "title": "词典",
+      "topic": "词典",
+      "topic_group": "dictionary"
+    },
+    {
+      "article_order": 92,
+      "language": "en",
+      "title": "Dictionary",
+      "topic": "词典",
+      "topic_group": "dictionary"
+    },
+    {
+      "article_order": 93,
+      "language": "zh",
+      "title": "日历",
+      "topic": "日历",
+      "topic_group": "calendar"
+    },
+    {
+      "article_order": 93,
+      "language": "en",
+      "title": "Calendar",
+      "topic": "日历",
+      "topic_group": "calendar"
+    },
+    {
+      "article_order": 94,
+      "language": "zh",
+      "title": "地图",
+      "topic": "地图",
+      "topic_group": "map"
+    },
+    {
+      "article_order": 94,
+      "language": "en",
+      "title": "Map",
+      "topic": "地图",
+      "topic_group": "map"
+    },
+    {
+      "article_order": 95,
+      "language": "zh",
+      "title": "计算器",
+      "topic": "计算器",
+      "topic_group": "calculator"
+    },
+    {
+      "article_order": 95,
+      "language": "en",
+      "title": "Calculator",
+      "topic": "计算器",
+      "topic_group": "calculator"
+    },
+    {
+      "article_order": 96,
+      "language": "zh",
+      "title": "打印机",
+      "topic": "打印机",
+      "topic_group": "printer"
+    },
+    {
+      "article_order": 96,
+      "language": "en",
+      "title": "Printer (computing)",
+      "topic": "打印机",
+      "topic_group": "printer"
+    },
+    {
+      "article_order": 97,
+      "language": "zh",
+      "title": "电脑键盘",
+      "topic": "电脑键盘",
+      "topic_group": "computer_keyboard"
+    },
+    {
+      "article_order": 97,
+      "language": "en",
+      "title": "Computer keyboard",
+      "topic": "电脑键盘",
+      "topic_group": "computer_keyboard"
+    },
+    {
+      "article_order": 98,
+      "language": "zh",
+      "title": "鼠标",
+      "topic": "鼠标",
+      "topic_group": "computer_mouse"
+    },
+    {
+      "article_order": 98,
+      "language": "en",
+      "title": "Computer mouse",
+      "topic": "鼠标",
+      "topic_group": "computer_mouse"
+    },
+    {
+      "article_order": 99,
+      "language": "zh",
+      "title": "耳机",
+      "topic": "耳机",
+      "topic_group": "headphones"
+    },
+    {
+      "article_order": 99,
+      "language": "en",
+      "title": "Headphones",
+      "topic": "耳机",
+      "topic_group": "headphones"
+    },
+    {
+      "article_order": 100,
+      "language": "zh",
+      "title": "扬声器",
+      "topic": "扬声器",
+      "topic_group": "loudspeaker"
+    },
+    {
+      "article_order": 100,
+      "language": "en",
+      "title": "Loudspeaker",
+      "topic": "扬声器",
+      "topic_group": "loudspeaker"
+    },
+    {
+      "article_order": 101,
+      "language": "zh",
+      "title": "麦克风",
+      "topic": "麦克风",
+      "topic_group": "microphone"
+    },
+    {
+      "article_order": 101,
+      "language": "en",
+      "title": "Microphone",
+      "topic": "麦克风",
+      "topic_group": "microphone"
+    },
+    {
+      "article_order": 102,
+      "language": "zh",
+      "title": "遥控器",
+      "topic": "遥控器",
+      "topic_group": "remote_control"
+    },
+    {
+      "article_order": 102,
+      "language": "en",
+      "title": "Remote control",
+      "topic": "遥控器",
+      "topic_group": "remote_control"
+    },
+    {
+      "article_order": 103,
+      "language": "zh",
+      "title": "温度计",
+      "topic": "温度计",
+      "topic_group": "thermometer"
+    },
+    {
+      "article_order": 103,
+      "language": "en",
+      "title": "Thermometer",
+      "topic": "温度计",
+      "topic_group": "thermometer"
+    },
+    {
+      "article_order": 104,
+      "language": "zh",
+      "title": "指南针",
+      "topic": "指南针",
+      "topic_group": "compass"
+    },
+    {
+      "article_order": 104,
+      "language": "en",
+      "title": "Compass",
+      "topic": "指南针",
+      "topic_group": "compass"
+    },
+    {
+      "article_order": 105,
+      "language": "zh",
+      "title": "望远镜",
+      "topic": "望远镜",
+      "topic_group": "telescope"
+    },
+    {
+      "article_order": 105,
+      "language": "en",
+      "title": "Telescope",
+      "topic": "望远镜",
+      "topic_group": "telescope"
+    },
+    {
+      "article_order": 106,
+      "language": "zh",
+      "title": "显微镜",
+      "topic": "显微镜",
+      "topic_group": "microscope"
+    },
+    {
+      "article_order": 106,
+      "language": "en",
+      "title": "Microscope",
+      "topic": "显微镜",
+      "topic_group": "microscope"
+    },
+    {
+      "article_order": 107,
+      "language": "zh",
+      "title": "篮球",
+      "topic": "篮球",
+      "topic_group": "basketball"
+    },
+    {
+      "article_order": 107,
+      "language": "en",
+      "title": "Basketball",
+      "topic": "篮球",
+      "topic_group": "basketball"
+    },
+    {
+      "article_order": 108,
+      "language": "zh",
+      "title": "乒乓球",
+      "topic": "乒乓球",
+      "topic_group": "table_tennis"
+    },
+    {
+      "article_order": 108,
+      "language": "en",
+      "title": "Table tennis",
+      "topic": "乒乓球",
+      "topic_group": "table_tennis"
+    },
+    {
+      "article_order": 109,
+      "language": "zh",
+      "title": "羽毛球",
+      "topic": "羽毛球",
+      "topic_group": "badminton"
+    },
+    {
+      "article_order": 109,
+      "language": "en",
+      "title": "Badminton",
+      "topic": "羽毛球",
+      "topic_group": "badminton"
+    },
+    {
+      "article_order": 110,
+      "language": "zh",
+      "title": "排球",
+      "topic": "排球",
+      "topic_group": "volleyball"
+    },
+    {
+      "article_order": 110,
+      "language": "en",
+      "title": "Volleyball",
+      "topic": "排球",
+      "topic_group": "volleyball"
+    },
+    {
+      "article_order": 111,
+      "language": "zh",
+      "title": "网球",
+      "topic": "网球",
+      "topic_group": "tennis"
+    },
+    {
+      "article_order": 111,
+      "language": "en",
+      "title": "Tennis",
+      "topic": "网球",
+      "topic_group": "tennis"
+    },
+    {
+      "article_order": 112,
+      "language": "zh",
+      "title": "风筝",
+      "topic": "风筝",
+      "topic_group": "kite"
+    },
+    {
+      "article_order": 112,
+      "language": "en",
+      "title": "Kite",
+      "topic": "风筝",
+      "topic_group": "kite"
+    },
+    {
+      "article_order": 113,
+      "language": "zh",
+      "title": "滑板",
+      "topic": "滑板",
+      "topic_group": "skateboard"
+    },
+    {
+      "article_order": 113,
+      "language": "en",
+      "title": "Skateboard",
+      "topic": "滑板",
+      "topic_group": "skateboard"
+    },
+    {
+      "article_order": 114,
+      "language": "zh",
+      "title": "钓鱼",
+      "topic": "钓鱼",
+      "topic_group": "fishing"
+    },
+    {
+      "article_order": 114,
+      "language": "en",
+      "title": "Fishing",
+      "topic": "钓鱼",
+      "topic_group": "fishing"
+    },
+    {
+      "article_order": 115,
+      "language": "zh",
+      "title": "露营",
+      "topic": "露营",
+      "topic_group": "camping"
+    },
+    {
+      "article_order": 115,
+      "language": "en",
+      "title": "Camping",
+      "topic": "露营",
+      "topic_group": "camping"
+    },
+    {
+      "article_order": 116,
+      "language": "zh",
+      "title": "游乐园",
+      "topic": "游乐园",
+      "topic_group": "amusement_park"
+    },
+    {
+      "article_order": 116,
+      "language": "en",
+      "title": "Amusement park",
+      "topic": "游乐园",
+      "topic_group": "amusement_park"
+    },
+    {
+      "article_order": 117,
+      "language": "zh",
+      "title": "钢琴",
+      "topic": "钢琴",
+      "topic_group": "piano"
+    },
+    {
+      "article_order": 117,
+      "language": "en",
+      "title": "Piano",
+      "topic": "钢琴",
+      "topic_group": "piano"
+    },
+    {
+      "article_order": 118,
+      "language": "zh",
+      "title": "吉他",
+      "topic": "吉他",
+      "topic_group": "guitar"
+    },
+    {
+      "article_order": 118,
+      "language": "en",
+      "title": "Guitar",
+      "topic": "吉他",
+      "topic_group": "guitar"
+    },
+    {
+      "article_order": 119,
+      "language": "zh",
+      "title": "小提琴",
+      "topic": "小提琴",
+      "topic_group": "violin"
+    },
+    {
+      "article_order": 119,
+      "language": "en",
+      "title": "Violin",
+      "topic": "小提琴",
+      "topic_group": "violin"
+    },
+    {
+      "article_order": 120,
+      "language": "zh",
+      "title": "鼓",
+      "topic": "鼓",
+      "topic_group": "drum"
+    },
+    {
+      "article_order": 120,
+      "language": "en",
+      "title": "Drum",
+      "topic": "鼓",
+      "topic_group": "drum"
+    },
+    {
+      "article_order": 121,
+      "language": "zh",
+      "title": "纸",
+      "topic": "纸",
+      "topic_group": "paper"
+    },
+    {
+      "article_order": 121,
+      "language": "en",
+      "title": "Paper",
+      "topic": "纸",
+      "topic_group": "paper"
+    },
+    {
+      "article_order": 122,
+      "language": "zh",
+      "title": "陶瓷",
+      "topic": "陶瓷",
+      "topic_group": "ceramic"
+    },
+    {
+      "article_order": 122,
+      "language": "en",
+      "title": "Ceramic",
+      "topic": "陶瓷",
+      "topic_group": "ceramic"
+    },
+    {
+      "article_order": 123,
+      "language": "zh",
+      "title": "木材",
+      "topic": "木材",
+      "topic_group": "wood"
+    },
+    {
+      "article_order": 123,
+      "language": "en",
+      "title": "Wood",
+      "topic": "木材",
+      "topic_group": "wood"
+    },
+    {
+      "article_order": 124,
+      "language": "zh",
+      "title": "砖",
+      "topic": "砖",
+      "topic_group": "brick"
+    },
+    {
+      "article_order": 124,
+      "language": "en",
+      "title": "Brick",
+      "topic": "砖",
+      "topic_group": "brick"
+    },
+    {
+      "article_order": 125,
+      "language": "zh",
+      "title": "水泥",
+      "topic": "水泥",
+      "topic_group": "cement"
+    },
+    {
+      "article_order": 125,
+      "language": "en",
+      "title": "Cement",
+      "topic": "水泥",
+      "topic_group": "cement"
+    },
+    {
+      "article_order": 126,
+      "language": "zh",
+      "title": "天然橡胶",
+      "topic": "天然橡胶",
+      "topic_group": "natural_rubber"
+    },
+    {
+      "article_order": 126,
+      "language": "en",
+      "title": "Natural rubber",
+      "topic": "天然橡胶",
+      "topic_group": "natural_rubber"
+    },
+    {
+      "article_order": 127,
+      "language": "zh",
+      "title": "棉",
+      "topic": "棉",
+      "topic_group": "cotton"
+    },
+    {
+      "article_order": 127,
+      "language": "en",
+      "title": "Cotton",
+      "topic": "棉",
+      "topic_group": "cotton"
+    },
+    {
+      "article_order": 128,
+      "language": "zh",
+      "title": "丝绸",
+      "topic": "丝绸",
+      "topic_group": "silk"
+    },
+    {
+      "article_order": 128,
+      "language": "en",
+      "title": "Silk",
+      "topic": "丝绸",
+      "topic_group": "silk"
+    },
+    {
+      "article_order": 129,
+      "language": "zh",
+      "title": "羊毛",
+      "topic": "羊毛",
+      "topic_group": "wool"
+    },
+    {
+      "article_order": 129,
+      "language": "en",
+      "title": "Wool",
+      "topic": "羊毛",
+      "topic_group": "wool"
+    },
+    {
+      "article_order": 130,
+      "language": "zh",
+      "title": "皮革",
+      "topic": "皮革",
+      "topic_group": "leather"
+    },
+    {
+      "article_order": 130,
+      "language": "en",
+      "title": "Leather",
+      "topic": "皮革",
+      "topic_group": "leather"
+    },
+    {
+      "article_order": 131,
+      "language": "zh",
+      "title": "洗发水",
+      "topic": "洗发水",
+      "topic_group": "shampoo"
+    },
+    {
+      "article_order": 131,
+      "language": "en",
+      "title": "Shampoo",
+      "topic": "洗发水",
+      "topic_group": "shampoo"
+    },
+    {
+      "article_order": 132,
+      "language": "zh",
+      "title": "香水",
+      "topic": "香水",
+      "topic_group": "perfume"
+    },
+    {
+      "article_order": 132,
+      "language": "en",
+      "title": "Perfume",
+      "topic": "香水",
+      "topic_group": "perfume"
+    },
+    {
+      "article_order": 133,
+      "language": "zh",
+      "title": "口红",
+      "topic": "口红",
+      "topic_group": "lipstick"
+    },
+    {
+      "article_order": 133,
+      "language": "en",
+      "title": "Lipstick",
+      "topic": "口红",
+      "topic_group": "lipstick"
+    },
+    {
+      "article_order": 134,
+      "language": "zh",
+      "title": "雨伞架",
+      "topic": "雨伞架",
+      "topic_group": "umbrella_stand"
+    },
+    {
+      "article_order": 134,
+      "language": "en",
+      "title": "Umbrella stand",
+      "topic": "雨伞架",
+      "topic_group": "umbrella_stand"
+    }
+  ],
+  "schema": "supplement_acquisition_plan_v1",
+  "scope": "Third batch for the paper scale-up (docs/paper_phases/phase7_scale_up.md). Cost measurement needs no labels; retrieval quality is reported only on articles whose questions are frozen and reviewed by the cutoff date.",
+  "target_documents": 160,
+  "target_per_language": 80,
+  "target_per_language_band": 20
+}

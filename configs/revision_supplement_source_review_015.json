@@ -1,0 +1,15 @@
+{
+  "schema": "phase7_source_review_decisions_v1",
+  "batch": "batch-001",
+  "reviewer_model_actual": "gpt-5",
+  "decisions": [
+    {
+      "case_id": "enwiki-32558-5185398-5230413",
+      "verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "reason_zh": "新版将九人排球整节替换为疑似侵权临时告示；这不是可直接比较的正常百科正文修订。",
+      "evidence_signals": ["comment: whole section is probably copyvio", "new text contains copyright removal notice"],
+      "check_statuses": {"completeness": "issue", "rendering_scope": "issue"}
+    }
+  ]
+}

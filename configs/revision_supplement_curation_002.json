@@ -1,0 +1,2047 @@
+{
+  "acquisition_shortfall": {
+    "by_language_band": {
+      "en": {
+        "extreme": 20,
+        "large": 20,
+        "medium": 20,
+        "small": 20
+      },
+      "zh": {
+        "extreme": 8,
+        "large": 20,
+        "medium": 20,
+        "small": 20
+      }
+    },
+    "missing": {
+      "zh_extreme": 12
+    },
+    "on_shortfall": "reported_without_substitution_or_relaxed_gates",
+    "selected_documents": 148,
+    "target_documents": 160
+  },
+  "cases": [
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-18615-1107275-1114183.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-65134-8281769-8281778.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-5425422-41255169-41255191.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-32870-9080293-9164243.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-69156-55115675-55115765.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-24172-45762946-45993242.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-213066-5357736-5368678.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-7850-6286218-6287174.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-35698-86442364-86552227.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-33062-3183880-3183886.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-96013-38735132-38735200.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-19839-13171185-13171195.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-82097-3820706-3820718.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-32760-90670853-90685021.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-106905-13998136-14117359.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-631739-8370801-8385934.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-9342-84049197-85411904.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-55834-34167054-34167954.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-105803-22579948-22617847.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-154220-13382154-13391042.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-79510-4378404-4381668.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-182419-4708501-4709985.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-185812-93385173-93396170.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-101341-1257682-1257748.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-11311-47855146-47855150.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-24386-9062112-9062114.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-510533-12113313-12676648.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-495763-25919356-28387184.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-600817-35632723-35642398.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-5844-12790926-12900421.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-794234-91391285-91927681.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-35005-78748259-78748311.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-42573-13340261-13478302.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-72874-34137605-34156482.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-1149632-19051531-19051903.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-55804-13055838-13064538.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-78590-5176687-5176695.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-100389-42018184-42442926.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-31271-9854018-9854669.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-89054-39176595-40146150.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-185940-83226833-83332610.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-5871-1707370-1707462.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-322837-34117388-34117636.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-127806-35345705-35465457.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-161921-31792973-31793096.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-214572-13141681-13144123.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-139616-34834942-34834979.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-20239-33732095-33732703.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-132000-21227104-21323935.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-737878-67428100-67501281.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-108071-11182259-11397471.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-1124438-8375348-8399425.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-359766-73226467-75869920.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-198421-82881326-82893636.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-1446901-46785877-46785909.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-491169-27152733-27757075.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-32875-3707054-3707849.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-119740-82479357-85079465.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-167859-58329932-58830243.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-59578-40406155-40821323.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-50122-77123427-78849193.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-194298-93441284-93441378.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-4695851-91010928-91877799.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-352723-83624043-84490034.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-100115-43602655-43602809.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-116550-24899428-25110209.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-2976050-22646615-22667013.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-109872-1857312-1860030.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-65886-90526678-90563444.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-1147423-141110070-143011847.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-32558-26343307-26370032.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-147735-944326782-944892495.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-137327-11322371-11325003.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-18842002-208408404-208440467.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-7056-23757650-23758508.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-74844-22798702-23321179.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-32427-28132169-28134209.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-471845-113416598-113416926.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-24346064-117475618-118065199.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-18994221-15869161-15869349.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-27712-78133088-78168847.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-3363-7478677-7479458.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-19714-38397133-38397184.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-23034-49827218-49854233.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-228744-118587504-118587720.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-151916-161003967-162577151.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-4526-47031277-47587978.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-22026933-61629190-61748613.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-37575-75226727-76388324.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-47139-30201439-30234037.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-27178-57755044-57755199.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-62153-274683886-274755831.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-85012-150865923-152486168.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-17160-12503570-12503597.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-105803-206751738-207975856.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-20545-102510892-102778209.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-5272-115640842-115640952.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-56444-15372030-15372340.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-509748-66069216-66921941.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-22419013-34515550-34611795.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-14276-110909287-110981604.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-445536-399606935-399921951.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-262642-7170159-7170186.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-36581-92939962-92940113.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-3921-23993808-24047541.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-8637-22501595-24441236.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-165767-27656398-29806254.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-7070301-1083495876-1083499896.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-33550-126444609-126444771.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-19568-49605670-49644416.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-11846-9866697-9866909.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-22112840-14521511-14521532.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-36806-80723307-80941739.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-13712130-24093097-24095612.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-46847-81700881-81915385.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-3956-68617038-69182097.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-18062-9062483-9062507.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-6670-191978722-191978745.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-16861908-31059829-31088751.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-525465-406603697-407130320.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-82425-75004818-75087830.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-1988889-382457968-382464794.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-50469-10082128-10082153.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-20691673-161106-161109.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-370815-83748697-83754877.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-172120-8255838-8255907.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-256015-15029331-15029392.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-183952-453497040-453497160.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-29773-28681798-28681935.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-5377-47455288-47455439.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-254938-59114203-59114241.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-7593-123817982-123818317.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-18842281-90407488-90407539.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-11749910-25690138-25695942.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-653173-423128681-425273445.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-951407-205618847-205656151.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-147518-639994228-642702525.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-45871-57530557-57627181.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-147728-85051279-86349410.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-23501-32273795-32273874.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-334990-481649195-485563983.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-314994-58539048-59788227.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-21291-139430821-139433161.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-26118-186050718-186079276.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-44017-102081222-102242292.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-48212-8020889-8028704.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-30993-915848018-915848258.json"
+    },
+    {
+      "reason": "automatically screened provisional development case; human and AI source review pending",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-584469-611285107-611286423.json"
+    }
+  ],
+  "date": "2026-09-12",
+  "excluded_cases": [
+    {
+      "case_id": "zhwiki-65134-8281806-8281809",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-65134-8281806-8281809.json"
+    },
+    {
+      "case_id": "zhwiki-32875-3463059-3477334",
+      "reason": "no_body_change",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-32875-3463059-3477334.json"
+    },
+    {
+      "case_id": "zhwiki-233251-6639674-6863180",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-233251-6639674-6863180.json"
+    },
+    {
+      "case_id": "zhwiki-310748-83690020-86663677",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-310748-83690020-86663677.json"
+    },
+    {
+      "case_id": "zhwiki-284143-6545022-6936770",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-284143-6545022-6936770.json"
+    },
+    {
+      "case_id": "zhwiki-406445-26446410-26649993",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-406445-26446410-26649993.json"
+    },
+    {
+      "case_id": "zhwiki-495763-79968922-80375243",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-495763-79968922-80375243.json"
+    },
+    {
+      "case_id": "zhwiki-631739-8088077-8370801",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-631739-8088077-8370801.json"
+    },
+    {
+      "case_id": "zhwiki-105803-7404625-7640733",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-105803-7404625-7640733.json"
+    },
+    {
+      "case_id": "zhwiki-32875-3330737-3393086",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-32875-3330737-3393086.json"
+    },
+    {
+      "case_id": "zhwiki-55834-89691393-89860933",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-55834-89691393-89860933.json"
+    },
+    {
+      "case_id": "zhwiki-310748-42029599-42070456",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-310748-42029599-42070456.json"
+    },
+    {
+      "case_id": "zhwiki-105803-7718330-7728393",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-105803-7718330-7728393.json"
+    },
+    {
+      "case_id": "zhwiki-41309-62311857-66448059",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-41309-62311857-66448059.json"
+    },
+    {
+      "case_id": "zhwiki-5871-1422322-1462862",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-5871-1422322-1462862.json"
+    },
+    {
+      "case_id": "zhwiki-9342-1378749-1426058",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-9342-1378749-1426058.json"
+    },
+    {
+      "case_id": "zhwiki-1446901-14741702-14741706",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-1446901-14741702-14741706.json"
+    },
+    {
+      "case_id": "zhwiki-20027-1873450-1873464",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-20027-1873450-1873464.json"
+    },
+    {
+      "case_id": "zhwiki-20027-1801838-1873360",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-20027-1801838-1873360.json"
+    },
+    {
+      "case_id": "zhwiki-13566-1954509-3385240",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-13566-1954509-3385240.json"
+    },
+    {
+      "case_id": "zhwiki-161921-5480020-5785255",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-161921-5480020-5785255.json"
+    },
+    {
+      "case_id": "zhwiki-13566-3751553-4220640",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-13566-3751553-4220640.json"
+    },
+    {
+      "case_id": "zhwiki-161921-8285025-8285085",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-161921-8285025-8285085.json"
+    },
+    {
+      "case_id": "zhwiki-20027-3078339-3111465",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-20027-3078339-3111465.json"
+    },
+    {
+      "case_id": "zhwiki-20027-3111465-3111472",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-20027-3111465-3111472.json"
+    },
+    {
+      "case_id": "zhwiki-185812-13185475-13211798",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-185812-13185475-13211798.json"
+    },
+    {
+      "case_id": "zhwiki-185812-13117947-13184920",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-185812-13117947-13184920.json"
+    },
+    {
+      "case_id": "zhwiki-185812-13185193-13185475",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-185812-13185193-13185475.json"
+    },
+    {
+      "case_id": "zhwiki-33057-9125360-9138315",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-33057-9125360-9138315.json"
+    },
+    {
+      "case_id": "zhwiki-100389-23754290-23811419",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-100389-23754290-23811419.json"
+    },
+    {
+      "case_id": "zhwiki-20027-4764731-4764779",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-20027-4764731-4764779.json"
+    },
+    {
+      "case_id": "zhwiki-491169-11532447-11532555",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-491169-11532447-11532555.json"
+    },
+    {
+      "case_id": "zhwiki-352723-5269249-5352075",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-352723-5269249-5352075.json"
+    },
+    {
+      "case_id": "zhwiki-185812-13857891-14012648",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-185812-13857891-14012648.json"
+    },
+    {
+      "case_id": "zhwiki-55204-19404570-19405709",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-55204-19404570-19405709.json"
+    },
+    {
+      "case_id": "zhwiki-42573-5937262-5937600",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-42573-5937262-5937600.json"
+    },
+    {
+      "case_id": "zhwiki-322837-33947547-33947561",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-322837-33947547-33947561.json"
+    },
+    {
+      "case_id": "zhwiki-154220-5878944-6012851",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-154220-5878944-6012851.json"
+    },
+    {
+      "case_id": "zhwiki-352723-79913687-80202304",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-352723-79913687-80202304.json"
+    },
+    {
+      "case_id": "zhwiki-6039-1015941-1015944",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-6039-1015941-1015944.json"
+    },
+    {
+      "case_id": "zhwiki-6039-1015938-1015941",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-6039-1015938-1015941.json"
+    },
+    {
+      "case_id": "zhwiki-95393-11269305-11271728",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-95393-11269305-11271728.json"
+    },
+    {
+      "case_id": "zhwiki-95393-11203212-11269305",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-95393-11203212-11269305.json"
+    },
+    {
+      "case_id": "zhwiki-229006-60618623-60618810",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-229006-60618623-60618810.json"
+    },
+    {
+      "case_id": "zhwiki-116550-13501598-13501673",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-116550-13501598-13501673.json"
+    },
+    {
+      "case_id": "zhwiki-33057-25171920-25180052",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-33057-25171920-25180052.json"
+    },
+    {
+      "case_id": "zhwiki-20027-4564717-4574771",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-20027-4564717-4574771.json"
+    },
+    {
+      "case_id": "zhwiki-55204-33971930-34404886",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-55204-33971930-34404886.json"
+    },
+    {
+      "case_id": "zhwiki-13566-25141992-25348728",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-13566-25141992-25348728.json"
+    },
+    {
+      "case_id": "zhwiki-165695-70411605-71369780",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-165695-70411605-71369780.json"
+    },
+    {
+      "case_id": "zhwiki-310748-28070587-28070603",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-310748-28070587-28070603.json"
+    },
+    {
+      "case_id": "zhwiki-310748-17477325-18069097",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-310748-17477325-18069097.json"
+    },
+    {
+      "case_id": "zhwiki-33057-9125322-9125360",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-33057-9125322-9125360.json"
+    },
+    {
+      "case_id": "zhwiki-100389-25141297-25345260",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-100389-25141297-25345260.json"
+    },
+    {
+      "case_id": "zhwiki-675410-79424111-79425945",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-675410-79424111-79425945.json"
+    },
+    {
+      "case_id": "zhwiki-33057-3557247-3557337",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-33057-3557247-3557337.json"
+    },
+    {
+      "case_id": "zhwiki-1446901-14135238-14676089",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-1446901-14135238-14676089.json"
+    },
+    {
+      "case_id": "zhwiki-20239-32661013-33731248",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-20239-32661013-33731248.json"
+    },
+    {
+      "case_id": "zhwiki-20239-25228752-25769570",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-20239-25228752-25769570.json"
+    },
+    {
+      "case_id": "zhwiki-33057-9183372-9183508",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-33057-9183372-9183508.json"
+    },
+    {
+      "case_id": "zhwiki-33057-9138315-9183372",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-33057-9138315-9183372.json"
+    },
+    {
+      "case_id": "zhwiki-13566-86923769-86923974",
+      "reason": "no_body_change",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-13566-86923769-86923974.json"
+    },
+    {
+      "case_id": "zhwiki-55204-19405709-21178280",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-55204-19405709-21178280.json"
+    },
+    {
+      "case_id": "zhwiki-95393-22746216-22779322",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-95393-22746216-22779322.json"
+    },
+    {
+      "case_id": "zhwiki-280914-69442991-70680791",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-280914-69442991-70680791.json"
+    },
+    {
+      "case_id": "zhwiki-310748-36680532-42029599",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-310748-36680532-42029599.json"
+    },
+    {
+      "case_id": "zhwiki-20027-1873525-1873589",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-20027-1873525-1873589.json"
+    },
+    {
+      "case_id": "zhwiki-31271-4813324-4820886",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-31271-4813324-4820886.json"
+    },
+    {
+      "case_id": "zhwiki-214572-11985348-12107653",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-214572-11985348-12107653.json"
+    },
+    {
+      "case_id": "zhwiki-132000-14674923-14727321",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-132000-14674923-14727321.json"
+    },
+    {
+      "case_id": "zhwiki-87895-25004031-25341238",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-87895-25004031-25341238.json"
+    },
+    {
+      "case_id": "zhwiki-116550-15192290-15334379",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-116550-15192290-15334379.json"
+    },
+    {
+      "case_id": "zhwiki-116550-14145533-15084791",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-116550-14145533-15084791.json"
+    },
+    {
+      "case_id": "zhwiki-491169-27132989-27133146",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-491169-27132989-27133146.json"
+    },
+    {
+      "case_id": "zhwiki-6039-833629-951186",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-6039-833629-951186.json"
+    },
+    {
+      "case_id": "zhwiki-161921-11296495-11709543",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-161921-11296495-11709543.json"
+    },
+    {
+      "case_id": "zhwiki-59578-25142043-25334226",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-59578-25142043-25334226.json"
+    },
+    {
+      "case_id": "zhwiki-285900-13930250-14642502",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-285900-13930250-14642502.json"
+    },
+    {
+      "case_id": "zhwiki-310748-14598394-15943070",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-310748-14598394-15943070.json"
+    },
+    {
+      "case_id": "zhwiki-55204-32054632-32132977",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-55204-32054632-32132977.json"
+    },
+    {
+      "case_id": "zhwiki-352723-23484002-25421292",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-352723-23484002-25421292.json"
+    },
+    {
+      "case_id": "zhwiki-132000-58921383-58980437",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-132000-58921383-58980437.json"
+    },
+    {
+      "case_id": "zhwiki-20027-2420996-2482549",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-20027-2420996-2482549.json"
+    },
+    {
+      "case_id": "zhwiki-161921-24413341-25364426",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-161921-24413341-25364426.json"
+    },
+    {
+      "case_id": "zhwiki-322837-25306756-25409528",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-322837-25306756-25409528.json"
+    },
+    {
+      "case_id": "zhwiki-132000-28268040-28268160",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-132000-28268040-28268160.json"
+    },
+    {
+      "case_id": "zhwiki-32875-3006804-3006819",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-32875-3006804-3006819.json"
+    },
+    {
+      "case_id": "zhwiki-139616-2028352-2132512",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-139616-2028352-2132512.json"
+    },
+    {
+      "case_id": "zhwiki-2976050-22534333-22535445",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-2976050-22534333-22535445.json"
+    },
+    {
+      "case_id": "zhwiki-280914-54769660-57671560",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-280914-54769660-57671560.json"
+    },
+    {
+      "case_id": "zhwiki-194298-59568857-59684102",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-194298-59568857-59684102.json"
+    },
+    {
+      "case_id": "zhwiki-95393-25320161-25343114",
+      "reason": "no_body_change",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-95393-25320161-25343114.json"
+    },
+    {
+      "case_id": "zhwiki-41309-26976045-26976220",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-41309-26976045-26976220.json"
+    },
+    {
+      "case_id": "zhwiki-491169-27133146-27133314",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-491169-27133146-27133314.json"
+    },
+    {
+      "case_id": "zhwiki-217419-5784284-5784324",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-217419-5784284-5784324.json"
+    },
+    {
+      "case_id": "zhwiki-217419-5716282-5784284",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-217419-5716282-5784284.json"
+    },
+    {
+      "case_id": "zhwiki-108721-21592016-21592092",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-108721-21592016-21592092.json"
+    },
+    {
+      "case_id": "zhwiki-233251-25293249-25384444",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-233251-25293249-25384444.json"
+    },
+    {
+      "case_id": "zhwiki-132000-25125990-25355576",
+      "reason": "no_body_change",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-132000-25125990-25355576.json"
+    },
+    {
+      "case_id": "zhwiki-55204-17772527-19197578",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-55204-17772527-19197578.json"
+    },
+    {
+      "case_id": "zhwiki-194298-3840466-3840478",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-194298-3840466-3840478.json"
+    },
+    {
+      "case_id": "zhwiki-194298-3840478-3840482",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-194298-3840478-3840482.json"
+    },
+    {
+      "case_id": "zhwiki-116550-13457514-13501598",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-116550-13457514-13501598.json"
+    },
+    {
+      "case_id": "zhwiki-87895-38953640-39991126",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-87895-38953640-39991126.json"
+    },
+    {
+      "case_id": "zhwiki-152576-25134058-25362256",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-152576-25134058-25362256.json"
+    },
+    {
+      "case_id": "zhwiki-32875-475298-475677",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-32875-475298-475677.json"
+    },
+    {
+      "case_id": "zhwiki-109872-23674530-25349423",
+      "reason": "no_body_change",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-109872-23674530-25349423.json"
+    },
+    {
+      "case_id": "zhwiki-168206-25126624-25365409",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-168206-25126624-25365409.json"
+    },
+    {
+      "case_id": "zhwiki-7710-25054286-25312623",
+      "reason": "no_body_change",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-7710-25054286-25312623.json"
+    },
+    {
+      "case_id": "zhwiki-310748-42070456-42070520",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-310748-42070456-42070520.json"
+    },
+    {
+      "case_id": "zhwiki-7710-3708003-3708237",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-7710-3708003-3708237.json"
+    },
+    {
+      "case_id": "zhwiki-359766-24232283-25422474",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-359766-24232283-25422474.json"
+    },
+    {
+      "case_id": "zhwiki-119740-54517543-56166237",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-119740-54517543-56166237.json"
+    },
+    {
+      "case_id": "zhwiki-229006-60619258-60619291",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-229006-60619258-60619291.json"
+    },
+    {
+      "case_id": "zhwiki-165695-71394292-72792197",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-165695-71394292-72792197.json"
+    },
+    {
+      "case_id": "zhwiki-55204-37341087-38961848",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-55204-37341087-38961848.json"
+    },
+    {
+      "case_id": "zhwiki-50122-2312241-2400463",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-50122-2312241-2400463.json"
+    },
+    {
+      "case_id": "zhwiki-87895-45669517-45938592",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-87895-45669517-45938592.json"
+    },
+    {
+      "case_id": "zhwiki-168206-51932348-51932635",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-168206-51932348-51932635.json"
+    },
+    {
+      "case_id": "zhwiki-168206-51884626-51932348",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-168206-51884626-51932348.json"
+    },
+    {
+      "case_id": "zhwiki-406445-24257685-24299514",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-406445-24257685-24299514.json"
+    },
+    {
+      "case_id": "zhwiki-108721-24125399-25348869",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-108721-24125399-25348869.json"
+    },
+    {
+      "case_id": "zhwiki-108721-43450943-46814440",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-108721-43450943-46814440.json"
+    },
+    {
+      "case_id": "zhwiki-87895-30898137-30914041",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-87895-30898137-30914041.json"
+    },
+    {
+      "case_id": "zhwiki-1124438-3441963-3561464",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-1124438-3441963-3561464.json"
+    },
+    {
+      "case_id": "zhwiki-32875-3651938-3702469",
+      "reason": "eligible case retained as quota_alternative after its actual size band was full",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-32875-3651938-3702469.json"
+    },
+    {
+      "case_id": "zhwiki-87895-30281231-30898053",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-87895-30281231-30898053.json"
+    },
+    {
+      "case_id": "zhwiki-50122-3828856-3912740",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-50122-3828856-3912740.json"
+    },
+    {
+      "case_id": "zhwiki-41309-22848064-23197344",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-41309-22848064-23197344.json"
+    },
+    {
+      "case_id": "zhwiki-59578-28148732-28593193",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-59578-28148732-28593193.json"
+    },
+    {
+      "case_id": "zhwiki-168249-10952424-10952511",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-168249-10952424-10952511.json"
+    },
+    {
+      "case_id": "zhwiki-168249-11672098-11672272",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-168249-11672098-11672272.json"
+    },
+    {
+      "case_id": "zhwiki-13566-31258060-31295176",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-13566-31258060-31295176.json"
+    },
+    {
+      "case_id": "zhwiki-285914-72728345-78258175",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-285914-72728345-78258175.json"
+    },
+    {
+      "case_id": "zhwiki-6039-8841177-8867174",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-6039-8841177-8867174.json"
+    },
+    {
+      "case_id": "zhwiki-194298-24066468-25372183",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-194298-24066468-25372183.json"
+    },
+    {
+      "case_id": "zhwiki-194298-9037403-9037431",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-194298-9037403-9037431.json"
+    },
+    {
+      "case_id": "zhwiki-48469-15436575-15436700",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-48469-15436575-15436700.json"
+    },
+    {
+      "case_id": "zhwiki-119740-56166237-56166240",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-119740-56166237-56166240.json"
+    },
+    {
+      "case_id": "zhwiki-217419-24673417-25380134",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-217419-24673417-25380134.json"
+    },
+    {
+      "case_id": "zhwiki-165695-9510707-9531951",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-165695-9510707-9531951.json"
+    },
+    {
+      "case_id": "zhwiki-165695-2811127-2813917",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-165695-2811127-2813917.json"
+    },
+    {
+      "case_id": "zhwiki-7710-3743509-3743626",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-7710-3743509-3743626.json"
+    },
+    {
+      "case_id": "zhwiki-165695-37748648-38593925",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-165695-37748648-38593925.json"
+    },
+    {
+      "case_id": "zhwiki-116550-25110209-25350805",
+      "reason": "no_body_change",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-116550-25110209-25350805.json"
+    },
+    {
+      "case_id": "zhwiki-217419-88861702-89341285",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-217419-88861702-89341285.json"
+    },
+    {
+      "case_id": "zhwiki-7710-3707929-3707963",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-7710-3707929-3707963.json"
+    },
+    {
+      "case_id": "zhwiki-119740-33956877-34003965",
+      "reason": "no_body_change",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-119740-33956877-34003965.json"
+    },
+    {
+      "case_id": "zhwiki-285914-66658008-67024601",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-285914-66658008-67024601.json"
+    },
+    {
+      "case_id": "zhwiki-32875-1308561-1489867",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-32875-1308561-1489867.json"
+    },
+    {
+      "case_id": "zhwiki-185851-91826843-92954550",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-185851-91826843-92954550.json"
+    },
+    {
+      "case_id": "zhwiki-152576-85518520-85518580",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-152576-85518520-85518580.json"
+    },
+    {
+      "case_id": "zhwiki-233251-91926159-92003945",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-233251-91926159-92003945.json"
+    },
+    {
+      "case_id": "zhwiki-50122-5480181-5499744",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-50122-5480181-5499744.json"
+    },
+    {
+      "case_id": "zhwiki-359766-21798740-22249658",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-359766-21798740-22249658.json"
+    },
+    {
+      "case_id": "zhwiki-6039-5048754-5070361",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-6039-5048754-5070361.json"
+    },
+    {
+      "case_id": "zhwiki-336649-5562701-5587478",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-336649-5562701-5587478.json"
+    },
+    {
+      "case_id": "zhwiki-59578-13319068-13319091",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-59578-13319068-13319091.json"
+    },
+    {
+      "case_id": "zhwiki-6039-21861393-21881733",
+      "reason": "eligible case retained as quota_alternative after its actual size band was full",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-6039-21861393-21881733.json"
+    },
+    {
+      "case_id": "zhwiki-87895-1140282-1558716",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-87895-1140282-1558716.json"
+    },
+    {
+      "case_id": "zhwiki-75514-43700577-43700589",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-75514-43700577-43700589.json"
+    },
+    {
+      "case_id": "zhwiki-168206-39529148-39529192",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-168206-39529148-39529192.json"
+    },
+    {
+      "case_id": "zhwiki-108721-60728819-62007401",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-108721-60728819-62007401.json"
+    },
+    {
+      "case_id": "zhwiki-6039-277129-281373",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-6039-277129-281373.json"
+    },
+    {
+      "case_id": "zhwiki-194298-4538537-4538544",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-194298-4538537-4538544.json"
+    },
+    {
+      "case_id": "zhwiki-41309-49411459-49585434",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-41309-49411459-49585434.json"
+    },
+    {
+      "case_id": "zhwiki-217419-90400207-90400647",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-217419-90400207-90400647.json"
+    },
+    {
+      "case_id": "zhwiki-100115-5206694-5206746",
+      "reason": "no_body_change",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-100115-5206694-5206746.json"
+    },
+    {
+      "case_id": "zhwiki-55204-5224517-5390948",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-55204-5224517-5390948.json"
+    },
+    {
+      "case_id": "zhwiki-6039-446973-459577",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-6039-446973-459577.json"
+    },
+    {
+      "case_id": "zhwiki-194298-54158173-54979125",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-194298-54158173-54979125.json"
+    },
+    {
+      "case_id": "zhwiki-48469-20930039-20942513",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-48469-20930039-20942513.json"
+    },
+    {
+      "case_id": "zhwiki-233251-5317214-5760190",
+      "reason": "eligible case retained as quota_alternative after its actual size band was full",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-233251-5317214-5760190.json"
+    },
+    {
+      "case_id": "zhwiki-7710-3707871-3707929",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-7710-3707871-3707929.json"
+    },
+    {
+      "case_id": "zhwiki-152576-13718067-13763298",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-152576-13718067-13763298.json"
+    },
+    {
+      "case_id": "zhwiki-55204-39520420-39520440",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-55204-39520420-39520440.json"
+    },
+    {
+      "case_id": "zhwiki-335335-12374727-12377921",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-335335-12374727-12377921.json"
+    },
+    {
+      "case_id": "zhwiki-75514-60071817-61693732",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-75514-60071817-61693732.json"
+    },
+    {
+      "case_id": "zhwiki-217419-56545728-57225643",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-217419-56545728-57225643.json"
+    },
+    {
+      "case_id": "zhwiki-108721-21592200-21592228",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-108721-21592200-21592228.json"
+    },
+    {
+      "case_id": "zhwiki-87895-1771102-1983258",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-87895-1771102-1983258.json"
+    },
+    {
+      "case_id": "zhwiki-87895-18338695-18341836",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-87895-18338695-18341836.json"
+    },
+    {
+      "case_id": "zhwiki-165695-57796233-57848551",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-165695-57796233-57848551.json"
+    },
+    {
+      "case_id": "zhwiki-48469-20929944-20930039",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-48469-20929944-20930039.json"
+    },
+    {
+      "case_id": "zhwiki-185851-31713458-31714094",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-185851-31713458-31714094.json"
+    },
+    {
+      "case_id": "zhwiki-181344-8329114-8429742",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-181344-8329114-8429742.json"
+    },
+    {
+      "case_id": "zhwiki-285900-9619117-9652617",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-285900-9619117-9652617.json"
+    },
+    {
+      "case_id": "zhwiki-336649-5587478-5587508",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-336649-5587478-5587508.json"
+    },
+    {
+      "case_id": "zhwiki-185851-61191370-62207284",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-185851-61191370-62207284.json"
+    },
+    {
+      "case_id": "zhwiki-168249-21307923-21307935",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-168249-21307923-21307935.json"
+    },
+    {
+      "case_id": "zhwiki-217419-6336324-6446468",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-217419-6336324-6446468.json"
+    },
+    {
+      "case_id": "zhwiki-310748-87000280-87158692",
+      "reason": "no_body_change",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-310748-87000280-87158692.json"
+    },
+    {
+      "case_id": "zhwiki-285914-69325216-69516622",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-285914-69325216-69516622.json"
+    },
+    {
+      "case_id": "zhwiki-152576-12175251-12301146",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-152576-12175251-12301146.json"
+    },
+    {
+      "case_id": "zhwiki-168249-62512280-62546454",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-168249-62512280-62546454.json"
+    },
+    {
+      "case_id": "zhwiki-34001-31890496-35664524",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/zh/cases/zhwiki-34001-31890496-35664524.json"
+    },
+    {
+      "case_id": "enwiki-33550-79783488-79783513",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-33550-79783488-79783513.json"
+    },
+    {
+      "case_id": "enwiki-33550-79783643-79783644",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-33550-79783643-79783644.json"
+    },
+    {
+      "case_id": "enwiki-24346064-124338801-124338802",
+      "reason": "over_source_token_limit",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-24346064-124338801-124338802.json"
+    },
+    {
+      "case_id": "enwiki-18978754-20520581-20618162",
+      "reason": "over_source_token_limit",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-18978754-20520581-20618162.json"
+    },
+    {
+      "case_id": "enwiki-5272-31216550-31216580",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-5272-31216550-31216580.json"
+    },
+    {
+      "case_id": "enwiki-24346064-87910540-88573671",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-24346064-87910540-88573671.json"
+    },
+    {
+      "case_id": "enwiki-36806-53854864-53855008",
+      "reason": "no_body_change",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-36806-53854864-53855008.json"
+    },
+    {
+      "case_id": "enwiki-27712-24799542-24936295",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-27712-24799542-24936295.json"
+    },
+    {
+      "case_id": "enwiki-11749910-9124452-9129958",
+      "reason": "over_source_token_limit",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-11749910-9124452-9129958.json"
+    },
+    {
+      "case_id": "enwiki-18978754-34137124-34138266",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-18978754-34137124-34138266.json"
+    },
+    {
+      "case_id": "enwiki-24768-37324739-37373694",
+      "reason": "over_source_token_limit",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-24768-37324739-37373694.json"
+    },
+    {
+      "case_id": "enwiki-25439732-122770307-123033330",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-25439732-122770307-123033330.json"
+    },
+    {
+      "case_id": "enwiki-25439732-163855896-163905326",
+      "reason": "below_1024_tokens; over_source_token_limit",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-25439732-163855896-163905326.json"
+    },
+    {
+      "case_id": "enwiki-20545-119137277-119140242",
+      "reason": "over_source_token_limit",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-20545-119137277-119140242.json"
+    },
+    {
+      "case_id": "enwiki-19714-20035552-20086551",
+      "reason": "over_source_token_limit",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-19714-20035552-20086551.json"
+    },
+    {
+      "case_id": "enwiki-27178-86310418-86322717",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-27178-86310418-86322717.json"
+    },
+    {
+      "case_id": "enwiki-349632-972118273-972118607",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-349632-972118273-972118607.json"
+    },
+    {
+      "case_id": "enwiki-183952-38048499-38048765",
+      "reason": "below_1024_tokens; over_source_token_limit",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-183952-38048499-38048765.json"
+    },
+    {
+      "case_id": "enwiki-183952-36071338-38048499",
+      "reason": "below_1024_tokens; over_source_token_limit",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-183952-36071338-38048499.json"
+    },
+    {
+      "case_id": "enwiki-24768-31707735-31707767",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-24768-31707735-31707767.json"
+    },
+    {
+      "case_id": "enwiki-172120-710776-715903",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-172120-710776-715903.json"
+    },
+    {
+      "case_id": "enwiki-7950-94517925-94518040",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-7950-94517925-94518040.json"
+    },
+    {
+      "case_id": "enwiki-6458-2258188-2258223",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-6458-2258188-2258223.json"
+    },
+    {
+      "case_id": "enwiki-165767-242744782-242745830",
+      "reason": "over_source_token_limit",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-165767-242744782-242745830.json"
+    },
+    {
+      "case_id": "enwiki-22419013-59156134-59361288",
+      "reason": "over_source_token_limit",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-22419013-59156134-59361288.json"
+    },
+    {
+      "case_id": "enwiki-28022-32253100-32253216",
+      "reason": "below_1024_tokens; over_source_token_limit",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-28022-32253100-32253216.json"
+    },
+    {
+      "case_id": "enwiki-28022-32253018-32253039",
+      "reason": "below_1024_tokens; over_source_token_limit",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-28022-32253018-32253039.json"
+    },
+    {
+      "case_id": "enwiki-27178-86780401-86785353",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-27178-86780401-86785353.json"
+    },
+    {
+      "case_id": "enwiki-7070301-88379659-88821450",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-7070301-88379659-88821450.json"
+    },
+    {
+      "case_id": "enwiki-90267-109613638-109615127",
+      "reason": "below_1024_tokens; over_source_token_limit",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-90267-109613638-109615127.json"
+    },
+    {
+      "case_id": "enwiki-90267-109251426-109613638",
+      "reason": "below_1024_tokens; over_source_token_limit",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-90267-109251426-109613638.json"
+    },
+    {
+      "case_id": "enwiki-165767-909587248-909587306",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-165767-909587248-909587306.json"
+    },
+    {
+      "case_id": "enwiki-21001-285226954-286417192",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-21001-285226954-286417192.json"
+    },
+    {
+      "case_id": "enwiki-172120-206537372-206677186",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-172120-206537372-206677186.json"
+    },
+    {
+      "case_id": "enwiki-7931-15905964-17790543",
+      "reason": "over_source_token_limit",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-7931-15905964-17790543.json"
+    },
+    {
+      "case_id": "enwiki-33550-25823016-25823039",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-33550-25823016-25823039.json"
+    },
+    {
+      "case_id": "enwiki-50469-104880726-104914378",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-50469-104880726-104914378.json"
+    },
+    {
+      "case_id": "enwiki-62153-169455915-169468200",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-62153-169455915-169468200.json"
+    },
+    {
+      "case_id": "enwiki-11100-32138125-32138238",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-11100-32138125-32138238.json"
+    },
+    {
+      "case_id": "enwiki-1988889-348351981-350016145",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-1988889-348351981-350016145.json"
+    },
+    {
+      "case_id": "enwiki-7070301-850201-850275",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-7070301-850201-850275.json"
+    },
+    {
+      "case_id": "enwiki-38940-13216562-13216605",
+      "reason": "eligible case retained as quota_alternative after its actual size band was full",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-38940-13216562-13216605.json"
+    },
+    {
+      "case_id": "enwiki-464961-251367570-254679299",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-464961-251367570-254679299.json"
+    },
+    {
+      "case_id": "enwiki-52501-137186432-138210900",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-52501-137186432-138210900.json"
+    },
+    {
+      "case_id": "enwiki-11100-82686662-83244420",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-11100-82686662-83244420.json"
+    },
+    {
+      "case_id": "enwiki-464961-256759022-257316125",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-464961-256759022-257316125.json"
+    },
+    {
+      "case_id": "enwiki-6458-265367872-265370221",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-6458-265367872-265370221.json"
+    },
+    {
+      "case_id": "enwiki-13712130-30423871-30457527",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-13712130-30423871-30457527.json"
+    },
+    {
+      "case_id": "enwiki-22112840-1475359-1764442",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-22112840-1475359-1764442.json"
+    },
+    {
+      "case_id": "enwiki-19877-64298527-64472808",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-19877-64298527-64472808.json"
+    },
+    {
+      "case_id": "enwiki-51258-94014265-94393480",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-51258-94014265-94393480.json"
+    },
+    {
+      "case_id": "enwiki-30993-165366910-166183889",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-30993-165366910-166183889.json"
+    },
+    {
+      "case_id": "enwiki-98581-6924252-6933835",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-98581-6924252-6933835.json"
+    },
+    {
+      "case_id": "enwiki-44017-88213537-88213578",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-44017-88213537-88213578.json"
+    },
+    {
+      "case_id": "enwiki-14361-8907427-8939940",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-14361-8907427-8939940.json"
+    },
+    {
+      "case_id": "enwiki-464961-235477252-235508155",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-464961-235477252-235508155.json"
+    },
+    {
+      "case_id": "enwiki-6458-265367144-265367872",
+      "reason": "eligible case retained as quota_alternative after its actual size band was full",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-6458-265367144-265367872.json"
+    },
+    {
+      "case_id": "enwiki-8637-15906609-17983976",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-8637-15906609-17983976.json"
+    },
+    {
+      "case_id": "enwiki-51258-166257919-166258906",
+      "reason": "eligible case retained as quota_alternative after its actual size band was full",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-51258-166257919-166258906.json"
+    },
+    {
+      "case_id": "enwiki-51258-54704519-54704550",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-51258-54704519-54704550.json"
+    },
+    {
+      "case_id": "enwiki-29773-1850770-1850776",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-29773-1850770-1850776.json"
+    },
+    {
+      "case_id": "enwiki-52501-247162348-247165521",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-52501-247162348-247165521.json"
+    },
+    {
+      "case_id": "enwiki-52501-166235354-166618431",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-52501-166235354-166618431.json"
+    },
+    {
+      "case_id": "enwiki-52501-164867553-165098124",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-52501-164867553-165098124.json"
+    },
+    {
+      "case_id": "enwiki-1988889-75060405-75060675",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-1988889-75060405-75060675.json"
+    },
+    {
+      "case_id": "enwiki-1988889-69858788-75060405",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-1988889-69858788-75060405.json"
+    },
+    {
+      "case_id": "enwiki-28022-50427703-50427775",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-28022-50427703-50427775.json"
+    },
+    {
+      "case_id": "enwiki-32961-294655-294656",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-32961-294655-294656.json"
+    },
+    {
+      "case_id": "enwiki-44017-88213578-88213607",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-44017-88213578-88213607.json"
+    },
+    {
+      "case_id": "enwiki-19877-1938365-1938383",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-19877-1938365-1938383.json"
+    },
+    {
+      "case_id": "enwiki-41395970-592415943-592417017",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-41395970-592415943-592417017.json"
+    },
+    {
+      "case_id": "enwiki-41395970-592404580-592415943",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-41395970-592404580-592415943.json"
+    },
+    {
+      "case_id": "enwiki-11749910-3356699-3356715",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-11749910-3356699-3356715.json"
+    },
+    {
+      "case_id": "enwiki-298232-122690777-122833663",
+      "reason": "eligible case retained as quota_alternative after its actual size band was full",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-298232-122690777-122833663.json"
+    },
+    {
+      "case_id": "enwiki-44017-6995576-7084316",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-44017-6995576-7084316.json"
+    },
+    {
+      "case_id": "enwiki-1231580-634152754-639162277",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-1231580-634152754-639162277.json"
+    },
+    {
+      "case_id": "enwiki-97169-46030606-46210489",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-97169-46030606-46210489.json"
+    },
+    {
+      "case_id": "enwiki-44017-9916782-9916796",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-44017-9916782-9916796.json"
+    },
+    {
+      "case_id": "enwiki-7950-35081146-35385743",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-7950-35081146-35385743.json"
+    },
+    {
+      "case_id": "enwiki-19877-9296561-9297022",
+      "reason": "no_body_change",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-19877-9296561-9297022.json"
+    },
+    {
+      "case_id": "enwiki-21001-111357233-111360101",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-21001-111357233-111360101.json"
+    },
+    {
+      "case_id": "enwiki-26437-7895127-7898306",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-26437-7895127-7898306.json"
+    },
+    {
+      "case_id": "enwiki-986413-213235953-213236670",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-986413-213235953-213236670.json"
+    },
+    {
+      "case_id": "enwiki-61260-2305740-2324916",
+      "reason": "eligible case retained as quota_alternative after its actual size band was full",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-61260-2305740-2324916.json"
+    },
+    {
+      "case_id": "enwiki-28022-33939144-33939178",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-28022-33939144-33939178.json"
+    },
+    {
+      "case_id": "enwiki-28022-33668130-33939144",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-28022-33668130-33939144.json"
+    },
+    {
+      "case_id": "enwiki-52501-612680001-618410454",
+      "reason": "eligible case retained as quota_alternative after its actual size band was full",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-52501-612680001-618410454.json"
+    },
+    {
+      "case_id": "enwiki-160832-4849500-4983336",
+      "reason": "below_1024_tokens",
+      "source_file": "runs/revision_supplement_sources_007/en/cases/enwiki-160832-4849500-4983336.json"
+    }
+  ],
+  "output_directory": "runs/revision_supplement_sources_curated_002",
+  "schema": "supplement_source_curation_plan_v1",
+  "selection_reason": "Freeze all 148 automatically screened provisional cases from corrected acquisition 007. Preserve 275 automatic exclusions, 9 eligible quota alternatives, and the parent run failure log. No article-by-article human screening, no method results, no relaxed gates, and the 12-document Chinese extreme-band shortfall remains explicit.",
+  "source_runs": [
+    "runs/revision_supplement_sources_007"
+  ]
+}

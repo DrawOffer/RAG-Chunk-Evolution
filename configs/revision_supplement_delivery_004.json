@@ -1,0 +1,19 @@
+{
+  "schema": "supplement_batch_delivery_plan_v1",
+  "date": "2026-09-12",
+  "source_run": "runs/revision_supplement_sources_curated_002",
+  "question_file": "runs/revision_supplement_questions_004",
+  "output_directory": "runs/revision_supplement_004",
+  "human_gold": false,
+  "method_results_used": false,
+  "review_policy": "Independent model instances reviewed all seven dimensions. Rejected answer-state, edit-relatedness, and version-label judgments were revised in new immutable spec versions and independently re-reviewed; source-scope concerns and missing drafter source verdicts were preserved as diagnostic signals.",
+  "review_batches": [
+    {"draft_specification": "data/raw/revision_supplement_007/specs_v4/batch-001.json", "review_output": "data/raw/revision_supplement_007/reviews_v4/batch-001.json"},
+    {"draft_specification": "data/raw/revision_supplement_007/specs/batch-002.json", "review_output": "data/raw/revision_supplement_007/reviews/batch-002.json"},
+    {"draft_specification": "data/raw/revision_supplement_007/specs_v2/batch-003.json", "review_output": "data/raw/revision_supplement_007/reviews_v2/batch-003.json"},
+    {"draft_specification": "data/raw/revision_supplement_007/specs_v2/batch-004.json", "review_output": "data/raw/revision_supplement_007/reviews_v2/batch-004.json"},
+    {"draft_specification": "data/raw/revision_supplement_007/specs_v3/batch-005.json", "review_output": "data/raw/revision_supplement_007/reviews_v3/batch-005.json"},
+    {"draft_specification": "data/raw/revision_supplement_007/specs_v2/batch-006.json", "review_output": "data/raw/revision_supplement_007/reviews_v2/batch-006.json"},
+    {"draft_specification": "data/raw/revision_supplement_007/specs/batch-007.json", "review_output": "data/raw/revision_supplement_007/reviews/batch-007.json"}
+  ]
+}

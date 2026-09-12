@@ -1,0 +1,979 @@
+{
+  "schema": "phase7_source_reaudit_v1",
+  "status": "pass",
+  "method_results_used": false,
+  "human_review": false,
+  "source_summary": {
+    "path": "runs/revision_supplement_sources_014",
+    "documents": 23,
+    "manifest_sha256": "d4b7795e17ceeac94ff0c3d5a8b280c028ad0c763e6ead094a7ff3afffe72b16"
+  },
+  "programmatic_checks": {
+    "checked_documents": 23,
+    "errors": []
+  },
+  "review_summary": {
+    "files": [
+      "data/raw/revision_supplement_014/source_reviews_001/batch-001.json"
+    ],
+    "reviewed_documents": 23,
+    "verdict_counts": {
+      "accept": 2,
+      "exclude": 17,
+      "uncertain": 4
+    },
+    "repair_action_counts": {
+      "exclude_pair": 17,
+      "inspect_source_history": 4,
+      "none": 2
+    },
+    "missing_case_ids": [],
+    "extra_case_ids": [],
+    "errors": []
+  },
+  "items": [
+    {
+      "case_id": "enwiki-32558-4585384-4589817",
+      "checks": {
+        "adjacency": {
+          "reason_zh": "新版一次性加入大量中国排球赛事材料，直接后继明确质疑原创性和条目归属，来源范围不可靠。",
+          "status": "pass"
+        },
+        "completeness": {
+          "reason_zh": "新版一次性加入大量中国排球赛事材料，直接后继明确质疑原创性和条目归属，来源范围不可靠。",
+          "status": "pass"
+        },
+        "contamination": {
+          "reason_zh": "新版一次性加入大量中国排球赛事材料，直接后继明确质疑原创性和条目归属，来源范围不可靠。",
+          "status": "issue"
+        },
+        "following_revert": {
+          "reason_zh": "新版一次性加入大量中国排球赛事材料，直接后继明确质疑原创性和条目归属，来源范围不可靠。",
+          "status": "issue"
+        },
+        "identity": {
+          "reason_zh": "新版一次性加入大量中国排球赛事材料，直接后继明确质疑原创性和条目归属，来源范围不可靠。",
+          "status": "pass"
+        },
+        "rendering_scope": {
+          "reason_zh": "新版一次性加入大量中国排球赛事材料，直接后继明确质疑原创性和条目归属，来源范围不可靠。",
+          "status": "pass"
+        },
+        "text_hash": {
+          "reason_zh": "新版一次性加入大量中国排球赛事材料，直接后继明确质疑原创性和条目归属，来源范围不可靠。",
+          "status": "pass"
+        }
+      },
+      "document_id": "enwiki-32558",
+      "evidence_signals": [
+        "following comment questions originality and article scope",
+        "tokens 1428 to 6021"
+      ],
+      "reason_zh": "新版一次性加入大量中国排球赛事材料，直接后继明确质疑原创性和条目归属，来源范围不可靠。",
+      "repair_action": "exclude_pair",
+      "verdict": "exclude"
+    },
+    {
+      "case_id": "enwiki-23034-8786194-8786225",
+      "checks": {
+        "adjacency": {
+          "reason_zh": "新版删除钢琴正文大部分内容，直接后继注释为恢复页面清空，属于破坏性清空。",
+          "status": "pass"
+        },
+        "completeness": {
+          "reason_zh": "新版删除钢琴正文大部分内容，直接后继注释为恢复页面清空，属于破坏性清空。",
+          "status": "issue"
+        },
+        "contamination": {
+          "reason_zh": "新版删除钢琴正文大部分内容，直接后继注释为恢复页面清空，属于破坏性清空。",
+          "status": "pass"
+        },
+        "following_revert": {
+          "reason_zh": "新版删除钢琴正文大部分内容，直接后继注释为恢复页面清空，属于破坏性清空。",
+          "status": "issue"
+        },
+        "identity": {
+          "reason_zh": "新版删除钢琴正文大部分内容，直接后继注释为恢复页面清空，属于破坏性清空。",
+          "status": "pass"
+        },
+        "rendering_scope": {
+          "reason_zh": "新版删除钢琴正文大部分内容，直接后继注释为恢复页面清空，属于破坏性清空。",
+          "status": "pass"
+        },
+        "text_hash": {
+          "reason_zh": "新版删除钢琴正文大部分内容，直接后继注释为恢复页面清空，属于破坏性清空。",
+          "status": "pass"
+        }
+      },
+      "document_id": "enwiki-23034",
+      "evidence_signals": [
+        "following comment: rv blanking",
+        "tokens 6200 to 2276"
+      ],
+      "reason_zh": "新版删除钢琴正文大部分内容，直接后继注释为恢复页面清空，属于破坏性清空。",
+      "repair_action": "exclude_pair",
+      "verdict": "exclude"
+    },
+    {
+      "case_id": "enwiki-47139-74129620-74343605",
+      "checks": {
+        "adjacency": {
+          "reason_zh": "新版大规模删减白炽灯正文，直接后继明确回退该用户编辑，属于破坏后恢复链。",
+          "status": "pass"
+        },
+        "completeness": {
+          "reason_zh": "新版大规模删减白炽灯正文，直接后继明确回退该用户编辑，属于破坏后恢复链。",
+          "status": "issue"
+        },
+        "contamination": {
+          "reason_zh": "新版大规模删减白炽灯正文，直接后继明确回退该用户编辑，属于破坏后恢复链。",
+          "status": "pass"
+        },
+        "following_revert": {
+          "reason_zh": "新版大规模删减白炽灯正文，直接后继明确回退该用户编辑，属于破坏后恢复链。",
+          "status": "issue"
+        },
+        "identity": {
+          "reason_zh": "新版大规模删减白炽灯正文，直接后继明确回退该用户编辑，属于破坏后恢复链。",
+          "status": "pass"
+        },
+        "rendering_scope": {
+          "reason_zh": "新版大规模删减白炽灯正文，直接后继明确回退该用户编辑，属于破坏后恢复链。",
+          "status": "pass"
+        },
+        "text_hash": {
+          "reason_zh": "新版大规模删减白炽灯正文，直接后继明确回退该用户编辑，属于破坏后恢复链。",
+          "status": "pass"
+        }
+      },
+      "document_id": "enwiki-47139",
+      "evidence_signals": [
+        "following comment explicitly reverts editor",
+        "tokens 7502 to 1893"
+      ],
+      "reason_zh": "新版大规模删减白炽灯正文，直接后继明确回退该用户编辑，属于破坏后恢复链。",
+      "repair_action": "exclude_pair",
+      "verdict": "exclude"
+    },
+    {
+      "case_id": "enwiki-6670-262469587-262694784",
+      "checks": {
+        "adjacency": {
+          "reason_zh": "新版正文被异常改写并大幅缩短，直接后继由反破坏机器人恢复。",
+          "status": "pass"
+        },
+        "completeness": {
+          "reason_zh": "新版正文被异常改写并大幅缩短，直接后继由反破坏机器人恢复。",
+          "status": "pass"
+        },
+        "contamination": {
+          "reason_zh": "新版正文被异常改写并大幅缩短，直接后继由反破坏机器人恢复。",
+          "status": "issue"
+        },
+        "following_revert": {
+          "reason_zh": "新版正文被异常改写并大幅缩短，直接后继由反破坏机器人恢复。",
+          "status": "issue"
+        },
+        "identity": {
+          "reason_zh": "新版正文被异常改写并大幅缩短，直接后继由反破坏机器人恢复。",
+          "status": "pass"
+        },
+        "rendering_scope": {
+          "reason_zh": "新版正文被异常改写并大幅缩短，直接后继由反破坏机器人恢复。",
+          "status": "pass"
+        },
+        "text_hash": {
+          "reason_zh": "新版正文被异常改写并大幅缩短，直接后继由反破坏机器人恢复。",
+          "status": "pass"
+        }
+      },
+      "document_id": "enwiki-6670",
+      "evidence_signals": [
+        "following comment: reverting possible vandalism",
+        "tokens 4707 to 2201"
+      ],
+      "reason_zh": "新版正文被异常改写并大幅缩短，直接后继由反破坏机器人恢复。",
+      "repair_action": "exclude_pair",
+      "verdict": "exclude"
+    },
+    {
+      "case_id": "enwiki-137327-82449377-82494365",
+      "checks": {
+        "adjacency": {
+          "reason_zh": "新版将游乐园正文大幅清空，直接后继明确回退该编辑。",
+          "status": "pass"
+        },
+        "completeness": {
+          "reason_zh": "新版将游乐园正文大幅清空，直接后继明确回退该编辑。",
+          "status": "issue"
+        },
+        "contamination": {
+          "reason_zh": "新版将游乐园正文大幅清空，直接后继明确回退该编辑。",
+          "status": "pass"
+        },
+        "following_revert": {
+          "reason_zh": "新版将游乐园正文大幅清空，直接后继明确回退该编辑。",
+          "status": "issue"
+        },
+        "identity": {
+          "reason_zh": "新版将游乐园正文大幅清空，直接后继明确回退该编辑。",
+          "status": "pass"
+        },
+        "rendering_scope": {
+          "reason_zh": "新版将游乐园正文大幅清空，直接后继明确回退该编辑。",
+          "status": "pass"
+        },
+        "text_hash": {
+          "reason_zh": "新版将游乐园正文大幅清空，直接后继明确回退该编辑。",
+          "status": "pass"
+        }
+      },
+      "document_id": "enwiki-137327",
+      "evidence_signals": [
+        "following comment explicitly reverts editor",
+        "tokens 4162 to 2011"
+      ],
+      "reason_zh": "新版将游乐园正文大幅清空，直接后继明确回退该编辑。",
+      "repair_action": "exclude_pair",
+      "verdict": "exclude"
+    },
+    {
+      "case_id": "enwiki-3956-91594648-91596748",
+      "checks": {
+        "adjacency": {
+          "reason_zh": "新版删除羽毛球条目大部分正文，直接后继仅标记 rv，属于回退链。",
+          "status": "pass"
+        },
+        "completeness": {
+          "reason_zh": "新版删除羽毛球条目大部分正文，直接后继仅标记 rv，属于回退链。",
+          "status": "issue"
+        },
+        "contamination": {
+          "reason_zh": "新版删除羽毛球条目大部分正文，直接后继仅标记 rv，属于回退链。",
+          "status": "pass"
+        },
+        "following_revert": {
+          "reason_zh": "新版删除羽毛球条目大部分正文，直接后继仅标记 rv，属于回退链。",
+          "status": "issue"
+        },
+        "identity": {
+          "reason_zh": "新版删除羽毛球条目大部分正文，直接后继仅标记 rv，属于回退链。",
+          "status": "pass"
+        },
+        "rendering_scope": {
+          "reason_zh": "新版删除羽毛球条目大部分正文，直接后继仅标记 rv，属于回退链。",
+          "status": "pass"
+        },
+        "text_hash": {
+          "reason_zh": "新版删除羽毛球条目大部分正文，直接后继仅标记 rv，属于回退链。",
+          "status": "pass"
+        }
+      },
+      "document_id": "enwiki-3956",
+      "evidence_signals": [
+        "following comment: rv",
+        "tokens 9964 to 4081"
+      ],
+      "reason_zh": "新版删除羽毛球条目大部分正文，直接后继仅标记 rv，属于回退链。",
+      "repair_action": "exclude_pair",
+      "verdict": "exclude"
+    },
+    {
+      "case_id": "enwiki-49400-190380621-190620583",
+      "checks": {
+        "adjacency": {
+          "reason_zh": "新版加入吃猫和儿童的明显破坏文字，随后由反破坏机器人恢复。",
+          "status": "pass"
+        },
+        "completeness": {
+          "reason_zh": "新版加入吃猫和儿童的明显破坏文字，随后由反破坏机器人恢复。",
+          "status": "pass"
+        },
+        "contamination": {
+          "reason_zh": "新版加入吃猫和儿童的明显破坏文字，随后由反破坏机器人恢复。",
+          "status": "issue"
+        },
+        "following_revert": {
+          "reason_zh": "新版加入吃猫和儿童的明显破坏文字，随后由反破坏机器人恢复。",
+          "status": "issue"
+        },
+        "identity": {
+          "reason_zh": "新版加入吃猫和儿童的明显破坏文字，随后由反破坏机器人恢复。",
+          "status": "pass"
+        },
+        "rendering_scope": {
+          "reason_zh": "新版加入吃猫和儿童的明显破坏文字，随后由反破坏机器人恢复。",
+          "status": "pass"
+        },
+        "text_hash": {
+          "reason_zh": "新版加入吃猫和儿童的明显破坏文字，随后由反破坏机器人恢复。",
+          "status": "pass"
+        }
+      },
+      "document_id": "enwiki-49400",
+      "evidence_signals": [
+        "added vandal text: eat cats and little children",
+        "following ClueBot revert"
+      ],
+      "reason_zh": "新版加入吃猫和儿童的明显破坏文字，随后由反破坏机器人恢复。",
+      "repair_action": "exclude_pair",
+      "verdict": "exclude"
+    },
+    {
+      "case_id": "enwiki-7070301-30096881-30096921",
+      "checks": {
+        "adjacency": {
+          "reason_zh": "新版恢复大量望远镜正文且注释为 RVC large deletions，但仅凭当前相邻对无法确认旧版是否为破坏性删减。",
+          "status": "pass"
+        },
+        "completeness": {
+          "reason_zh": "新版恢复大量望远镜正文且注释为 RVC large deletions，但仅凭当前相邻对无法确认旧版是否为破坏性删减。",
+          "status": "unsure"
+        },
+        "contamination": {
+          "reason_zh": "新版恢复大量望远镜正文且注释为 RVC large deletions，但仅凭当前相邻对无法确认旧版是否为破坏性删减。",
+          "status": "unsure"
+        },
+        "following_revert": {
+          "reason_zh": "新版恢复大量望远镜正文且注释为 RVC large deletions，但仅凭当前相邻对无法确认旧版是否为破坏性删减。",
+          "status": "pass"
+        },
+        "identity": {
+          "reason_zh": "新版恢复大量望远镜正文且注释为 RVC large deletions，但仅凭当前相邻对无法确认旧版是否为破坏性删减。",
+          "status": "pass"
+        },
+        "rendering_scope": {
+          "reason_zh": "新版恢复大量望远镜正文且注释为 RVC large deletions，但仅凭当前相邻对无法确认旧版是否为破坏性删减。",
+          "status": "pass"
+        },
+        "text_hash": {
+          "reason_zh": "新版恢复大量望远镜正文且注释为 RVC large deletions，但仅凭当前相邻对无法确认旧版是否为破坏性删减。",
+          "status": "pass"
+        }
+      },
+      "document_id": "enwiki-7070301",
+      "evidence_signals": [
+        "comment: RVC large deletions",
+        "tokens 1337 to 2965"
+      ],
+      "reason_zh": "新版恢复大量望远镜正文且注释为 RVC large deletions，但仅凭当前相邻对无法确认旧版是否为破坏性删减。",
+      "repair_action": "inspect_source_history",
+      "verdict": "uncertain"
+    },
+    {
+      "case_id": "enwiki-27178-58108177-58255622",
+      "checks": {
+        "adjacency": {
+          "reason_zh": "新版大量重复鞋底段落，直接后继恢复到旧版。",
+          "status": "pass"
+        },
+        "completeness": {
+          "reason_zh": "新版大量重复鞋底段落，直接后继恢复到旧版。",
+          "status": "pass"
+        },
+        "contamination": {
+          "reason_zh": "新版大量重复鞋底段落，直接后继恢复到旧版。",
+          "status": "issue"
+        },
+        "following_revert": {
+          "reason_zh": "新版大量重复鞋底段落，直接后继恢复到旧版。",
+          "status": "issue"
+        },
+        "identity": {
+          "reason_zh": "新版大量重复鞋底段落，直接后继恢复到旧版。",
+          "status": "pass"
+        },
+        "rendering_scope": {
+          "reason_zh": "新版大量重复鞋底段落，直接后继恢复到旧版。",
+          "status": "pass"
+        },
+        "text_hash": {
+          "reason_zh": "新版大量重复鞋底段落，直接后继恢复到旧版。",
+          "status": "pass"
+        }
+      },
+      "document_id": "enwiki-27178",
+      "evidence_signals": [
+        "same sole paragraph repeated",
+        "following reverts to revision 58108177"
+      ],
+      "reason_zh": "新版大量重复鞋底段落，直接后继恢复到旧版。",
+      "repair_action": "exclude_pair",
+      "verdict": "exclude"
+    },
+    {
+      "case_id": "enwiki-22112840-37599138-37600424",
+      "checks": {
+        "adjacency": {
+          "reason_zh": "编辑按注释删除各国报纸长列表并保留独立列表链接，正文仍连贯，后继继续正常历史编辑。",
+          "status": "pass"
+        },
+        "completeness": {
+          "reason_zh": "编辑按注释删除各国报纸长列表并保留独立列表链接，正文仍连贯，后继继续正常历史编辑。",
+          "status": "pass"
+        },
+        "contamination": {
+          "reason_zh": "编辑按注释删除各国报纸长列表并保留独立列表链接，正文仍连贯，后继继续正常历史编辑。",
+          "status": "pass"
+        },
+        "following_revert": {
+          "reason_zh": "编辑按注释删除各国报纸长列表并保留独立列表链接，正文仍连贯，后继继续正常历史编辑。",
+          "status": "pass"
+        },
+        "identity": {
+          "reason_zh": "编辑按注释删除各国报纸长列表并保留独立列表链接，正文仍连贯，后继继续正常历史编辑。",
+          "status": "pass"
+        },
+        "rendering_scope": {
+          "reason_zh": "编辑按注释删除各国报纸长列表并保留独立列表链接，正文仍连贯，后继继续正常历史编辑。",
+          "status": "pass"
+        },
+        "text_hash": {
+          "reason_zh": "编辑按注释删除各国报纸长列表并保留独立列表链接，正文仍连贯，后继继续正常历史编辑。",
+          "status": "pass"
+        }
+      },
+      "document_id": "enwiki-22112840",
+      "evidence_signals": [
+        "comment: remove long list and leave link",
+        "following normal History edit"
+      ],
+      "reason_zh": "编辑按注释删除各国报纸长列表并保留独立列表链接，正文仍连贯，后继继续正常历史编辑。",
+      "repair_action": "none",
+      "verdict": "accept"
+    },
+    {
+      "case_id": "enwiki-471845-93015131-93062303",
+      "checks": {
+        "adjacency": {
+          "reason_zh": "新版加入大量重复色情词并删除正常帽子正文，直接后继机器人回退。",
+          "status": "pass"
+        },
+        "completeness": {
+          "reason_zh": "新版加入大量重复色情词并删除正常帽子正文，直接后继机器人回退。",
+          "status": "pass"
+        },
+        "contamination": {
+          "reason_zh": "新版加入大量重复色情词并删除正常帽子正文，直接后继机器人回退。",
+          "status": "issue"
+        },
+        "following_revert": {
+          "reason_zh": "新版加入大量重复色情词并删除正常帽子正文，直接后继机器人回退。",
+          "status": "issue"
+        },
+        "identity": {
+          "reason_zh": "新版加入大量重复色情词并删除正常帽子正文，直接后继机器人回退。",
+          "status": "pass"
+        },
+        "rendering_scope": {
+          "reason_zh": "新版加入大量重复色情词并删除正常帽子正文，直接后继机器人回退。",
+          "status": "pass"
+        },
+        "text_hash": {
+          "reason_zh": "新版加入大量重复色情词并删除正常帽子正文，直接后继机器人回退。",
+          "status": "pass"
+        }
+      },
+      "document_id": "enwiki-471845",
+      "evidence_signals": [
+        "repeated vandal string",
+        "following bot revert"
+      ],
+      "reason_zh": "新版加入大量重复色情词并删除正常帽子正文，直接后继机器人回退。",
+      "repair_action": "exclude_pair",
+      "verdict": "exclude"
+    },
+    {
+      "case_id": "enwiki-11749910-9853185-9853315",
+      "checks": {
+        "adjacency": {
+          "reason_zh": "新版无说明地新增大段奶酪内容，直接后继明确回退该编辑。",
+          "status": "pass"
+        },
+        "completeness": {
+          "reason_zh": "新版无说明地新增大段奶酪内容，直接后继明确回退该编辑。",
+          "status": "pass"
+        },
+        "contamination": {
+          "reason_zh": "新版无说明地新增大段奶酪内容，直接后继明确回退该编辑。",
+          "status": "pass"
+        },
+        "following_revert": {
+          "reason_zh": "新版无说明地新增大段奶酪内容，直接后继明确回退该编辑。",
+          "status": "issue"
+        },
+        "identity": {
+          "reason_zh": "新版无说明地新增大段奶酪内容，直接后继明确回退该编辑。",
+          "status": "pass"
+        },
+        "rendering_scope": {
+          "reason_zh": "新版无说明地新增大段奶酪内容，直接后继明确回退该编辑。",
+          "status": "pass"
+        },
+        "text_hash": {
+          "reason_zh": "新版无说明地新增大段奶酪内容，直接后继明确回退该编辑。",
+          "status": "pass"
+        }
+      },
+      "document_id": "enwiki-11749910",
+      "evidence_signals": [
+        "following comment explicitly reverts editor",
+        "tokens 1165 to 1600"
+      ],
+      "reason_zh": "新版无说明地新增大段奶酪内容，直接后继明确回退该编辑。",
+      "repair_action": "exclude_pair",
+      "verdict": "exclude"
+    },
+    {
+      "case_id": "enwiki-29773-5836965-5836996",
+      "checks": {
+        "adjacency": {
+          "reason_zh": "新版按注释补充网球比赛方式，正文连贯，直接后继仅修正球场消歧义链接。",
+          "status": "pass"
+        },
+        "completeness": {
+          "reason_zh": "新版按注释补充网球比赛方式，正文连贯，直接后继仅修正球场消歧义链接。",
+          "status": "pass"
+        },
+        "contamination": {
+          "reason_zh": "新版按注释补充网球比赛方式，正文连贯，直接后继仅修正球场消歧义链接。",
+          "status": "pass"
+        },
+        "following_revert": {
+          "reason_zh": "新版按注释补充网球比赛方式，正文连贯，直接后继仅修正球场消歧义链接。",
+          "status": "pass"
+        },
+        "identity": {
+          "reason_zh": "新版按注释补充网球比赛方式，正文连贯，直接后继仅修正球场消歧义链接。",
+          "status": "pass"
+        },
+        "rendering_scope": {
+          "reason_zh": "新版按注释补充网球比赛方式，正文连贯，直接后继仅修正球场消歧义链接。",
+          "status": "pass"
+        },
+        "text_hash": {
+          "reason_zh": "新版按注释补充网球比赛方式，正文连贯，直接后继仅修正球场消歧义链接。",
+          "status": "pass"
+        }
+      },
+      "document_id": "enwiki-29773",
+      "evidence_signals": [
+        "comment: detailed description of manner of play",
+        "following normal disambiguation edit"
+      ],
+      "reason_zh": "新版按注释补充网球比赛方式，正文连贯，直接后继仅修正球场消歧义链接。",
+      "repair_action": "none",
+      "verdict": "accept"
+    },
+    {
+      "case_id": "enwiki-1605200-80677833-80711423",
+      "checks": {
+        "adjacency": {
+          "reason_zh": "新版大幅删除盐条目正文，直接后继明确回退该用户编辑。",
+          "status": "pass"
+        },
+        "completeness": {
+          "reason_zh": "新版大幅删除盐条目正文，直接后继明确回退该用户编辑。",
+          "status": "issue"
+        },
+        "contamination": {
+          "reason_zh": "新版大幅删除盐条目正文，直接后继明确回退该用户编辑。",
+          "status": "pass"
+        },
+        "following_revert": {
+          "reason_zh": "新版大幅删除盐条目正文，直接后继明确回退该用户编辑。",
+          "status": "issue"
+        },
+        "identity": {
+          "reason_zh": "新版大幅删除盐条目正文，直接后继明确回退该用户编辑。",
+          "status": "pass"
+        },
+        "rendering_scope": {
+          "reason_zh": "新版大幅删除盐条目正文，直接后继明确回退该用户编辑。",
+          "status": "pass"
+        },
+        "text_hash": {
+          "reason_zh": "新版大幅删除盐条目正文，直接后继明确回退该用户编辑。",
+          "status": "pass"
+        }
+      },
+      "document_id": "enwiki-1605200",
+      "evidence_signals": [
+        "following comment explicitly reverts editor",
+        "tokens 3285 to 2150"
+      ],
+      "reason_zh": "新版大幅删除盐条目正文，直接后继明确回退该用户编辑。",
+      "repair_action": "exclude_pair",
+      "verdict": "exclude"
+    },
+    {
+      "case_id": "enwiki-951407-178667624-178667667",
+      "checks": {
+        "adjacency": {
+          "reason_zh": "新版无注释地删除整段床尺寸和术语内容，直接后继也无说明，无法确认是否为正常整理。",
+          "status": "pass"
+        },
+        "completeness": {
+          "reason_zh": "新版无注释地删除整段床尺寸和术语内容，直接后继也无说明，无法确认是否为正常整理。",
+          "status": "unsure"
+        },
+        "contamination": {
+          "reason_zh": "新版无注释地删除整段床尺寸和术语内容，直接后继也无说明，无法确认是否为正常整理。",
+          "status": "pass"
+        },
+        "following_revert": {
+          "reason_zh": "新版无注释地删除整段床尺寸和术语内容，直接后继也无说明，无法确认是否为正常整理。",
+          "status": "unsure"
+        },
+        "identity": {
+          "reason_zh": "新版无注释地删除整段床尺寸和术语内容，直接后继也无说明，无法确认是否为正常整理。",
+          "status": "pass"
+        },
+        "rendering_scope": {
+          "reason_zh": "新版无注释地删除整段床尺寸和术语内容，直接后继也无说明，无法确认是否为正常整理。",
+          "status": "pass"
+        },
+        "text_hash": {
+          "reason_zh": "新版无注释地删除整段床尺寸和术语内容，直接后继也无说明，无法确认是否为正常整理。",
+          "status": "pass"
+        }
+      },
+      "document_id": "enwiki-951407",
+      "evidence_signals": [
+        "large unexplained deletion",
+        "blank edit comments"
+      ],
+      "reason_zh": "新版无注释地删除整段床尺寸和术语内容，直接后继也无说明，无法确认是否为正常整理。",
+      "repair_action": "inspect_source_history",
+      "verdict": "uncertain"
+    },
+    {
+      "case_id": "enwiki-3921-13114772-13115109",
+      "checks": {
+        "adjacency": {
+          "reason_zh": "新版一次性加入大量篮球正文，直接后继明确回退该用户编辑。",
+          "status": "pass"
+        },
+        "completeness": {
+          "reason_zh": "新版一次性加入大量篮球正文，直接后继明确回退该用户编辑。",
+          "status": "pass"
+        },
+        "contamination": {
+          "reason_zh": "新版一次性加入大量篮球正文，直接后继明确回退该用户编辑。",
+          "status": "pass"
+        },
+        "following_revert": {
+          "reason_zh": "新版一次性加入大量篮球正文，直接后继明确回退该用户编辑。",
+          "status": "issue"
+        },
+        "identity": {
+          "reason_zh": "新版一次性加入大量篮球正文，直接后继明确回退该用户编辑。",
+          "status": "pass"
+        },
+        "rendering_scope": {
+          "reason_zh": "新版一次性加入大量篮球正文，直接后继明确回退该用户编辑。",
+          "status": "pass"
+        },
+        "text_hash": {
+          "reason_zh": "新版一次性加入大量篮球正文，直接后继明确回退该用户编辑。",
+          "status": "pass"
+        }
+      },
+      "document_id": "enwiki-3921",
+      "evidence_signals": [
+        "following comment explicitly reverts editor",
+        "tokens 5108 to 6889"
+      ],
+      "reason_zh": "新版一次性加入大量篮球正文，直接后继明确回退该用户编辑。",
+      "repair_action": "exclude_pair",
+      "verdict": "exclude"
+    },
+    {
+      "case_id": "enwiki-16861908-7043666-7043693",
+      "checks": {
+        "adjacency": {
+          "reason_zh": "新版无注释地删除纸张用途等大量正文，后继无说明，当前证据不足以判断是否为正常重构。",
+          "status": "pass"
+        },
+        "completeness": {
+          "reason_zh": "新版无注释地删除纸张用途等大量正文，后继无说明，当前证据不足以判断是否为正常重构。",
+          "status": "unsure"
+        },
+        "contamination": {
+          "reason_zh": "新版无注释地删除纸张用途等大量正文，后继无说明，当前证据不足以判断是否为正常重构。",
+          "status": "pass"
+        },
+        "following_revert": {
+          "reason_zh": "新版无注释地删除纸张用途等大量正文，后继无说明，当前证据不足以判断是否为正常重构。",
+          "status": "unsure"
+        },
+        "identity": {
+          "reason_zh": "新版无注释地删除纸张用途等大量正文，后继无说明，当前证据不足以判断是否为正常重构。",
+          "status": "pass"
+        },
+        "rendering_scope": {
+          "reason_zh": "新版无注释地删除纸张用途等大量正文，后继无说明，当前证据不足以判断是否为正常重构。",
+          "status": "pass"
+        },
+        "text_hash": {
+          "reason_zh": "新版无注释地删除纸张用途等大量正文，后继无说明，当前证据不足以判断是否为正常重构。",
+          "status": "pass"
+        }
+      },
+      "document_id": "enwiki-16861908",
+      "evidence_signals": [
+        "large unexplained deletion",
+        "blank edit comments"
+      ],
+      "reason_zh": "新版无注释地删除纸张用途等大量正文，后继无说明，当前证据不足以判断是否为正常重构。",
+      "repair_action": "inspect_source_history",
+      "verdict": "uncertain"
+    },
+    {
+      "case_id": "enwiki-46847-101239576-101297465",
+      "checks": {
+        "adjacency": {
+          "reason_zh": "新版加入超长 SPOON 重复破坏字符串并删除正文，随后以 page blanking 名义回退。",
+          "status": "pass"
+        },
+        "completeness": {
+          "reason_zh": "新版加入超长 SPOON 重复破坏字符串并删除正文，随后以 page blanking 名义回退。",
+          "status": "pass"
+        },
+        "contamination": {
+          "reason_zh": "新版加入超长 SPOON 重复破坏字符串并删除正文，随后以 page blanking 名义回退。",
+          "status": "issue"
+        },
+        "following_revert": {
+          "reason_zh": "新版加入超长 SPOON 重复破坏字符串并删除正文，随后以 page blanking 名义回退。",
+          "status": "issue"
+        },
+        "identity": {
+          "reason_zh": "新版加入超长 SPOON 重复破坏字符串并删除正文，随后以 page blanking 名义回退。",
+          "status": "pass"
+        },
+        "rendering_scope": {
+          "reason_zh": "新版加入超长 SPOON 重复破坏字符串并删除正文，随后以 page blanking 名义回退。",
+          "status": "pass"
+        },
+        "text_hash": {
+          "reason_zh": "新版加入超长 SPOON 重复破坏字符串并删除正文，随后以 page blanking 名义回退。",
+          "status": "pass"
+        }
+      },
+      "document_id": "enwiki-46847",
+      "evidence_signals": [
+        "repeated SPOON vandal string",
+        "following comment: rvv page blanking"
+      ],
+      "reason_zh": "新版加入超长 SPOON 重复破坏字符串并删除正文，随后以 page blanking 名义回退。",
+      "repair_action": "exclude_pair",
+      "verdict": "exclude"
+    },
+    {
+      "case_id": "enwiki-39316-52108912-52121739",
+      "checks": {
+        "adjacency": {
+          "reason_zh": "新版无注释地删除指南针校准和误差说明，后继无说明，需查更长历史确认。",
+          "status": "pass"
+        },
+        "completeness": {
+          "reason_zh": "新版无注释地删除指南针校准和误差说明，后继无说明，需查更长历史确认。",
+          "status": "unsure"
+        },
+        "contamination": {
+          "reason_zh": "新版无注释地删除指南针校准和误差说明，后继无说明，需查更长历史确认。",
+          "status": "pass"
+        },
+        "following_revert": {
+          "reason_zh": "新版无注释地删除指南针校准和误差说明，后继无说明，需查更长历史确认。",
+          "status": "unsure"
+        },
+        "identity": {
+          "reason_zh": "新版无注释地删除指南针校准和误差说明，后继无说明，需查更长历史确认。",
+          "status": "pass"
+        },
+        "rendering_scope": {
+          "reason_zh": "新版无注释地删除指南针校准和误差说明，后继无说明，需查更长历史确认。",
+          "status": "pass"
+        },
+        "text_hash": {
+          "reason_zh": "新版无注释地删除指南针校准和误差说明，后继无说明，需查更长历史确认。",
+          "status": "pass"
+        }
+      },
+      "document_id": "enwiki-39316",
+      "evidence_signals": [
+        "large unexplained deletion",
+        "blank edit comments"
+      ],
+      "reason_zh": "新版无注释地删除指南针校准和误差说明，后继无说明，需查更长历史确认。",
+      "repair_action": "inspect_source_history",
+      "verdict": "uncertain"
+    },
+    {
+      "case_id": "enwiki-13802-97175721-97452598",
+      "checks": {
+        "adjacency": {
+          "reason_zh": "新版混入破碎维基标记和语言链接，随后明确按破坏回退。",
+          "status": "pass"
+        },
+        "completeness": {
+          "reason_zh": "新版混入破碎维基标记和语言链接，随后明确按破坏回退。",
+          "status": "pass"
+        },
+        "contamination": {
+          "reason_zh": "新版混入破碎维基标记和语言链接，随后明确按破坏回退。",
+          "status": "issue"
+        },
+        "following_revert": {
+          "reason_zh": "新版混入破碎维基标记和语言链接，随后明确按破坏回退。",
+          "status": "issue"
+        },
+        "identity": {
+          "reason_zh": "新版混入破碎维基标记和语言链接，随后明确按破坏回退。",
+          "status": "pass"
+        },
+        "rendering_scope": {
+          "reason_zh": "新版混入破碎维基标记和语言链接，随后明确按破坏回退。",
+          "status": "pass"
+        },
+        "text_hash": {
+          "reason_zh": "新版混入破碎维基标记和语言链接，随后明确按破坏回退。",
+          "status": "pass"
+        }
+      },
+      "document_id": "enwiki-13802",
+      "evidence_signals": [
+        "corrupted wiki markup",
+        "following comment: rv vandalism"
+      ],
+      "reason_zh": "新版混入破碎维基标记和语言链接，随后明确按破坏回退。",
+      "repair_action": "exclude_pair",
+      "verdict": "exclude"
+    },
+    {
+      "case_id": "enwiki-172120-243010529-244372359",
+      "checks": {
+        "adjacency": {
+          "reason_zh": "新版用 OOPS 替换手套历史的大量正文，属于明显破坏。",
+          "status": "pass"
+        },
+        "completeness": {
+          "reason_zh": "新版用 OOPS 替换手套历史的大量正文，属于明显破坏。",
+          "status": "issue"
+        },
+        "contamination": {
+          "reason_zh": "新版用 OOPS 替换手套历史的大量正文，属于明显破坏。",
+          "status": "issue"
+        },
+        "following_revert": {
+          "reason_zh": "新版用 OOPS 替换手套历史的大量正文，属于明显破坏。",
+          "status": "pass"
+        },
+        "identity": {
+          "reason_zh": "新版用 OOPS 替换手套历史的大量正文，属于明显破坏。",
+          "status": "pass"
+        },
+        "rendering_scope": {
+          "reason_zh": "新版用 OOPS 替换手套历史的大量正文，属于明显破坏。",
+          "status": "pass"
+        },
+        "text_hash": {
+          "reason_zh": "新版用 OOPS 替换手套历史的大量正文，属于明显破坏。",
+          "status": "pass"
+        }
+      },
+      "document_id": "enwiki-172120",
+      "evidence_signals": [
+        "added text: OOPS",
+        "large deletion"
+      ],
+      "reason_zh": "新版用 OOPS 替换手套历史的大量正文，属于明显破坏。",
+      "repair_action": "exclude_pair",
+      "verdict": "exclude"
+    },
+    {
+      "case_id": "enwiki-82425-79677991-80014632",
+      "checks": {
+        "adjacency": {
+          "reason_zh": "新版无说明地删除三明治大量正文，直接后继明确回退该编辑。",
+          "status": "pass"
+        },
+        "completeness": {
+          "reason_zh": "新版无说明地删除三明治大量正文，直接后继明确回退该编辑。",
+          "status": "issue"
+        },
+        "contamination": {
+          "reason_zh": "新版无说明地删除三明治大量正文，直接后继明确回退该编辑。",
+          "status": "pass"
+        },
+        "following_revert": {
+          "reason_zh": "新版无说明地删除三明治大量正文，直接后继明确回退该编辑。",
+          "status": "issue"
+        },
+        "identity": {
+          "reason_zh": "新版无说明地删除三明治大量正文，直接后继明确回退该编辑。",
+          "status": "pass"
+        },
+        "rendering_scope": {
+          "reason_zh": "新版无说明地删除三明治大量正文，直接后继明确回退该编辑。",
+          "status": "pass"
+        },
+        "text_hash": {
+          "reason_zh": "新版无说明地删除三明治大量正文，直接后继明确回退该编辑。",
+          "status": "pass"
+        }
+      },
+      "document_id": "enwiki-82425",
+      "evidence_signals": [
+        "following comment explicitly reverts editor",
+        "tokens 1456 to 1122"
+      ],
+      "reason_zh": "新版无说明地删除三明治大量正文，直接后继明确回退该编辑。",
+      "repair_action": "exclude_pair",
+      "verdict": "exclude"
+    },
+    {
+      "case_id": "enwiki-151916-217201212-217211255",
+      "checks": {
+        "adjacency": {
+          "reason_zh": "旧版是重复破坏文字，新版从缓存恢复正文；破坏后恢复不能作为自然修订。",
+          "status": "pass"
+        },
+        "completeness": {
+          "reason_zh": "旧版是重复破坏文字，新版从缓存恢复正文；破坏后恢复不能作为自然修订。",
+          "status": "pass"
+        },
+        "contamination": {
+          "reason_zh": "旧版是重复破坏文字，新版从缓存恢复正文；破坏后恢复不能作为自然修订。",
+          "status": "issue"
+        },
+        "following_revert": {
+          "reason_zh": "旧版是重复破坏文字，新版从缓存恢复正文；破坏后恢复不能作为自然修订。",
+          "status": "pass"
+        },
+        "identity": {
+          "reason_zh": "旧版是重复破坏文字，新版从缓存恢复正文；破坏后恢复不能作为自然修订。",
+          "status": "pass"
+        },
+        "rendering_scope": {
+          "reason_zh": "旧版是重复破坏文字，新版从缓存恢复正文；破坏后恢复不能作为自然修订。",
+          "status": "pass"
+        },
+        "text_hash": {
+          "reason_zh": "旧版是重复破坏文字，新版从缓存恢复正文；破坏后恢复不能作为自然修订。",
+          "status": "pass"
+        }
+      },
+      "document_id": "enwiki-151916",
+      "evidence_signals": [
+        "old text repeated vandal string",
+        "comment says restoring pre-vandalized version"
+      ],
+      "reason_zh": "旧版是重复破坏文字，新版从缓存恢复正文；破坏后恢复不能作为自然修订。",
+      "repair_action": "exclude_pair",
+      "verdict": "exclude"
+    }
+  ]
+}

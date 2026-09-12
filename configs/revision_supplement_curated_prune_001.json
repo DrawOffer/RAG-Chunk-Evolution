@@ -1,0 +1,20 @@
+{
+  "schema": "phase7_curated_prune_plan_v1",
+  "date": "2026-09-12",
+  "base_run": "runs/revision_supplement_sources_curated_007",
+  "base_manifest_sha256": "daa4917dcf22daa6e7b8d95c44a5313e1f0a59c7fcce096e1032f2c53ef5c414",
+  "question_audit": "reports/phase7_question_audit_002.json",
+  "question_audit_sha256": "73e5f0165f1f4494d91f0a8915b0c7105341a54dcff583b24a668fee3fe2df42",
+  "output_directory": "runs/revision_supplement_sources_curated_008",
+  "method_results_used": false,
+  "human_review": false,
+  "decisions": [
+    {"document_id": "enwiki-17160", "verdict": "exclude", "reason_zh": "新版含明确侮辱性破坏文字。"},
+    {"document_id": "enwiki-32427", "verdict": "exclude", "reason_zh": "旧版句中截断，新版为回退恢复。"},
+    {"document_id": "enwiki-32961", "verdict": "exclude", "reason_zh": "新版重复导言正文，来源抽取不完整。"},
+    {"document_id": "zhwiki-105803", "verdict": "exclude", "reason_zh": "旧版混入版权验证编辑留言。"},
+    {"document_id": "zhwiki-19839", "verdict": "exclude", "reason_zh": "版本对为撤销匿名编辑并恢复正文。"},
+    {"document_id": "zhwiki-20239", "verdict": "uncertain", "reason_zh": "新版开头残留断裂望远镜片段，抽取质量不足。"},
+    {"document_id": "zhwiki-24172", "verdict": "exclude", "reason_zh": "旧版含无意义破坏字符串，新版为撤销恢复。"}
+  ]
+}

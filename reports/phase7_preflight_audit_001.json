@@ -1,0 +1,109 @@
+{
+  "schema": "phase7_preflight_audit_v1",
+  "date": "2026-09-12",
+  "status": "in_progress",
+  "scope": {
+    "included": [
+      "phase-0/1 acquisition artifact inventory",
+      "source identity export restoration",
+      "source-level independent re-audit",
+      "question/review/delivery lineage inventory"
+    ],
+    "excluded": [
+      "chunking",
+      "retrieval evaluation",
+      "paper result updates"
+    ]
+  },
+  "branch": "claude/lucid-bell-yme10b",
+  "method_results_used_for_selection": false,
+  "human_review_completed": false,
+  "findings": [
+    {
+      "id": "F-001",
+      "severity": "high",
+      "status": "repaired",
+      "finding": "The frozen benchmark identity export was absent from the current branch.",
+      "repair": "Restored calibration identity binding in scripts/paper_benchmark_ids.py and regenerated both identity reports.",
+      "evidence": {
+        "reports/paper_benchmark_ids_001.json": "b59acfa56160c4636e273d6620b0945a66a940dde5fe7d0d23ab5ec1bf60fbfc",
+        "reports/paper_benchmark_ids_001.md": "5fec816cb8198ca98c13bbc52dc16fbed3c75b4a591af8bb03885b9ea79f72dc"
+      }
+    },
+    {
+      "id": "F-002",
+      "severity": "high",
+      "status": "superseded_preserved",
+      "finding": "Acquisition plan 006 had a configuration defect and produced only 24 provisional documents.",
+      "repair": "Plan/run 007 replaced it without loosening the gates and produced 148 provisional documents.",
+      "evidence": {
+        "configs/revision_supplement_acquisition_006.json": "2b0641eb9bfb945694a7af64a8a197750d7bb1cb8af123f2002e61379f357512",
+        "runs/revision_supplement_sources_006/manifest.json": "5eabb227d91b59663addbce33a324eae66a54a88a84b94ecf5c65d4727e23e20",
+        "configs/revision_supplement_acquisition_007.json": "b25eae0af2336eb44b100d31098db47b08f05e3bf453af7bae3b75daa78c3a41",
+        "runs/revision_supplement_sources_007/manifest.json": "1795819ae564870368f992160ef555c472b62c363dda74d15d07249c2e686bf8"
+      }
+    },
+    {
+      "id": "F-003",
+      "severity": "medium",
+      "status": "open_documented_shortfall",
+      "finding": "The corrected acquisition remains 12 documents short in the Chinese extreme-change stratum.",
+      "repair": "Do not relax gates. Recalculate after source re-audit and only then decide whether a new numbered acquisition run is required."
+    },
+    {
+      "id": "F-004",
+      "severity": "medium",
+      "status": "superseded_preserved",
+      "finding": "Question artifacts 002 and 003 were intermediate failed correction rounds.",
+      "repair": "Artifact 004 is the current frozen candidate pending the new source re-audit and unified question audit.",
+      "evidence": {
+        "runs/revision_supplement_questions_002": "2ef6a695d0134a1e9c7275d7c893ee9817f05b989b2200f0ac54e09aa9045ee2",
+        "runs/revision_supplement_questions_003": "8bfcc7109b0e67daf9a4e7869863de9b045b5ca622eb8e45018ae14682502c0d",
+        "runs/revision_supplement_questions_004": "8f94314b01439acd00471ef81ea734c32183000996e1dc0ba569dcaa9c937fa9"
+      }
+    },
+    {
+      "id": "F-005",
+      "severity": "medium",
+      "status": "superseded_preserved",
+      "finding": "Delivery 002 failed because one review batch omitted source_verdict; delivery 003 handled the omission as unreviewed, and delivery 004 added explicit cohorts.",
+      "repair": "Preserve all numbered attempts; treat delivery 004 as a candidate only until source and question re-audits finish.",
+      "evidence": {
+        "configs/revision_supplement_delivery_002.json": "344713ba5fe00518b6fa4fc40f631451f67c257d2d561cae03adefb5e3e9a4d4",
+        "runs/revision_supplement_002/failure.json": "207145270f6c78cad6dfbab57cec9b2be94abacd6ba2f2da1a2f7e3c017fd562",
+        "configs/revision_supplement_delivery_003.json": "949f8e01500c63dfb438bfce608db539707fccb4cd78b63f407bbf32b0b78b8d",
+        "runs/revision_supplement_003/manifest.json": "dc7fb3f87df678f70457ce48f458a73382d52856ddd3895c89a3a820f8420c01",
+        "configs/revision_supplement_delivery_004.json": "f0f764d6e2cf59eeec26e1cdcbb08252e31764745bf8e3436a33c62d2e64b044",
+        "runs/revision_supplement_004/manifest.json": "bd697fb11baf002f6a58b518109fcf2de8f55639eb6b469af80cad1a45c486b3"
+      }
+    }
+  ],
+  "current_candidate": {
+    "curated_sources": {
+      "path": "runs/revision_supplement_sources_curated_002",
+      "documents": 148,
+      "manifest_sha256": "9ef2b4a64c3515ebc5f104e2cb6978482165c87c99097f955536a14e37445315",
+      "status": "pending_source_reaudit"
+    },
+    "questions": {
+      "path": "runs/revision_supplement_questions_004",
+      "documents": 148,
+      "questions": 296,
+      "sha256": "8f94314b01439acd00471ef81ea734c32183000996e1dc0ba569dcaa9c937fa9",
+      "status": "pending_source_and_question_reaudit"
+    },
+    "delivery": {
+      "path": "runs/revision_supplement_004",
+      "documents": 148,
+      "questions": 296,
+      "accepted_version_labels": 592,
+      "manifest_sha256": "bd697fb11baf002f6a58b518109fcf2de8f55639eb6b469af80cad1a45c486b3",
+      "status": "candidate_not_final"
+    }
+  },
+  "storage_boundary": {
+    "raw_sources_and_runs": "local and gitignored",
+    "public_repository": "configs, scripts, tests, and non-sensitive reports only"
+  },
+  "next_gate": "Complete and consolidate the 148-document source re-audit before changing source curation or auditing questions."
+}

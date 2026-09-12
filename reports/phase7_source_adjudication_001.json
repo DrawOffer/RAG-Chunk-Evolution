@@ -1,0 +1,2175 @@
+{
+  "schema": "phase7_source_adjudication_v1",
+  "status": "pass",
+  "method_results_used": false,
+  "human_review": false,
+  "source_reaudit": "reports/phase7_source_reaudit_001.json",
+  "adjudication_files": [
+    "data/raw/revision_supplement_007/source_adjudication_001/batch-001.json",
+    "data/raw/revision_supplement_007/source_adjudication_001/batch-002.json",
+    "data/raw/revision_supplement_007/source_adjudication_001/batch-003.json",
+    "data/raw/revision_supplement_007/source_adjudication_001/batch-004.json"
+  ],
+  "expected_adjudications": 91,
+  "completed_adjudications": 91,
+  "initial_verdict_counts": {
+    "accept": 57,
+    "exclude": 81,
+    "revise": 8,
+    "uncertain": 2
+  },
+  "final_verdict_counts": {
+    "accept": 70,
+    "exclude": 69,
+    "revise": 7,
+    "uncertain": 2
+  },
+  "repair_action_counts": {
+    "exclude_pair": 69,
+    "inspect_source_history": 4,
+    "none": 70,
+    "reextract_same_snapshots": 5
+  },
+  "changed_verdicts": 15,
+  "errors": [],
+  "items": [
+    {
+      "document_id": "enwiki-105803",
+      "case_id": "enwiki-105803-206751738-207975856",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版删去遥控器历史正文并插入露骨恶作剧段落，8 秒后的直接后继明确回退且大小与旧版一致，属于破坏版本。",
+      "evidence_signals": [
+        "new parentid=206751738",
+        "new body contains: A device made for sexual pleasure",
+        "following comment: Reverting possible vandalism",
+        "following size=22316 equals old_bytes=22316"
+      ]
+    },
+    {
+      "document_id": "enwiki-1147423",
+      "case_id": "enwiki-1147423-141110070-143011847",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版把家具桌条目整页替换为与主题无关的电池技术指南，直接后继回退并恢复旧版大小，不是合法的大幅重写。",
+      "evidence_signals": [
+        "new body begins: New Technology Batteries Guide",
+        "old title and body concern Table (furniture)",
+        "following comment: Reverted edits",
+        "following size=9988 equals old_bytes=9988"
+      ]
+    },
+    {
+      "document_id": "enwiki-11749910",
+      "case_id": "enwiki-11749910-25690138-25695942",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版以“奶酪来自火星”的恶作剧句替换完整起源说明；即使后继未标注回退，正文语义本身已足以确认破坏。",
+      "evidence_signals": [
+        "new parentid=25690138",
+        "new body contains: Cheese comes from Mars.",
+        "old body has a multi-paragraph Origins section",
+        "new edit comment targets Origins"
+      ]
+    },
+    {
+      "document_id": "enwiki-11846",
+      "case_id": "enwiki-11846-9866697-9866909",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版原始内容异常膨胀并重复整页吉他正文，后继明确回退到接近旧版大小，属于重复损坏而非内容扩写。",
+      "evidence_signals": [
+        "new raw content length=56005 versus old=28753",
+        "new raw content contains the old raw page as a duplicated whole",
+        "following comment: Reverted edits",
+        "following size=28748 versus old_bytes=28756"
+      ]
+    },
+    {
+      "document_id": "enwiki-13712130",
+      "case_id": "enwiki-13712130-24093097-24095612",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "身份、相邻关系和哈希有效；新版把原有 risers 段落重命名并补充一组连贯的 obsolete components 内容，两版均为正常滑板条目正文。",
+      "evidence_signals": [
+        "new parentid=24093097",
+        "comment: Obsolete components",
+        "new section: Obsolete components",
+        "following size=7018"
+      ]
+    },
+    {
+      "document_id": "enwiki-137327",
+      "case_id": "enwiki-137327-11322371-11325003",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版在游乐园正文中塞入大批购药关键词，体积异常扩大，随后被明确回退并恢复旧版大小，属于搜索垃圾。",
+      "evidence_signals": [
+        "new body contains repeated buy-drug keywords",
+        "new_bytes=142235 versus old_bytes=16188",
+        "following comment: Reverted edits",
+        "following size=16188 equals old_bytes=16188"
+      ]
+    },
+    {
+      "document_id": "enwiki-14276",
+      "case_id": "enwiki-14276-110909287-110981604",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版从损坏的图片语法片段起始并无说明地丢失约半篇酒店正文，直接后继明确回退且恢复旧版大小，属于截断破坏。",
+      "evidence_signals": [
+        "new body begins with malformed image text",
+        "new_atoms=1314 versus old_atoms=2758",
+        "following comment: Reverted edits",
+        "following size=19226 equals old_bytes=19226"
+      ]
+    },
+    {
+      "document_id": "enwiki-147518",
+      "case_id": "enwiki-147518-639994228-642702525",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "版本身份、相邻关系和哈希均有效；新版仅在梯子安全章节增加正确摆放角度及风险说明，后继只是文字修正。",
+      "evidence_signals": [
+        "new parentid=639994228",
+        "comment: /* Safety */ add on correct angle of ladder",
+        "new_text: The safest angle for a ladder is 75.5%",
+        "following comment: /* Safety */ fix"
+      ]
+    },
+    {
+      "document_id": "enwiki-147728",
+      "case_id": "enwiki-147728-85051279-86349410",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "新版在牙刷历史中补充 William Addis 的制作经过，内容连贯且与编辑注释一致；后继仅移除外链垃圾。",
+      "evidence_signals": [
+        "new parentid=85051279",
+        "comment: Info about William Addis",
+        "new_text: In 1770 he had been placed in jail",
+        "following comment: /* External links */ rm linkspam"
+      ]
+    },
+    {
+      "document_id": "enwiki-147735",
+      "case_id": "enwiki-147735-944326782-944892495",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版用“ALL HAIL GARFEILD”和随机重复英语取代牙膏正文，紧接着被回退到旧版大小，属于整页破坏。",
+      "evidence_signals": [
+        "edit comment begins: ALL HAIL GARFEILD",
+        "new body is unrelated repeated prose",
+        "following tags include mw-rollback",
+        "following size=44812 equals old_bytes=44812"
+      ]
+    },
+    {
+      "document_id": "enwiki-151916",
+      "case_id": "enwiki-151916-161003967-162577151",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版将 T-shirt 条目整体替换为大量重复露骨词，直接后继明确回退并精确恢复旧版大小，属于整页破坏。",
+      "evidence_signals": [
+        "atom_edit_fraction=1.0",
+        "new body consists of repeated explicit words",
+        "following comment: Reverted edits",
+        "following size=15106 equals old_bytes=15106"
+      ]
+    },
+    {
+      "document_id": "enwiki-165767",
+      "case_id": "enwiki-165767-27656398-29806254",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版在 hand towel 句后注入大量重复 BLAH，直接后继明确回退并恢复旧版大小，属于文本垃圾。",
+      "evidence_signals": [
+        "new body repeats BLAH after the hand towel sentence",
+        "new_bytes=11317 versus old_bytes=5783",
+        "following comment: Reverted edits",
+        "following size=5783 equals old_bytes=5783"
+      ]
+    },
+    {
+      "document_id": "enwiki-16861908",
+      "case_id": "enwiki-16861908-31059829-31088751",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版把完整造纸工艺章节替换为一句针对个人的侮辱；后继虽未标注回退，但该替换没有百科内容价值，足以判为破坏。",
+      "evidence_signals": [
+        "edit comment targets Manufacture",
+        "new body contains only: Shannon sucks!~!1 at the replacement site",
+        "old body contains the multi-paragraph papermaking process",
+        "new_atoms=867 versus old_atoms=1260"
+      ]
+    },
+    {
+      "document_id": "enwiki-17160",
+      "case_id": "enwiki-17160-12503570-12503597",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版插入编辑器测试文本、占位公式和签名，并破坏原有刀具正文；后继标注 rv 且恢复旧版大小，属于测试性破坏。",
+      "evidence_signals": [
+        "new body contains Headline text and Insert formula here",
+        "new body contains editor placeholder media/text",
+        "following comment: rv",
+        "following size=21120 equals old_bytes=21120"
+      ]
+    },
+    {
+      "document_id": "enwiki-172120",
+      "case_id": "enwiki-172120-8255838-8255907",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版在手套条目末尾批量加入同一商业域名的链接，后继明确回退并恢复旧版大小，属于链接垃圾。",
+      "evidence_signals": [
+        "new body adds many gloves-latexgloves.15ad.com URLs",
+        "new parentid=8255838",
+        "following comment: Reverted edits",
+        "following size=5000 equals old_bytes=5000"
+      ]
+    },
+    {
+      "document_id": "enwiki-18062",
+      "case_id": "enwiki-18062-9062483-9062507",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "身份、相邻关系和哈希有效；新版正常补充 leather types、suede、top-grain 与厚度说明，和编辑注释一致。",
+      "evidence_signals": [
+        "new parentid=9062483",
+        "comment: adding section on types of leather",
+        "new section: Leather types",
+        "following comment: /* Leather types */"
+      ]
+    },
+    {
+      "document_id": "enwiki-183952",
+      "case_id": "enwiki-183952-453497040-453497160",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版删除户外背包的完整说明并以单个露骨喊话收尾；即使直接后继未回退，这也不是合理的争议清理或结构压缩。",
+      "evidence_signals": [
+        "edit comment targets Backpacks for outdoor activities",
+        "new body adds: BOOBS!!!!!!!",
+        "old body has multiple substantive outdoor-backpack paragraphs",
+        "new_atoms=2334 versus old_atoms=3020"
+      ]
+    },
+    {
+      "document_id": "enwiki-18842002",
+      "case_id": "enwiki-18842002-208408404-208440467",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版将洗发水正文替换为超长辱骂和重复笑声，19 秒后机器人明确回退并恢复旧版大小，属于整页破坏。",
+      "evidence_signals": [
+        "new body begins with an insult and repeated laughter",
+        "new_bytes=79577 versus old_bytes=14075",
+        "following comment: Reverting possible vandalism",
+        "following size=14075 equals old_bytes=14075"
+      ]
+    },
+    {
+      "document_id": "enwiki-18842281",
+      "case_id": "enwiki-18842281-90407488-90407539",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "两版身份、相邻和哈希有效；新版按注释删除 Connection types 小节，其余键盘正文连贯，后继继续编辑其他小节。",
+      "evidence_signals": [
+        "new parentid=90407488",
+        "comment: /* Connection types */",
+        "deleted heading: Connection types",
+        "following comment: /* Alternatives */"
+      ]
+    },
+    {
+      "document_id": "enwiki-18994221",
+      "case_id": "enwiki-18994221-15869161-15869349",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版在医院条目开头注入大批色情垃圾链接，后继明确回退并恢复旧版大小，属于链接垃圾。",
+      "evidence_signals": [
+        "new body begins with a large block of explicit-site URLs",
+        "new_bytes=36793 versus old_bytes=8909",
+        "following comment: Reverted edits",
+        "following size=8909 equals old_bytes=8909"
+      ]
+    },
+    {
+      "document_id": "enwiki-19568",
+      "case_id": "enwiki-19568-49605670-49644416",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "该大幅删改把泛化且冗长的显微镜分类清单收窄为光学显微镜内容；新旧正文均连贯，后续仅删除重复图片。",
+      "evidence_signals": [
+        "comment: refined down to Optical microscope issues",
+        "deleted heading: Types and classification of microscopes",
+        "new tail: For other types of microscope see Electron microscope",
+        "following.comment: rm unecessary duplicate diagram"
+      ]
+    },
+    {
+      "document_id": "enwiki-19714",
+      "case_id": "enwiki-19714-38397133-38397184",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版在营养列表中途结束并删除文章后半部，13 秒后的直接后继几乎恢复旧版大小；这是截断版本而非有意结构压缩。",
+      "evidence_signals": [
+        "new body ends mid nutrition list after Vitamins D and K",
+        "new_atoms=991 versus old_atoms=3255",
+        "following parentid=38397184 after 13 seconds",
+        "following size=21915 versus old_bytes=21925"
+      ]
+    },
+    {
+      "document_id": "enwiki-1988889",
+      "case_id": "enwiki-1988889-382457968-382464794",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "新版围绕口红历史、地区情况、成分和制造过程补充正文，结构连续；后续继续补充资料而非回退。",
+      "evidence_signals": [
+        "comment: added more info + links",
+        "new heading: Outside of the U.S.",
+        "new heading: Ingredients",
+        "following.comment: added referneces and more info"
+      ]
+    },
+    {
+      "document_id": "enwiki-20545",
+      "case_id": "enwiki-20545-102510892-102778209",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版以超长 SUPERSPAM 重复串替换镜面光学正文；后继继续异常膨胀而非恢复，不能把持续破坏误作合法修订。",
+      "evidence_signals": [
+        "edit comment targets Effects",
+        "new body contains: superspam is back",
+        "new body has a long repeated SUPERSPAM string",
+        "following size=85066 remains anomalously larger than old_bytes=22673"
+      ]
+    },
+    {
+      "document_id": "enwiki-20691673",
+      "case_id": "enwiki-20691673-161106-161109",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "新版完整新增螺丝尺寸、米制和非米制标准章节，内容与主题一致且后续仅做措辞修正。",
+      "evidence_signals": [
+        "comment: screw dimensions",
+        "new heading: Screw Measurements",
+        "new heading: Metric Screws",
+        "following.comment: apart -> out, better now?"
+      ]
+    },
+    {
+      "document_id": "enwiki-21291",
+      "case_id": "enwiki-21291-139430821-139433161",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "新版仅在美制 penny nail 尺寸段补充气动钉和 16d short 的说明；措辞带个人观察但仍是可识别的常规内容编辑。",
+      "evidence_signals": [
+        "comment: US penny sizes",
+        "added text: 8 penny nails",
+        "added text: 16d short",
+        "following.comment: Types"
+      ]
+    },
+    {
+      "document_id": "enwiki-22026933",
+      "case_id": "enwiki-22026933-61629190-61748613",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "大幅删除对应将各国出租车长章节拆分到独立条目，保留下来的出租车正文首尾完整，属于正常内容重组。",
+      "evidence_signals": [
+        "comment: Split to Taxicabs around the world",
+        "deleted heading: Taxis around the world",
+        "removed_atoms=6909",
+        "following.size=16849"
+      ]
+    },
+    {
+      "document_id": "enwiki-22112840",
+      "case_id": "enwiki-22112840-14521511-14521532",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版在报纸条目中重复插入已有正文，导致页面近乎翻倍；后继明确回退到旧版大小，属于重复损坏。",
+      "evidence_signals": [
+        "new duplicate nonempty lines=26",
+        "new_bytes=50520 versus old_bytes=26004",
+        "following comment: Reverted edits",
+        "following size=26005 versus old_bytes=26004"
+      ]
+    },
+    {
+      "document_id": "enwiki-22419013",
+      "case_id": "enwiki-22419013-34515550-34611795",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版在 tofu bamboo 句中途截断并丢失后续大量正文，直接后继明确回退且恢复旧版大小，属于破坏性截断。",
+      "evidence_signals": [
+        "new body ends with an unfinished tofu bamboo sentence",
+        "new_atoms=2639 versus old_atoms=5341",
+        "following comment: Reverted edits",
+        "following size=33174 equals old_bytes=33174"
+      ]
+    },
+    {
+      "document_id": "enwiki-228744",
+      "case_id": "enwiki-228744-118587504-118587720",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版在 water rocket 句后附加极长无意义重复串；后继又进一步异常膨胀，显示持续垃圾编辑而非正常扩写。",
+      "evidence_signals": [
+        "new body appends repeated tohinisenfgonblmdnblmsefn gibberish",
+        "new_bytes=27057 versus old_bytes=7256 with only one extra atom",
+        "following parentid=118587720",
+        "following size=256763"
+      ]
+    },
+    {
+      "document_id": "enwiki-23034",
+      "case_id": "enwiki-23034-49827218-49854233",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版在字母 S 处突然中断并删除钢琴条目大部分内容，直接后继明确回退且恢复旧版大小，属于截断破坏。",
+      "evidence_signals": [
+        "new body ends abruptly: sounding lengths. S",
+        "new_atoms=1574 versus old_atoms=5273",
+        "following comment: Reverted edits",
+        "following size=36161 equals old_bytes=36161"
+      ]
+    },
+    {
+      "document_id": "enwiki-23501",
+      "case_id": "enwiki-23501-32273795-32273874",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版用“马铃薯生长在海里”的明显虚假单句替换完整命名说明，紧接着被明确回退，属于恶作剧替换。",
+      "evidence_signals": [
+        "edit comment targets Naming of the potato",
+        "new body contains: Potatoes grow in the ocean",
+        "old body contains the substantive naming and origin paragraph",
+        "following comment: Reverted edits"
+      ]
+    },
+    {
+      "document_id": "enwiki-24346064",
+      "case_id": "enwiki-24346064-117475618-118065199",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版把筷子 Types 内容循环复制约 19 次，页面异常膨胀，直接后继机器人回退并精确恢复旧版大小，属于重复破坏。",
+      "evidence_signals": [
+        "new heading Types count=19",
+        "new duplicate nonempty lines=270",
+        "following comment: BOT - rv",
+        "following size=18782 equals old_bytes=18782"
+      ]
+    },
+    {
+      "document_id": "enwiki-254938",
+      "case_id": "enwiki-254938-59114203-59114241",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版从句中开始，删除定义导语及左右手原理前半；3 秒后的修订明确回退该匿名编辑，属于破坏性截断。",
+      "evidence_signals": [
+        "new raw begins mid-sentence: that the blades simply rotate",
+        "new body begins: Using scissors designed for the wrong hand",
+        "following comment: Reverted edits by 87.114.13.135",
+        "new-to-following interval=3 seconds"
+      ]
+    },
+    {
+      "document_id": "enwiki-256015",
+      "case_id": "enwiki-256015-15029331-15029392",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "目标编辑清除完整栏杆系统章节，并留下缺少起始标记的图片语法残片；异常直接存在于源修订，不是合法结构压缩。",
+      "evidence_signals": [
+        "comment: /* The railing system */",
+        "removed heading and full railing-system prose",
+        "new raw: Treppenhaus.jpg|thumb|right|...]]",
+        "following comment edits Step and does not repair the malformed deletion"
+      ]
+    },
+    {
+      "document_id": "enwiki-26118",
+      "case_id": "enwiki-26118-186050718-186079276",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "新版按注释对屋顶正文做多处删繁、措辞和结构调整，文章整体完整且没有回退或污染信号。",
+      "evidence_signals": [
+        "comment: Edits for style and wordiness",
+        "atom_edit_fraction=0.03331556503198294",
+        "old/new line counts=151/151",
+        "following.comment: Elements of roof design"
+      ]
+    },
+    {
+      "document_id": "enwiki-262642",
+      "case_id": "enwiki-262642-7170159-7170186",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "新版将椅子历史章节移出并加入对应独立条目链接，删除边界完整，余下文章连贯，属于正常拆分。",
+      "evidence_signals": [
+        "old_comment: Moving off list of chairs",
+        "comment: moving off history of the chair",
+        "new text: See history of the chair",
+        "following.comment: References"
+      ]
+    },
+    {
+      "document_id": "enwiki-27178",
+      "case_id": "enwiki-27178-57755044-57755199",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版在鞋带节循环复制带乱码的段落，使源文长度约增至三倍；7 秒后机器人明确回退，属于重复注入破坏。",
+      "evidence_signals": [
+        "comment: /* Laces */",
+        "raw wikitext chars: 14112 to 42432",
+        "repeated shoelace paragraph count=88 with kgjghdhrijhgjin",
+        "following comment: BOT - rv 198.237.32.70"
+      ]
+    },
+    {
+      "document_id": "enwiki-27712",
+      "case_id": "enwiki-27712-78133088-78168847",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版大幅清空 Sugar 正文并混入粗俗替换、无关链接和辱骂；3 秒后机器人回退，显然不是正常重写。",
+      "evidence_signals": [
+        "raw wikitext chars: 33550 to 8352",
+        "new raw includes unrelated Apple URL and obscene substitutions",
+        "new tail includes shouting and profanity",
+        "following comment: BOT - rv 68.232.50.135"
+      ]
+    },
+    {
+      "document_id": "enwiki-29773",
+      "case_id": "enwiki-29773-28681798-28681935",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版将完整网球历史章节替换为残缺字符串，并夹入无关内容；后续明确回退该编辑，属于破坏。",
+      "evidence_signals": [
+        "comment: /* History */",
+        "full History section replaced by CHing",
+        "new body contains unrelated Michael Jackson text",
+        "following comment: Reverted edits by 216.11.35.150"
+      ]
+    },
+    {
+      "document_id": "enwiki-30993",
+      "case_id": "enwiki-30993-915848018-915848258",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版用重复辱骂替换导语并污染正文，自动标签与 2 秒后的 ClueBot 回退一致确认其为破坏。",
+      "evidence_signals": [
+        "new raw begins with repeated FAT ASSES",
+        "tags: references removed, repeating characters, shouting",
+        "following comment: Reverting possible vandalism",
+        "following tag: mw-rollback"
+      ]
+    },
+    {
+      "document_id": "enwiki-314994",
+      "case_id": "enwiki-314994-58539048-59788227",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版在文末加入贬损美国人的伪词源段落，后继修订明确标注 revert vandal；这是垃圾注入而非争议内容整理。",
+      "evidence_signals": [
+        "comment: /* See also */",
+        "new tail invents Cookii etymology",
+        "new text: Americans are dumb",
+        "following comment: revert vandal"
+      ]
+    },
+    {
+      "document_id": "enwiki-32427",
+      "case_id": "enwiki-32427-28132169-28134209",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版无注释清除小提琴条目大部，正文仅余前段并在早期章节结束；随后明确回退该匿名编辑，属于大规模 blanking。",
+      "evidence_signals": [
+        "raw wikitext chars: 49452 to 9824",
+        "new source ends in early violin-history prose",
+        "new body contains literal malformed heading ===Acoustics===",
+        "following comment: Reverted edits by 65.26.240.151"
+      ]
+    },
+    {
+      "document_id": "enwiki-32558",
+      "case_id": "enwiki-32558-26343307-26370032",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版无注释地删除排球条目绝大部分，开头混入姓名和课程字样，仅残留少量正文；后续明确以 blanking 回退。",
+      "evidence_signals": [
+        "raw wikitext chars: 37328 to 5962",
+        "new raw begins with Eric Womack and PED 101",
+        "source tokens: 7996 to 1370",
+        "following comment: rv blanking"
+      ]
+    },
+    {
+      "document_id": "enwiki-334990",
+      "case_id": "enwiki-334990-481649195-485563983",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "版本身份、相邻关系和哈希有效；修订新增绳索微型 CT 图库标题，图像按冻结范围排除，前后正文仍连贯。",
+      "evidence_signals": [
+        "new comment: /* Braided rope */",
+        "added heading: Gallery of µCT/micro-CT images and animations",
+        "following comment: /* Construction */",
+        "math_nodes: 0→0"
+      ]
+    },
+    {
+      "document_id": "enwiki-33550",
+      "case_id": "enwiki-33550-126444609-126444771",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版以无依据短句替换并删除木材条目多节，正文约减半；紧随修订明确认定为 vandalism 并回退。",
+      "evidence_signals": [
+        "comment: /* Different woods */",
+        "raw wikitext chars: 27132 to 13841",
+        "new text: woods are good for your body",
+        "following comment identifies vandalism"
+      ]
+    },
+    {
+      "document_id": "enwiki-3363",
+      "case_id": "enwiki-3363-7478677-7479458",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "这是有明确注释的正常内容拆分：各国啤酒长节移至独立条目并保留导向句；两版主体连贯，后续未回退。",
+      "evidence_signals": [
+        "new comment: Created spin-off article for beer and nationality.",
+        "new text: See Beer and nationality",
+        "following comment: minor spelling edit",
+        "source_tokens: 10790→2218"
+      ]
+    },
+    {
+      "document_id": "enwiki-36581",
+      "case_id": "enwiki-36581-92939962-92940113",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "旧版已带钓鱼之神破坏内容，目标修订又删除整个 Fishing techniques 主体并强化该垃圾句，随后被明确回退。",
+      "evidence_signals": [
+        "old comment: Troy is a fishing god",
+        "new comment: /* Fishing techniques */",
+        "raw wikitext chars: 38165 to 19220",
+        "following comment: Reverted edits by 216.64.41.146"
+      ]
+    },
+    {
+      "document_id": "enwiki-36806",
+      "case_id": "enwiki-36806-80723307-80941739",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版无注释删去棉花条目多个完整章节并在用途段后提前结束，且留有句法残缺；后续明确恢复到本对旧版。",
+      "evidence_signals": [
+        "new comment is empty",
+        "raw wikitext chars: 20759 to 9351",
+        "new source ends after Uses section",
+        "following comment: Reverted ... to version 80723307"
+      ]
+    },
+    {
+      "document_id": "enwiki-370815",
+      "case_id": "enwiki-370815-83748697-83754877",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "修订按注释将荷兰大麻咖啡店长节移出并留下简短概述；主体完整连贯，后续不是回退。",
+      "evidence_signals": [
+        "new comment: move cannabis conntent to its own page",
+        "new text: cannabis shops call themselves coffeeshops",
+        "following comment: cafeteria",
+        "source_tokens: 3596→2678"
+      ]
+    },
+    {
+      "document_id": "enwiki-37575",
+      "case_id": "enwiki-37575-75226727-76388324",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "methods 注释无法解释对机场服务、历史、管制、安全等大量章节的清空；几分钟后的修订明确回退该匿名编辑。",
+      "evidence_signals": [
+        "comment: methods",
+        "raw wikitext chars: 33436 to 10651",
+        "multiple unrelated full sections removed",
+        "following comment: Reverted edits by 196.21.220.248"
+      ]
+    },
+    {
+      "document_id": "enwiki-3921",
+      "case_id": "enwiki-3921-23993808-24047541",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版无注释删除篮球条目后半大量正常内容，源文直接在规则段结束；下一修订以 rvv 明确回退。",
+      "evidence_signals": [
+        "new comment is empty",
+        "raw wikitext chars: 33182 to 16922",
+        "new source ends inside rules coverage",
+        "following comment: rvv"
+      ]
+    },
+    {
+      "document_id": "enwiki-3956",
+      "case_id": "enwiki-3956-68617038-69182097",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版无注释截去羽毛球正文尾部并在句中结束，明显不是完整改写；15 秒后的修订明确回退该匿名编辑。",
+      "evidence_signals": [
+        "new comment is empty",
+        "raw wikitext chars: 34626 to 27037",
+        "new source ends mid-sentence: If an opponent tries to anticipate",
+        "following comment: Reverted edits by 203.87.203.110"
+      ]
+    },
+    {
+      "document_id": "enwiki-44017",
+      "case_id": "enwiki-44017-102081222-102242292",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版将蜡烛历史内容替换为荒谬暴力陈述，后续明确恢复到旧修订 102081222，属于内容破坏。",
+      "evidence_signals": [
+        "comment: /* History */",
+        "new text: 1 in 5 batteries will kill someone",
+        "normal History prose removed",
+        "following comment: Revert to revision 102081222"
+      ]
+    },
+    {
+      "document_id": "enwiki-445536",
+      "case_id": "enwiki-445536-399606935-399921951",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "新版按详细注释新增烤箱历史及多种炉型，前后正文连贯，版本链和来源资产均有效。",
+      "evidence_signals": [
+        "new comment: added a brief history of the oven",
+        "added heading: History",
+        "added heading: Change Over Time",
+        "source_tokens: 1050→2209"
+      ]
+    },
+    {
+      "document_id": "enwiki-4526",
+      "case_id": "enwiki-4526-47031277-47587978",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版在 Brick 正文前插入整篇与本条目无关的 Wikipedia 争议报道，使无关文本主导页面；后续明确回退该匿名编辑。",
+      "evidence_signals": [
+        "new comment is empty",
+        "new raw begins article insertion with USA TODAY",
+        "raw wikitext chars: 7025 to 24275",
+        "following comment: Reverted edits by 82.143.162.72"
+      ]
+    },
+    {
+      "document_id": "enwiki-45871",
+      "case_id": "enwiki-45871-57530557-57627181",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "修订按注释删除冗余家庭影院、无线和多驱动段落并导向细分内容；两版仍完整连贯，后续未回退。",
+      "evidence_signals": [
+        "new comment: redundancies removed to talk",
+        "deleted heading: Home cinema speakers",
+        "following comment: converted cross section image to SVG",
+        "source_tokens: 9735→9216"
+      ]
+    },
+    {
+      "document_id": "enwiki-46847",
+      "case_id": "enwiki-46847-81700881-81915385",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "目标编辑删除完整 History 章节并仅以“i like pie.”替代；即使直接后继未回退，这种无关替换也不是合法争议清理或结构压缩。",
+      "evidence_signals": [
+        "comment: /* History */",
+        "full spoon-history section removed",
+        "new raw replacement: i like pie.",
+        "following comment only edits /* Uses */"
+      ]
+    },
+    {
+      "document_id": "enwiki-47139",
+      "case_id": "enwiki-47139-30201439-30234037",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版无注释截去白炽灯条目约三分之二，正文提前终止；36 秒后明确回退并恢复旧版大小，属于破坏性清空。",
+      "evidence_signals": [
+        "new comment is empty",
+        "raw wikitext chars: 27122 to 8912",
+        "new source ends after filament-life paragraph",
+        "following comment: Reverted edits by 81.214.25.254"
+      ]
+    },
+    {
+      "document_id": "enwiki-471845",
+      "case_id": "enwiki-471845-113416598-113416926",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "旧版已含辱骂，目标修订又注入大量重复疾病与辱骂文本，使正文膨胀近五倍；随后明确回退，版本对整体受污染。",
+      "evidence_signals": [
+        "old text contains explicit profanity",
+        "new text repeats EVERYONE HAS AIDS",
+        "raw wikitext chars: 6513 to 30830",
+        "following comment: Reverted edits by 161.97.218.61"
+      ]
+    },
+    {
+      "document_id": "enwiki-48212",
+      "case_id": "enwiki-48212-8020889-8028704",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版删除导语前部，使抽取正文直接从“of heat...”句尾开始；后续明确回退并恢复旧版大小，属于源修订截断。",
+      "evidence_signals": [
+        "new comment is empty",
+        "new body begins: of heat from the ice cream in the process",
+        "added_atoms=0 and removed_atoms=99",
+        "following comment: Reverted edits by 63.230.254.170"
+      ]
+    },
+    {
+      "document_id": "enwiki-50469",
+      "case_id": "enwiki-50469-10082128-10082153",
+      "initial_verdict": "revise",
+      "final_verdict": "revise",
+      "repair_action": "reextract_same_snapshots",
+      "adjudicated": true,
+      "reason_zh": "新修订按注释连贯扩充成分、用途和注意事项，未见回退；但两版冻结正文都混入坏图片文件名及可见引用模板错误，应从同一快照重新抽取。",
+      "evidence_signals": [
+        "comment: Added Applications, Cautions, and more constituents",
+        "following comment continues editing /* Applications */",
+        "parse HTML marks Czosnek files as mw:Error mw:File",
+        "parse HTML exposes CS1 Missing or empty |title= error"
+      ]
+    },
+    {
+      "document_id": "enwiki-509748",
+      "case_id": "enwiki-509748-66069216-66921941",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "相邻版本身份和哈希有效，新版是围绕停车场常规信息的完整扩写，未见破坏或回退。",
+      "evidence_signals": [
+        "comment: expanded General information section",
+        "added_atoms: 1046",
+        "new section: General information",
+        "following tags: []"
+      ]
+    },
+    {
+      "document_id": "enwiki-525465",
+      "case_id": "enwiki-525465-406603697-407130320",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版以不通顺短句替换完整锁具历史并移除参考内容，且后续明确回退该编辑；不是正常的历史章节压缩。",
+      "evidence_signals": [
+        "comment: /* History of locks */",
+        "tag: references removed",
+        "new text: lock are an item",
+        "following comment: Reverted edits by 75.76.187.54"
+      ]
+    },
+    {
+      "document_id": "enwiki-5272",
+      "case_id": "enwiki-5272-115640842-115640952",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版无替代内容地删除整段打印技术章节，4 秒后的版本明确将这组三次编辑认定为 vandalism 并回退，属于破坏性删除。",
+      "evidence_signals": [
+        "新版 added_atoms=0、removed_atoms=1523",
+        "Obsolete and special-purpose printing technologies 整节被删除",
+        "following comment 明确为 Reverted 3 edits identified as vandalism"
+      ]
+    },
+    {
+      "document_id": "enwiki-5377",
+      "case_id": "enwiki-5377-47455288-47455439",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版删除 Calendar systems、Solar calendars 和 Lunar calendars 等连续正文，只留下孤立标点；随后明确回退该编辑，不能视为正常压缩。",
+      "evidence_signals": [
+        "新版 added_atoms=0、removed_atoms=458",
+        "删除后相关位置仅余孤立句点",
+        "following comment 明确为 Reverted edits"
+      ]
+    },
+    {
+      "document_id": "enwiki-56444",
+      "case_id": "enwiki-56444-15372030-15372340",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "这是有明确说明的内容清理：删除不可靠的涉水宣传段落，同时保留完整条目骨架，未被回退。",
+      "evidence_signals": [
+        "comment: removing non-verifiables",
+        "comment: silly swimming nonsense",
+        "removed heading: Jeans as water clothing",
+        "following comment: unencyclopedic link"
+      ]
+    },
+    {
+      "document_id": "enwiki-584469",
+      "case_id": "enwiki-584469-611285107-611286423",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "新版在其他技术部分加入两段 AGA cooker 历史，内容连贯且后续未回退。",
+      "evidence_signals": [
+        "comment: Add, from Gas stove",
+        "added_atoms: 166",
+        "new_text: AGA cooker",
+        "following comment: Fixed ISBN"
+      ]
+    },
+    {
+      "document_id": "enwiki-62153",
+      "case_id": "enwiki-62153-274683886-274755831",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版从 Types 起无替代地删除多国酱油类型正文，4 秒后反破坏机器人以 possible vandalism 回退，破坏证据明确。",
+      "evidence_signals": [
+        "新版 added_atoms=0、removed_atoms=1490",
+        "Types 下多个国家和地区的小节连续消失",
+        "following comment 为 Reverting possible vandalism，时间间隔 4 秒"
+      ]
+    },
+    {
+      "document_id": "enwiki-653173",
+      "case_id": "enwiki-653173-423128681-425273445",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版把完整的钱包定义替换为单词“NO”，没有可解释的百科编辑目的，是直接正文破坏。",
+      "evidence_signals": [
+        "旧版首段为完整 wallet 定义",
+        "新版对应首段仅为 NO",
+        "新版 removed_atoms=73、added_atoms=1"
+      ]
+    },
+    {
+      "document_id": "enwiki-65886",
+      "case_id": "enwiki-65886-90526678-90563444",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版删除麦克风条目的绝大部分正文并留下截断内容，后续明确回退且恢复原量级，属于大范围破坏而非合法重写。",
+      "evidence_signals": [
+        "新版 removed_atoms=6549、old_atoms=7560",
+        "冻结正文出现截断标题和不完整内容",
+        "following comment 明确为 Reverted edits，following size=46580"
+      ]
+    },
+    {
+      "document_id": "enwiki-6670",
+      "case_id": "enwiki-6670-191978722-191978745",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版无替代地删除 Modern cement 等连续章节，3 秒后被明确回退，符合即时破坏性删除链。",
+      "evidence_signals": [
+        "新版 removed_atoms=843、added_atoms=0",
+        "选中编辑注释为 Modern cement",
+        "following comment 为 Reverted edits，时间间隔 3 秒"
+      ]
+    },
+    {
+      "document_id": "enwiki-7056",
+      "case_id": "enwiki-7056-23757650-23758508",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版几乎整篇被大量重复“ORT”和“Love, 4chan”替换，随后以 rvv 回退，是无歧义的整页破坏。",
+      "evidence_signals": [
+        "atom_edit_fraction=0.9997189432265318",
+        "原始新版含长串 ORT ORT 及 Love, 4chan",
+        "following comment 为 rvv"
+      ]
+    },
+    {
+      "document_id": "enwiki-7070301",
+      "case_id": "enwiki-7070301-1083495876-1083499896",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "旧版从单字符“t”和 Radio telescopes 中段开始，新版恢复导言及前半篇；所选对以明显受损旧版为起点，是破坏后的恢复链。",
+      "evidence_signals": [
+        "旧版原始正文首行仅为 t",
+        "旧版随后直接进入 Radio telescopes 中段",
+        "新版新增完整导言、历史、类型和光学望远镜章节"
+      ]
+    },
+    {
+      "document_id": "enwiki-74844",
+      "case_id": "enwiki-74844-22798702-23321179",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版追加数百行以 eyeglasses.com 为中心的购买、账户和服务宣传，并重复镜片说明，属于商业内容灌入而非百科扩写。",
+      "evidence_signals": [
+        "新版 added_atoms=12259",
+        "原始新版含 GLOSSARY OF EYEWEAR TERMS 和 ABOUT PRESCRIPTION SUNGLASSES",
+        "多段直接宣传 eyeglasses.com 的购物、账户及试戴功能"
+      ]
+    },
+    {
+      "document_id": "enwiki-7593",
+      "case_id": "enwiki-7593-123817982-123818317",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版无替代地删去 1930s to 1960s 整段计算器历史，33 秒后被明确回退，不能解释为稳定的结构压缩。",
+      "evidence_signals": [
+        "新版 removed_atoms=1138、added_atoms=0",
+        "1930s to 1960s 标题及其全部正文消失",
+        "following comment 为 Reverted edits，时间间隔 33 秒"
+      ]
+    },
+    {
+      "document_id": "enwiki-82425",
+      "case_id": "enwiki-82425-75004818-75087830",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版把 Variations 段截断在“from Blue”并删除后续多段，12 秒后明确回退且恢复旧版大小，是破坏性截断。",
+      "evidence_signals": [
+        "新版正文停在不完整短语 from Blue",
+        "新版 removed_atoms=372、added_atoms=0",
+        "following comment 为 Reverted edits，following size=9170"
+      ]
+    },
+    {
+      "document_id": "enwiki-85012",
+      "case_id": "enwiki-85012-150865923-152486168",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "版本身份、相邻性和哈希均可靠；新版按编辑注释从讨论页移入 Stitch formation、Feed mechanisms 等连贯技术正文，未见截断、垃圾文本或随后回退。",
+      "evidence_signals": [
+        "152486168.parentid=150865923",
+        "编辑注释为 Moved material from talk page",
+        "新版新增 Stitch formation 与 Feed mechanisms 连贯章节"
+      ]
+    },
+    {
+      "document_id": "enwiki-8637",
+      "case_id": "enwiki-8637-22501595-24441236",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "新版以 {{1911}} 注释加入门的历史章节，内容主题一致、段落完整；来源身份、父子关系和哈希均通过，后续仅调整参考链接。",
+      "evidence_signals": [
+        "24441236.parentid=22501595",
+        "编辑注释为 /* Facts */ {{1911}}",
+        "后续 24441299 仅标注 External links references"
+      ]
+    },
+    {
+      "document_id": "enwiki-951407",
+      "case_id": "enwiki-951407-205618847-205656151",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版在床的导语中插入露骨辱骂和 YouTube 链接，46 秒后明确撤销该修订并恢复旧版大小，是典型破坏。",
+      "evidence_signals": [
+        "原始新版含露骨辱骂文本及 youtube.com 链接",
+        "following comment 明确 Undid revision 205656151",
+        "following size=14405，与旧版原始大小一致"
+      ]
+    },
+    {
+      "document_id": "zhwiki-100115",
+      "case_id": "zhwiki-100115-43602655-43602809",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "该相邻修订围绕条目命名对应关系进行一致替换并删去不再属于白炽灯条目的其他含义，来源与渲染范围稳定，未见破坏或后续回退。",
+      "evidence_signals": [
+        "编辑注释为 move 對應",
+        "正文系统性将部分電燈泡称谓调整为白熾燈或鎢絲燈",
+        "后续版本无 revert/undo 注释"
+      ]
+    },
+    {
+      "document_id": "zhwiki-100389",
+      "case_id": "zhwiki-100389-42018184-42442926",
+      "initial_verdict": "revise",
+      "final_verdict": "revise",
+      "repair_action": "reextract_same_snapshots",
+      "adjudicated": true,
+      "reason_zh": "英语词源扩写本身连贯，但原始 wikitext 的 IPA-all 模板在冻结渲染中变成正文“Template:IPA-all”，造成版本特有的模板占位污染，应从同一快照重新提取。",
+      "evidence_signals": [
+        "原始新版含两个 IPA-all 模板调用",
+        "冻结正文两处出现 Template:IPA-all",
+        "following revision 继续编辑英语词源且无回退信号"
+      ]
+    },
+    {
+      "document_id": "zhwiki-101341",
+      "case_id": "zhwiki-101341-1257682-1257748",
+      "initial_verdict": "revise",
+      "final_verdict": "revise",
+      "repair_action": "inspect_source_history",
+      "adjudicated": true,
+      "reason_zh": "新版向中文条目加入整段英文造纸工序，且原始 wikitext 首句即缺首字母成为“he basic”；后续仍继续编辑该节，需查历史确定完整、语言一致的相邻修订。",
+      "evidence_signals": [
+        "新增 工序 章节主体全部为英文",
+        "原始 wikitext 与冻结正文均以 he basic raw material 开头",
+        "following comment 为 工序，发生在 3 分钟后"
+      ]
+    },
+    {
+      "document_id": "zhwiki-105803",
+      "case_id": "zhwiki-105803-22579948-22617847",
+      "initial_verdict": "revise",
+      "final_verdict": "revise",
+      "repair_action": "inspect_source_history",
+      "adjudicated": true,
+      "reason_zh": "新版加入明显品牌导向的时尚文案和 92nzk.com 外链，且冻结正文把页尾失效 Link FA 模板渲染为正文；当前对同时存在来源与提取污染，应检查历史选择干净相邻修订。",
+      "evidence_signals": [
+        "新增段落集中宣传 Miss Sixty、Fornarina 等品牌",
+        "原始新版含指向 92nzk.com 的牛仔裤外链",
+        "冻结正文页尾出现 Template:Link FA"
+      ]
+    },
+    {
+      "document_id": "zhwiki-106905",
+      "case_id": "zhwiki-106905-13998136-14117359",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "这是幅度较大的机场条目重写和扩充，内容始终围绕定义、基础设施、运营及服务；虽含个别历史文本笔误，但未见破坏、异题污染或后续回退。",
+      "evidence_signals": [
+        "14117359.parentid=13998136",
+        "新版围绕机场新增基础设施、所有权和服务章节",
+        "后续 14119350 未标记 revert/undo"
+      ]
+    },
+    {
+      "document_id": "zhwiki-108071",
+      "case_id": "zhwiki-108071-11182259-11397471",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版在历史段末粘接一次定义后又连续重复四次完全相同定义，机械重复直接存在于原始 wikitext，不能作为正常扩写。",
+      "evidence_signals": [
+        "同一三明治定义在新版共出现五次",
+        "第一份定义与原历史段直接粘连",
+        "重复内容同时存在于原始 wikitext 和冻结正文"
+      ]
+    },
+    {
+      "document_id": "zhwiki-109872",
+      "case_id": "zhwiki-109872-1857312-1860030",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "新版仅新增“中文释义”小节及《说文》相关解释，主题匹配、文字完整；身份、相邻性、哈希和渲染范围均通过，后续无回退迹象。",
+      "evidence_signals": [
+        "新版新增 中文释义 小节",
+        "释义段落引用《说文》并解释囱与窗",
+        "后续版本注释为 /* 玻璃 */"
+      ]
+    },
+    {
+      "document_id": "zhwiki-1124438",
+      "case_id": "zhwiki-1124438-8375348-8399425",
+      "initial_verdict": "exclude",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": true,
+      "reason_zh": "新版明确撤销匿名编辑，删除“预防癌症”等无来源健康宣称并保留中性营养描述；这是有明确编辑目的的争议内容清理，不应仅因采用回退操作而排除。",
+      "evidence_signals": [
+        "selected comment 明确为取消匿名用户编辑",
+        "新版删除预防癌症、清除重金属等夸大健康宣称",
+        "新版保留并规范维生素B群、蛋白质和钙质描述"
+      ]
+    },
+    {
+      "document_id": "zhwiki-11311",
+      "case_id": "zhwiki-11311-47855146-47855150",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版明确回退到 Wcam 的最后版本并恢复旧版空缺的比赛用具大节；因旧端已是被破坏的中间状态，所选对属于破坏后恢复链。",
+      "evidence_signals": [
+        "selected comment 明确取消匿名编辑并更改回 Wcam 最后版本",
+        "旧版 比赛用具 标题下正文为空",
+        "新版一次恢复球拍和胶皮等完整大节"
+      ]
+    },
+    {
+      "document_id": "zhwiki-1149632",
+      "case_id": "zhwiki-1149632-19051531-19051903",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "新版重组并扩充天然橡胶研究、种植和应用史，内容连贯且主题一致；哈希、相邻性与正文范围均可靠，后续版本无回退迹象。",
+      "evidence_signals": [
+        "新版新增 近代橡膠研究發展、種植發展、應用發展 分节",
+        "19051903.parentid=19051531",
+        "后续 19051925 未标记 revert/undo"
+      ]
+    },
+    {
+      "document_id": "zhwiki-116550",
+      "case_id": "zhwiki-116550-24899428-25110209",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "新版在历史章节新增“士敏土”等水泥旧称说明，内容完整且与主题相符；来源身份、父子关系、哈希和两版正文范围均正常。",
+      "evidence_signals": [
+        "新版新增水泥旧称 士敏土、水门汀、洋灰 的说明",
+        "编辑注释为 /* 歷史 */",
+        "后续为机器人移除跨语言链接"
+      ]
+    },
+    {
+      "document_id": "zhwiki-119740",
+      "case_id": "zhwiki-119740-82479357-85079465",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "新版在牙刷历史段补入晚唐考古发现、北宋普及和“刷牙子”称谓，修改局部、完整且主题一致，紧随版本继续同节编辑而非回退。",
+      "evidence_signals": [
+        "新版历史段新增晚唐四支牙刷考古信息",
+        "新增北宋普及使用及 刷牙子 称谓",
+        "后续 85079471 继续编辑 /* 历史 */"
+      ]
+    },
+    {
+      "document_id": "zhwiki-127806",
+      "case_id": "zhwiki-127806-35345705-35465457",
+      "initial_verdict": "revise",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": true,
+      "reason_zh": "新版是连贯的木材历史、建筑和工程木制品扩写，含引用且后续无回退；单个“[栎属]]”链接标记错误和少量翻译腔属于轻微原文瑕疵，不足以否定该自然修订对。",
+      "evidence_signals": [
+        "新增历史、建筑、工程木制品章节且主题一致",
+        "原始新增正文包含多处参考文献",
+        "仅见单个 [栎属]] 标记错误，following revision 无回退注释"
+      ]
+    },
+    {
+      "document_id": "zhwiki-132000",
+      "case_id": "zhwiki-132000-21227104-21323935",
+      "initial_verdict": "exclude",
+      "final_verdict": "uncertain",
+      "repair_action": "inspect_source_history",
+      "adjudicated": true,
+      "reason_zh": "新版新增医院风险并扩写导语，内容虽连贯但无来源、措辞偏颇且格式粗糙；3 分钟后的修订继续编辑同一节而非明确回退，现有资产不足以判定是正常草稿还是污染。",
+      "evidence_signals": [
+        "新增 医院内的风险 五项内容且与条目主题相关",
+        "新增内容无引用并含双非孕妇等偏颇措辞",
+        "following comment 继续编辑 医院内的风险，未标回退"
+      ]
+    },
+    {
+      "document_id": "zhwiki-139616",
+      "case_id": "zhwiki-139616-34834942-34834979",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "版本身份、相邻关系和全部哈希均匹配；新版仅扩充叶片锁的原理与使用说明，内容仍在条目主题范围内，后续修订继续扩充并修正笔误，未见回退或破坏信号。",
+      "evidence_signals": [
+        "new.parentid=34834942",
+        "正文 26 段增至 28 段",
+        "following comment 指向继续扩充与笔误修正"
+      ]
+    },
+    {
+      "document_id": "zhwiki-1446901",
+      "case_id": "zhwiki-1446901-46785877-46785909",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "旧、新两版开头都含与果蔬汁无关的大段随机拼接语句，新版继续扩大该污染段，所选两端均不构成可用的正常正文。",
+      "evidence_signals": [
+        "旧版首段已为大量无关随机短语拼接",
+        "新版在同一污染段继续加入呵呵呵、武器出口等无关文字",
+        "selected comment 本身为无意义句子"
+      ]
+    },
+    {
+      "document_id": "zhwiki-154220",
+      "case_id": "zhwiki-154220-13382154-13391042",
+      "initial_verdict": "uncertain",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": true,
+      "reason_zh": "新版保留喷墨打印机概述和两类技术划分，删除其下冗长细节并顺带清理失效科学记数法；原始内容与冻结正文一致，后续版本大小不变且无回退信号，符合合法结构压缩。",
+      "evidence_signals": [
+        "新版保留喷墨原理概述及热泡式、压电式两类说明",
+        "删除范围对应两个技术细节子节和色彩说明，边界完整",
+        "following revision 无回退注释且 size 仍为 7963"
+      ]
+    },
+    {
+      "document_id": "zhwiki-161921",
+      "case_id": "zhwiki-161921-31792973-31793096",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版在镜子历史中保留商业组织宣传并新增微信公众号，同时把既有历史材料整段重复粘接，属于广告与机械拼接污染。",
+      "evidence_signals": [
+        "原始新版含 微信公众号：mkmirror",
+        "正文宣传 镜子文化设计 组织及社会创新",
+        "既有土耳其黑曜石至威尼斯镜史段在新版中再次重复"
+      ]
+    },
+    {
+      "document_id": "zhwiki-167859",
+      "case_id": "zhwiki-167859-58329932-58830243",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "新版只在蜡烛历史段补充西晋贵族斗富的相关叙述，身份、相邻性和哈希均正确，正文完整且后续继续扩充原料部分，未见回退或污染。",
+      "evidence_signals": [
+        "仅历史段新增西晋斗富细节",
+        "atom_edit_fraction=0.0234",
+        "following comment 为原料内容扩充"
+      ]
+    },
+    {
+      "document_id": "zhwiki-182419",
+      "case_id": "zhwiki-182419-4708501-4709985",
+      "initial_verdict": "exclude",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": true,
+      "reason_zh": "新版仅清理“耳机使用注意事项”中大段改装、煲机和换线教程，主体与安全说明保持完整；这是有明确范围的非百科内容清理，不应仅因摘要写“恢复”而排除。",
+      "evidence_signals": [
+        "删除集中于耳机改装、煲机、阻抗和换线教程",
+        "分类、参数及主体说明未被截断",
+        "following 为近一个月后的普通章节编辑，未撤销本次清理"
+      ]
+    },
+    {
+      "document_id": "zhwiki-185812",
+      "case_id": "zhwiki-185812-93385173-93396170",
+      "initial_verdict": "revise",
+      "final_verdict": "revise",
+      "repair_action": "reextract_same_snapshots",
+      "adjudicated": true,
+      "reason_zh": "历史部分扩充连贯且后继未回退，修订本身可用；但冻结正文把“来源”标题及逐条参考文献纳入，与声明的正文范围不一致，需在相同快照上重抽取。",
+      "evidence_signals": [
+        "新增西方与中国眼镜史内容连贯并带内联来源",
+        "冻结正文末尾含“来源”及十条参考文献记录",
+        "source_scope_flags 声明排除 references"
+      ]
+    },
+    {
+      "document_id": "zhwiki-185940",
+      "case_id": "zhwiki-185940-83226833-83332610",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "新版新增钉子材料与制造历史，内容与主题相关；版本链、正文和资产哈希均正确，后续修订未显示回退，未发现破坏性内容。",
+      "evidence_signals": [
+        "新增“材料”小节共 3 段",
+        "new.parentid=83226833",
+        "following size 7902 与新版 7908 接近"
+      ]
+    },
+    {
+      "document_id": "zhwiki-18615",
+      "case_id": "zhwiki-18615-1107275-1114183",
+      "initial_verdict": "exclude",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": true,
+      "reason_zh": "新版删除旧版中重复出现、带侮辱和强烈立场的长篇指南针争论，同时保留导语、司南、磁偏角和现代指南针等主题正文，属于争议内容清理而非破坏性删页。",
+      "evidence_signals": [
+        "旧版同一长篇立场性论述重复两次",
+        "删除段落含大量侮辱性和第一人称判断",
+        "新版仍保留完整主题结构，following 三周后仅为机器人编辑"
+      ]
+    },
+    {
+      "document_id": "zhwiki-194298",
+      "case_id": "zhwiki-194298-93441284-93441378",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "新版仅在酸奶健康段补充无糖酸奶与天然乳糖说明，版本、哈希和正文均完整；后续继续编辑同一小节并扩充内容，没有回退或明显污染。",
+      "evidence_signals": [
+        "仅末个健康段发生扩充",
+        "atom_edit_fraction=0.0373",
+        "following comment 仍为“健康”"
+      ]
+    },
+    {
+      "document_id": "zhwiki-19839",
+      "case_id": "zhwiki-19839-13171185-13171195",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版无解释地删除场地、位置、玩法、犯规和组织等连续正常正文，两分钟后的直接后继明确取消该编辑，构成被即时确认的破坏性删除。",
+      "evidence_signals": [
+        "正文由 64 段降至 23 段",
+        "连续删除篮球场地、规则、犯规与组织内容",
+        "following 约两分钟后明确取消当前编辑"
+      ]
+    },
+    {
+      "document_id": "zhwiki-198421",
+      "case_id": "zhwiki-198421-82881326-82893636",
+      "initial_verdict": "exclude",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": true,
+      "reason_zh": "新增内容均是电子计算器的相关别称，虽有 Electornic 拼写错误和生硬直译，但未破坏其余正文；五分钟后的后继保留相同大小，现有证据更符合低质量但真实的内容编辑。",
+      "evidence_signals": [
+        "改动仅位于导语别称列表",
+        "新增 arithmometer、adder、multiplier、number cruncher 等同主题词",
+        "following size 与新版同为 8209 且未标回退"
+      ]
+    },
+    {
+      "document_id": "zhwiki-20239",
+      "case_id": "zhwiki-20239-33732095-33732703",
+      "initial_verdict": "revise",
+      "final_verdict": "revise",
+      "repair_action": "reextract_same_snapshots",
+      "adjudicated": true,
+      "reason_zh": "望远镜分类扩充主题一致且后继继续调整链接，修订本身正常；但两版冻结正文均带入“来源”标题和参考书目，须按既定正文范围从相同快照重抽取。",
+      "evidence_signals": [
+        "新增电磁波段、X 射线光学和望远镜位置分类",
+        "following 继续分类内部链接编辑而非回退",
+        "冻结正文含“来源”及两条书目，违背排除 references 声明"
+      ]
+    },
+    {
+      "document_id": "zhwiki-213066",
+      "case_id": "zhwiki-213066-5357736-5368678",
+      "initial_verdict": "exclude",
+      "final_verdict": "revise",
+      "repair_action": "reextract_same_snapshots",
+      "adjudicated": true,
+      "reason_zh": "新版按翻译指引删除大段未翻译英文，中文主体仍完整，属于合法清理；但冻结正文同时纳入“注解及资料来源”和延伸阅读书目，需在相同快照上重抽取后再用。",
+      "evidence_signals": [
+        "selected comment 明示删除长期未翻译内容",
+        "删除主体为英文段落，中文生产、储藏和营养章节保留",
+        "冻结正文包含参考文献列表和延伸阅读"
+      ]
+    },
+    {
+      "document_id": "zhwiki-214572",
+      "case_id": "zhwiki-214572-13141681-13144123",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "新版按摘要删除不适当的地区中心细节与琐碎内容，保留酒店主体结构；版本、哈希和抽取均正常，后续只编辑房租小节且未恢复被删内容。",
+      "evidence_signals": [
+        "selected comment 明示删除不适当细节与琐碎内容",
+        "正文 23 段降至 21 段",
+        "following size 与新版相同"
+      ]
+    },
+    {
+      "document_id": "zhwiki-24172",
+      "case_id": "zhwiki-24172-45762946-45993242",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版在正文开头加入约 1.6 万 atom 的重复“垃圾中伟”，54 秒后的直接后继回退并精确恢复旧大小，是确定的灌水破坏。",
+      "evidence_signals": [
+        "新增 16150 atoms 的重复垃圾字符串",
+        "selected comment 本身即为重复“垃圾中伟”",
+        "following 54 秒后回退且 size=old_bytes=22779"
+      ]
+    },
+    {
+      "document_id": "zhwiki-24386",
+      "case_id": "zhwiki-24386-9062112-9062114",
+      "initial_verdict": "exclude",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": true,
+      "reason_zh": "新版撤销的是一整段无结构、与既有章节重复且疑似直接粘贴的啤酒业材料，其余啤酒正文完整；这是对低质量主题内容的即时清理，不能仅凭“取消修订”判为破坏。",
+      "evidence_signals": [
+        "删除仅限单段“世界啤酒业的发展”长文",
+        "该段混合世界史、中国史和统计资料且无结构",
+        "following 数小时后为普通“德国”章节编辑，未恢复该段"
+      ]
+    },
+    {
+      "document_id": "zhwiki-2976050",
+      "case_id": "zhwiki-2976050-22646615-22667013",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "新版只在外支架式部分新增一段结构与材料说明，版本、哈希和正文完整性均正常；后续为机器人添加跨语言链接，未见回退、污染或渲染范围漂移。",
+      "evidence_signals": [
+        "正文仅新增 1 个外支架式段落",
+        "atom_edit_fraction=0.0444",
+        "following comment 为机器人添加跨语言链接"
+      ]
+    },
+    {
+      "document_id": "zhwiki-31271",
+      "case_id": "zhwiki-31271-9854018-9854669",
+      "initial_verdict": "exclude",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": true,
+      "reason_zh": "新版删除的是大段泛化的红酒分类、保健宣称、品酒温度和操作指南，葡萄酒主体及收藏等章节保持连续；这是清理非百科式扩写，不是破坏正文。",
+      "evidence_signals": [
+        "删除集中于“葡萄酒与红酒的区别”和品酒教程",
+        "被删内容含无来源健康结论及大量操作性列表",
+        "following 六天后为普通首段编辑，未恢复被删内容"
+      ]
+    },
+    {
+      "document_id": "zhwiki-322837",
+      "case_id": "zhwiki-322837-34117388-34117636",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "身份、相邻关系与哈希均成立；新版主要新增螺丝与螺栓区别，正文结构连续，未见破坏、污染或后续回退信号。",
+      "evidence_signals": [
+        "34117636.parentid=34117388",
+        "新增约 374 字符的螺丝和螺栓区别章节",
+        "后续版本直接承接新版"
+      ]
+    },
+    {
+      "document_id": "zhwiki-32760",
+      "case_id": "zhwiki-32760-90670853-90685021",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "该对为相邻版本，新增分类、食用和烹饪内容结构完整且主题一致；后续虽添加文风与来源维护模板，但没有回退，未构成来源污染证据。",
+      "evidence_signals": [
+        "90685021.parentid=90670853",
+        "正文由 3945 增至 7625 字符并新增成组主题章节",
+        "后续仅加维护模板而非回退"
+      ]
+    },
+    {
+      "document_id": "zhwiki-32870",
+      "case_id": "zhwiki-32870-9080293-9164243",
+      "initial_verdict": "exclude",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": true,
+      "reason_zh": "新版按“过期翻译”摘要删除大量未翻译英文，保留已有中文定义、历史和地区内容；这是明确的翻译清理，较大删减本身不构成破坏。",
+      "evidence_signals": [
+        "selected comment 为“过期翻译”",
+        "删除主体为连续英文段落",
+        "中文汉堡包核心章节保留，following 为正常内容编辑"
+      ]
+    },
+    {
+      "document_id": "zhwiki-32875",
+      "case_id": "zhwiki-32875-3707054-3707849",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "相邻版本仅删除重复的邮票分类引导段，主体章节和正文完整，未见污染、破坏或后续回退。",
+      "evidence_signals": [
+        "3707849.parentid=3707054",
+        "正文相似度约 0.996",
+        "后续版本继续编辑同一分类主题"
+      ]
+    },
+    {
+      "document_id": "zhwiki-33062",
+      "case_id": "zhwiki-33062-3183880-3183886",
+      "initial_verdict": "uncertain",
+      "final_verdict": "uncertain",
+      "repair_action": "inspect_source_history",
+      "adjudicated": true,
+      "reason_zh": "新增酱油历史与酿造材料主题相关并附 15 项书目，但多处以“笔者认为”展开原创推断，且无编辑摘要；直接后继只是机器人编辑，仍需查页面历史判断其是否为稳定内容。",
+      "evidence_signals": [
+        "新增 3398 atoms 且两版仅相隔 60 秒",
+        "正文多次出现“笔者认为”及推测性论证",
+        "附 15 项参考书目，following 为两天后的机器人编辑"
+      ]
+    },
+    {
+      "document_id": "zhwiki-35005",
+      "case_id": "zhwiki-35005-78748259-78748311",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "新版新增欧洲、美洲和中东报业史，内容与条目主题一致且章节完整；身份、相邻性和哈希均通过，后续未显示回退。",
+      "evidence_signals": [
+        "78748311.parentid=78748259",
+        "新增欧洲、美洲、中东三个历史小节",
+        "后续版本以新版为父版本"
+      ]
+    },
+    {
+      "document_id": "zhwiki-352723",
+      "case_id": "zhwiki-352723-83624043-84490034",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "该相邻版本仅由 IABot 修补四个来源，正文变化局限于两处存档提示；两版结构和范围一致，无破坏或回退迹象。",
+      "evidence_signals": [
+        "84490034.parentid=83624043",
+        "编辑摘要为 IABot 补救 4 个来源",
+        "可见差异为两处页面存档提示"
+      ]
+    },
+    {
+      "document_id": "zhwiki-35698",
+      "case_id": "zhwiki-35698-86442364-86552227",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "新版按摘要扩充冰淇淋历史与种类，新增内容主题一致、结构完整；后续继续编辑相关历史小节，未显示回退。",
+      "evidence_signals": [
+        "86552227.parentid=86442364",
+        "摘要说明内容扩充并来自英文维基百科",
+        "后续继续编辑新增历史章节"
+      ]
+    },
+    {
+      "document_id": "zhwiki-359766",
+      "case_id": "zhwiki-359766-73226467-75869920",
+      "initial_verdict": "revise",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": true,
+      "reason_zh": "新版实际是加入 BDSM 单手套图片并相应改写一条用途说明；图片位置使相邻列表在抽取文本中并行，但正文未截断或异题污染，属于真实的结构与内容编辑。",
+      "evidence_signals": [
+        "原始 wikitext 新增四张单手套相关图片",
+        "BDSM 用途由材质说明改为“单手套”",
+        "战争与家事用途仍完整，following 为四天后的普通章节编辑"
+      ]
+    },
+    {
+      "document_id": "zhwiki-42573",
+      "case_id": "zhwiki-42573-13340261-13478302",
+      "initial_verdict": "exclude",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": true,
+      "reason_zh": "新版加入的是与银行史和词源直接相关的英文段落；原始 wikitext 中引用标签闭合，冻结正文在新增段后继续保留运作模式等章节，未出现首轮所称的渲染截断。",
+      "evidence_signals": [
+        "新增内容为银行史、支票史和 banco 词源",
+        "原始 wikitext 的 Vallely 引用以 </ref> 闭合",
+        "新增后正文继续到运作模式，following 未回退"
+      ]
+    },
+    {
+      "document_id": "zhwiki-4695851",
+      "case_id": "zhwiki-4695851-91010928-91877799",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "新版仅重写陶瓷导语并补充定义，主体章节、结尾和抽取范围稳定，未见污染、破坏或后续回退。",
+      "evidence_signals": [
+        "91877799.parentid=91010928",
+        "主要变化集中在导语约 50 字符",
+        "后续版本直接承接新版"
+      ]
+    },
+    {
+      "document_id": "zhwiki-491169",
+      "case_id": "zhwiki-491169-27152733-27757075",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "相邻版本在电磁式扬声器章节补充内外音圈和木质音箱说明，内容集中且结构完整，无污染或回退信号。",
+      "evidence_signals": [
+        "27757075.parentid=27152733",
+        "新增内音圈、外音圈及木质音箱说明",
+        "后续版本继续扩充"
+      ]
+    },
+    {
+      "document_id": "zhwiki-495763",
+      "case_id": "zhwiki-495763-25919356-28387184",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "新版在豚跳章节加入完整的动作步骤和注意事项，主题集中且源结构可完整渲染；未见无关、恶意内容或后续回退。",
+      "evidence_signals": [
+        "28387184.parentid=25919356",
+        "新增内容集中在豚跳 Ollie 一节",
+        "后续编辑转向 Back Side 50-50 Grind 而非回退"
+      ]
+    },
+    {
+      "document_id": "zhwiki-50122",
+      "case_id": "zhwiki-50122-77123427-78849193",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "新版主要清理美国隧道条目中的重复标题、语言提示和存档提示，主体内容保持，来源身份和渲染范围稳定。",
+      "evidence_signals": [
+        "78849193.parentid=77123427",
+        "编辑摘要指向美国章节",
+        "主要删除重复名称、语言标签和存档提示"
+      ]
+    },
+    {
+      "document_id": "zhwiki-510533",
+      "case_id": "zhwiki-510533-12113313-12676648",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "新版重组键盘分类并新增 QWERTY、Dvorak、MALT、数字键盘和无线键盘说明，内容连贯且主题一致；后续没有回退信号。",
+      "evidence_signals": [
+        "12676648.parentid=12113313",
+        "新增多个键盘布局和类型章节",
+        "后续版本直接承接新版"
+      ]
+    },
+    {
+      "document_id": "zhwiki-5425422",
+      "case_id": "zhwiki-5425422-41255169-41255191",
+      "initial_verdict": "exclude",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": true,
+      "reason_zh": "新版以结构完整的中文食盐条目替换旧版大量中英夹杂、链接残留的翻译稿，新增正文持续围绕历史、制盐和健康等主题；这是可成立的大幅重写，不能因变化大且摘要简短而排除。",
+      "evidence_signals": [
+        "旧版含大量未翻译英文和“英语：”链接残留",
+        "新版为连贯中文并具历史、生产、制法和健康结构",
+        "两版均绑定同一 pageid 且 new parentid 指向 old revision"
+      ]
+    },
+    {
+      "document_id": "zhwiki-55804",
+      "case_id": "zhwiki-55804-13055838-13064538",
+      "initial_verdict": "exclude",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": true,
+      "reason_zh": "新版撤销的是一段泛化历史和末尾未完成的麦克风使用教程，后者只留下“试验一、二、三”等空占位；主体、分类和参数完整，属于低质量内容清理。",
+      "evidence_signals": [
+        "删除集中于一段历史和未完成的使用问题章节",
+        "旧版末尾含空的“试验一、二、三”占位",
+        "following 近一月后新增正常麦克风种类，未恢复删文"
+      ]
+    },
+    {
+      "document_id": "zhwiki-55834",
+      "case_id": "zhwiki-55834-34167054-34167954",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "页面、版本链和快照绑定一致；正文仅有香蕉名称与杂交性质的小幅修订，未见破坏性内容或后续回退。新增的大量分类学同物异名位于表格化模板范围外，正文抽取仍按两版相同口径执行。",
+      "evidence_signals": [
+        "34167954.parentid=34167054",
+        "正文字符数 2769→2769，非空行 52→52",
+        "following 34167958.parentid=34167954，comment 为空"
+      ]
+    },
+    {
+      "document_id": "zhwiki-5844",
+      "case_id": "zhwiki-5844-12790926-12900421",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版删除完整的钢琴品牌与价位章节，43 秒后的直接后继明确标记“错误删除，原有章节”并恢复，属于已被即时确认的误删。",
+      "evidence_signals": [
+        "删除“钢琴牌子”及四组品牌价位内容",
+        "正文非空行由 66 降至 52",
+        "following 43 秒后明确称错误删除并恢复"
+      ]
+    },
+    {
+      "document_id": "zhwiki-5871",
+      "case_id": "zhwiki-5871-1707370-1707462",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "两版身份、相邻关系与哈希均一致；新版恢复一段连贯的小提琴历史内容，正文完整且未见污染，后续版本未显示再次回退。",
+      "evidence_signals": [
+        "1707462.parentid=1707370",
+        "comment=恢复到YurikBot的最后一次编辑",
+        "正文字符数 2218→2973，新增完整“历史”节"
+      ]
+    },
+    {
+      "document_id": "zhwiki-59578",
+      "case_id": "zhwiki-59578-40406155-40821323",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "页面和版本绑定正确，正文只在黑蒜用途段增加一条制作说明；两版主体范围完整一致，未见回退或破坏性编辑。",
+      "evidence_signals": [
+        "40821323.parentid=40406155",
+        "comment=用途 內容擴充",
+        "正文字符数 1802→1865，仅黑蒜段增加一句"
+      ]
+    },
+    {
+      "document_id": "zhwiki-600817",
+      "case_id": "zhwiki-600817-35632723-35642398",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "来源身份、相邻性与哈希均通过；新版在棉花用途节增加纺织、棉籽和棉短绒等连贯内容，无污染或后续回退迹象。",
+      "evidence_signals": [
+        "35642398.parentid=35632723",
+        "正文字符数 2288→3198，非空行 39→44",
+        "following 35642763 comment=用途"
+      ]
+    },
+    {
+      "document_id": "zhwiki-631739",
+      "case_id": "zhwiki-631739-8370801-8385934",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "版本链和快照均一致；新版扩充中国宋元及日本梳饰史，并保留原保健内容，正文末尾空“文化”标题来自来源版本本身，不是抽取截断。未见污染或后续回退。",
+      "evidence_signals": [
+        "8385934.parentid=8370801",
+        "正文字符数 2339→4000",
+        "新版末尾依次为“古埃及”“保健”正文及空“文化”标题"
+      ]
+    },
+    {
+      "document_id": "zhwiki-65134",
+      "case_id": "zhwiki-65134-8281769-8281778",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版被仪器商家关键词、网址、邮箱、电话及论坛标签大规模污染，数分钟后的后继撤销同一匿名贡献链，是明确商业垃圾编辑。",
+      "evidence_signals": [
+        "正文含 shbatuo.com、邮箱和 021 电话",
+        "混入大量 [url] 与 <a href> 标签",
+        "following 明确取消 58.33.58.81 的修订链"
+      ]
+    },
+    {
+      "document_id": "zhwiki-69156",
+      "case_id": "zhwiki-69156-55115675-55115765",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "版本和资产绑定正确。新版主要把品牌项替换为大型香水表格；按冻结口径表格不进入正文，因此正文仅删除“diptyque”。这是范围内的真实小变化，不是抽取丢失或污染。",
+      "evidence_signals": [
+        "55115765.parentid=55115675",
+        "原始 wikitext 长度 5321→49497，新增内容位于 wikitable",
+        "正文字符数 1761→1751，仅品牌项 diptyque 消失"
+      ]
+    },
+    {
+      "document_id": "zhwiki-72874",
+      "case_id": "zhwiki-72874-34137605-34156482",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "身份、相邻性和哈希均通过；该修订按“非可靠来源”摘要移除台湾关务署蜂蜜统计表，范围内正文只少了三个表格标题，其他正文完整，后续无回退。",
+      "evidence_signals": [
+        "34156482.parentid=34137605",
+        "comment 含 WP:NPS",
+        "正文字符数 6919→6869，删除三个关务署统计标题"
+      ]
+    },
+    {
+      "document_id": "zhwiki-737878",
+      "case_id": "zhwiki-737878-67428100-67501281",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "版本链、资产和正文哈希一致；新版重组“意义/钓场”并新增浮钓、底钓、拟钓说明，内容连续且主题相关，后续继续编辑而非回退。",
+      "evidence_signals": [
+        "67501281.parentid=67428100",
+        "正文字符数 3172→3908，非空行 61→68",
+        "following 67501296 comment=浮钓"
+      ]
+    },
+    {
+      "document_id": "zhwiki-7850",
+      "case_id": "zhwiki-7850-6286218-6287174",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "旧版在水果条目中整段注入电影《苹果》的剧情和第一人称影评，新版明确撤销该修订；这不是主题内争议清理，而是恢复异题污染。",
+      "evidence_signals": [
+        "旧版新增内容为电影《苹果》剧情和长篇影评",
+        "影评含大量第一人称评价且与水果主题无关",
+        "selected comment 明确取消旧修订 6286218"
+      ]
+    },
+    {
+      "document_id": "zhwiki-78590",
+      "case_id": "zhwiki-78590-5176687-5176695",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版在 36 秒后无摘要删除网球场地、得分和赛制等正常正文并留下断裂接缝，随后同一连续编辑又清空全页，属于明确破坏链。",
+      "evidence_signals": [
+        "正文非空行由 91 降至 71",
+        "删除后留下“球。对手再有两次发球”残句",
+        "following 59 秒后清空全部内容且 size=0"
+      ]
+    },
+    {
+      "document_id": "zhwiki-794234",
+      "case_id": "zhwiki-794234-91391285-91927681",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "页面、版本和哈希绑定一致；新版扩充糖与健康章节，结构完整且内容仍属主题范围。后续是维护模板规范化，没有回退或来源破坏信号。",
+      "evidence_signals": [
+        "91927681.parentid=91391285",
+        "comment=扩充了“糖与健康”部分",
+        "正文字符数 2784→3555，非空行 45→55"
+      ]
+    },
+    {
+      "document_id": "zhwiki-79510",
+      "case_id": "zhwiki-79510-4378404-4381668",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "来源身份、相邻性和哈希均正常；新版重写导言并增加超市发展及台湾发展内容，正文首尾完整，紧随版本继续编辑分类章节而非回退。",
+      "evidence_signals": [
+        "4381668.parentid=4378404",
+        "comment=內容擴充 超級市場的發展",
+        "正文字符数 1865→3041，following 4381676 comment=超市的分類"
+      ]
+    },
+    {
+      "document_id": "zhwiki-82097",
+      "case_id": "zhwiki-82097-3820706-3820718",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "版本和来源资产绑定无误；新版删除广州出租车历史与运营细节，但页面其余国家和地区内容首尾完整，删除接缝正常，后续无回退证据，因此保留为大幅真实删改。",
+      "evidence_signals": [
+        "3820718.parentid=3820706",
+        "正文字符数 6368→2851，完整删除“的士历史”至广州注意事项块",
+        "following 4042279.parentid=3820718，comment 为空"
+      ]
+    },
+    {
+      "document_id": "zhwiki-89054",
+      "case_id": "zhwiki-89054-39176595-40146150",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "新版把风筝起源段截断在句中并删除后续历史内容，140 秒后的直接后继明确回退到指定旧版，属于被迅速撤销的破坏性删除。",
+      "evidence_signals": [
+        "正文字符数由 1691 降至 1385",
+        "首个历史段落在句中异常结束",
+        "following 明确回退到 revision 39176595"
+      ]
+    },
+    {
+      "document_id": "zhwiki-9342",
+      "case_id": "zhwiki-9342-84049197-85411904",
+      "initial_verdict": "accept",
+      "final_verdict": "accept",
+      "repair_action": "none",
+      "adjudicated": false,
+      "reason_zh": "身份、相邻性、资产和正文哈希均通过；新版按摘要加入鼠标操作、手势和具体用途，内容主题一致且结构完整。虽有自动标签提示新用户及宣传风险，正文核对未发现宣传文本，后续也未回退。",
+      "evidence_signals": [
+        "85411904.parentid=84049197",
+        "comment=添加操作列表，原内容来自英文维基百科",
+        "正文字符数 2777→5192；following 85629580 为 IABot 来源维护"
+      ]
+    },
+    {
+      "document_id": "zhwiki-96013",
+      "case_id": "zhwiki-96013-38735132-38735200",
+      "initial_verdict": "exclude",
+      "final_verdict": "exclude",
+      "repair_action": "exclude_pair",
+      "adjudicated": true,
+      "reason_zh": "旧版含整页重复粘贴、目录与编辑界面文字及“123”“ff”等垃圾残片，新版明确撤销匿名编辑并恢复正常正文，该对属于严重污染后的恢复。",
+      "evidence_signals": [
+        "旧版正文含多次页面复制和目录[隐藏]/[编辑]文字",
+        "旧版夹有 123、ff 等无关残片",
+        "selected comment 明确取消匿名用户编辑并恢复 Lanwi1 版本"
+      ]
+    }
+  ]
+}

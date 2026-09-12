@@ -1,0 +1,59 @@
+{
+  "documents": 21,
+  "human_review": false,
+  "method_results_used": false,
+  "questions": 42,
+  "questions_needing_revision": [
+    "enwiki-32961:supplement-q1",
+    "enwiki-32961:supplement-q2",
+    "enwiki-36581:supplement-q1",
+    "zhwiki-105803:supplement-q1",
+    "zhwiki-20239:supplement-q1"
+  ],
+  "review_provenance": [
+    {
+      "path": "data/raw/revision_supplement_010/reviews_001/batch-001.json",
+      "reviewer_model": "gpt-5",
+      "selected_questions": 42,
+      "sha256": "e9ddbe63e3656fda4210c76ffc46aaad8e4ddcace8d7d39c46c6c10273bb06b0"
+    }
+  ],
+  "schema": "phase7_question_audit_v2",
+  "source_scope_counts": {
+    "accept": 28,
+    "revise": 12,
+    "uncertain": 2
+  },
+  "source_scope_documents_needing_review": [
+    "enwiki-17160",
+    "enwiki-32427",
+    "enwiki-32961",
+    "zhwiki-105803",
+    "zhwiki-19839",
+    "zhwiki-20239",
+    "zhwiki-24172"
+  ],
+  "source_scope_questions_needing_review": [
+    "enwiki-17160:supplement-q1",
+    "enwiki-17160:supplement-q2",
+    "enwiki-32427:supplement-q1",
+    "enwiki-32427:supplement-q2",
+    "enwiki-32961:supplement-q1",
+    "enwiki-32961:supplement-q2",
+    "zhwiki-105803:supplement-q1",
+    "zhwiki-105803:supplement-q2",
+    "zhwiki-19839:supplement-q1",
+    "zhwiki-19839:supplement-q2",
+    "zhwiki-20239:supplement-q1",
+    "zhwiki-20239:supplement-q2",
+    "zhwiki-24172:supplement-q1",
+    "zhwiki-24172:supplement-q2"
+  ],
+  "status": "needs_revision",
+  "verdict_counts": {
+    "accept": 161,
+    "revise": 3,
+    "uncertain": 4
+  },
+  "version_labels": 84
+}

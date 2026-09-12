@@ -1,0 +1,64 @@
+{
+  "schema": "phase7_refill_summary_v1",
+  "date": "2026-09-12",
+  "status": "source_refill_repaired_with_shortfall",
+  "scope": "phase7_source_collection_only",
+  "method_results_used": false,
+  "human_review": false,
+  "transport": {
+    "failed_runs_preserved": [
+      "runs/revision_supplement_sources_008",
+      "runs/revision_supplement_sources_009",
+      "runs/revision_supplement_sources_011"
+    ],
+    "successful_run": "runs/revision_supplement_sources_010",
+    "strict_tls": true,
+    "insecure_tls_used": false
+  },
+  "acquisition": {
+    "plan": "configs/revision_supplement_acquisition_010.json",
+    "source_run": "runs/revision_supplement_sources_010",
+    "manifest_sha256": "d2daca412e983da671cd1230e2246e46e401a6422ba2bb0f67c065c2656b2b50",
+    "attempted_pairs": 261,
+    "frozen_candidates": 61,
+    "fetch_failures": 92
+  },
+  "source_audit": {
+    "report": "reports/phase7_source_reaudit_002.json",
+    "sha256": "0e063d116717419c1a587d60821d10bd0fe694a9d986deded6f0ac81e10e5fe7",
+    "programmatic_errors": 0,
+    "review_errors": 0,
+    "verdicts": {
+      "accept": 20,
+      "revise": 1,
+      "uncertain": 3,
+      "exclude": 37
+    }
+  },
+  "source_delivery": {
+    "artifact": "runs/revision_supplement_sources_curated_007",
+    "manifest_sha256": "daa4917dcf22daa6e7b8d95c44a5313e1f0a59c7fcce096e1032f2c53ef5c414",
+    "base_documents": 77,
+    "added_documents": 21,
+    "documents": 98,
+    "target_documents": 160,
+    "shortfall_documents": 62,
+    "languages": {
+      "en": 39,
+      "zh": 59
+    },
+    "reextracted_documents": [
+      "zhwiki-132000-39632940-40089643"
+    ]
+  },
+  "question_boundary": {
+    "latest_frozen_artifact": "runs/revision_supplement_005",
+    "source_documents_with_frozen_questions": 77,
+    "frozen_questions": 154,
+    "new_source_documents_needing_question_drafting_and_review": 21,
+    "new_questions_needed_for_these_sources": 42,
+    "target_questions": 320,
+    "human_gold": false
+  },
+  "next_step": "Draft and independently AI-review two source-bound questions for each of the 21 added documents, then continue source acquisition for the remaining 62-document shortfall without relaxing gates."
+}
