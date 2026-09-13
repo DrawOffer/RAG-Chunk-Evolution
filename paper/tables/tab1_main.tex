@@ -1,6 +1,6 @@
 \begin{table}[t]
 \centering
-\caption{Mean recompute fraction and AI-reviewed evidence recall@2048 on the primary cohort, documents where all three chunkers succeeded. Frozen parameters (fixed 304, recursive 400, CDC 176--352 tokens). CDC failed on two Chinese articles; see supplement.}
+\caption{Mean recompute fraction and AI-reviewed evidence recall@2048 on the primary cohort, documents where all three chunkers succeeded. Frozen parameters (fixed 304, recursive 400, CDC 176--352 tokens). CDC failed on 4 Chinese articles; see supplement.}
 \label{tab:main}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -8,13 +8,13 @@
 \toprule
 Lang. & Chunker & $n$ & Recomp.\ (\%) & Recall (\%) & Med.\ len. \\
 \midrule
-Chinese & Fixed & 15 & 58.1 & 100.0 & 304 \\
- & Recursive & 15 & 41.4 & 100.0 & 356 \\
- & CDC & 15 & 48.1 & 100.0 & 315 \\
+Chinese & Fixed & 58 & 68.4 & 97.4 & 304 \\
+ & Recursive & 58 & 55.7 & 98.3 & 356 \\
+ & CDC & 58 & 54.0 & 98.3 & 314 \\
 \addlinespace
-English & Fixed & 27 & 48.9 & 94.8 & 304 \\
- & Recursive & 27 & 25.3 & 94.4 & 342 \\
- & CDC & 27 & 34.3 & 93.5 & 292 \\
+English & Fixed & 58 & 57.4 & 96.7 & 304 \\
+ & Recursive & 58 & 37.9 & 96.8 & 342 \\
+ & CDC & 58 & 42.8 & 95.0 & 291 \\
 \bottomrule
 \end{tabular}
 \end{table}
