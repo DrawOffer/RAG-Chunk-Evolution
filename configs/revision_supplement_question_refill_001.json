@@ -1,0 +1,18 @@
+{
+  "schema": "revision_supplement_question_refill_plan_v1",
+  "date": "2026-09-12",
+  "source_run": "runs/revision_supplement_sources_curated_007",
+  "source_manifest_sha256": "daa4917dcf22daa6e7b8d95c44a5313e1f0a59c7fcce096e1032f2c53ef5c414",
+  "base_source_run": "runs/revision_supplement_sources_curated_005",
+  "base_source_manifest_sha256": "d43b7e8fecd3823cd3287e001ef0c4978894f6073f5f18ac702994728b9a093a",
+  "expected_new_documents": 21,
+  "spec_files": [
+    {
+      "path": "data/raw/revision_supplement_010/specs_001/batch-001.json",
+      "sha256": "966f6182b6d5994f1bc9b923b7d0f2aa35e87798cf2141917a6190f5a77f30ab"
+    }
+  ],
+  "output": "runs/revision_supplement_questions_007",
+  "method_results_used": false,
+  "human_review": false
+}

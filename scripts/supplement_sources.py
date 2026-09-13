@@ -23,7 +23,7 @@ def source_flagged(revision, plan):
         r"\brv[v]?\b|\brvt\b|\brestor(?:e|ed|ing)\b|破坏|还原", text, re.I))
 
 
-def history(sample, plan, raw):
+def history(sample, plan, raw, fetcher=fetch):
     pages = []
     for wi, window in enumerate(plan["history_windows"]):
         remaining, continuation, index = window["limit"], {}, 0
@@ -35,8 +35,16 @@ def history(sample, plan, raw):
                 params["rvstart"] = window["start"]
             if window.get("end"):
                 params["rvend"] = window["end"]
-            response = fetch(sample["language"], params,
-                             raw / f"history-{sample['article_order']:02d}-{wi}-{index}.json")
+            name = f"history-{sample['article_order']:02d}-{wi}-{index}.json"
+            destination = raw / name
+            if plan.get("history_cache_directory"):
+                cached = Path(plan["history_cache_directory"]) / sample["language"] / name
+                if cached.exists():
+                    expected = plan.get("_history_cache_sha256", {}).get(str(cached))
+                    if expected is None or digest(cached.read_bytes()) != expected:
+                        raise ValueError("Frozen history cache hash mismatch")
+                    destination = cached
+            response = fetcher(sample["language"], params, destination)
             page, = response["query"]["pages"]
             if "missing" in page or "revisions" not in page:
                 raise ValueError("Missing page or revision history")
@@ -98,6 +106,9 @@ def rank_candidates(pool, band):
 
 
 def acquire_language(language, root, plan, output):
+    resolve_ip = plan.get("curl_resolve", {}).get(language)
+    fetcher = ((lambda lang, params, destination: fetch(
+        lang, params, destination, resolve_ip=resolve_ip)) if resolve_ip else fetch)
     raw = root / plan["raw_directory"] / language
     raw.mkdir(parents=True, exist_ok=True)
     folder = output / language
@@ -112,7 +123,9 @@ def acquire_language(language, root, plan, output):
     for sample in (s for s in plan["samples"] if s["language"] == language):
         print(f"history {language} {sample['title']}", flush=True)
         try:
-            page = history(sample, plan, raw)
+            page = (history(sample, plan, raw, fetcher=fetcher)
+                    if resolve_ip
+                    else history(sample, plan, raw))
             did = f"{language}wiki-{page['pageid']}"
             if did in plan["excluded_document_ids"] or did in seen_documents:
                 raise ValueError("Previously exposed or duplicate document")
@@ -141,9 +154,14 @@ def acquire_language(language, root, plan, output):
         stages.append(("fill_total", rank_candidates(pool, "medium")))
     for requested_band, candidates in stages:
         stage_new_attempts = 0
+        language_target = plan.get("target_per_language_map", {}).get(
+            language, plan.get("target_per_language", 12)
+        )
+        band_targets = plan.get("target_per_language_band_map", {}).get(language, {})
         for candidate in candidates:
-            if (len(selected) >= plan.get("target_per_language", 12)
-                    or requested_band in BANDS and counts[requested_band] >= plan["target_per_language_band"]):
+            band_target = band_targets.get(requested_band, plan["target_per_language_band"])
+            if (len(selected) >= language_target
+                    or requested_band in BANDS and counts[requested_band] >= band_target):
                 break
             pageid = candidate["page_id"]
             identity = (candidate["old_revision"], candidate["new_revision"])
@@ -173,7 +191,7 @@ def acquire_language(language, root, plan, output):
                 budget_seen.add(identity)
                 stage_new_attempts += 1
             try:
-                case = load_pair(candidate, raw, meter, plan["min_source_tokens"], fetcher=fetch)
+                case = load_pair(candidate, raw, meter, plan["min_source_tokens"], fetcher=fetcher)
                 case.update(edit_profile(case["old_text"], case["new_text"]))
                 reasons = [case["exclusion_reason"]] if case["exclusion_reason"] else []
                 if max(case["source_tokens"]) > plan["max_source_tokens"]:
@@ -183,8 +201,9 @@ def acquire_language(language, root, plan, output):
                 if math_counts[0] != math_counts[1]:
                     reasons.append("changed_math_representation")
                 band = case["size_band"]
+                target_for_band = band_targets.get(band, plan["target_per_language_band"])
                 take = not reasons and band in BANDS and (
-                    counts[band] < plan["target_per_language_band"] or requested_band in {"seed", "fill_total"})
+                    counts[band] < target_for_band or requested_band in {"seed", "fill_total"})
                 case.update(exclusion_reasons=reasons, eligible_for_development=not reasons,
                             selected_provisional=take, requested_band=requested_band,
                             human_source_review="pending", ai_source_review="pending",
@@ -213,6 +232,15 @@ def acquire_language(language, root, plan, output):
 
 def run(root, plan_path):
     plan = read_json(plan_path)
+    if plan.get("history_cache_source_run"):
+        cache_run = root / plan["history_cache_source_run"]
+        cache_manifest = read_json(cache_run / "manifest.json")
+        if cache_manifest.get("status") != "success":
+            raise ValueError("History cache source run incomplete")
+        expected = plan.get("history_cache_source_manifest_sha256")
+        if expected != digest((cache_run / "manifest.json").read_bytes()):
+            raise ValueError("History cache source manifest mismatch")
+        plan["_history_cache_sha256"] = cache_manifest["raw_sha256"]
     raw, output = root / plan["raw_directory"], root / plan["output_directory"]
     raw.mkdir(parents=True, exist_ok=True)
     if (raw / "plan.json").exists() and read_json(raw / "plan.json") != plan:

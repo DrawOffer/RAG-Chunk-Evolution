@@ -1,0 +1,4769 @@
+{
+  "ai_source_exclusion": "Source contamination or unsupported/misclassified edits remain flagged; only substitute an already ranked candidate under this plan, retaining both. Never exclude because of method output.",
+  "attempted_source_manifest_sha256": "1795819ae564870368f992160ef555c472b62c363dda74d15d07249c2e686bf8",
+  "attempted_source_run": "runs/revision_supplement_sources_007",
+  "automatic_contamination_filters": "Third batch is not inspected article-by-article. Exclusions are automatic and logged: revert/disruption hints in comments or tags; parent not in frozen metadata; raw bytes outside limits; prose length outside 1024-20000 units; changed math-node count; a following revision that reverts the pair. Every rejection is kept in failures.json and reported in the paper as automatic filtering.",
+  "band_order": [
+    "extreme",
+    "large",
+    "medium",
+    "small"
+  ],
+  "candidate_order": "For each language, extreme/large/medium/small. Exclude comments or tags with revert/disruption hints; require parent within frozen metadata and both raw sizes within limits. Rank matching byte band first, then closest byte-band midpoint, article list order, newest revision. If needed include same-size rewrite candidates after band-matched candidates. Fetch until three distinct eligible articles in each actual prose band or budget exhausted; do not count a document twice. Candidates with actual band differing from requested band may fill that actual band if it still lacks quota. Preserve every disposition.",
+  "concurrency": "one serial request stream per language; two streams total; at least 3 seconds per request",
+  "cutoff": "2026-09-12T00:00:00Z",
+  "date": "2026-09-12",
+  "excluded_document_ids": [
+    "enwiki-10568",
+    "enwiki-12581",
+    "enwiki-12877572",
+    "enwiki-13712130",
+    "enwiki-143689",
+    "enwiki-147518",
+    "enwiki-147728",
+    "enwiki-15368428",
+    "enwiki-166459",
+    "enwiki-172111",
+    "enwiki-17727",
+    "enwiki-18062",
+    "enwiki-18842281",
+    "enwiki-19568",
+    "enwiki-1988889",
+    "enwiki-20691673",
+    "enwiki-21291",
+    "enwiki-22026933",
+    "enwiki-24508",
+    "enwiki-25897",
+    "enwiki-26118",
+    "enwiki-262642",
+    "enwiki-27999",
+    "enwiki-298232",
+    "enwiki-29831",
+    "enwiki-29969",
+    "enwiki-30003",
+    "enwiki-30598",
+    "enwiki-334990",
+    "enwiki-3363",
+    "enwiki-3397",
+    "enwiki-36969",
+    "enwiki-370815",
+    "enwiki-375313",
+    "enwiki-37585",
+    "enwiki-4146",
+    "enwiki-43490",
+    "enwiki-445536",
+    "enwiki-44723",
+    "enwiki-45871",
+    "enwiki-49105",
+    "enwiki-50469",
+    "enwiki-50771",
+    "enwiki-509748",
+    "enwiki-51892",
+    "enwiki-52648",
+    "enwiki-56444",
+    "enwiki-57875",
+    "enwiki-58017",
+    "enwiki-584469",
+    "enwiki-604727",
+    "enwiki-60883",
+    "enwiki-61260",
+    "enwiki-6449",
+    "enwiki-6458",
+    "enwiki-67028",
+    "enwiki-7089",
+    "enwiki-81036",
+    "enwiki-85012",
+    "enwiki-8637",
+    "enwiki-9096372",
+    "zhwiki-100115",
+    "zhwiki-100389",
+    "zhwiki-106905",
+    "zhwiki-109872",
+    "zhwiki-1124438",
+    "zhwiki-1128316",
+    "zhwiki-1149632",
+    "zhwiki-116550",
+    "zhwiki-119740",
+    "zhwiki-127806",
+    "zhwiki-132197",
+    "zhwiki-139616",
+    "zhwiki-144880",
+    "zhwiki-147863",
+    "zhwiki-154220",
+    "zhwiki-167859",
+    "zhwiki-16988",
+    "zhwiki-182419",
+    "zhwiki-185812",
+    "zhwiki-185940",
+    "zhwiki-18615",
+    "zhwiki-194298",
+    "zhwiki-198421",
+    "zhwiki-2107",
+    "zhwiki-213066",
+    "zhwiki-214499",
+    "zhwiki-214572",
+    "zhwiki-221907",
+    "zhwiki-238767",
+    "zhwiki-24298",
+    "zhwiki-24386",
+    "zhwiki-24581",
+    "zhwiki-2793",
+    "zhwiki-286259",
+    "zhwiki-287735",
+    "zhwiki-2976050",
+    "zhwiki-31271",
+    "zhwiki-322837",
+    "zhwiki-32760",
+    "zhwiki-32870",
+    "zhwiki-32875",
+    "zhwiki-35005",
+    "zhwiki-352723",
+    "zhwiki-35698",
+    "zhwiki-359766",
+    "zhwiki-3720",
+    "zhwiki-38843",
+    "zhwiki-41836",
+    "zhwiki-42573",
+    "zhwiki-43886",
+    "zhwiki-4695851",
+    "zhwiki-4723",
+    "zhwiki-48695",
+    "zhwiki-491169",
+    "zhwiki-495763",
+    "zhwiki-50122",
+    "zhwiki-50203",
+    "zhwiki-510533",
+    "zhwiki-5425422",
+    "zhwiki-55804",
+    "zhwiki-55834",
+    "zhwiki-5871",
+    "zhwiki-59578",
+    "zhwiki-600817",
+    "zhwiki-631739",
+    "zhwiki-64902",
+    "zhwiki-68653",
+    "zhwiki-69156",
+    "zhwiki-72874",
+    "zhwiki-737878",
+    "zhwiki-75266",
+    "zhwiki-794234",
+    "zhwiki-79510",
+    "zhwiki-80319",
+    "zhwiki-82097",
+    "zhwiki-86694",
+    "zhwiki-92322",
+    "zhwiki-9342",
+    "zhwiki-9441",
+    "zhwiki-97710"
+  ],
+  "excluded_document_ids_note": "Extended before acquisition with every document_id in reports/paper_benchmark_ids_001.json (phase 6A); 64 unique ids cover the 36 ids recorded in configs plus all additional frozen benchmark ids.",
+  "excluded_topic_groups": [
+    "air_conditioning",
+    "aquarium",
+    "association_football",
+    "battery",
+    "bicycle",
+    "botanical_garden",
+    "bread",
+    "bridge",
+    "bus",
+    "camera",
+    "chocolate",
+    "cinema",
+    "clock",
+    "coffee",
+    "dishwasher",
+    "electric_fan",
+    "elevator",
+    "escalator",
+    "ferry",
+    "flashlight",
+    "glass",
+    "library",
+    "microwave_oven",
+    "museum",
+    "park",
+    "pencil",
+    "post_office",
+    "printing",
+    "radio",
+    "refrigerator",
+    "rice_cooker",
+    "road",
+    "soap",
+    "swimming",
+    "tea",
+    "telephone",
+    "television",
+    "textile",
+    "theatre",
+    "traffic_light",
+    "train",
+    "tram",
+    "umbrella",
+    "vacuum_cleaner",
+    "vacuum_flask",
+    "washing_machine",
+    "watch",
+    "windmill",
+    "zoo"
+  ],
+  "history_cache_directory": "data/raw/revision_supplement_007",
+  "history_cache_source_manifest_sha256": "1795819ae564870368f992160ef555c472b62c363dda74d15d07249c2e686bf8",
+  "history_cache_source_run": "runs/revision_supplement_sources_007",
+  "history_windows": [
+    {
+      "direction": "older",
+      "limit": 500,
+      "start": "2026-09-12T00:00:00Z"
+    },
+    {
+      "direction": "newer",
+      "end": "2026-09-12T00:00:00Z",
+      "limit": 1000
+    }
+  ],
+  "human_delivery": "At most 3 questions/6 version tasks per page batch; AI doubts and accepted-item sampling highlighted; no auto-human approval.",
+  "known_source_exclusions": {
+    "enwiki-105803-206751738-207975856": "prior_source_reaudit_exclude",
+    "enwiki-11100-32138125-32138238": "previously_attempted_pair",
+    "enwiki-11100-82686662-83244420": "previously_attempted_pair",
+    "enwiki-1147423-141110070-143011847": "prior_source_reaudit_exclude",
+    "enwiki-11749910-25690138-25695942": "prior_source_reaudit_exclude",
+    "enwiki-11749910-3356699-3356715": "previously_attempted_pair",
+    "enwiki-11749910-9124452-9129958": "previously_attempted_pair",
+    "enwiki-11846-9866697-9866909": "prior_source_reaudit_exclude",
+    "enwiki-1231580-634152754-639162277": "previously_attempted_pair",
+    "enwiki-13712130-24093097-24095612": "previously_attempted_pair",
+    "enwiki-13712130-30423871-30457527": "previously_attempted_pair",
+    "enwiki-137327-11322371-11325003": "prior_source_reaudit_exclude",
+    "enwiki-14276-110909287-110981604": "prior_source_reaudit_exclude",
+    "enwiki-14361-8907427-8939940": "previously_attempted_pair",
+    "enwiki-147518-639994228-642702525": "previously_attempted_pair",
+    "enwiki-147728-85051279-86349410": "previously_attempted_pair",
+    "enwiki-147735-944326782-944892495": "prior_source_reaudit_exclude",
+    "enwiki-151916-161003967-162577151": "prior_source_reaudit_exclude",
+    "enwiki-160832-4849500-4983336": "previously_attempted_pair",
+    "enwiki-165767-242744782-242745830": "previously_attempted_pair",
+    "enwiki-165767-27656398-29806254": "prior_source_reaudit_exclude",
+    "enwiki-165767-909587248-909587306": "previously_attempted_pair",
+    "enwiki-16861908-31059829-31088751": "prior_source_reaudit_exclude",
+    "enwiki-17160-12503570-12503597": "prior_source_reaudit_exclude",
+    "enwiki-172120-206537372-206677186": "previously_attempted_pair",
+    "enwiki-172120-710776-715903": "previously_attempted_pair",
+    "enwiki-172120-8255838-8255907": "prior_source_reaudit_exclude",
+    "enwiki-18062-9062483-9062507": "previously_attempted_pair",
+    "enwiki-183952-36071338-38048499": "previously_attempted_pair",
+    "enwiki-183952-38048499-38048765": "previously_attempted_pair",
+    "enwiki-183952-453497040-453497160": "prior_source_reaudit_exclude",
+    "enwiki-18842002-208408404-208440467": "prior_source_reaudit_exclude",
+    "enwiki-18842281-90407488-90407539": "previously_attempted_pair",
+    "enwiki-18978754-20520581-20618162": "previously_attempted_pair",
+    "enwiki-18978754-34137124-34138266": "previously_attempted_pair",
+    "enwiki-18994221-15869161-15869349": "prior_source_reaudit_exclude",
+    "enwiki-19568-49605670-49644416": "previously_attempted_pair",
+    "enwiki-19714-20035552-20086551": "previously_attempted_pair",
+    "enwiki-19714-38397133-38397184": "prior_source_reaudit_exclude",
+    "enwiki-19877-1938365-1938383": "previously_attempted_pair",
+    "enwiki-19877-64298527-64472808": "previously_attempted_pair",
+    "enwiki-19877-9296561-9297022": "previously_attempted_pair",
+    "enwiki-1988889-348351981-350016145": "previously_attempted_pair",
+    "enwiki-1988889-382457968-382464794": "previously_attempted_pair",
+    "enwiki-1988889-69858788-75060405": "previously_attempted_pair",
+    "enwiki-1988889-75060405-75060675": "previously_attempted_pair",
+    "enwiki-20545-102510892-102778209": "prior_source_reaudit_exclude",
+    "enwiki-20545-119137277-119140242": "previously_attempted_pair",
+    "enwiki-20691673-161106-161109": "previously_attempted_pair",
+    "enwiki-21001-111357233-111360101": "previously_attempted_pair",
+    "enwiki-21001-285226954-286417192": "previously_attempted_pair",
+    "enwiki-21291-139430821-139433161": "previously_attempted_pair",
+    "enwiki-22026933-61629190-61748613": "previously_attempted_pair",
+    "enwiki-22112840-14521511-14521532": "prior_source_reaudit_exclude",
+    "enwiki-22112840-1475359-1764442": "previously_attempted_pair",
+    "enwiki-22419013-34515550-34611795": "prior_source_reaudit_exclude",
+    "enwiki-22419013-59156134-59361288": "previously_attempted_pair",
+    "enwiki-228744-118587504-118587720": "prior_source_reaudit_exclude",
+    "enwiki-23034-49827218-49854233": "prior_source_reaudit_exclude",
+    "enwiki-23501-32273795-32273874": "prior_source_reaudit_exclude",
+    "enwiki-24346064-117475618-118065199": "prior_source_reaudit_exclude",
+    "enwiki-24346064-124338801-124338802": "previously_attempted_pair",
+    "enwiki-24346064-87910540-88573671": "previously_attempted_pair",
+    "enwiki-24768-31707735-31707767": "previously_attempted_pair",
+    "enwiki-24768-37324739-37373694": "previously_attempted_pair",
+    "enwiki-25439732-122770307-123033330": "previously_attempted_pair",
+    "enwiki-25439732-163855896-163905326": "previously_attempted_pair",
+    "enwiki-254938-59114203-59114241": "prior_source_reaudit_exclude",
+    "enwiki-256015-15029331-15029392": "prior_source_reaudit_exclude",
+    "enwiki-26118-186050718-186079276": "previously_attempted_pair",
+    "enwiki-262642-7170159-7170186": "previously_attempted_pair",
+    "enwiki-26437-7895127-7898306": "previously_attempted_pair",
+    "enwiki-27178-57755044-57755199": "prior_source_reaudit_exclude",
+    "enwiki-27178-86310418-86322717": "previously_attempted_pair",
+    "enwiki-27178-86780401-86785353": "previously_attempted_pair",
+    "enwiki-27712-24799542-24936295": "previously_attempted_pair",
+    "enwiki-27712-78133088-78168847": "prior_source_reaudit_exclude",
+    "enwiki-28022-32253018-32253039": "previously_attempted_pair",
+    "enwiki-28022-32253100-32253216": "previously_attempted_pair",
+    "enwiki-28022-33668130-33939144": "previously_attempted_pair",
+    "enwiki-28022-33939144-33939178": "previously_attempted_pair",
+    "enwiki-28022-50427703-50427775": "previously_attempted_pair",
+    "enwiki-29773-1850770-1850776": "previously_attempted_pair",
+    "enwiki-29773-28681798-28681935": "prior_source_reaudit_exclude",
+    "enwiki-298232-122690777-122833663": "previously_attempted_pair",
+    "enwiki-30993-165366910-166183889": "previously_attempted_pair",
+    "enwiki-30993-915848018-915848258": "prior_source_reaudit_exclude",
+    "enwiki-314994-58539048-59788227": "prior_source_reaudit_exclude",
+    "enwiki-32427-28132169-28134209": "prior_source_reaudit_exclude",
+    "enwiki-32558-26343307-26370032": "prior_source_reaudit_exclude",
+    "enwiki-32961-294655-294656": "previously_attempted_pair",
+    "enwiki-334990-481649195-485563983": "previously_attempted_pair",
+    "enwiki-33550-126444609-126444771": "prior_source_reaudit_exclude",
+    "enwiki-33550-25823016-25823039": "previously_attempted_pair",
+    "enwiki-33550-79783488-79783513": "previously_attempted_pair",
+    "enwiki-33550-79783643-79783644": "previously_attempted_pair",
+    "enwiki-3363-7478677-7479458": "previously_attempted_pair",
+    "enwiki-349632-972118273-972118607": "previously_attempted_pair",
+    "enwiki-36581-92939962-92940113": "prior_source_reaudit_exclude",
+    "enwiki-36806-53854864-53855008": "previously_attempted_pair",
+    "enwiki-36806-80723307-80941739": "prior_source_reaudit_exclude",
+    "enwiki-370815-83748697-83754877": "previously_attempted_pair",
+    "enwiki-37575-75226727-76388324": "prior_source_reaudit_exclude",
+    "enwiki-38940-13216562-13216605": "prior_source_reaudit_exclude",
+    "enwiki-3921-23993808-24047541": "prior_source_reaudit_exclude",
+    "enwiki-3956-68617038-69182097": "prior_source_reaudit_exclude",
+    "enwiki-41395970-592404580-592415943": "previously_attempted_pair",
+    "enwiki-41395970-592415943-592417017": "previously_attempted_pair",
+    "enwiki-44017-102081222-102242292": "prior_source_reaudit_exclude",
+    "enwiki-44017-6995576-7084316": "previously_attempted_pair",
+    "enwiki-44017-88213537-88213578": "previously_attempted_pair",
+    "enwiki-44017-88213578-88213607": "previously_attempted_pair",
+    "enwiki-44017-9916782-9916796": "previously_attempted_pair",
+    "enwiki-445536-399606935-399921951": "previously_attempted_pair",
+    "enwiki-4526-47031277-47587978": "prior_source_reaudit_exclude",
+    "enwiki-45871-57530557-57627181": "previously_attempted_pair",
+    "enwiki-464961-235477252-235508155": "previously_attempted_pair",
+    "enwiki-464961-251367570-254679299": "previously_attempted_pair",
+    "enwiki-464961-256759022-257316125": "previously_attempted_pair",
+    "enwiki-46847-81700881-81915385": "prior_source_reaudit_exclude",
+    "enwiki-47139-30201439-30234037": "prior_source_reaudit_exclude",
+    "enwiki-471845-113416598-113416926": "prior_source_reaudit_exclude",
+    "enwiki-48212-8020889-8028704": "prior_source_reaudit_exclude",
+    "enwiki-50469-10082128-10082153": "previously_attempted_pair",
+    "enwiki-50469-104880726-104914378": "previously_attempted_pair",
+    "enwiki-509748-66069216-66921941": "previously_attempted_pair",
+    "enwiki-51258-166257919-166258906": "prior_source_reaudit_exclude",
+    "enwiki-51258-54704519-54704550": "previously_attempted_pair",
+    "enwiki-51258-94014265-94393480": "previously_attempted_pair",
+    "enwiki-52501-137186432-138210900": "previously_attempted_pair",
+    "enwiki-52501-164867553-165098124": "previously_attempted_pair",
+    "enwiki-52501-166235354-166618431": "previously_attempted_pair",
+    "enwiki-52501-247162348-247165521": "previously_attempted_pair",
+    "enwiki-52501-612680001-618410454": "prior_source_reaudit_exclude",
+    "enwiki-525465-406603697-407130320": "prior_source_reaudit_exclude",
+    "enwiki-5272-115640842-115640952": "prior_source_reaudit_exclude",
+    "enwiki-5272-31216550-31216580": "previously_attempted_pair",
+    "enwiki-5377-47455288-47455439": "prior_source_reaudit_exclude",
+    "enwiki-56444-15372030-15372340": "previously_attempted_pair",
+    "enwiki-584469-611285107-611286423": "previously_attempted_pair",
+    "enwiki-61260-2305740-2324916": "previously_attempted_pair",
+    "enwiki-62153-169455915-169468200": "previously_attempted_pair",
+    "enwiki-62153-274683886-274755831": "prior_source_reaudit_exclude",
+    "enwiki-6458-2258188-2258223": "previously_attempted_pair",
+    "enwiki-6458-265367144-265367872": "previously_attempted_pair",
+    "enwiki-6458-265367872-265370221": "previously_attempted_pair",
+    "enwiki-653173-423128681-425273445": "prior_source_reaudit_exclude",
+    "enwiki-65886-90526678-90563444": "prior_source_reaudit_exclude",
+    "enwiki-6670-191978722-191978745": "prior_source_reaudit_exclude",
+    "enwiki-7056-23757650-23758508": "prior_source_reaudit_exclude",
+    "enwiki-7070301-1083495876-1083499896": "prior_source_reaudit_exclude",
+    "enwiki-7070301-850201-850275": "previously_attempted_pair",
+    "enwiki-7070301-88379659-88821450": "previously_attempted_pair",
+    "enwiki-74844-22798702-23321179": "prior_source_reaudit_exclude",
+    "enwiki-7593-123817982-123818317": "prior_source_reaudit_exclude",
+    "enwiki-7931-15905964-17790543": "previously_attempted_pair",
+    "enwiki-7950-35081146-35385743": "previously_attempted_pair",
+    "enwiki-7950-94517925-94518040": "previously_attempted_pair",
+    "enwiki-82425-75004818-75087830": "prior_source_reaudit_exclude",
+    "enwiki-85012-150865923-152486168": "previously_attempted_pair",
+    "enwiki-8637-15906609-17983976": "previously_attempted_pair",
+    "enwiki-8637-22501595-24441236": "previously_attempted_pair",
+    "enwiki-90267-109251426-109613638": "previously_attempted_pair",
+    "enwiki-90267-109613638-109615127": "previously_attempted_pair",
+    "enwiki-951407-205618847-205656151": "prior_source_reaudit_exclude",
+    "enwiki-97169-46030606-46210489": "previously_attempted_pair",
+    "enwiki-98581-6924252-6933835": "previously_attempted_pair",
+    "enwiki-986413-213235953-213236670": "previously_attempted_pair",
+    "zhwiki-100115-43602655-43602809": "previously_attempted_pair",
+    "zhwiki-100115-5206694-5206746": "previously_attempted_pair",
+    "zhwiki-100389-23754290-23811419": "previously_attempted_pair",
+    "zhwiki-100389-25141297-25345260": "previously_attempted_pair",
+    "zhwiki-100389-42018184-42442926": "previously_attempted_pair",
+    "zhwiki-101341-1257682-1257748": "prior_source_reaudit_exclude",
+    "zhwiki-105803-22579948-22617847": "prior_source_reaudit_exclude",
+    "zhwiki-105803-7404625-7640733": "previously_attempted_pair",
+    "zhwiki-105803-7718330-7728393": "previously_attempted_pair",
+    "zhwiki-106905-13998136-14117359": "previously_attempted_pair",
+    "zhwiki-108071-11182259-11397471": "prior_source_reaudit_exclude",
+    "zhwiki-108721-21592016-21592092": "previously_attempted_pair",
+    "zhwiki-108721-21592200-21592228": "previously_attempted_pair",
+    "zhwiki-108721-24125399-25348869": "previously_attempted_pair",
+    "zhwiki-108721-43450943-46814440": "previously_attempted_pair",
+    "zhwiki-108721-60728819-62007401": "previously_attempted_pair",
+    "zhwiki-109872-1857312-1860030": "previously_attempted_pair",
+    "zhwiki-109872-23674530-25349423": "previously_attempted_pair",
+    "zhwiki-1124438-3441963-3561464": "previously_attempted_pair",
+    "zhwiki-1124438-8375348-8399425": "previously_attempted_pair",
+    "zhwiki-11311-47855146-47855150": "prior_source_reaudit_exclude",
+    "zhwiki-1149632-19051531-19051903": "previously_attempted_pair",
+    "zhwiki-116550-13457514-13501598": "previously_attempted_pair",
+    "zhwiki-116550-13501598-13501673": "previously_attempted_pair",
+    "zhwiki-116550-14145533-15084791": "previously_attempted_pair",
+    "zhwiki-116550-15192290-15334379": "previously_attempted_pair",
+    "zhwiki-116550-24899428-25110209": "previously_attempted_pair",
+    "zhwiki-116550-25110209-25350805": "previously_attempted_pair",
+    "zhwiki-119740-33956877-34003965": "previously_attempted_pair",
+    "zhwiki-119740-54517543-56166237": "previously_attempted_pair",
+    "zhwiki-119740-56166237-56166240": "previously_attempted_pair",
+    "zhwiki-119740-82479357-85079465": "previously_attempted_pair",
+    "zhwiki-127806-35345705-35465457": "previously_attempted_pair",
+    "zhwiki-132000-14674923-14727321": "previously_attempted_pair",
+    "zhwiki-132000-21227104-21323935": "prior_source_reaudit_uncertain",
+    "zhwiki-132000-25125990-25355576": "previously_attempted_pair",
+    "zhwiki-132000-28268040-28268160": "previously_attempted_pair",
+    "zhwiki-132000-58921383-58980437": "previously_attempted_pair",
+    "zhwiki-13566-1954509-3385240": "previously_attempted_pair",
+    "zhwiki-13566-25141992-25348728": "previously_attempted_pair",
+    "zhwiki-13566-31258060-31295176": "previously_attempted_pair",
+    "zhwiki-13566-3751553-4220640": "previously_attempted_pair",
+    "zhwiki-13566-86923769-86923974": "previously_attempted_pair",
+    "zhwiki-139616-2028352-2132512": "previously_attempted_pair",
+    "zhwiki-139616-34834942-34834979": "previously_attempted_pair",
+    "zhwiki-1446901-14135238-14676089": "previously_attempted_pair",
+    "zhwiki-1446901-14741702-14741706": "previously_attempted_pair",
+    "zhwiki-1446901-46785877-46785909": "prior_source_reaudit_exclude",
+    "zhwiki-152576-12175251-12301146": "previously_attempted_pair",
+    "zhwiki-152576-13718067-13763298": "previously_attempted_pair",
+    "zhwiki-152576-25134058-25362256": "previously_attempted_pair",
+    "zhwiki-152576-85518520-85518580": "previously_attempted_pair",
+    "zhwiki-154220-13382154-13391042": "previously_attempted_pair",
+    "zhwiki-154220-5878944-6012851": "previously_attempted_pair",
+    "zhwiki-161921-11296495-11709543": "previously_attempted_pair",
+    "zhwiki-161921-24413341-25364426": "previously_attempted_pair",
+    "zhwiki-161921-31792973-31793096": "prior_source_reaudit_exclude",
+    "zhwiki-161921-5480020-5785255": "previously_attempted_pair",
+    "zhwiki-161921-8285025-8285085": "previously_attempted_pair",
+    "zhwiki-165695-2811127-2813917": "previously_attempted_pair",
+    "zhwiki-165695-37748648-38593925": "previously_attempted_pair",
+    "zhwiki-165695-57796233-57848551": "previously_attempted_pair",
+    "zhwiki-165695-70411605-71369780": "previously_attempted_pair",
+    "zhwiki-165695-71394292-72792197": "previously_attempted_pair",
+    "zhwiki-165695-9510707-9531951": "previously_attempted_pair",
+    "zhwiki-167859-58329932-58830243": "previously_attempted_pair",
+    "zhwiki-168206-25126624-25365409": "previously_attempted_pair",
+    "zhwiki-168206-39529148-39529192": "previously_attempted_pair",
+    "zhwiki-168206-51884626-51932348": "previously_attempted_pair",
+    "zhwiki-168206-51932348-51932635": "previously_attempted_pair",
+    "zhwiki-168249-10952424-10952511": "previously_attempted_pair",
+    "zhwiki-168249-11672098-11672272": "previously_attempted_pair",
+    "zhwiki-168249-21307923-21307935": "previously_attempted_pair",
+    "zhwiki-168249-62512280-62546454": "previously_attempted_pair",
+    "zhwiki-181344-8329114-8429742": "previously_attempted_pair",
+    "zhwiki-182419-4708501-4709985": "previously_attempted_pair",
+    "zhwiki-185812-13117947-13184920": "previously_attempted_pair",
+    "zhwiki-185812-13185193-13185475": "previously_attempted_pair",
+    "zhwiki-185812-13185475-13211798": "previously_attempted_pair",
+    "zhwiki-185812-13857891-14012648": "previously_attempted_pair",
+    "zhwiki-185812-93385173-93396170": "previously_attempted_pair",
+    "zhwiki-185851-31713458-31714094": "previously_attempted_pair",
+    "zhwiki-185851-61191370-62207284": "previously_attempted_pair",
+    "zhwiki-185851-91826843-92954550": "previously_attempted_pair",
+    "zhwiki-185940-83226833-83332610": "previously_attempted_pair",
+    "zhwiki-18615-1107275-1114183": "previously_attempted_pair",
+    "zhwiki-194298-24066468-25372183": "previously_attempted_pair",
+    "zhwiki-194298-3840466-3840478": "previously_attempted_pair",
+    "zhwiki-194298-3840478-3840482": "previously_attempted_pair",
+    "zhwiki-194298-4538537-4538544": "previously_attempted_pair",
+    "zhwiki-194298-54158173-54979125": "previously_attempted_pair",
+    "zhwiki-194298-59568857-59684102": "previously_attempted_pair",
+    "zhwiki-194298-9037403-9037431": "previously_attempted_pair",
+    "zhwiki-194298-93441284-93441378": "previously_attempted_pair",
+    "zhwiki-19839-13171185-13171195": "prior_source_reaudit_exclude",
+    "zhwiki-198421-82881326-82893636": "previously_attempted_pair",
+    "zhwiki-20027-1801838-1873360": "previously_attempted_pair",
+    "zhwiki-20027-1873450-1873464": "previously_attempted_pair",
+    "zhwiki-20027-1873525-1873589": "previously_attempted_pair",
+    "zhwiki-20027-2420996-2482549": "previously_attempted_pair",
+    "zhwiki-20027-3078339-3111465": "previously_attempted_pair",
+    "zhwiki-20027-3111465-3111472": "previously_attempted_pair",
+    "zhwiki-20027-4564717-4574771": "previously_attempted_pair",
+    "zhwiki-20027-4764731-4764779": "previously_attempted_pair",
+    "zhwiki-20239-25228752-25769570": "previously_attempted_pair",
+    "zhwiki-20239-32661013-33731248": "previously_attempted_pair",
+    "zhwiki-20239-33732095-33732703": "prior_source_reaudit_revise",
+    "zhwiki-213066-5357736-5368678": "previously_attempted_pair",
+    "zhwiki-214572-11985348-12107653": "previously_attempted_pair",
+    "zhwiki-214572-13141681-13144123": "previously_attempted_pair",
+    "zhwiki-217419-24673417-25380134": "previously_attempted_pair",
+    "zhwiki-217419-56545728-57225643": "previously_attempted_pair",
+    "zhwiki-217419-5716282-5784284": "previously_attempted_pair",
+    "zhwiki-217419-5784284-5784324": "previously_attempted_pair",
+    "zhwiki-217419-6336324-6446468": "previously_attempted_pair",
+    "zhwiki-217419-88861702-89341285": "previously_attempted_pair",
+    "zhwiki-217419-90400207-90400647": "previously_attempted_pair",
+    "zhwiki-229006-60618623-60618810": "previously_attempted_pair",
+    "zhwiki-229006-60619258-60619291": "previously_attempted_pair",
+    "zhwiki-233251-25293249-25384444": "previously_attempted_pair",
+    "zhwiki-233251-5317214-5760190": "prior_source_reaudit_uncertain",
+    "zhwiki-233251-6639674-6863180": "previously_attempted_pair",
+    "zhwiki-233251-91926159-92003945": "previously_attempted_pair",
+    "zhwiki-24172-45762946-45993242": "prior_source_reaudit_exclude",
+    "zhwiki-24386-9062112-9062114": "previously_attempted_pair",
+    "zhwiki-280914-54769660-57671560": "previously_attempted_pair",
+    "zhwiki-280914-69442991-70680791": "previously_attempted_pair",
+    "zhwiki-284143-6545022-6936770": "previously_attempted_pair",
+    "zhwiki-285900-13930250-14642502": "previously_attempted_pair",
+    "zhwiki-285900-9619117-9652617": "previously_attempted_pair",
+    "zhwiki-285914-66658008-67024601": "previously_attempted_pair",
+    "zhwiki-285914-69325216-69516622": "previously_attempted_pair",
+    "zhwiki-285914-72728345-78258175": "previously_attempted_pair",
+    "zhwiki-2976050-22534333-22535445": "previously_attempted_pair",
+    "zhwiki-2976050-22646615-22667013": "previously_attempted_pair",
+    "zhwiki-310748-14598394-15943070": "previously_attempted_pair",
+    "zhwiki-310748-17477325-18069097": "previously_attempted_pair",
+    "zhwiki-310748-28070587-28070603": "previously_attempted_pair",
+    "zhwiki-310748-36680532-42029599": "previously_attempted_pair",
+    "zhwiki-310748-42029599-42070456": "previously_attempted_pair",
+    "zhwiki-310748-42070456-42070520": "previously_attempted_pair",
+    "zhwiki-310748-83690020-86663677": "previously_attempted_pair",
+    "zhwiki-310748-87000280-87158692": "previously_attempted_pair",
+    "zhwiki-31271-4813324-4820886": "previously_attempted_pair",
+    "zhwiki-31271-9854018-9854669": "previously_attempted_pair",
+    "zhwiki-322837-25306756-25409528": "previously_attempted_pair",
+    "zhwiki-322837-33947547-33947561": "previously_attempted_pair",
+    "zhwiki-322837-34117388-34117636": "previously_attempted_pair",
+    "zhwiki-32760-90670853-90685021": "previously_attempted_pair",
+    "zhwiki-32870-9080293-9164243": "previously_attempted_pair",
+    "zhwiki-32875-1308561-1489867": "previously_attempted_pair",
+    "zhwiki-32875-3006804-3006819": "previously_attempted_pair",
+    "zhwiki-32875-3330737-3393086": "previously_attempted_pair",
+    "zhwiki-32875-3463059-3477334": "previously_attempted_pair",
+    "zhwiki-32875-3651938-3702469": "previously_attempted_pair",
+    "zhwiki-32875-3707054-3707849": "previously_attempted_pair",
+    "zhwiki-32875-475298-475677": "previously_attempted_pair",
+    "zhwiki-33057-25171920-25180052": "previously_attempted_pair",
+    "zhwiki-33057-3557247-3557337": "previously_attempted_pair",
+    "zhwiki-33057-9125322-9125360": "previously_attempted_pair",
+    "zhwiki-33057-9125360-9138315": "previously_attempted_pair",
+    "zhwiki-33057-9138315-9183372": "previously_attempted_pair",
+    "zhwiki-33057-9183372-9183508": "previously_attempted_pair",
+    "zhwiki-33062-3183880-3183886": "prior_source_reaudit_exclude",
+    "zhwiki-335335-12374727-12377921": "previously_attempted_pair",
+    "zhwiki-336649-5562701-5587478": "previously_attempted_pair",
+    "zhwiki-336649-5587478-5587508": "previously_attempted_pair",
+    "zhwiki-34001-31890496-35664524": "previously_attempted_pair",
+    "zhwiki-35005-78748259-78748311": "previously_attempted_pair",
+    "zhwiki-352723-23484002-25421292": "previously_attempted_pair",
+    "zhwiki-352723-5269249-5352075": "previously_attempted_pair",
+    "zhwiki-352723-79913687-80202304": "previously_attempted_pair",
+    "zhwiki-352723-83624043-84490034": "previously_attempted_pair",
+    "zhwiki-35698-86442364-86552227": "previously_attempted_pair",
+    "zhwiki-359766-21798740-22249658": "previously_attempted_pair",
+    "zhwiki-359766-24232283-25422474": "previously_attempted_pair",
+    "zhwiki-359766-73226467-75869920": "previously_attempted_pair",
+    "zhwiki-406445-24257685-24299514": "previously_attempted_pair",
+    "zhwiki-406445-26446410-26649993": "previously_attempted_pair",
+    "zhwiki-41309-22848064-23197344": "previously_attempted_pair",
+    "zhwiki-41309-26976045-26976220": "previously_attempted_pair",
+    "zhwiki-41309-49411459-49585434": "previously_attempted_pair",
+    "zhwiki-41309-62311857-66448059": "previously_attempted_pair",
+    "zhwiki-42573-13340261-13478302": "previously_attempted_pair",
+    "zhwiki-42573-5937262-5937600": "previously_attempted_pair",
+    "zhwiki-4695851-91010928-91877799": "previously_attempted_pair",
+    "zhwiki-48469-15436575-15436700": "previously_attempted_pair",
+    "zhwiki-48469-20929944-20930039": "previously_attempted_pair",
+    "zhwiki-48469-20930039-20942513": "previously_attempted_pair",
+    "zhwiki-491169-11532447-11532555": "previously_attempted_pair",
+    "zhwiki-491169-27132989-27133146": "previously_attempted_pair",
+    "zhwiki-491169-27133146-27133314": "previously_attempted_pair",
+    "zhwiki-491169-27152733-27757075": "previously_attempted_pair",
+    "zhwiki-495763-25919356-28387184": "previously_attempted_pair",
+    "zhwiki-495763-79968922-80375243": "previously_attempted_pair",
+    "zhwiki-50122-2312241-2400463": "previously_attempted_pair",
+    "zhwiki-50122-3828856-3912740": "previously_attempted_pair",
+    "zhwiki-50122-5480181-5499744": "previously_attempted_pair",
+    "zhwiki-50122-77123427-78849193": "previously_attempted_pair",
+    "zhwiki-510533-12113313-12676648": "previously_attempted_pair",
+    "zhwiki-5425422-41255169-41255191": "previously_attempted_pair",
+    "zhwiki-55204-17772527-19197578": "previously_attempted_pair",
+    "zhwiki-55204-19404570-19405709": "previously_attempted_pair",
+    "zhwiki-55204-19405709-21178280": "previously_attempted_pair",
+    "zhwiki-55204-32054632-32132977": "previously_attempted_pair",
+    "zhwiki-55204-33971930-34404886": "previously_attempted_pair",
+    "zhwiki-55204-37341087-38961848": "previously_attempted_pair",
+    "zhwiki-55204-39520420-39520440": "previously_attempted_pair",
+    "zhwiki-55204-5224517-5390948": "previously_attempted_pair",
+    "zhwiki-55804-13055838-13064538": "previously_attempted_pair",
+    "zhwiki-55834-34167054-34167954": "previously_attempted_pair",
+    "zhwiki-55834-89691393-89860933": "previously_attempted_pair",
+    "zhwiki-5844-12790926-12900421": "prior_source_reaudit_exclude",
+    "zhwiki-5871-1422322-1462862": "previously_attempted_pair",
+    "zhwiki-5871-1707370-1707462": "previously_attempted_pair",
+    "zhwiki-59578-13319068-13319091": "previously_attempted_pair",
+    "zhwiki-59578-25142043-25334226": "previously_attempted_pair",
+    "zhwiki-59578-28148732-28593193": "previously_attempted_pair",
+    "zhwiki-59578-40406155-40821323": "previously_attempted_pair",
+    "zhwiki-600817-35632723-35642398": "previously_attempted_pair",
+    "zhwiki-6039-1015938-1015941": "previously_attempted_pair",
+    "zhwiki-6039-1015941-1015944": "previously_attempted_pair",
+    "zhwiki-6039-21861393-21881733": "prior_source_reaudit_exclude",
+    "zhwiki-6039-277129-281373": "previously_attempted_pair",
+    "zhwiki-6039-446973-459577": "previously_attempted_pair",
+    "zhwiki-6039-5048754-5070361": "previously_attempted_pair",
+    "zhwiki-6039-833629-951186": "previously_attempted_pair",
+    "zhwiki-6039-8841177-8867174": "previously_attempted_pair",
+    "zhwiki-631739-8088077-8370801": "previously_attempted_pair",
+    "zhwiki-631739-8370801-8385934": "previously_attempted_pair",
+    "zhwiki-65134-8281769-8281778": "prior_source_reaudit_exclude",
+    "zhwiki-65134-8281806-8281809": "previously_attempted_pair",
+    "zhwiki-675410-79424111-79425945": "previously_attempted_pair",
+    "zhwiki-69156-55115675-55115765": "previously_attempted_pair",
+    "zhwiki-72874-34137605-34156482": "previously_attempted_pair",
+    "zhwiki-737878-67428100-67501281": "previously_attempted_pair",
+    "zhwiki-75514-43700577-43700589": "previously_attempted_pair",
+    "zhwiki-75514-60071817-61693732": "previously_attempted_pair",
+    "zhwiki-7710-25054286-25312623": "previously_attempted_pair",
+    "zhwiki-7710-3707871-3707929": "previously_attempted_pair",
+    "zhwiki-7710-3707929-3707963": "previously_attempted_pair",
+    "zhwiki-7710-3708003-3708237": "previously_attempted_pair",
+    "zhwiki-7710-3743509-3743626": "previously_attempted_pair",
+    "zhwiki-7850-6286218-6287174": "prior_source_reaudit_exclude",
+    "zhwiki-78590-5176687-5176695": "prior_source_reaudit_exclude",
+    "zhwiki-794234-91391285-91927681": "previously_attempted_pair",
+    "zhwiki-79510-4378404-4381668": "previously_attempted_pair",
+    "zhwiki-82097-3820706-3820718": "previously_attempted_pair",
+    "zhwiki-87895-1140282-1558716": "previously_attempted_pair",
+    "zhwiki-87895-1771102-1983258": "previously_attempted_pair",
+    "zhwiki-87895-18338695-18341836": "previously_attempted_pair",
+    "zhwiki-87895-25004031-25341238": "previously_attempted_pair",
+    "zhwiki-87895-30281231-30898053": "previously_attempted_pair",
+    "zhwiki-87895-30898137-30914041": "previously_attempted_pair",
+    "zhwiki-87895-38953640-39991126": "previously_attempted_pair",
+    "zhwiki-87895-45669517-45938592": "previously_attempted_pair",
+    "zhwiki-89054-39176595-40146150": "prior_source_reaudit_exclude",
+    "zhwiki-9342-1378749-1426058": "previously_attempted_pair",
+    "zhwiki-9342-84049197-85411904": "previously_attempted_pair",
+    "zhwiki-95393-11203212-11269305": "previously_attempted_pair",
+    "zhwiki-95393-11269305-11271728": "previously_attempted_pair",
+    "zhwiki-95393-22746216-22779322": "previously_attempted_pair",
+    "zhwiki-95393-25320161-25343114": "previously_attempted_pair",
+    "zhwiki-96013-38735132-38735200": "prior_source_reaudit_exclude"
+  },
+  "max_http_attempts_per_request": 3,
+  "max_pairs_per_article": 8,
+  "max_pairs_per_language": 400,
+  "max_raw_bytes": 250000,
+  "max_source_tokens": 20000,
+  "metric_version": "v0.2",
+  "min_raw_bytes": 3000,
+  "min_source_tokens": 1024,
+  "on_shortfall": "Report remaining gaps after source re-audit; do not lower token, byte, adjacency, contamination, topic-isolation, or version-cutoff gates.",
+  "output_directory": "runs/revision_supplement_sources_011",
+  "pair_source_rules": "Verify page/revision/parent, timestamps, raw content and parse identity; same frozen prose extractor. Exclude empty/unchanged/short/overlong prose, changed math-node count and disruption hints. Mark extraction limitations. Initial selection is provisional pending AI source inspection. Do not use chunker/retrieval results.",
+  "parent_plan": "configs/revision_supplement_acquisition_007.json",
+  "parent_plan_sha256": "b25eae0af2336eb44b100d31098db47b08f05e3bf453af7bae3b75daa78c3a41",
+  "prior_pair_attempts": {
+    "en": [
+      {
+        "new_revision": 79783513,
+        "old_revision": 79783488,
+        "page_id": 33550
+      },
+      {
+        "new_revision": 79783644,
+        "old_revision": 79783643,
+        "page_id": 33550
+      },
+      {
+        "new_revision": 90563444,
+        "old_revision": 90526678,
+        "page_id": 65886
+      },
+      {
+        "new_revision": 124338802,
+        "old_revision": 124338801,
+        "page_id": 24346064
+      },
+      {
+        "new_revision": 20618162,
+        "old_revision": 20520581,
+        "page_id": 18978754
+      },
+      {
+        "new_revision": 143011847,
+        "old_revision": 141110070,
+        "page_id": 1147423
+      },
+      {
+        "new_revision": 31216580,
+        "old_revision": 31216550,
+        "page_id": 5272
+      },
+      {
+        "new_revision": 26370032,
+        "old_revision": 26343307,
+        "page_id": 32558
+      },
+      {
+        "new_revision": 88573671,
+        "old_revision": 87910540,
+        "page_id": 24346064
+      },
+      {
+        "new_revision": 53855008,
+        "old_revision": 53854864,
+        "page_id": 36806
+      },
+      {
+        "new_revision": 944892495,
+        "old_revision": 944326782,
+        "page_id": 147735
+      },
+      {
+        "new_revision": 24936295,
+        "old_revision": 24799542,
+        "page_id": 27712
+      },
+      {
+        "new_revision": 9129958,
+        "old_revision": 9124452,
+        "page_id": 11749910
+      },
+      {
+        "new_revision": 34138266,
+        "old_revision": 34137124,
+        "page_id": 18978754
+      },
+      {
+        "new_revision": 11325003,
+        "old_revision": 11322371,
+        "page_id": 137327
+      },
+      {
+        "new_revision": 208440467,
+        "old_revision": 208408404,
+        "page_id": 18842002
+      },
+      {
+        "new_revision": 37373694,
+        "old_revision": 37324739,
+        "page_id": 24768
+      },
+      {
+        "new_revision": 23758508,
+        "old_revision": 23757650,
+        "page_id": 7056
+      },
+      {
+        "new_revision": 23321179,
+        "old_revision": 22798702,
+        "page_id": 74844
+      },
+      {
+        "new_revision": 28134209,
+        "old_revision": 28132169,
+        "page_id": 32427
+      },
+      {
+        "new_revision": 113416926,
+        "old_revision": 113416598,
+        "page_id": 471845
+      },
+      {
+        "new_revision": 123033330,
+        "old_revision": 122770307,
+        "page_id": 25439732
+      },
+      {
+        "new_revision": 163905326,
+        "old_revision": 163855896,
+        "page_id": 25439732
+      },
+      {
+        "new_revision": 119140242,
+        "old_revision": 119137277,
+        "page_id": 20545
+      },
+      {
+        "new_revision": 20086551,
+        "old_revision": 20035552,
+        "page_id": 19714
+      },
+      {
+        "new_revision": 118065199,
+        "old_revision": 117475618,
+        "page_id": 24346064
+      },
+      {
+        "new_revision": 86322717,
+        "old_revision": 86310418,
+        "page_id": 27178
+      },
+      {
+        "new_revision": 972118607,
+        "old_revision": 972118273,
+        "page_id": 349632
+      },
+      {
+        "new_revision": 38048765,
+        "old_revision": 38048499,
+        "page_id": 183952
+      },
+      {
+        "new_revision": 38048499,
+        "old_revision": 36071338,
+        "page_id": 183952
+      },
+      {
+        "new_revision": 31707767,
+        "old_revision": 31707735,
+        "page_id": 24768
+      },
+      {
+        "new_revision": 715903,
+        "old_revision": 710776,
+        "page_id": 172120
+      },
+      {
+        "new_revision": 94518040,
+        "old_revision": 94517925,
+        "page_id": 7950
+      },
+      {
+        "new_revision": 2258223,
+        "old_revision": 2258188,
+        "page_id": 6458
+      },
+      {
+        "new_revision": 15869349,
+        "old_revision": 15869161,
+        "page_id": 18994221
+      },
+      {
+        "new_revision": 242745830,
+        "old_revision": 242744782,
+        "page_id": 165767
+      },
+      {
+        "new_revision": 78168847,
+        "old_revision": 78133088,
+        "page_id": 27712
+      },
+      {
+        "new_revision": 7479458,
+        "old_revision": 7478677,
+        "page_id": 3363
+      },
+      {
+        "new_revision": 59361288,
+        "old_revision": 59156134,
+        "page_id": 22419013
+      },
+      {
+        "new_revision": 32253216,
+        "old_revision": 32253100,
+        "page_id": 28022
+      },
+      {
+        "new_revision": 32253039,
+        "old_revision": 32253018,
+        "page_id": 28022
+      },
+      {
+        "new_revision": 86785353,
+        "old_revision": 86780401,
+        "page_id": 27178
+      },
+      {
+        "new_revision": 88821450,
+        "old_revision": 88379659,
+        "page_id": 7070301
+      },
+      {
+        "new_revision": 38397184,
+        "old_revision": 38397133,
+        "page_id": 19714
+      },
+      {
+        "new_revision": 49854233,
+        "old_revision": 49827218,
+        "page_id": 23034
+      },
+      {
+        "new_revision": 118587720,
+        "old_revision": 118587504,
+        "page_id": 228744
+      },
+      {
+        "new_revision": 109615127,
+        "old_revision": 109613638,
+        "page_id": 90267
+      },
+      {
+        "new_revision": 109613638,
+        "old_revision": 109251426,
+        "page_id": 90267
+      },
+      {
+        "new_revision": 909587306,
+        "old_revision": 909587248,
+        "page_id": 165767
+      },
+      {
+        "new_revision": 162577151,
+        "old_revision": 161003967,
+        "page_id": 151916
+      },
+      {
+        "new_revision": 286417192,
+        "old_revision": 285226954,
+        "page_id": 21001
+      },
+      {
+        "new_revision": 47587978,
+        "old_revision": 47031277,
+        "page_id": 4526
+      },
+      {
+        "new_revision": 206677186,
+        "old_revision": 206537372,
+        "page_id": 172120
+      },
+      {
+        "new_revision": 17790543,
+        "old_revision": 15905964,
+        "page_id": 7931
+      },
+      {
+        "new_revision": 61748613,
+        "old_revision": 61629190,
+        "page_id": 22026933
+      },
+      {
+        "new_revision": 25823039,
+        "old_revision": 25823016,
+        "page_id": 33550
+      },
+      {
+        "new_revision": 104914378,
+        "old_revision": 104880726,
+        "page_id": 50469
+      },
+      {
+        "new_revision": 76388324,
+        "old_revision": 75226727,
+        "page_id": 37575
+      },
+      {
+        "new_revision": 30234037,
+        "old_revision": 30201439,
+        "page_id": 47139
+      },
+      {
+        "new_revision": 169468200,
+        "old_revision": 169455915,
+        "page_id": 62153
+      },
+      {
+        "new_revision": 57755199,
+        "old_revision": 57755044,
+        "page_id": 27178
+      },
+      {
+        "new_revision": 32138238,
+        "old_revision": 32138125,
+        "page_id": 11100
+      },
+      {
+        "new_revision": 274755831,
+        "old_revision": 274683886,
+        "page_id": 62153
+      },
+      {
+        "new_revision": 350016145,
+        "old_revision": 348351981,
+        "page_id": 1988889
+      },
+      {
+        "new_revision": 850275,
+        "old_revision": 850201,
+        "page_id": 7070301
+      },
+      {
+        "new_revision": 13216605,
+        "old_revision": 13216562,
+        "page_id": 38940
+      },
+      {
+        "new_revision": 152486168,
+        "old_revision": 150865923,
+        "page_id": 85012
+      },
+      {
+        "new_revision": 12503597,
+        "old_revision": 12503570,
+        "page_id": 17160
+      },
+      {
+        "new_revision": 207975856,
+        "old_revision": 206751738,
+        "page_id": 105803
+      },
+      {
+        "new_revision": 102778209,
+        "old_revision": 102510892,
+        "page_id": 20545
+      },
+      {
+        "new_revision": 254679299,
+        "old_revision": 251367570,
+        "page_id": 464961
+      },
+      {
+        "new_revision": 138210900,
+        "old_revision": 137186432,
+        "page_id": 52501
+      },
+      {
+        "new_revision": 83244420,
+        "old_revision": 82686662,
+        "page_id": 11100
+      },
+      {
+        "new_revision": 115640952,
+        "old_revision": 115640842,
+        "page_id": 5272
+      },
+      {
+        "new_revision": 257316125,
+        "old_revision": 256759022,
+        "page_id": 464961
+      },
+      {
+        "new_revision": 265370221,
+        "old_revision": 265367872,
+        "page_id": 6458
+      },
+      {
+        "new_revision": 15372340,
+        "old_revision": 15372030,
+        "page_id": 56444
+      },
+      {
+        "new_revision": 30457527,
+        "old_revision": 30423871,
+        "page_id": 13712130
+      },
+      {
+        "new_revision": 1764442,
+        "old_revision": 1475359,
+        "page_id": 22112840
+      },
+      {
+        "new_revision": 64472808,
+        "old_revision": 64298527,
+        "page_id": 19877
+      },
+      {
+        "new_revision": 94393480,
+        "old_revision": 94014265,
+        "page_id": 51258
+      },
+      {
+        "new_revision": 66921941,
+        "old_revision": 66069216,
+        "page_id": 509748
+      },
+      {
+        "new_revision": 166183889,
+        "old_revision": 165366910,
+        "page_id": 30993
+      },
+      {
+        "new_revision": 6933835,
+        "old_revision": 6924252,
+        "page_id": 98581
+      },
+      {
+        "new_revision": 34611795,
+        "old_revision": 34515550,
+        "page_id": 22419013
+      },
+      {
+        "new_revision": 88213578,
+        "old_revision": 88213537,
+        "page_id": 44017
+      },
+      {
+        "new_revision": 8939940,
+        "old_revision": 8907427,
+        "page_id": 14361
+      },
+      {
+        "new_revision": 110981604,
+        "old_revision": 110909287,
+        "page_id": 14276
+      },
+      {
+        "new_revision": 235508155,
+        "old_revision": 235477252,
+        "page_id": 464961
+      },
+      {
+        "new_revision": 399921951,
+        "old_revision": 399606935,
+        "page_id": 445536
+      },
+      {
+        "new_revision": 265367872,
+        "old_revision": 265367144,
+        "page_id": 6458
+      },
+      {
+        "new_revision": 7170186,
+        "old_revision": 7170159,
+        "page_id": 262642
+      },
+      {
+        "new_revision": 92940113,
+        "old_revision": 92939962,
+        "page_id": 36581
+      },
+      {
+        "new_revision": 17983976,
+        "old_revision": 15906609,
+        "page_id": 8637
+      },
+      {
+        "new_revision": 166258906,
+        "old_revision": 166257919,
+        "page_id": 51258
+      },
+      {
+        "new_revision": 54704550,
+        "old_revision": 54704519,
+        "page_id": 51258
+      },
+      {
+        "new_revision": 1850776,
+        "old_revision": 1850770,
+        "page_id": 29773
+      },
+      {
+        "new_revision": 24047541,
+        "old_revision": 23993808,
+        "page_id": 3921
+      },
+      {
+        "new_revision": 24441236,
+        "old_revision": 22501595,
+        "page_id": 8637
+      },
+      {
+        "new_revision": 29806254,
+        "old_revision": 27656398,
+        "page_id": 165767
+      },
+      {
+        "new_revision": 1083499896,
+        "old_revision": 1083495876,
+        "page_id": 7070301
+      },
+      {
+        "new_revision": 247165521,
+        "old_revision": 247162348,
+        "page_id": 52501
+      },
+      {
+        "new_revision": 126444771,
+        "old_revision": 126444609,
+        "page_id": 33550
+      },
+      {
+        "new_revision": 166618431,
+        "old_revision": 166235354,
+        "page_id": 52501
+      },
+      {
+        "new_revision": 49644416,
+        "old_revision": 49605670,
+        "page_id": 19568
+      },
+      {
+        "new_revision": 9866909,
+        "old_revision": 9866697,
+        "page_id": 11846
+      },
+      {
+        "new_revision": 165098124,
+        "old_revision": 164867553,
+        "page_id": 52501
+      },
+      {
+        "new_revision": 75060675,
+        "old_revision": 75060405,
+        "page_id": 1988889
+      },
+      {
+        "new_revision": 14521532,
+        "old_revision": 14521511,
+        "page_id": 22112840
+      },
+      {
+        "new_revision": 75060405,
+        "old_revision": 69858788,
+        "page_id": 1988889
+      },
+      {
+        "new_revision": 80941739,
+        "old_revision": 80723307,
+        "page_id": 36806
+      },
+      {
+        "new_revision": 24095612,
+        "old_revision": 24093097,
+        "page_id": 13712130
+      },
+      {
+        "new_revision": 50427775,
+        "old_revision": 50427703,
+        "page_id": 28022
+      },
+      {
+        "new_revision": 294656,
+        "old_revision": 294655,
+        "page_id": 32961
+      },
+      {
+        "new_revision": 88213607,
+        "old_revision": 88213578,
+        "page_id": 44017
+      },
+      {
+        "new_revision": 1938383,
+        "old_revision": 1938365,
+        "page_id": 19877
+      },
+      {
+        "new_revision": 81915385,
+        "old_revision": 81700881,
+        "page_id": 46847
+      },
+      {
+        "new_revision": 592417017,
+        "old_revision": 592415943,
+        "page_id": 41395970
+      },
+      {
+        "new_revision": 592415943,
+        "old_revision": 592404580,
+        "page_id": 41395970
+      },
+      {
+        "new_revision": 69182097,
+        "old_revision": 68617038,
+        "page_id": 3956
+      },
+      {
+        "new_revision": 3356715,
+        "old_revision": 3356699,
+        "page_id": 11749910
+      },
+      {
+        "new_revision": 122833663,
+        "old_revision": 122690777,
+        "page_id": 298232
+      },
+      {
+        "new_revision": 7084316,
+        "old_revision": 6995576,
+        "page_id": 44017
+      },
+      {
+        "new_revision": 9062507,
+        "old_revision": 9062483,
+        "page_id": 18062
+      },
+      {
+        "new_revision": 191978745,
+        "old_revision": 191978722,
+        "page_id": 6670
+      },
+      {
+        "new_revision": 31088751,
+        "old_revision": 31059829,
+        "page_id": 16861908
+      },
+      {
+        "new_revision": 407130320,
+        "old_revision": 406603697,
+        "page_id": 525465
+      },
+      {
+        "new_revision": 639162277,
+        "old_revision": 634152754,
+        "page_id": 1231580
+      },
+      {
+        "new_revision": 75087830,
+        "old_revision": 75004818,
+        "page_id": 82425
+      },
+      {
+        "new_revision": 382464794,
+        "old_revision": 382457968,
+        "page_id": 1988889
+      },
+      {
+        "new_revision": 10082153,
+        "old_revision": 10082128,
+        "page_id": 50469
+      },
+      {
+        "new_revision": 46210489,
+        "old_revision": 46030606,
+        "page_id": 97169
+      },
+      {
+        "new_revision": 161109,
+        "old_revision": 161106,
+        "page_id": 20691673
+      },
+      {
+        "new_revision": 83754877,
+        "old_revision": 83748697,
+        "page_id": 370815
+      },
+      {
+        "new_revision": 8255907,
+        "old_revision": 8255838,
+        "page_id": 172120
+      },
+      {
+        "new_revision": 15029392,
+        "old_revision": 15029331,
+        "page_id": 256015
+      },
+      {
+        "new_revision": 453497160,
+        "old_revision": 453497040,
+        "page_id": 183952
+      },
+      {
+        "new_revision": 28681935,
+        "old_revision": 28681798,
+        "page_id": 29773
+      },
+      {
+        "new_revision": 9916796,
+        "old_revision": 9916782,
+        "page_id": 44017
+      },
+      {
+        "new_revision": 35385743,
+        "old_revision": 35081146,
+        "page_id": 7950
+      },
+      {
+        "new_revision": 47455439,
+        "old_revision": 47455288,
+        "page_id": 5377
+      },
+      {
+        "new_revision": 59114241,
+        "old_revision": 59114203,
+        "page_id": 254938
+      },
+      {
+        "new_revision": 123818317,
+        "old_revision": 123817982,
+        "page_id": 7593
+      },
+      {
+        "new_revision": 90407539,
+        "old_revision": 90407488,
+        "page_id": 18842281
+      },
+      {
+        "new_revision": 25695942,
+        "old_revision": 25690138,
+        "page_id": 11749910
+      },
+      {
+        "new_revision": 425273445,
+        "old_revision": 423128681,
+        "page_id": 653173
+      },
+      {
+        "new_revision": 205656151,
+        "old_revision": 205618847,
+        "page_id": 951407
+      },
+      {
+        "new_revision": 9297022,
+        "old_revision": 9296561,
+        "page_id": 19877
+      },
+      {
+        "new_revision": 642702525,
+        "old_revision": 639994228,
+        "page_id": 147518
+      },
+      {
+        "new_revision": 111360101,
+        "old_revision": 111357233,
+        "page_id": 21001
+      },
+      {
+        "new_revision": 7898306,
+        "old_revision": 7895127,
+        "page_id": 26437
+      },
+      {
+        "new_revision": 57627181,
+        "old_revision": 57530557,
+        "page_id": 45871
+      },
+      {
+        "new_revision": 213236670,
+        "old_revision": 213235953,
+        "page_id": 986413
+      },
+      {
+        "new_revision": 86349410,
+        "old_revision": 85051279,
+        "page_id": 147728
+      },
+      {
+        "new_revision": 2324916,
+        "old_revision": 2305740,
+        "page_id": 61260
+      },
+      {
+        "new_revision": 33939178,
+        "old_revision": 33939144,
+        "page_id": 28022
+      },
+      {
+        "new_revision": 33939144,
+        "old_revision": 33668130,
+        "page_id": 28022
+      },
+      {
+        "new_revision": 32273874,
+        "old_revision": 32273795,
+        "page_id": 23501
+      },
+      {
+        "new_revision": 485563983,
+        "old_revision": 481649195,
+        "page_id": 334990
+      },
+      {
+        "new_revision": 59788227,
+        "old_revision": 58539048,
+        "page_id": 314994
+      },
+      {
+        "new_revision": 139433161,
+        "old_revision": 139430821,
+        "page_id": 21291
+      },
+      {
+        "new_revision": 618410454,
+        "old_revision": 612680001,
+        "page_id": 52501
+      },
+      {
+        "new_revision": 186079276,
+        "old_revision": 186050718,
+        "page_id": 26118
+      },
+      {
+        "new_revision": 4983336,
+        "old_revision": 4849500,
+        "page_id": 160832
+      },
+      {
+        "new_revision": 102242292,
+        "old_revision": 102081222,
+        "page_id": 44017
+      },
+      {
+        "new_revision": 8028704,
+        "old_revision": 8020889,
+        "page_id": 48212
+      },
+      {
+        "new_revision": 915848258,
+        "old_revision": 915848018,
+        "page_id": 30993
+      },
+      {
+        "new_revision": 611286423,
+        "old_revision": 611285107,
+        "page_id": 584469
+      }
+    ],
+    "zh": [
+      {
+        "new_revision": 1114183,
+        "old_revision": 1107275,
+        "page_id": 18615
+      },
+      {
+        "new_revision": 8281809,
+        "old_revision": 8281806,
+        "page_id": 65134
+      },
+      {
+        "new_revision": 8281778,
+        "old_revision": 8281769,
+        "page_id": 65134
+      },
+      {
+        "new_revision": 3477334,
+        "old_revision": 3463059,
+        "page_id": 32875
+      },
+      {
+        "new_revision": 41255191,
+        "old_revision": 41255169,
+        "page_id": 5425422
+      },
+      {
+        "new_revision": 9164243,
+        "old_revision": 9080293,
+        "page_id": 32870
+      },
+      {
+        "new_revision": 6863180,
+        "old_revision": 6639674,
+        "page_id": 233251
+      },
+      {
+        "new_revision": 55115765,
+        "old_revision": 55115675,
+        "page_id": 69156
+      },
+      {
+        "new_revision": 86663677,
+        "old_revision": 83690020,
+        "page_id": 310748
+      },
+      {
+        "new_revision": 6936770,
+        "old_revision": 6545022,
+        "page_id": 284143
+      },
+      {
+        "new_revision": 26649993,
+        "old_revision": 26446410,
+        "page_id": 406445
+      },
+      {
+        "new_revision": 80375243,
+        "old_revision": 79968922,
+        "page_id": 495763
+      },
+      {
+        "new_revision": 45993242,
+        "old_revision": 45762946,
+        "page_id": 24172
+      },
+      {
+        "new_revision": 8370801,
+        "old_revision": 8088077,
+        "page_id": 631739
+      },
+      {
+        "new_revision": 7640733,
+        "old_revision": 7404625,
+        "page_id": 105803
+      },
+      {
+        "new_revision": 3393086,
+        "old_revision": 3330737,
+        "page_id": 32875
+      },
+      {
+        "new_revision": 5368678,
+        "old_revision": 5357736,
+        "page_id": 213066
+      },
+      {
+        "new_revision": 6287174,
+        "old_revision": 6286218,
+        "page_id": 7850
+      },
+      {
+        "new_revision": 89860933,
+        "old_revision": 89691393,
+        "page_id": 55834
+      },
+      {
+        "new_revision": 42070456,
+        "old_revision": 42029599,
+        "page_id": 310748
+      },
+      {
+        "new_revision": 7728393,
+        "old_revision": 7718330,
+        "page_id": 105803
+      },
+      {
+        "new_revision": 66448059,
+        "old_revision": 62311857,
+        "page_id": 41309
+      },
+      {
+        "new_revision": 1462862,
+        "old_revision": 1422322,
+        "page_id": 5871
+      },
+      {
+        "new_revision": 1426058,
+        "old_revision": 1378749,
+        "page_id": 9342
+      },
+      {
+        "new_revision": 14741706,
+        "old_revision": 14741702,
+        "page_id": 1446901
+      },
+      {
+        "new_revision": 1873464,
+        "old_revision": 1873450,
+        "page_id": 20027
+      },
+      {
+        "new_revision": 1873360,
+        "old_revision": 1801838,
+        "page_id": 20027
+      },
+      {
+        "new_revision": 3385240,
+        "old_revision": 1954509,
+        "page_id": 13566
+      },
+      {
+        "new_revision": 86552227,
+        "old_revision": 86442364,
+        "page_id": 35698
+      },
+      {
+        "new_revision": 3183886,
+        "old_revision": 3183880,
+        "page_id": 33062
+      },
+      {
+        "new_revision": 5785255,
+        "old_revision": 5480020,
+        "page_id": 161921
+      },
+      {
+        "new_revision": 4220640,
+        "old_revision": 3751553,
+        "page_id": 13566
+      },
+      {
+        "new_revision": 38735200,
+        "old_revision": 38735132,
+        "page_id": 96013
+      },
+      {
+        "new_revision": 8285085,
+        "old_revision": 8285025,
+        "page_id": 161921
+      },
+      {
+        "new_revision": 3111465,
+        "old_revision": 3078339,
+        "page_id": 20027
+      },
+      {
+        "new_revision": 3111472,
+        "old_revision": 3111465,
+        "page_id": 20027
+      },
+      {
+        "new_revision": 13171195,
+        "old_revision": 13171185,
+        "page_id": 19839
+      },
+      {
+        "new_revision": 3820718,
+        "old_revision": 3820706,
+        "page_id": 82097
+      },
+      {
+        "new_revision": 13211798,
+        "old_revision": 13185475,
+        "page_id": 185812
+      },
+      {
+        "new_revision": 13184920,
+        "old_revision": 13117947,
+        "page_id": 185812
+      },
+      {
+        "new_revision": 13185475,
+        "old_revision": 13185193,
+        "page_id": 185812
+      },
+      {
+        "new_revision": 9138315,
+        "old_revision": 9125360,
+        "page_id": 33057
+      },
+      {
+        "new_revision": 23811419,
+        "old_revision": 23754290,
+        "page_id": 100389
+      },
+      {
+        "new_revision": 90685021,
+        "old_revision": 90670853,
+        "page_id": 32760
+      },
+      {
+        "new_revision": 4764779,
+        "old_revision": 4764731,
+        "page_id": 20027
+      },
+      {
+        "new_revision": 11532555,
+        "old_revision": 11532447,
+        "page_id": 491169
+      },
+      {
+        "new_revision": 5352075,
+        "old_revision": 5269249,
+        "page_id": 352723
+      },
+      {
+        "new_revision": 14117359,
+        "old_revision": 13998136,
+        "page_id": 106905
+      },
+      {
+        "new_revision": 14012648,
+        "old_revision": 13857891,
+        "page_id": 185812
+      },
+      {
+        "new_revision": 19405709,
+        "old_revision": 19404570,
+        "page_id": 55204
+      },
+      {
+        "new_revision": 5937600,
+        "old_revision": 5937262,
+        "page_id": 42573
+      },
+      {
+        "new_revision": 33947561,
+        "old_revision": 33947547,
+        "page_id": 322837
+      },
+      {
+        "new_revision": 6012851,
+        "old_revision": 5878944,
+        "page_id": 154220
+      },
+      {
+        "new_revision": 80202304,
+        "old_revision": 79913687,
+        "page_id": 352723
+      },
+      {
+        "new_revision": 8385934,
+        "old_revision": 8370801,
+        "page_id": 631739
+      },
+      {
+        "new_revision": 1015944,
+        "old_revision": 1015941,
+        "page_id": 6039
+      },
+      {
+        "new_revision": 1015941,
+        "old_revision": 1015938,
+        "page_id": 6039
+      },
+      {
+        "new_revision": 11271728,
+        "old_revision": 11269305,
+        "page_id": 95393
+      },
+      {
+        "new_revision": 11269305,
+        "old_revision": 11203212,
+        "page_id": 95393
+      },
+      {
+        "new_revision": 85411904,
+        "old_revision": 84049197,
+        "page_id": 9342
+      },
+      {
+        "new_revision": 60618810,
+        "old_revision": 60618623,
+        "page_id": 229006
+      },
+      {
+        "new_revision": 13501673,
+        "old_revision": 13501598,
+        "page_id": 116550
+      },
+      {
+        "new_revision": 34167954,
+        "old_revision": 34167054,
+        "page_id": 55834
+      },
+      {
+        "new_revision": 25180052,
+        "old_revision": 25171920,
+        "page_id": 33057
+      },
+      {
+        "new_revision": 22617847,
+        "old_revision": 22579948,
+        "page_id": 105803
+      },
+      {
+        "new_revision": 4574771,
+        "old_revision": 4564717,
+        "page_id": 20027
+      },
+      {
+        "new_revision": 34404886,
+        "old_revision": 33971930,
+        "page_id": 55204
+      },
+      {
+        "new_revision": 25348728,
+        "old_revision": 25141992,
+        "page_id": 13566
+      },
+      {
+        "new_revision": 13391042,
+        "old_revision": 13382154,
+        "page_id": 154220
+      },
+      {
+        "new_revision": 4381668,
+        "old_revision": 4378404,
+        "page_id": 79510
+      },
+      {
+        "new_revision": 71369780,
+        "old_revision": 70411605,
+        "page_id": 165695
+      },
+      {
+        "new_revision": 28070603,
+        "old_revision": 28070587,
+        "page_id": 310748
+      },
+      {
+        "new_revision": 18069097,
+        "old_revision": 17477325,
+        "page_id": 310748
+      },
+      {
+        "new_revision": 9125360,
+        "old_revision": 9125322,
+        "page_id": 33057
+      },
+      {
+        "new_revision": 4709985,
+        "old_revision": 4708501,
+        "page_id": 182419
+      },
+      {
+        "new_revision": 25345260,
+        "old_revision": 25141297,
+        "page_id": 100389
+      },
+      {
+        "new_revision": 79425945,
+        "old_revision": 79424111,
+        "page_id": 675410
+      },
+      {
+        "new_revision": 3557337,
+        "old_revision": 3557247,
+        "page_id": 33057
+      },
+      {
+        "new_revision": 93396170,
+        "old_revision": 93385173,
+        "page_id": 185812
+      },
+      {
+        "new_revision": 14676089,
+        "old_revision": 14135238,
+        "page_id": 1446901
+      },
+      {
+        "new_revision": 33731248,
+        "old_revision": 32661013,
+        "page_id": 20239
+      },
+      {
+        "new_revision": 1257748,
+        "old_revision": 1257682,
+        "page_id": 101341
+      },
+      {
+        "new_revision": 25769570,
+        "old_revision": 25228752,
+        "page_id": 20239
+      },
+      {
+        "new_revision": 47855150,
+        "old_revision": 47855146,
+        "page_id": 11311
+      },
+      {
+        "new_revision": 9183508,
+        "old_revision": 9183372,
+        "page_id": 33057
+      },
+      {
+        "new_revision": 9183372,
+        "old_revision": 9138315,
+        "page_id": 33057
+      },
+      {
+        "new_revision": 86923974,
+        "old_revision": 86923769,
+        "page_id": 13566
+      },
+      {
+        "new_revision": 9062114,
+        "old_revision": 9062112,
+        "page_id": 24386
+      },
+      {
+        "new_revision": 12676648,
+        "old_revision": 12113313,
+        "page_id": 510533
+      },
+      {
+        "new_revision": 28387184,
+        "old_revision": 25919356,
+        "page_id": 495763
+      },
+      {
+        "new_revision": 21178280,
+        "old_revision": 19405709,
+        "page_id": 55204
+      },
+      {
+        "new_revision": 35642398,
+        "old_revision": 35632723,
+        "page_id": 600817
+      },
+      {
+        "new_revision": 12900421,
+        "old_revision": 12790926,
+        "page_id": 5844
+      },
+      {
+        "new_revision": 22779322,
+        "old_revision": 22746216,
+        "page_id": 95393
+      },
+      {
+        "new_revision": 70680791,
+        "old_revision": 69442991,
+        "page_id": 280914
+      },
+      {
+        "new_revision": 91927681,
+        "old_revision": 91391285,
+        "page_id": 794234
+      },
+      {
+        "new_revision": 42029599,
+        "old_revision": 36680532,
+        "page_id": 310748
+      },
+      {
+        "new_revision": 78748311,
+        "old_revision": 78748259,
+        "page_id": 35005
+      },
+      {
+        "new_revision": 1873589,
+        "old_revision": 1873525,
+        "page_id": 20027
+      },
+      {
+        "new_revision": 13478302,
+        "old_revision": 13340261,
+        "page_id": 42573
+      },
+      {
+        "new_revision": 4820886,
+        "old_revision": 4813324,
+        "page_id": 31271
+      },
+      {
+        "new_revision": 12107653,
+        "old_revision": 11985348,
+        "page_id": 214572
+      },
+      {
+        "new_revision": 14727321,
+        "old_revision": 14674923,
+        "page_id": 132000
+      },
+      {
+        "new_revision": 25341238,
+        "old_revision": 25004031,
+        "page_id": 87895
+      },
+      {
+        "new_revision": 15334379,
+        "old_revision": 15192290,
+        "page_id": 116550
+      },
+      {
+        "new_revision": 15084791,
+        "old_revision": 14145533,
+        "page_id": 116550
+      },
+      {
+        "new_revision": 27133146,
+        "old_revision": 27132989,
+        "page_id": 491169
+      },
+      {
+        "new_revision": 34156482,
+        "old_revision": 34137605,
+        "page_id": 72874
+      },
+      {
+        "new_revision": 951186,
+        "old_revision": 833629,
+        "page_id": 6039
+      },
+      {
+        "new_revision": 11709543,
+        "old_revision": 11296495,
+        "page_id": 161921
+      },
+      {
+        "new_revision": 25334226,
+        "old_revision": 25142043,
+        "page_id": 59578
+      },
+      {
+        "new_revision": 14642502,
+        "old_revision": 13930250,
+        "page_id": 285900
+      },
+      {
+        "new_revision": 19051903,
+        "old_revision": 19051531,
+        "page_id": 1149632
+      },
+      {
+        "new_revision": 15943070,
+        "old_revision": 14598394,
+        "page_id": 310748
+      },
+      {
+        "new_revision": 32132977,
+        "old_revision": 32054632,
+        "page_id": 55204
+      },
+      {
+        "new_revision": 13064538,
+        "old_revision": 13055838,
+        "page_id": 55804
+      },
+      {
+        "new_revision": 25421292,
+        "old_revision": 23484002,
+        "page_id": 352723
+      },
+      {
+        "new_revision": 5176695,
+        "old_revision": 5176687,
+        "page_id": 78590
+      },
+      {
+        "new_revision": 58980437,
+        "old_revision": 58921383,
+        "page_id": 132000
+      },
+      {
+        "new_revision": 2482549,
+        "old_revision": 2420996,
+        "page_id": 20027
+      },
+      {
+        "new_revision": 42442926,
+        "old_revision": 42018184,
+        "page_id": 100389
+      },
+      {
+        "new_revision": 9854669,
+        "old_revision": 9854018,
+        "page_id": 31271
+      },
+      {
+        "new_revision": 25364426,
+        "old_revision": 24413341,
+        "page_id": 161921
+      },
+      {
+        "new_revision": 25409528,
+        "old_revision": 25306756,
+        "page_id": 322837
+      },
+      {
+        "new_revision": 40146150,
+        "old_revision": 39176595,
+        "page_id": 89054
+      },
+      {
+        "new_revision": 28268160,
+        "old_revision": 28268040,
+        "page_id": 132000
+      },
+      {
+        "new_revision": 83332610,
+        "old_revision": 83226833,
+        "page_id": 185940
+      },
+      {
+        "new_revision": 3006819,
+        "old_revision": 3006804,
+        "page_id": 32875
+      },
+      {
+        "new_revision": 1707462,
+        "old_revision": 1707370,
+        "page_id": 5871
+      },
+      {
+        "new_revision": 2132512,
+        "old_revision": 2028352,
+        "page_id": 139616
+      },
+      {
+        "new_revision": 22535445,
+        "old_revision": 22534333,
+        "page_id": 2976050
+      },
+      {
+        "new_revision": 57671560,
+        "old_revision": 54769660,
+        "page_id": 280914
+      },
+      {
+        "new_revision": 59684102,
+        "old_revision": 59568857,
+        "page_id": 194298
+      },
+      {
+        "new_revision": 34117636,
+        "old_revision": 34117388,
+        "page_id": 322837
+      },
+      {
+        "new_revision": 35465457,
+        "old_revision": 35345705,
+        "page_id": 127806
+      },
+      {
+        "new_revision": 25343114,
+        "old_revision": 25320161,
+        "page_id": 95393
+      },
+      {
+        "new_revision": 26976220,
+        "old_revision": 26976045,
+        "page_id": 41309
+      },
+      {
+        "new_revision": 27133314,
+        "old_revision": 27133146,
+        "page_id": 491169
+      },
+      {
+        "new_revision": 5784324,
+        "old_revision": 5784284,
+        "page_id": 217419
+      },
+      {
+        "new_revision": 5784284,
+        "old_revision": 5716282,
+        "page_id": 217419
+      },
+      {
+        "new_revision": 31793096,
+        "old_revision": 31792973,
+        "page_id": 161921
+      },
+      {
+        "new_revision": 21592092,
+        "old_revision": 21592016,
+        "page_id": 108721
+      },
+      {
+        "new_revision": 25384444,
+        "old_revision": 25293249,
+        "page_id": 233251
+      },
+      {
+        "new_revision": 25355576,
+        "old_revision": 25125990,
+        "page_id": 132000
+      },
+      {
+        "new_revision": 13144123,
+        "old_revision": 13141681,
+        "page_id": 214572
+      },
+      {
+        "new_revision": 34834979,
+        "old_revision": 34834942,
+        "page_id": 139616
+      },
+      {
+        "new_revision": 19197578,
+        "old_revision": 17772527,
+        "page_id": 55204
+      },
+      {
+        "new_revision": 3840478,
+        "old_revision": 3840466,
+        "page_id": 194298
+      },
+      {
+        "new_revision": 3840482,
+        "old_revision": 3840478,
+        "page_id": 194298
+      },
+      {
+        "new_revision": 13501598,
+        "old_revision": 13457514,
+        "page_id": 116550
+      },
+      {
+        "new_revision": 39991126,
+        "old_revision": 38953640,
+        "page_id": 87895
+      },
+      {
+        "new_revision": 25362256,
+        "old_revision": 25134058,
+        "page_id": 152576
+      },
+      {
+        "new_revision": 475677,
+        "old_revision": 475298,
+        "page_id": 32875
+      },
+      {
+        "new_revision": 25349423,
+        "old_revision": 23674530,
+        "page_id": 109872
+      },
+      {
+        "new_revision": 25365409,
+        "old_revision": 25126624,
+        "page_id": 168206
+      },
+      {
+        "new_revision": 25312623,
+        "old_revision": 25054286,
+        "page_id": 7710
+      },
+      {
+        "new_revision": 42070520,
+        "old_revision": 42070456,
+        "page_id": 310748
+      },
+      {
+        "new_revision": 3708237,
+        "old_revision": 3708003,
+        "page_id": 7710
+      },
+      {
+        "new_revision": 25422474,
+        "old_revision": 24232283,
+        "page_id": 359766
+      },
+      {
+        "new_revision": 56166237,
+        "old_revision": 54517543,
+        "page_id": 119740
+      },
+      {
+        "new_revision": 60619291,
+        "old_revision": 60619258,
+        "page_id": 229006
+      },
+      {
+        "new_revision": 72792197,
+        "old_revision": 71394292,
+        "page_id": 165695
+      },
+      {
+        "new_revision": 38961848,
+        "old_revision": 37341087,
+        "page_id": 55204
+      },
+      {
+        "new_revision": 2400463,
+        "old_revision": 2312241,
+        "page_id": 50122
+      },
+      {
+        "new_revision": 45938592,
+        "old_revision": 45669517,
+        "page_id": 87895
+      },
+      {
+        "new_revision": 33732703,
+        "old_revision": 33732095,
+        "page_id": 20239
+      },
+      {
+        "new_revision": 51932635,
+        "old_revision": 51932348,
+        "page_id": 168206
+      },
+      {
+        "new_revision": 51932348,
+        "old_revision": 51884626,
+        "page_id": 168206
+      },
+      {
+        "new_revision": 24299514,
+        "old_revision": 24257685,
+        "page_id": 406445
+      },
+      {
+        "new_revision": 25348869,
+        "old_revision": 24125399,
+        "page_id": 108721
+      },
+      {
+        "new_revision": 21323935,
+        "old_revision": 21227104,
+        "page_id": 132000
+      },
+      {
+        "new_revision": 46814440,
+        "old_revision": 43450943,
+        "page_id": 108721
+      },
+      {
+        "new_revision": 30914041,
+        "old_revision": 30898137,
+        "page_id": 87895
+      },
+      {
+        "new_revision": 3561464,
+        "old_revision": 3441963,
+        "page_id": 1124438
+      },
+      {
+        "new_revision": 3702469,
+        "old_revision": 3651938,
+        "page_id": 32875
+      },
+      {
+        "new_revision": 30898053,
+        "old_revision": 30281231,
+        "page_id": 87895
+      },
+      {
+        "new_revision": 3912740,
+        "old_revision": 3828856,
+        "page_id": 50122
+      },
+      {
+        "new_revision": 23197344,
+        "old_revision": 22848064,
+        "page_id": 41309
+      },
+      {
+        "new_revision": 28593193,
+        "old_revision": 28148732,
+        "page_id": 59578
+      },
+      {
+        "new_revision": 10952511,
+        "old_revision": 10952424,
+        "page_id": 168249
+      },
+      {
+        "new_revision": 11672272,
+        "old_revision": 11672098,
+        "page_id": 168249
+      },
+      {
+        "new_revision": 31295176,
+        "old_revision": 31258060,
+        "page_id": 13566
+      },
+      {
+        "new_revision": 67501281,
+        "old_revision": 67428100,
+        "page_id": 737878
+      },
+      {
+        "new_revision": 78258175,
+        "old_revision": 72728345,
+        "page_id": 285914
+      },
+      {
+        "new_revision": 8867174,
+        "old_revision": 8841177,
+        "page_id": 6039
+      },
+      {
+        "new_revision": 25372183,
+        "old_revision": 24066468,
+        "page_id": 194298
+      },
+      {
+        "new_revision": 9037431,
+        "old_revision": 9037403,
+        "page_id": 194298
+      },
+      {
+        "new_revision": 15436700,
+        "old_revision": 15436575,
+        "page_id": 48469
+      },
+      {
+        "new_revision": 56166240,
+        "old_revision": 56166237,
+        "page_id": 119740
+      },
+      {
+        "new_revision": 25380134,
+        "old_revision": 24673417,
+        "page_id": 217419
+      },
+      {
+        "new_revision": 9531951,
+        "old_revision": 9510707,
+        "page_id": 165695
+      },
+      {
+        "new_revision": 2813917,
+        "old_revision": 2811127,
+        "page_id": 165695
+      },
+      {
+        "new_revision": 3743626,
+        "old_revision": 3743509,
+        "page_id": 7710
+      },
+      {
+        "new_revision": 38593925,
+        "old_revision": 37748648,
+        "page_id": 165695
+      },
+      {
+        "new_revision": 25350805,
+        "old_revision": 25110209,
+        "page_id": 116550
+      },
+      {
+        "new_revision": 11397471,
+        "old_revision": 11182259,
+        "page_id": 108071
+      },
+      {
+        "new_revision": 89341285,
+        "old_revision": 88861702,
+        "page_id": 217419
+      },
+      {
+        "new_revision": 3707963,
+        "old_revision": 3707929,
+        "page_id": 7710
+      },
+      {
+        "new_revision": 34003965,
+        "old_revision": 33956877,
+        "page_id": 119740
+      },
+      {
+        "new_revision": 67024601,
+        "old_revision": 66658008,
+        "page_id": 285914
+      },
+      {
+        "new_revision": 1489867,
+        "old_revision": 1308561,
+        "page_id": 32875
+      },
+      {
+        "new_revision": 92954550,
+        "old_revision": 91826843,
+        "page_id": 185851
+      },
+      {
+        "new_revision": 85518580,
+        "old_revision": 85518520,
+        "page_id": 152576
+      },
+      {
+        "new_revision": 8399425,
+        "old_revision": 8375348,
+        "page_id": 1124438
+      },
+      {
+        "new_revision": 92003945,
+        "old_revision": 91926159,
+        "page_id": 233251
+      },
+      {
+        "new_revision": 5499744,
+        "old_revision": 5480181,
+        "page_id": 50122
+      },
+      {
+        "new_revision": 22249658,
+        "old_revision": 21798740,
+        "page_id": 359766
+      },
+      {
+        "new_revision": 5070361,
+        "old_revision": 5048754,
+        "page_id": 6039
+      },
+      {
+        "new_revision": 75869920,
+        "old_revision": 73226467,
+        "page_id": 359766
+      },
+      {
+        "new_revision": 5587478,
+        "old_revision": 5562701,
+        "page_id": 336649
+      },
+      {
+        "new_revision": 82893636,
+        "old_revision": 82881326,
+        "page_id": 198421
+      },
+      {
+        "new_revision": 46785909,
+        "old_revision": 46785877,
+        "page_id": 1446901
+      },
+      {
+        "new_revision": 13319091,
+        "old_revision": 13319068,
+        "page_id": 59578
+      },
+      {
+        "new_revision": 21881733,
+        "old_revision": 21861393,
+        "page_id": 6039
+      },
+      {
+        "new_revision": 1558716,
+        "old_revision": 1140282,
+        "page_id": 87895
+      },
+      {
+        "new_revision": 43700589,
+        "old_revision": 43700577,
+        "page_id": 75514
+      },
+      {
+        "new_revision": 39529192,
+        "old_revision": 39529148,
+        "page_id": 168206
+      },
+      {
+        "new_revision": 27757075,
+        "old_revision": 27152733,
+        "page_id": 491169
+      },
+      {
+        "new_revision": 3707849,
+        "old_revision": 3707054,
+        "page_id": 32875
+      },
+      {
+        "new_revision": 62007401,
+        "old_revision": 60728819,
+        "page_id": 108721
+      },
+      {
+        "new_revision": 281373,
+        "old_revision": 277129,
+        "page_id": 6039
+      },
+      {
+        "new_revision": 85079465,
+        "old_revision": 82479357,
+        "page_id": 119740
+      },
+      {
+        "new_revision": 4538544,
+        "old_revision": 4538537,
+        "page_id": 194298
+      },
+      {
+        "new_revision": 58830243,
+        "old_revision": 58329932,
+        "page_id": 167859
+      },
+      {
+        "new_revision": 40821323,
+        "old_revision": 40406155,
+        "page_id": 59578
+      },
+      {
+        "new_revision": 49585434,
+        "old_revision": 49411459,
+        "page_id": 41309
+      },
+      {
+        "new_revision": 90400647,
+        "old_revision": 90400207,
+        "page_id": 217419
+      },
+      {
+        "new_revision": 5206746,
+        "old_revision": 5206694,
+        "page_id": 100115
+      },
+      {
+        "new_revision": 78849193,
+        "old_revision": 77123427,
+        "page_id": 50122
+      },
+      {
+        "new_revision": 5390948,
+        "old_revision": 5224517,
+        "page_id": 55204
+      },
+      {
+        "new_revision": 459577,
+        "old_revision": 446973,
+        "page_id": 6039
+      },
+      {
+        "new_revision": 54979125,
+        "old_revision": 54158173,
+        "page_id": 194298
+      },
+      {
+        "new_revision": 20942513,
+        "old_revision": 20930039,
+        "page_id": 48469
+      },
+      {
+        "new_revision": 5760190,
+        "old_revision": 5317214,
+        "page_id": 233251
+      },
+      {
+        "new_revision": 3707929,
+        "old_revision": 3707871,
+        "page_id": 7710
+      },
+      {
+        "new_revision": 93441378,
+        "old_revision": 93441284,
+        "page_id": 194298
+      },
+      {
+        "new_revision": 91877799,
+        "old_revision": 91010928,
+        "page_id": 4695851
+      },
+      {
+        "new_revision": 13763298,
+        "old_revision": 13718067,
+        "page_id": 152576
+      },
+      {
+        "new_revision": 84490034,
+        "old_revision": 83624043,
+        "page_id": 352723
+      },
+      {
+        "new_revision": 39520440,
+        "old_revision": 39520420,
+        "page_id": 55204
+      },
+      {
+        "new_revision": 43602809,
+        "old_revision": 43602655,
+        "page_id": 100115
+      },
+      {
+        "new_revision": 12377921,
+        "old_revision": 12374727,
+        "page_id": 335335
+      },
+      {
+        "new_revision": 61693732,
+        "old_revision": 60071817,
+        "page_id": 75514
+      },
+      {
+        "new_revision": 57225643,
+        "old_revision": 56545728,
+        "page_id": 217419
+      },
+      {
+        "new_revision": 21592228,
+        "old_revision": 21592200,
+        "page_id": 108721
+      },
+      {
+        "new_revision": 1983258,
+        "old_revision": 1771102,
+        "page_id": 87895
+      },
+      {
+        "new_revision": 18341836,
+        "old_revision": 18338695,
+        "page_id": 87895
+      },
+      {
+        "new_revision": 25110209,
+        "old_revision": 24899428,
+        "page_id": 116550
+      },
+      {
+        "new_revision": 57848551,
+        "old_revision": 57796233,
+        "page_id": 165695
+      },
+      {
+        "new_revision": 20930039,
+        "old_revision": 20929944,
+        "page_id": 48469
+      },
+      {
+        "new_revision": 31714094,
+        "old_revision": 31713458,
+        "page_id": 185851
+      },
+      {
+        "new_revision": 8429742,
+        "old_revision": 8329114,
+        "page_id": 181344
+      },
+      {
+        "new_revision": 9652617,
+        "old_revision": 9619117,
+        "page_id": 285900
+      },
+      {
+        "new_revision": 5587508,
+        "old_revision": 5587478,
+        "page_id": 336649
+      },
+      {
+        "new_revision": 62207284,
+        "old_revision": 61191370,
+        "page_id": 185851
+      },
+      {
+        "new_revision": 21307935,
+        "old_revision": 21307923,
+        "page_id": 168249
+      },
+      {
+        "new_revision": 6446468,
+        "old_revision": 6336324,
+        "page_id": 217419
+      },
+      {
+        "new_revision": 87158692,
+        "old_revision": 87000280,
+        "page_id": 310748
+      },
+      {
+        "new_revision": 69516622,
+        "old_revision": 69325216,
+        "page_id": 285914
+      },
+      {
+        "new_revision": 12301146,
+        "old_revision": 12175251,
+        "page_id": 152576
+      },
+      {
+        "new_revision": 62546454,
+        "old_revision": 62512280,
+        "page_id": 168249
+      },
+      {
+        "new_revision": 35664524,
+        "old_revision": 31890496,
+        "page_id": 34001
+      },
+      {
+        "new_revision": 22667013,
+        "old_revision": 22646615,
+        "page_id": 2976050
+      },
+      {
+        "new_revision": 1860030,
+        "old_revision": 1857312,
+        "page_id": 109872
+      }
+    ]
+  },
+  "protocol_version": "v0.9",
+  "questions": "Two source-derived questions per selected article; target 320. Same drafting/review workflow as batch two (configs/revision_supplement_ai_001.json), in batches of at most 24 articles. Labels stay ai_reviewed_not_human_gold; a seeded human spot check of 40 version labels follows.",
+  "raw_directory": "data/raw/revision_supplement_011",
+  "requirements": "configs/revision_dataset_requirements_001.json",
+  "retained_source_manifest_sha256": "d43b7e8fecd3823cd3287e001ef0c4978894f6073f5f18ac702994728b9a093a",
+  "retained_source_run": "runs/revision_supplement_sources_curated_005",
+  "revert_shorthand_filter": true,
+  "samples": [
+    {
+      "article_order": 0,
+      "language": "zh",
+      "title": "牛奶",
+      "topic": "牛奶",
+      "topic_group": "milk"
+    },
+    {
+      "article_order": 0,
+      "language": "en",
+      "title": "Milk",
+      "topic": "牛奶",
+      "topic_group": "milk"
+    },
+    {
+      "article_order": 1,
+      "language": "zh",
+      "title": "奶酪",
+      "topic": "奶酪",
+      "topic_group": "cheese"
+    },
+    {
+      "article_order": 1,
+      "language": "en",
+      "title": "Cheese",
+      "topic": "奶酪",
+      "topic_group": "cheese"
+    },
+    {
+      "article_order": 2,
+      "language": "zh",
+      "title": "黄油",
+      "topic": "黄油",
+      "topic_group": "butter"
+    },
+    {
+      "article_order": 2,
+      "language": "en",
+      "title": "Butter",
+      "topic": "黄油",
+      "topic_group": "butter"
+    },
+    {
+      "article_order": 3,
+      "language": "zh",
+      "title": "酸奶",
+      "topic": "酸奶",
+      "topic_group": "yogurt"
+    },
+    {
+      "article_order": 3,
+      "language": "en",
+      "title": "Yogurt",
+      "topic": "酸奶",
+      "topic_group": "yogurt"
+    },
+    {
+      "article_order": 4,
+      "language": "zh",
+      "title": "蜂蜜",
+      "topic": "蜂蜜",
+      "topic_group": "honey"
+    },
+    {
+      "article_order": 4,
+      "language": "en",
+      "title": "Honey",
+      "topic": "蜂蜜",
+      "topic_group": "honey"
+    },
+    {
+      "article_order": 5,
+      "language": "zh",
+      "title": "食盐",
+      "topic": "食盐",
+      "topic_group": "salt"
+    },
+    {
+      "article_order": 5,
+      "language": "en",
+      "title": "Salt",
+      "topic": "食盐",
+      "topic_group": "salt"
+    },
+    {
+      "article_order": 6,
+      "language": "zh",
+      "title": "糖",
+      "topic": "糖",
+      "topic_group": "sugar"
+    },
+    {
+      "article_order": 6,
+      "language": "en",
+      "title": "Sugar",
+      "topic": "糖",
+      "topic_group": "sugar"
+    },
+    {
+      "article_order": 7,
+      "language": "zh",
+      "title": "醋",
+      "topic": "醋",
+      "topic_group": "vinegar"
+    },
+    {
+      "article_order": 7,
+      "language": "en",
+      "title": "Vinegar",
+      "topic": "醋",
+      "topic_group": "vinegar"
+    },
+    {
+      "article_order": 8,
+      "language": "zh",
+      "title": "酱油",
+      "topic": "酱油",
+      "topic_group": "soy_sauce"
+    },
+    {
+      "article_order": 8,
+      "language": "en",
+      "title": "Soy sauce",
+      "topic": "酱油",
+      "topic_group": "soy_sauce"
+    },
+    {
+      "article_order": 9,
+      "language": "zh",
+      "title": "豆腐",
+      "topic": "豆腐",
+      "topic_group": "tofu"
+    },
+    {
+      "article_order": 9,
+      "language": "en",
+      "title": "Tofu",
+      "topic": "豆腐",
+      "topic_group": "tofu"
+    },
+    {
+      "article_order": 10,
+      "language": "zh",
+      "title": "面条",
+      "topic": "面条",
+      "topic_group": "noodle"
+    },
+    {
+      "article_order": 10,
+      "language": "en",
+      "title": "Noodle",
+      "topic": "面条",
+      "topic_group": "noodle"
+    },
+    {
+      "article_order": 11,
+      "language": "zh",
+      "title": "比萨",
+      "topic": "比萨",
+      "topic_group": "pizza"
+    },
+    {
+      "article_order": 11,
+      "language": "en",
+      "title": "Pizza",
+      "topic": "比萨",
+      "topic_group": "pizza"
+    },
+    {
+      "article_order": 12,
+      "language": "zh",
+      "title": "汉堡包",
+      "topic": "汉堡包",
+      "topic_group": "hamburger"
+    },
+    {
+      "article_order": 12,
+      "language": "en",
+      "title": "Hamburger",
+      "topic": "汉堡包",
+      "topic_group": "hamburger"
+    },
+    {
+      "article_order": 13,
+      "language": "zh",
+      "title": "三明治",
+      "topic": "三明治",
+      "topic_group": "sandwich"
+    },
+    {
+      "article_order": 13,
+      "language": "en",
+      "title": "Sandwich",
+      "topic": "三明治",
+      "topic_group": "sandwich"
+    },
+    {
+      "article_order": 14,
+      "language": "zh",
+      "title": "饼干",
+      "topic": "饼干",
+      "topic_group": "biscuit"
+    },
+    {
+      "article_order": 14,
+      "language": "en",
+      "title": "Biscuit",
+      "topic": "饼干",
+      "topic_group": "biscuit"
+    },
+    {
+      "article_order": 15,
+      "language": "zh",
+      "title": "蛋糕",
+      "topic": "蛋糕",
+      "topic_group": "cake"
+    },
+    {
+      "article_order": 15,
+      "language": "en",
+      "title": "Cake",
+      "topic": "蛋糕",
+      "topic_group": "cake"
+    },
+    {
+      "article_order": 16,
+      "language": "zh",
+      "title": "啤酒",
+      "topic": "啤酒",
+      "topic_group": "beer"
+    },
+    {
+      "article_order": 16,
+      "language": "en",
+      "title": "Beer",
+      "topic": "啤酒",
+      "topic_group": "beer"
+    },
+    {
+      "article_order": 17,
+      "language": "zh",
+      "title": "葡萄酒",
+      "topic": "葡萄酒",
+      "topic_group": "wine"
+    },
+    {
+      "article_order": 17,
+      "language": "en",
+      "title": "Wine",
+      "topic": "葡萄酒",
+      "topic_group": "wine"
+    },
+    {
+      "article_order": 18,
+      "language": "zh",
+      "title": "果汁",
+      "topic": "果汁",
+      "topic_group": "juice"
+    },
+    {
+      "article_order": 18,
+      "language": "en",
+      "title": "Juice",
+      "topic": "果汁",
+      "topic_group": "juice"
+    },
+    {
+      "article_order": 19,
+      "language": "zh",
+      "title": "苹果",
+      "topic": "苹果",
+      "topic_group": "apple"
+    },
+    {
+      "article_order": 19,
+      "language": "en",
+      "title": "Apple",
+      "topic": "苹果",
+      "topic_group": "apple"
+    },
+    {
+      "article_order": 20,
+      "language": "zh",
+      "title": "香蕉",
+      "topic": "香蕉",
+      "topic_group": "banana"
+    },
+    {
+      "article_order": 20,
+      "language": "en",
+      "title": "Banana",
+      "topic": "香蕉",
+      "topic_group": "banana"
+    },
+    {
+      "article_order": 21,
+      "language": "zh",
+      "title": "番茄",
+      "topic": "番茄",
+      "topic_group": "tomato"
+    },
+    {
+      "article_order": 21,
+      "language": "en",
+      "title": "Tomato",
+      "topic": "番茄",
+      "topic_group": "tomato"
+    },
+    {
+      "article_order": 22,
+      "language": "zh",
+      "title": "马铃薯",
+      "topic": "马铃薯",
+      "topic_group": "potato"
+    },
+    {
+      "article_order": 22,
+      "language": "en",
+      "title": "Potato",
+      "topic": "马铃薯",
+      "topic_group": "potato"
+    },
+    {
+      "article_order": 23,
+      "language": "zh",
+      "title": "洋葱",
+      "topic": "洋葱",
+      "topic_group": "onion"
+    },
+    {
+      "article_order": 23,
+      "language": "en",
+      "title": "Onion",
+      "topic": "洋葱",
+      "topic_group": "onion"
+    },
+    {
+      "article_order": 24,
+      "language": "zh",
+      "title": "大蒜",
+      "topic": "大蒜",
+      "topic_group": "garlic"
+    },
+    {
+      "article_order": 24,
+      "language": "en",
+      "title": "Garlic",
+      "topic": "大蒜",
+      "topic_group": "garlic"
+    },
+    {
+      "article_order": 25,
+      "language": "zh",
+      "title": "冰淇淋",
+      "topic": "冰淇淋",
+      "topic_group": "ice_cream"
+    },
+    {
+      "article_order": 25,
+      "language": "en",
+      "title": "Ice cream",
+      "topic": "冰淇淋",
+      "topic_group": "ice_cream"
+    },
+    {
+      "article_order": 26,
+      "language": "zh",
+      "title": "椅子",
+      "topic": "椅子",
+      "topic_group": "chair"
+    },
+    {
+      "article_order": 26,
+      "language": "en",
+      "title": "Chair",
+      "topic": "椅子",
+      "topic_group": "chair"
+    },
+    {
+      "article_order": 27,
+      "language": "zh",
+      "title": "桌子",
+      "topic": "桌子",
+      "topic_group": "table_furniture"
+    },
+    {
+      "article_order": 27,
+      "language": "en",
+      "title": "Table (furniture)",
+      "topic": "桌子",
+      "topic_group": "table_furniture"
+    },
+    {
+      "article_order": 28,
+      "language": "zh",
+      "title": "床",
+      "topic": "床",
+      "topic_group": "bed"
+    },
+    {
+      "article_order": 28,
+      "language": "en",
+      "title": "Bed",
+      "topic": "床",
+      "topic_group": "bed"
+    },
+    {
+      "article_order": 29,
+      "language": "zh",
+      "title": "沙发",
+      "topic": "沙发",
+      "topic_group": "couch"
+    },
+    {
+      "article_order": 29,
+      "language": "en",
+      "title": "Couch",
+      "topic": "沙发",
+      "topic_group": "couch"
+    },
+    {
+      "article_order": 30,
+      "language": "zh",
+      "title": "书架",
+      "topic": "书架",
+      "topic_group": "bookcase"
+    },
+    {
+      "article_order": 30,
+      "language": "en",
+      "title": "Bookcase",
+      "topic": "书架",
+      "topic_group": "bookcase"
+    },
+    {
+      "article_order": 31,
+      "language": "zh",
+      "title": "门",
+      "topic": "门",
+      "topic_group": "door"
+    },
+    {
+      "article_order": 31,
+      "language": "en",
+      "title": "Door",
+      "topic": "门",
+      "topic_group": "door"
+    },
+    {
+      "article_order": 32,
+      "language": "zh",
+      "title": "窗",
+      "topic": "窗",
+      "topic_group": "window"
+    },
+    {
+      "article_order": 32,
+      "language": "en",
+      "title": "Window",
+      "topic": "窗",
+      "topic_group": "window"
+    },
+    {
+      "article_order": 33,
+      "language": "zh",
+      "title": "楼梯",
+      "topic": "楼梯",
+      "topic_group": "stairs"
+    },
+    {
+      "article_order": 33,
+      "language": "en",
+      "title": "Stairs",
+      "topic": "楼梯",
+      "topic_group": "stairs"
+    },
+    {
+      "article_order": 34,
+      "language": "zh",
+      "title": "屋顶",
+      "topic": "屋顶",
+      "topic_group": "roof"
+    },
+    {
+      "article_order": 34,
+      "language": "en",
+      "title": "Roof",
+      "topic": "屋顶",
+      "topic_group": "roof"
+    },
+    {
+      "article_order": 35,
+      "language": "zh",
+      "title": "烟囱",
+      "topic": "烟囱",
+      "topic_group": "chimney"
+    },
+    {
+      "article_order": 35,
+      "language": "en",
+      "title": "Chimney",
+      "topic": "烟囱",
+      "topic_group": "chimney"
+    },
+    {
+      "article_order": 36,
+      "language": "zh",
+      "title": "白炽灯",
+      "topic": "白炽灯",
+      "topic_group": "light_bulb"
+    },
+    {
+      "article_order": 36,
+      "language": "en",
+      "title": "Incandescent light bulb",
+      "topic": "白炽灯",
+      "topic_group": "light_bulb"
+    },
+    {
+      "article_order": 37,
+      "language": "zh",
+      "title": "蜡烛",
+      "topic": "蜡烛",
+      "topic_group": "candle"
+    },
+    {
+      "article_order": 37,
+      "language": "en",
+      "title": "Candle",
+      "topic": "蜡烛",
+      "topic_group": "candle"
+    },
+    {
+      "article_order": 38,
+      "language": "zh",
+      "title": "镜子",
+      "topic": "镜子",
+      "topic_group": "mirror"
+    },
+    {
+      "article_order": 38,
+      "language": "en",
+      "title": "Mirror",
+      "topic": "镜子",
+      "topic_group": "mirror"
+    },
+    {
+      "article_order": 39,
+      "language": "zh",
+      "title": "梳子",
+      "topic": "梳子",
+      "topic_group": "comb"
+    },
+    {
+      "article_order": 39,
+      "language": "en",
+      "title": "Comb",
+      "topic": "梳子",
+      "topic_group": "comb"
+    },
+    {
+      "article_order": 40,
+      "language": "zh",
+      "title": "牙刷",
+      "topic": "牙刷",
+      "topic_group": "toothbrush"
+    },
+    {
+      "article_order": 40,
+      "language": "en",
+      "title": "Toothbrush",
+      "topic": "牙刷",
+      "topic_group": "toothbrush"
+    },
+    {
+      "article_order": 41,
+      "language": "zh",
+      "title": "牙膏",
+      "topic": "牙膏",
+      "topic_group": "toothpaste"
+    },
+    {
+      "article_order": 41,
+      "language": "en",
+      "title": "Toothpaste",
+      "topic": "牙膏",
+      "topic_group": "toothpaste"
+    },
+    {
+      "article_order": 42,
+      "language": "zh",
+      "title": "毛巾",
+      "topic": "毛巾",
+      "topic_group": "towel"
+    },
+    {
+      "article_order": 42,
+      "language": "en",
+      "title": "Towel",
+      "topic": "毛巾",
+      "topic_group": "towel"
+    },
+    {
+      "article_order": 43,
+      "language": "zh",
+      "title": "剪刀",
+      "topic": "剪刀",
+      "topic_group": "scissors"
+    },
+    {
+      "article_order": 43,
+      "language": "en",
+      "title": "Scissors",
+      "topic": "剪刀",
+      "topic_group": "scissors"
+    },
+    {
+      "article_order": 44,
+      "language": "zh",
+      "title": "刀",
+      "topic": "刀",
+      "topic_group": "knife"
+    },
+    {
+      "article_order": 44,
+      "language": "en",
+      "title": "Knife",
+      "topic": "刀",
+      "topic_group": "knife"
+    },
+    {
+      "article_order": 45,
+      "language": "zh",
+      "title": "叉子",
+      "topic": "叉子",
+      "topic_group": "fork"
+    },
+    {
+      "article_order": 45,
+      "language": "en",
+      "title": "Fork",
+      "topic": "叉子",
+      "topic_group": "fork"
+    },
+    {
+      "article_order": 46,
+      "language": "zh",
+      "title": "汤匙",
+      "topic": "汤匙",
+      "topic_group": "spoon"
+    },
+    {
+      "article_order": 46,
+      "language": "en",
+      "title": "Spoon",
+      "topic": "汤匙",
+      "topic_group": "spoon"
+    },
+    {
+      "article_order": 47,
+      "language": "zh",
+      "title": "筷子",
+      "topic": "筷子",
+      "topic_group": "chopsticks"
+    },
+    {
+      "article_order": 47,
+      "language": "en",
+      "title": "Chopsticks",
+      "topic": "筷子",
+      "topic_group": "chopsticks"
+    },
+    {
+      "article_order": 48,
+      "language": "zh",
+      "title": "碗",
+      "topic": "碗",
+      "topic_group": "bowl"
+    },
+    {
+      "article_order": 48,
+      "language": "en",
+      "title": "Bowl",
+      "topic": "碗",
+      "topic_group": "bowl"
+    },
+    {
+      "article_order": 49,
+      "language": "zh",
+      "title": "杯子",
+      "topic": "杯子",
+      "topic_group": "cup"
+    },
+    {
+      "article_order": 49,
+      "language": "en",
+      "title": "Cup",
+      "topic": "杯子",
+      "topic_group": "cup"
+    },
+    {
+      "article_order": 50,
+      "language": "zh",
+      "title": "瓶子",
+      "topic": "瓶子",
+      "topic_group": "bottle"
+    },
+    {
+      "article_order": 50,
+      "language": "en",
+      "title": "Bottle",
+      "topic": "瓶子",
+      "topic_group": "bottle"
+    },
+    {
+      "article_order": 51,
+      "language": "zh",
+      "title": "烤箱",
+      "topic": "烤箱",
+      "topic_group": "oven"
+    },
+    {
+      "article_order": 51,
+      "language": "en",
+      "title": "Oven",
+      "topic": "烤箱",
+      "topic_group": "oven"
+    },
+    {
+      "article_order": 52,
+      "language": "zh",
+      "title": "炉灶",
+      "topic": "炉灶",
+      "topic_group": "kitchen_stove"
+    },
+    {
+      "article_order": 52,
+      "language": "en",
+      "title": "Kitchen stove",
+      "topic": "炉灶",
+      "topic_group": "kitchen_stove"
+    },
+    {
+      "article_order": 53,
+      "language": "zh",
+      "title": "水壶",
+      "topic": "水壶",
+      "topic_group": "kettle"
+    },
+    {
+      "article_order": 53,
+      "language": "en",
+      "title": "Kettle",
+      "topic": "水壶",
+      "topic_group": "kettle"
+    },
+    {
+      "article_order": 54,
+      "language": "zh",
+      "title": "吹风机",
+      "topic": "吹风机",
+      "topic_group": "hair_dryer"
+    },
+    {
+      "article_order": 54,
+      "language": "en",
+      "title": "Hair dryer",
+      "topic": "吹风机",
+      "topic_group": "hair_dryer"
+    },
+    {
+      "article_order": 55,
+      "language": "zh",
+      "title": "熨斗",
+      "topic": "熨斗",
+      "topic_group": "clothes_iron"
+    },
+    {
+      "article_order": 55,
+      "language": "en",
+      "title": "Clothes iron",
+      "topic": "熨斗",
+      "topic_group": "clothes_iron"
+    },
+    {
+      "article_order": 56,
+      "language": "zh",
+      "title": "缝纫机",
+      "topic": "缝纫机",
+      "topic_group": "sewing_machine"
+    },
+    {
+      "article_order": 56,
+      "language": "en",
+      "title": "Sewing machine",
+      "topic": "缝纫机",
+      "topic_group": "sewing_machine"
+    },
+    {
+      "article_order": 57,
+      "language": "zh",
+      "title": "钉子",
+      "topic": "钉子",
+      "topic_group": "nail"
+    },
+    {
+      "article_order": 57,
+      "language": "en",
+      "title": "Nail (fastener)",
+      "topic": "钉子",
+      "topic_group": "nail"
+    },
+    {
+      "article_order": 58,
+      "language": "zh",
+      "title": "螺丝",
+      "topic": "螺丝",
+      "topic_group": "screw"
+    },
+    {
+      "article_order": 58,
+      "language": "en",
+      "title": "Screw",
+      "topic": "螺丝",
+      "topic_group": "screw"
+    },
+    {
+      "article_order": 59,
+      "language": "zh",
+      "title": "锤子",
+      "topic": "锤子",
+      "topic_group": "hammer"
+    },
+    {
+      "article_order": 59,
+      "language": "en",
+      "title": "Hammer",
+      "topic": "锤子",
+      "topic_group": "hammer"
+    },
+    {
+      "article_order": 60,
+      "language": "zh",
+      "title": "锯",
+      "topic": "锯",
+      "topic_group": "saw"
+    },
+    {
+      "article_order": 60,
+      "language": "en",
+      "title": "Saw",
+      "topic": "锯",
+      "topic_group": "saw"
+    },
+    {
+      "article_order": 61,
+      "language": "zh",
+      "title": "梯子",
+      "topic": "梯子",
+      "topic_group": "ladder"
+    },
+    {
+      "article_order": 61,
+      "language": "en",
+      "title": "Ladder",
+      "topic": "梯子",
+      "topic_group": "ladder"
+    },
+    {
+      "article_order": 62,
+      "language": "zh",
+      "title": "绳索",
+      "topic": "绳索",
+      "topic_group": "rope"
+    },
+    {
+      "article_order": 62,
+      "language": "en",
+      "title": "Rope",
+      "topic": "绳索",
+      "topic_group": "rope"
+    },
+    {
+      "article_order": 63,
+      "language": "zh",
+      "title": "锁",
+      "topic": "锁",
+      "topic_group": "lock"
+    },
+    {
+      "article_order": 63,
+      "language": "en",
+      "title": "Lock (security device)",
+      "topic": "锁",
+      "topic_group": "lock"
+    },
+    {
+      "article_order": 64,
+      "language": "zh",
+      "title": "钥匙",
+      "topic": "钥匙",
+      "topic_group": "key"
+    },
+    {
+      "article_order": 64,
+      "language": "en",
+      "title": "Key (lock)",
+      "topic": "钥匙",
+      "topic_group": "key"
+    },
+    {
+      "article_order": 65,
+      "language": "zh",
+      "title": "鞋",
+      "topic": "鞋",
+      "topic_group": "shoe"
+    },
+    {
+      "article_order": 65,
+      "language": "en",
+      "title": "Shoe",
+      "topic": "鞋",
+      "topic_group": "shoe"
+    },
+    {
+      "article_order": 66,
+      "language": "zh",
+      "title": "帽子",
+      "topic": "帽子",
+      "topic_group": "hat"
+    },
+    {
+      "article_order": 66,
+      "language": "en",
+      "title": "Hat",
+      "topic": "帽子",
+      "topic_group": "hat"
+    },
+    {
+      "article_order": 67,
+      "language": "zh",
+      "title": "手套",
+      "topic": "手套",
+      "topic_group": "glove"
+    },
+    {
+      "article_order": 67,
+      "language": "en",
+      "title": "Glove",
+      "topic": "手套",
+      "topic_group": "glove"
+    },
+    {
+      "article_order": 68,
+      "language": "zh",
+      "title": "袜子",
+      "topic": "袜子",
+      "topic_group": "sock"
+    },
+    {
+      "article_order": 68,
+      "language": "en",
+      "title": "Sock",
+      "topic": "袜子",
+      "topic_group": "sock"
+    },
+    {
+      "article_order": 69,
+      "language": "zh",
+      "title": "牛仔裤",
+      "topic": "牛仔裤",
+      "topic_group": "jeans"
+    },
+    {
+      "article_order": 69,
+      "language": "en",
+      "title": "Jeans",
+      "topic": "牛仔裤",
+      "topic_group": "jeans"
+    },
+    {
+      "article_order": 70,
+      "language": "zh",
+      "title": "T恤",
+      "topic": "T恤",
+      "topic_group": "t_shirt"
+    },
+    {
+      "article_order": 70,
+      "language": "en",
+      "title": "T-shirt",
+      "topic": "T恤",
+      "topic_group": "t_shirt"
+    },
+    {
+      "article_order": 71,
+      "language": "zh",
+      "title": "领带",
+      "topic": "领带",
+      "topic_group": "necktie"
+    },
+    {
+      "article_order": 71,
+      "language": "en",
+      "title": "Necktie",
+      "topic": "领带",
+      "topic_group": "necktie"
+    },
+    {
+      "article_order": 72,
+      "language": "zh",
+      "title": "眼镜",
+      "topic": "眼镜",
+      "topic_group": "glasses"
+    },
+    {
+      "article_order": 72,
+      "language": "en",
+      "title": "Glasses",
+      "topic": "眼镜",
+      "topic_group": "glasses"
+    },
+    {
+      "article_order": 73,
+      "language": "zh",
+      "title": "太阳镜",
+      "topic": "太阳镜",
+      "topic_group": "sunglasses"
+    },
+    {
+      "article_order": 73,
+      "language": "en",
+      "title": "Sunglasses",
+      "topic": "太阳镜",
+      "topic_group": "sunglasses"
+    },
+    {
+      "article_order": 74,
+      "language": "zh",
+      "title": "背包",
+      "topic": "背包",
+      "topic_group": "backpack"
+    },
+    {
+      "article_order": 74,
+      "language": "en",
+      "title": "Backpack",
+      "topic": "背包",
+      "topic_group": "backpack"
+    },
+    {
+      "article_order": 75,
+      "language": "zh",
+      "title": "钱包",
+      "topic": "钱包",
+      "topic_group": "wallet"
+    },
+    {
+      "article_order": 75,
+      "language": "en",
+      "title": "Wallet",
+      "topic": "钱包",
+      "topic_group": "wallet"
+    },
+    {
+      "article_order": 76,
+      "language": "zh",
+      "title": "出租车",
+      "topic": "出租车",
+      "topic_group": "taxi"
+    },
+    {
+      "article_order": 76,
+      "language": "en",
+      "title": "Taxi",
+      "topic": "出租车",
+      "topic_group": "taxi"
+    },
+    {
+      "article_order": 77,
+      "language": "zh",
+      "title": "机场",
+      "topic": "机场",
+      "topic_group": "airport"
+    },
+    {
+      "article_order": 77,
+      "language": "en",
+      "title": "Airport",
+      "topic": "机场",
+      "topic_group": "airport"
+    },
+    {
+      "article_order": 78,
+      "language": "zh",
+      "title": "港口",
+      "topic": "港口",
+      "topic_group": "port"
+    },
+    {
+      "article_order": 78,
+      "language": "en",
+      "title": "Port",
+      "topic": "港口",
+      "topic_group": "port"
+    },
+    {
+      "article_order": 79,
+      "language": "zh",
+      "title": "隧道",
+      "topic": "隧道",
+      "topic_group": "tunnel"
+    },
+    {
+      "article_order": 79,
+      "language": "en",
+      "title": "Tunnel",
+      "topic": "隧道",
+      "topic_group": "tunnel"
+    },
+    {
+      "article_order": 80,
+      "language": "zh",
+      "title": "停车场",
+      "topic": "停车场",
+      "topic_group": "parking_lot"
+    },
+    {
+      "article_order": 80,
+      "language": "en",
+      "title": "Parking lot",
+      "topic": "停车场",
+      "topic_group": "parking_lot"
+    },
+    {
+      "article_order": 81,
+      "language": "zh",
+      "title": "加油站",
+      "topic": "加油站",
+      "topic_group": "filling_station"
+    },
+    {
+      "article_order": 81,
+      "language": "en",
+      "title": "Filling station",
+      "topic": "加油站",
+      "topic_group": "filling_station"
+    },
+    {
+      "article_order": 82,
+      "language": "zh",
+      "title": "医院",
+      "topic": "医院",
+      "topic_group": "hospital"
+    },
+    {
+      "article_order": 82,
+      "language": "en",
+      "title": "Hospital",
+      "topic": "医院",
+      "topic_group": "hospital"
+    },
+    {
+      "article_order": 83,
+      "language": "zh",
+      "title": "学校",
+      "topic": "学校",
+      "topic_group": "school"
+    },
+    {
+      "article_order": 83,
+      "language": "en",
+      "title": "School",
+      "topic": "学校",
+      "topic_group": "school"
+    },
+    {
+      "article_order": 84,
+      "language": "zh",
+      "title": "银行",
+      "topic": "银行",
+      "topic_group": "bank"
+    },
+    {
+      "article_order": 84,
+      "language": "en",
+      "title": "Bank",
+      "topic": "银行",
+      "topic_group": "bank"
+    },
+    {
+      "article_order": 85,
+      "language": "zh",
+      "title": "超级市场",
+      "topic": "超级市场",
+      "topic_group": "supermarket"
+    },
+    {
+      "article_order": 85,
+      "language": "en",
+      "title": "Supermarket",
+      "topic": "超级市场",
+      "topic_group": "supermarket"
+    },
+    {
+      "article_order": 86,
+      "language": "zh",
+      "title": "餐厅",
+      "topic": "餐厅",
+      "topic_group": "restaurant"
+    },
+    {
+      "article_order": 86,
+      "language": "en",
+      "title": "Restaurant",
+      "topic": "餐厅",
+      "topic_group": "restaurant"
+    },
+    {
+      "article_order": 87,
+      "language": "zh",
+      "title": "咖啡馆",
+      "topic": "咖啡馆",
+      "topic_group": "coffeehouse"
+    },
+    {
+      "article_order": 87,
+      "language": "en",
+      "title": "Coffeehouse",
+      "topic": "咖啡馆",
+      "topic_group": "coffeehouse"
+    },
+    {
+      "article_order": 88,
+      "language": "zh",
+      "title": "酒店",
+      "topic": "酒店",
+      "topic_group": "hotel"
+    },
+    {
+      "article_order": 88,
+      "language": "en",
+      "title": "Hotel",
+      "topic": "酒店",
+      "topic_group": "hotel"
+    },
+    {
+      "article_order": 89,
+      "language": "zh",
+      "title": "邮票",
+      "topic": "邮票",
+      "topic_group": "postage_stamp"
+    },
+    {
+      "article_order": 89,
+      "language": "en",
+      "title": "Postage stamp",
+      "topic": "邮票",
+      "topic_group": "postage_stamp"
+    },
+    {
+      "article_order": 90,
+      "language": "zh",
+      "title": "报纸",
+      "topic": "报纸",
+      "topic_group": "newspaper"
+    },
+    {
+      "article_order": 90,
+      "language": "en",
+      "title": "Newspaper",
+      "topic": "报纸",
+      "topic_group": "newspaper"
+    },
+    {
+      "article_order": 91,
+      "language": "zh",
+      "title": "杂志",
+      "topic": "杂志",
+      "topic_group": "magazine"
+    },
+    {
+      "article_order": 91,
+      "language": "en",
+      "title": "Magazine",
+      "topic": "杂志",
+      "topic_group": "magazine"
+    },
+    {
+      "article_order": 92,
+      "language": "zh",
+      "title": "词典",
+      "topic": "词典",
+      "topic_group": "dictionary"
+    },
+    {
+      "article_order": 92,
+      "language": "en",
+      "title": "Dictionary",
+      "topic": "词典",
+      "topic_group": "dictionary"
+    },
+    {
+      "article_order": 93,
+      "language": "zh",
+      "title": "日历",
+      "topic": "日历",
+      "topic_group": "calendar"
+    },
+    {
+      "article_order": 93,
+      "language": "en",
+      "title": "Calendar",
+      "topic": "日历",
+      "topic_group": "calendar"
+    },
+    {
+      "article_order": 94,
+      "language": "zh",
+      "title": "地图",
+      "topic": "地图",
+      "topic_group": "map"
+    },
+    {
+      "article_order": 94,
+      "language": "en",
+      "title": "Map",
+      "topic": "地图",
+      "topic_group": "map"
+    },
+    {
+      "article_order": 95,
+      "language": "zh",
+      "title": "计算器",
+      "topic": "计算器",
+      "topic_group": "calculator"
+    },
+    {
+      "article_order": 95,
+      "language": "en",
+      "title": "Calculator",
+      "topic": "计算器",
+      "topic_group": "calculator"
+    },
+    {
+      "article_order": 96,
+      "language": "zh",
+      "title": "打印机",
+      "topic": "打印机",
+      "topic_group": "printer"
+    },
+    {
+      "article_order": 96,
+      "language": "en",
+      "title": "Printer (computing)",
+      "topic": "打印机",
+      "topic_group": "printer"
+    },
+    {
+      "article_order": 97,
+      "language": "zh",
+      "title": "电脑键盘",
+      "topic": "电脑键盘",
+      "topic_group": "computer_keyboard"
+    },
+    {
+      "article_order": 97,
+      "language": "en",
+      "title": "Computer keyboard",
+      "topic": "电脑键盘",
+      "topic_group": "computer_keyboard"
+    },
+    {
+      "article_order": 98,
+      "language": "zh",
+      "title": "鼠标",
+      "topic": "鼠标",
+      "topic_group": "computer_mouse"
+    },
+    {
+      "article_order": 98,
+      "language": "en",
+      "title": "Computer mouse",
+      "topic": "鼠标",
+      "topic_group": "computer_mouse"
+    },
+    {
+      "article_order": 99,
+      "language": "zh",
+      "title": "耳机",
+      "topic": "耳机",
+      "topic_group": "headphones"
+    },
+    {
+      "article_order": 99,
+      "language": "en",
+      "title": "Headphones",
+      "topic": "耳机",
+      "topic_group": "headphones"
+    },
+    {
+      "article_order": 100,
+      "language": "zh",
+      "title": "扬声器",
+      "topic": "扬声器",
+      "topic_group": "loudspeaker"
+    },
+    {
+      "article_order": 100,
+      "language": "en",
+      "title": "Loudspeaker",
+      "topic": "扬声器",
+      "topic_group": "loudspeaker"
+    },
+    {
+      "article_order": 101,
+      "language": "zh",
+      "title": "麦克风",
+      "topic": "麦克风",
+      "topic_group": "microphone"
+    },
+    {
+      "article_order": 101,
+      "language": "en",
+      "title": "Microphone",
+      "topic": "麦克风",
+      "topic_group": "microphone"
+    },
+    {
+      "article_order": 102,
+      "language": "zh",
+      "title": "遥控器",
+      "topic": "遥控器",
+      "topic_group": "remote_control"
+    },
+    {
+      "article_order": 102,
+      "language": "en",
+      "title": "Remote control",
+      "topic": "遥控器",
+      "topic_group": "remote_control"
+    },
+    {
+      "article_order": 103,
+      "language": "zh",
+      "title": "温度计",
+      "topic": "温度计",
+      "topic_group": "thermometer"
+    },
+    {
+      "article_order": 103,
+      "language": "en",
+      "title": "Thermometer",
+      "topic": "温度计",
+      "topic_group": "thermometer"
+    },
+    {
+      "article_order": 104,
+      "language": "zh",
+      "title": "指南针",
+      "topic": "指南针",
+      "topic_group": "compass"
+    },
+    {
+      "article_order": 104,
+      "language": "en",
+      "title": "Compass",
+      "topic": "指南针",
+      "topic_group": "compass"
+    },
+    {
+      "article_order": 105,
+      "language": "zh",
+      "title": "望远镜",
+      "topic": "望远镜",
+      "topic_group": "telescope"
+    },
+    {
+      "article_order": 105,
+      "language": "en",
+      "title": "Telescope",
+      "topic": "望远镜",
+      "topic_group": "telescope"
+    },
+    {
+      "article_order": 106,
+      "language": "zh",
+      "title": "显微镜",
+      "topic": "显微镜",
+      "topic_group": "microscope"
+    },
+    {
+      "article_order": 106,
+      "language": "en",
+      "title": "Microscope",
+      "topic": "显微镜",
+      "topic_group": "microscope"
+    },
+    {
+      "article_order": 107,
+      "language": "zh",
+      "title": "篮球",
+      "topic": "篮球",
+      "topic_group": "basketball"
+    },
+    {
+      "article_order": 107,
+      "language": "en",
+      "title": "Basketball",
+      "topic": "篮球",
+      "topic_group": "basketball"
+    },
+    {
+      "article_order": 108,
+      "language": "zh",
+      "title": "乒乓球",
+      "topic": "乒乓球",
+      "topic_group": "table_tennis"
+    },
+    {
+      "article_order": 108,
+      "language": "en",
+      "title": "Table tennis",
+      "topic": "乒乓球",
+      "topic_group": "table_tennis"
+    },
+    {
+      "article_order": 109,
+      "language": "zh",
+      "title": "羽毛球",
+      "topic": "羽毛球",
+      "topic_group": "badminton"
+    },
+    {
+      "article_order": 109,
+      "language": "en",
+      "title": "Badminton",
+      "topic": "羽毛球",
+      "topic_group": "badminton"
+    },
+    {
+      "article_order": 110,
+      "language": "zh",
+      "title": "排球",
+      "topic": "排球",
+      "topic_group": "volleyball"
+    },
+    {
+      "article_order": 110,
+      "language": "en",
+      "title": "Volleyball",
+      "topic": "排球",
+      "topic_group": "volleyball"
+    },
+    {
+      "article_order": 111,
+      "language": "zh",
+      "title": "网球",
+      "topic": "网球",
+      "topic_group": "tennis"
+    },
+    {
+      "article_order": 111,
+      "language": "en",
+      "title": "Tennis",
+      "topic": "网球",
+      "topic_group": "tennis"
+    },
+    {
+      "article_order": 112,
+      "language": "zh",
+      "title": "风筝",
+      "topic": "风筝",
+      "topic_group": "kite"
+    },
+    {
+      "article_order": 112,
+      "language": "en",
+      "title": "Kite",
+      "topic": "风筝",
+      "topic_group": "kite"
+    },
+    {
+      "article_order": 113,
+      "language": "zh",
+      "title": "滑板",
+      "topic": "滑板",
+      "topic_group": "skateboard"
+    },
+    {
+      "article_order": 113,
+      "language": "en",
+      "title": "Skateboard",
+      "topic": "滑板",
+      "topic_group": "skateboard"
+    },
+    {
+      "article_order": 114,
+      "language": "zh",
+      "title": "钓鱼",
+      "topic": "钓鱼",
+      "topic_group": "fishing"
+    },
+    {
+      "article_order": 114,
+      "language": "en",
+      "title": "Fishing",
+      "topic": "钓鱼",
+      "topic_group": "fishing"
+    },
+    {
+      "article_order": 115,
+      "language": "zh",
+      "title": "露营",
+      "topic": "露营",
+      "topic_group": "camping"
+    },
+    {
+      "article_order": 115,
+      "language": "en",
+      "title": "Camping",
+      "topic": "露营",
+      "topic_group": "camping"
+    },
+    {
+      "article_order": 116,
+      "language": "zh",
+      "title": "游乐园",
+      "topic": "游乐园",
+      "topic_group": "amusement_park"
+    },
+    {
+      "article_order": 116,
+      "language": "en",
+      "title": "Amusement park",
+      "topic": "游乐园",
+      "topic_group": "amusement_park"
+    },
+    {
+      "article_order": 117,
+      "language": "zh",
+      "title": "钢琴",
+      "topic": "钢琴",
+      "topic_group": "piano"
+    },
+    {
+      "article_order": 117,
+      "language": "en",
+      "title": "Piano",
+      "topic": "钢琴",
+      "topic_group": "piano"
+    },
+    {
+      "article_order": 118,
+      "language": "zh",
+      "title": "吉他",
+      "topic": "吉他",
+      "topic_group": "guitar"
+    },
+    {
+      "article_order": 118,
+      "language": "en",
+      "title": "Guitar",
+      "topic": "吉他",
+      "topic_group": "guitar"
+    },
+    {
+      "article_order": 119,
+      "language": "zh",
+      "title": "小提琴",
+      "topic": "小提琴",
+      "topic_group": "violin"
+    },
+    {
+      "article_order": 119,
+      "language": "en",
+      "title": "Violin",
+      "topic": "小提琴",
+      "topic_group": "violin"
+    },
+    {
+      "article_order": 120,
+      "language": "zh",
+      "title": "鼓",
+      "topic": "鼓",
+      "topic_group": "drum"
+    },
+    {
+      "article_order": 120,
+      "language": "en",
+      "title": "Drum",
+      "topic": "鼓",
+      "topic_group": "drum"
+    },
+    {
+      "article_order": 121,
+      "language": "zh",
+      "title": "纸",
+      "topic": "纸",
+      "topic_group": "paper"
+    },
+    {
+      "article_order": 121,
+      "language": "en",
+      "title": "Paper",
+      "topic": "纸",
+      "topic_group": "paper"
+    },
+    {
+      "article_order": 122,
+      "language": "zh",
+      "title": "陶瓷",
+      "topic": "陶瓷",
+      "topic_group": "ceramic"
+    },
+    {
+      "article_order": 122,
+      "language": "en",
+      "title": "Ceramic",
+      "topic": "陶瓷",
+      "topic_group": "ceramic"
+    },
+    {
+      "article_order": 123,
+      "language": "zh",
+      "title": "木材",
+      "topic": "木材",
+      "topic_group": "wood"
+    },
+    {
+      "article_order": 123,
+      "language": "en",
+      "title": "Wood",
+      "topic": "木材",
+      "topic_group": "wood"
+    },
+    {
+      "article_order": 124,
+      "language": "zh",
+      "title": "砖",
+      "topic": "砖",
+      "topic_group": "brick"
+    },
+    {
+      "article_order": 124,
+      "language": "en",
+      "title": "Brick",
+      "topic": "砖",
+      "topic_group": "brick"
+    },
+    {
+      "article_order": 125,
+      "language": "zh",
+      "title": "水泥",
+      "topic": "水泥",
+      "topic_group": "cement"
+    },
+    {
+      "article_order": 125,
+      "language": "en",
+      "title": "Cement",
+      "topic": "水泥",
+      "topic_group": "cement"
+    },
+    {
+      "article_order": 126,
+      "language": "zh",
+      "title": "天然橡胶",
+      "topic": "天然橡胶",
+      "topic_group": "natural_rubber"
+    },
+    {
+      "article_order": 126,
+      "language": "en",
+      "title": "Natural rubber",
+      "topic": "天然橡胶",
+      "topic_group": "natural_rubber"
+    },
+    {
+      "article_order": 127,
+      "language": "zh",
+      "title": "棉",
+      "topic": "棉",
+      "topic_group": "cotton"
+    },
+    {
+      "article_order": 127,
+      "language": "en",
+      "title": "Cotton",
+      "topic": "棉",
+      "topic_group": "cotton"
+    },
+    {
+      "article_order": 128,
+      "language": "zh",
+      "title": "丝绸",
+      "topic": "丝绸",
+      "topic_group": "silk"
+    },
+    {
+      "article_order": 128,
+      "language": "en",
+      "title": "Silk",
+      "topic": "丝绸",
+      "topic_group": "silk"
+    },
+    {
+      "article_order": 129,
+      "language": "zh",
+      "title": "羊毛",
+      "topic": "羊毛",
+      "topic_group": "wool"
+    },
+    {
+      "article_order": 129,
+      "language": "en",
+      "title": "Wool",
+      "topic": "羊毛",
+      "topic_group": "wool"
+    },
+    {
+      "article_order": 130,
+      "language": "zh",
+      "title": "皮革",
+      "topic": "皮革",
+      "topic_group": "leather"
+    },
+    {
+      "article_order": 130,
+      "language": "en",
+      "title": "Leather",
+      "topic": "皮革",
+      "topic_group": "leather"
+    },
+    {
+      "article_order": 131,
+      "language": "zh",
+      "title": "洗发水",
+      "topic": "洗发水",
+      "topic_group": "shampoo"
+    },
+    {
+      "article_order": 131,
+      "language": "en",
+      "title": "Shampoo",
+      "topic": "洗发水",
+      "topic_group": "shampoo"
+    },
+    {
+      "article_order": 132,
+      "language": "zh",
+      "title": "香水",
+      "topic": "香水",
+      "topic_group": "perfume"
+    },
+    {
+      "article_order": 132,
+      "language": "en",
+      "title": "Perfume",
+      "topic": "香水",
+      "topic_group": "perfume"
+    },
+    {
+      "article_order": 133,
+      "language": "zh",
+      "title": "口红",
+      "topic": "口红",
+      "topic_group": "lipstick"
+    },
+    {
+      "article_order": 133,
+      "language": "en",
+      "title": "Lipstick",
+      "topic": "口红",
+      "topic_group": "lipstick"
+    },
+    {
+      "article_order": 134,
+      "language": "zh",
+      "title": "雨伞架",
+      "topic": "雨伞架",
+      "topic_group": "umbrella_stand"
+    },
+    {
+      "article_order": 134,
+      "language": "en",
+      "title": "Umbrella stand",
+      "topic": "雨伞架",
+      "topic_group": "umbrella_stand"
+    }
+  ],
+  "schema": "revision_supplement_acquisition_refill_plan_v1",
+  "scope": "Third batch for the paper scale-up (docs/paper_phases/phase7_scale_up.md). Cost measurement needs no labels; retrieval quality is reported only on articles whose questions are frozen and reviewed by the cutoff date.",
+  "source_repair_context": {
+    "excluded_or_uncertain_documents": 355,
+    "human_review": false,
+    "method_results_used": false,
+    "prior_attempted_pairs": 432,
+    "retained_documents": 77
+  },
+  "target_documents": 83,
+  "target_per_language": 80,
+  "target_per_language_band": 20,
+  "target_per_language_band_map": {
+    "en": {
+      "extreme": 17,
+      "large": 11,
+      "medium": 14,
+      "small": 12
+    },
+    "zh": {
+      "extreme": 15,
+      "large": 6,
+      "medium": 7,
+      "small": 1
+    }
+  },
+  "target_per_language_map": {
+    "en": 54,
+    "zh": 29
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "phase7_question_repair_plan_v1",
+  "source_run": "runs/revision_supplement_sources_curated_009",
+  "source_manifest_sha256": "acadbfd30e7cc2c87a88f3dbafdf08ac2ee8f80344d34d17a71a15075696a69a",
+  "prior_questions": "runs/revision_supplement_questions_011",
+  "prior_questions_sha256": "981477f12bf677bd19f332788ff7562c9e9f6f9ddfede4a85b62213dc7e5a2fe",
+  "new_questions": "runs/revision_supplement_questions_012",
+  "new_questions_sha256": "b62d6ecb69624df8a2834de65c89dc4c572c148428587836cf3542d5b9abb876",
+  "replace_document_ids": ["enwiki-22112840", "enwiki-29773", "enwiki-36581"],
+  "output": "runs/revision_supplement_questions_013"
+}

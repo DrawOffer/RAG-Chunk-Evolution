@@ -1,0 +1,78 @@
+{
+  "schema": "phase7_refill_summary_v2",
+  "date": "2026-09-12",
+  "status": "collection_frozen_with_exhausted_pool_shortfall",
+  "scope": "phase7_collection_question_review_and_delivery",
+  "method_results_used": false,
+  "human_review": false,
+  "source_collection": {
+    "target_documents": 160,
+    "final_documents": 93,
+    "shortfall_documents": 67,
+    "languages": {"en": 38, "zh": 55},
+    "size_bands": {"small": 35, "medium": 23, "large": 25, "extreme": 10},
+    "artifact": "runs/revision_supplement_sources_curated_009",
+    "manifest_sha256": "acadbfd30e7cc2c87a88f3dbafdf08ac2ee8f80344d34d17a71a15075696a69a"
+  },
+  "final_refill_attempts": [
+    {
+      "source_run": "runs/revision_supplement_sources_014",
+      "attempted_pairs": 99,
+      "provisional_documents": 23,
+      "fetch_failures": 112,
+      "audit": "reports/phase7_source_reaudit_003.json",
+      "audit_sha256": "9e0ee59720594e32a0392db76a2eb8019975f50cb52fa1bb00d764380cebf533",
+      "accepted": 2,
+      "excluded": 17,
+      "uncertain": 4
+    },
+    {
+      "source_run": "runs/revision_supplement_sources_015",
+      "attempted_pairs": 1,
+      "provisional_documents": 1,
+      "fetch_failures": 113,
+      "audit": "reports/phase7_source_reaudit_004.json",
+      "audit_sha256": "a0f8150fe67d12f404dd7fd3434fb4fcfd5d4f272e111e093152d8782f4dcca9",
+      "accepted": 0,
+      "excluded": 1,
+      "uncertain": 0
+    }
+  ],
+  "pool_exhaustion": {
+    "status": "exhausted_under_frozen_candidate_plan",
+    "last_plan": "configs/revision_supplement_acquisition_015.json",
+    "requested_remaining_documents": 67,
+    "new_provisional_documents": 1,
+    "new_accepted_documents": 0,
+    "reason": "All previously enumerated revision pairs were excluded from re-attempt; the only newly reachable pair replaced article prose with a temporary copyright notice and was excluded."
+  },
+  "questions": {
+    "target_questions": 320,
+    "final_questions": 186,
+    "shortfall_questions": 134,
+    "version_labels": 372,
+    "languages": {"en": 76, "zh": 110},
+    "answer_states": {"stable": 50, "changed": 10, "introduced": 89, "removed": 37},
+    "direct_edit_related": 147,
+    "evidence_moved": 3,
+    "artifact": "runs/revision_supplement_questions_016",
+    "sha256": "20de906c5cdcbdaacbcfc94dbfb51ecc4b0e8d6ba85a03d93e6a12fcb333ab2c",
+    "audit": "reports/phase7_question_audit_004.json",
+    "audit_sha256": "3d54c2688f90ce726ab576d5a7c8fd3ba50021d8c5fe75e240b7dda7b6c5652e",
+    "label_dimension_revisions_remaining": 0,
+    "question_review_source_scope_flagged_documents": 10
+  },
+  "delivery": {
+    "artifact": "runs/revision_supplement_007",
+    "manifest_sha256": "d9f864167e7e7aeb1f47d78bfae07cca7b4bb56f9b12d5d7a3db19b76a3a9e05",
+    "primary_ai_consistent_documents": 76,
+    "source_uncertain_diagnostic_documents": 17,
+    "human_gold": false,
+    "new_method_runs": 0
+  },
+  "remaining_limits": [
+    "The fixed collection goal remains short by 67 documents and 134 questions; the frozen candidate pool cannot fill it without changing the acquisition plan or relaxing gates.",
+    "All labels are independently AI-reviewed drafts. No human judgment was inferred or filled.",
+    "Ten older documents retain historical question-review source reservations; delivery conservatively places all source disagreements in the diagnostic cohort."
+  ]
+}

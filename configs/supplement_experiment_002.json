@@ -1,0 +1,57 @@
+{
+  "schema": "supplement_experiment_plan_v1",
+  "date": "2026-09-12",
+  "protocol_version": "0.9",
+  "metric_version": "0.2",
+  "workflow_path": "configs/research_workflow_004.json",
+  "workflow_sha256": "48da54724334cb0191e859a807ddba41dfffb37809f8bffaf769a863fa2586c9",
+  "calibration_run": "runs/length_calibration_001",
+  "calibration_manifest_sha256": "5a8dc4223d737efb65ffbbd873755a68045f6280f96fe0e6ce47a24db63a6d60",
+  "method_settings": {
+    "fixed": {"overlap": 0, "target": 304},
+    "recursive": {"overlap": 0, "target": 400},
+    "steadlith_projected": {
+      "backup_mask_bits": 6,
+      "max_tokens": 352,
+      "min_tokens": 176,
+      "primary_mask_bits": 8,
+      "revision": "74c5b55b2285ab2a51b796f5d5f8b8c82969ef2c",
+      "snap_to_boundaries": false,
+      "snap_window_words": 24,
+      "source_content_limit": 512,
+      "window_words": 48
+    }
+  },
+  "source_delivery_plan": "configs/revision_supplement_delivery_006.json",
+  "prior_exclusion_plan": "configs/revision_supplement_acquisition_006.json",
+  "pool_policy": "Separate fixed multi-document pools for primary and source-uncertain cohorts; replace only the target version; no per-question document filter. Full pool first, all-method common-success pool separately. Cohorts are source-quality groups, not train/test splits.",
+  "label_policy": "Keep question text, answers, evidence spans and provenance byte-for-byte; bind independent AI reviews as ai_reviewed_not_human_gold.",
+  "retrieval": {
+    "model_manifest": "manifests/bge_m3_runtime_001.json",
+    "budget_tokens": 2048,
+    "candidate_cap": 100,
+    "device": "mps",
+    "batch_size": 4,
+    "unanswerable": "NA, excluded from recall denominator"
+  },
+  "statistics": {
+    "unit": "original_document",
+    "bootstrap_replicates": 2000,
+    "seed": 20260909,
+    "ci_level": 0.95,
+    "minimum_documents_for_interval": 3,
+    "small_strata": "Per-document values, no interval for fewer than three documents",
+    "pairing": "All-method common-success within each cohort and language; quality averages all answerable question-version labels within document before averaging documents",
+    "contrasts": ["CDC minus fixed", "CDC minus recursive"],
+    "metrics": ["recompute_input_fraction", "ai_evidence_recall"],
+    "strata": ["language", "source_size_band", "answer_state", "direct_edit_related"]
+  },
+  "retuning": false,
+  "human_gold": false,
+  "final_held_out_used": false,
+  "new_controlled_edits": false,
+  "input_output": "runs/supplement_experiment_inputs_002",
+  "comparison_output_prefix": "runs/supplement_comparison_002",
+  "retrieval_output_prefix": "runs/supplement_retrieval_002",
+  "report_output": "runs/supplement_experiment_results_002"
+}

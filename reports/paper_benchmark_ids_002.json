@@ -1,0 +1,2549 @@
+{
+  "article_text_included": false,
+  "documents": 149,
+  "rows": [
+    {
+      "batch": "runs/length_calibration_001",
+      "document_id": "enwiki-29969",
+      "language": "en",
+      "new_revision": 1333984743,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=1333984743",
+      "old_revision": 1333497596,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=1333497596",
+      "role": "calibration",
+      "size_band": "small",
+      "source_sha256": [
+        "9382ca7512a7f828319cb324142514f38bef49f6df0c6d535ecf6da502d8802e",
+        "c0c6921c009a6aed4bc27b0d1b25e24776d07aa3130d33cab620a62095c872a6"
+      ],
+      "title": "Tea",
+      "topic_group": "tea"
+    },
+    {
+      "batch": "runs/length_calibration_001",
+      "document_id": "enwiki-604727",
+      "language": "en",
+      "new_revision": 1281314963,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=1281314963",
+      "old_revision": 1280717482,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=1280717482",
+      "role": "calibration",
+      "size_band": "small",
+      "source_sha256": [
+        "83f0d6a9f0036057160a88741a361cc9c6397ad7cc733d5e3cd2444dbbeee059",
+        "7d1a5b26410e909217730551266b2b9bc91c1a9fd9102a5f7bb64938a251c514"
+      ],
+      "title": "Coffee",
+      "topic_group": "coffee"
+    },
+    {
+      "batch": "runs/length_calibration_001",
+      "document_id": "enwiki-7089",
+      "language": "en",
+      "new_revision": 1169386300,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=1169386300",
+      "old_revision": 1167754431,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=1167754431",
+      "role": "calibration",
+      "size_band": "medium",
+      "source_sha256": [
+        "ada0ba0d0c15e741a331994b4f094322aa393efe34470e25688707914793a7aa",
+        "54a59994f0347b0cfd4b995b5a8e3d21562ab9f3117b45960132154369ac121a"
+      ],
+      "title": "Chocolate",
+      "topic_group": "chocolate"
+    },
+    {
+      "batch": "runs/length_calibration_001",
+      "document_id": "zhwiki-24298",
+      "language": "zh",
+      "new_revision": 33389156,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=33389156",
+      "old_revision": 33389030,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=33389030",
+      "role": "calibration",
+      "size_band": "large",
+      "source_sha256": [
+        "f496148dd9a23a6e1e5bfcf92c7590f184cdd4aba8879d6c8e4ce23819a0396e",
+        "f468d1448c52a2e45b2fe216fe90b84fd942d863367e858fd86fbe828d846ca3"
+      ],
+      "title": "茶",
+      "topic_group": "tea"
+    },
+    {
+      "batch": "runs/length_calibration_001",
+      "document_id": "zhwiki-38843",
+      "language": "zh",
+      "new_revision": 93941842,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=93941842",
+      "old_revision": 93937021,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=93937021",
+      "role": "calibration",
+      "size_band": "small",
+      "source_sha256": [
+        "c13463f0a738c2ce3a53cf69c6fe445e2810d5080a98fe360f1c81d01edea728",
+        "527887f074148e0542b862dc3b6b3e0c17c1d63d9f8fc813c14568ef91f66747"
+      ],
+      "title": "咖啡",
+      "topic_group": "coffee"
+    },
+    {
+      "batch": "runs/length_calibration_001",
+      "document_id": "zhwiki-41836",
+      "language": "zh",
+      "new_revision": 90686146,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=90686146",
+      "old_revision": 88226061,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=88226061",
+      "role": "calibration",
+      "size_band": "large",
+      "source_sha256": [
+        "75ac26dcbba93f18137c33b54a8786d5ae4b977500fbff51a04ec6c10237cfe9",
+        "ac94c0e27546a56090bdf3c998e34b45ba4f012128e23eb2b16a63417b9d9cd2"
+      ],
+      "title": "巧克力",
+      "topic_group": "chocolate"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_source_uncertain_diagnostic",
+      "document_id": "enwiki-20691673",
+      "language": "en",
+      "new_revision": 161109,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=161109",
+      "old_revision": 161106,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=161106",
+      "role": "diagnostic",
+      "size_band": "medium",
+      "source_sha256": [
+        "5ae078af955a837a19acbefa17bb8bbd1639be101a106ebea6623d7c755062d4",
+        "6f2d10482113d0ee39a181bcf517ec2fd8f31b4cc9ae7245b93419ffc2b75eef"
+      ],
+      "title": "Screw",
+      "topic_group": "screw"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_source_uncertain_diagnostic",
+      "document_id": "enwiki-21291",
+      "language": "en",
+      "new_revision": 139433161,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=139433161",
+      "old_revision": 139430821,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=139430821",
+      "role": "diagnostic",
+      "size_band": "small",
+      "source_sha256": [
+        "7baf0beded397e852053d9bbca206c87d3bec50797c1373666ea6e2c82994e37",
+        "f5351c1ff46e6a2f5ad15c2a6b795fa53ab15578bdbfad07aa642e7c153d9cb1"
+      ],
+      "title": "Nail (fastener)",
+      "topic_group": "nail"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_source_uncertain_diagnostic",
+      "document_id": "enwiki-22026933",
+      "language": "en",
+      "new_revision": 61748613,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=61748613",
+      "old_revision": 61629190,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=61629190",
+      "role": "diagnostic",
+      "size_band": "extreme",
+      "source_sha256": [
+        "d8274e0f2978aaec8cd680aa5a656757dad6e5ec5ef5a5ca34f03cce96d1f5a9",
+        "ee09f0a40bf997b8e441f209cfc382fe213b2d47c8030022af8abd1dc07237d7"
+      ],
+      "title": "Taxi",
+      "topic_group": "taxi"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_source_uncertain_diagnostic",
+      "document_id": "enwiki-26118",
+      "language": "en",
+      "new_revision": 186079276,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=186079276",
+      "old_revision": 186050718,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=186050718",
+      "role": "diagnostic",
+      "size_band": "small",
+      "source_sha256": [
+        "3de1ef01aa4d301347da9e68ba24895604fe5eb49217b1c950c5e636b9c16d63",
+        "1ca7726fb8a4755da9c1471068187fa131d9a1eece681deb77693b16200a5b86"
+      ],
+      "title": "Roof",
+      "topic_group": "roof"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_source_uncertain_diagnostic",
+      "document_id": "enwiki-262642",
+      "language": "en",
+      "new_revision": 7170186,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=7170186",
+      "old_revision": 7170159,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=7170159",
+      "role": "diagnostic",
+      "size_band": "large",
+      "source_sha256": [
+        "0cfb2377edc4e5daae213d405406a0e37995c6dbb2df444b05dde90053e2cef3",
+        "2049fb4e8a62fca2f1c56010d5b1111faf29af7f47c44224b9fe756c269e7f85"
+      ],
+      "title": "Chair",
+      "topic_group": "chair"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_source_uncertain_diagnostic",
+      "document_id": "enwiki-334990",
+      "language": "en",
+      "new_revision": 485563983,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=485563983",
+      "old_revision": 481649195,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=481649195",
+      "role": "diagnostic",
+      "size_band": "small",
+      "source_sha256": [
+        "f61a455a8c1a17b6b24fcd3f2768d96e15d82f0b5b4fa04b0fd6ed189592e424",
+        "19ca62056c82f1f5559049df9dda1fc9656941f895682f2e896ed6120bea3997"
+      ],
+      "title": "Rope",
+      "topic_group": "rope"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_source_uncertain_diagnostic",
+      "document_id": "enwiki-3363",
+      "language": "en",
+      "new_revision": 7479458,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=7479458",
+      "old_revision": 7478677,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=7478677",
+      "role": "diagnostic",
+      "size_band": "extreme",
+      "source_sha256": [
+        "5ad7f45724da6e531b771b9ddf4fa6792a80e98d5c9316623ad395bfe24c9711",
+        "d31820213bae25c53c4855f08fe9bac1bde1e8a9501129840204c4a8cd58f663"
+      ],
+      "title": "Beer",
+      "topic_group": "beer"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_source_uncertain_diagnostic",
+      "document_id": "zhwiki-106905",
+      "language": "zh",
+      "new_revision": 14117359,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=14117359",
+      "old_revision": 13998136,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=13998136",
+      "role": "diagnostic",
+      "size_band": "extreme",
+      "source_sha256": [
+        "03be04f1aec7a46890d8e04c193767056cd665610913b878f7d12759e1b0bb05",
+        "f0877c0defbe89de1722a4ee83bb21c102fa59cefd3fa71d73b768b0ab0b9158"
+      ],
+      "title": "機場",
+      "topic_group": "airport"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_source_uncertain_diagnostic",
+      "document_id": "zhwiki-139616",
+      "language": "zh",
+      "new_revision": 34834979,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=34834979",
+      "old_revision": 34834942,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=34834942",
+      "role": "diagnostic",
+      "size_band": "medium",
+      "source_sha256": [
+        "a7c0b43cd114d05ae6528c46c9a435347297b2dbea77437ffb9fd53d093224a2",
+        "115f63f25d372e6139c2a41d59a2e0bd4ac5275487c12a49d0d564b1bf66492f"
+      ],
+      "title": "锁",
+      "topic_group": "lock"
+    },
+    {
+      "batch": "runs/supplement_comparison_001_source_uncertain_diagnostic",
+      "document_id": "zhwiki-144880",
+      "language": "zh",
+      "new_revision": 47472398,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=47472398",
+      "old_revision": 47452905,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=47452905",
+      "role": "diagnostic",
+      "size_band": "extreme",
+      "source_sha256": [
+        "968e8890b08f88991107bbc20ced24887539aab7db975b39c7e0cee77e30d02e",
+        "8c603dbc4827a636a6a34f44a43129e2bdfdce0c15c7b7529df5a20e7aeee677"
+      ],
+      "title": "交通號誌",
+      "topic_group": "traffic_light"
+    },
+    {
+      "batch": "runs/supplement_comparison_001_source_uncertain_diagnostic",
+      "document_id": "zhwiki-147863",
+      "language": "zh",
+      "new_revision": 20717537,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=20717537",
+      "old_revision": 19697990,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=19697990",
+      "role": "diagnostic",
+      "size_band": "large",
+      "source_sha256": [
+        "e42a57e86c72563bacd56d5a6964433e95e90aa810f6f1b275312ea89c7c3ce8",
+        "ecbea108575392f426c3abf3dd59d2d819f573d99670cd33868b97ea373bb7b0"
+      ],
+      "title": "時鐘",
+      "topic_group": "clock"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_source_uncertain_diagnostic",
+      "document_id": "zhwiki-18615",
+      "language": "zh",
+      "new_revision": 1114183,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=1114183",
+      "old_revision": 1107275,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=1107275",
+      "role": "diagnostic",
+      "size_band": "extreme",
+      "source_sha256": [
+        "a89f41d4e4230c8f6ebcf9d5eb6f2400ec2c1545cb783fef37d402778651ac4b",
+        "3c4c05378b04b37e6c49905fc80773969928d640b472a650590efbdba3bedfa9"
+      ],
+      "title": "指南针",
+      "topic_group": "compass"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_source_uncertain_diagnostic",
+      "document_id": "zhwiki-198421",
+      "language": "zh",
+      "new_revision": 82893636,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=82893636",
+      "old_revision": 82881326,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=82881326",
+      "role": "diagnostic",
+      "size_band": "small",
+      "source_sha256": [
+        "7267dd2eb006f3d891079f30f73d67c7ea6364b66817a63ab55c494b887c9d05",
+        "8768312bf3ae312991710b6f7904a22fcfbb7465f4e5a7e37434c92f7170dec9"
+      ],
+      "title": "电子计算器",
+      "topic_group": "calculator"
+    },
+    {
+      "batch": "runs/supplement_comparison_001_source_uncertain_diagnostic",
+      "document_id": "zhwiki-2793",
+      "language": "zh",
+      "new_revision": 26615538,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=26615538",
+      "old_revision": 26606486,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=26606486",
+      "role": "diagnostic",
+      "size_band": "large",
+      "source_sha256": [
+        "5d1d9e037541018f1bd91f818e943b75d6604177ba210f78a710dbd5dec3d009",
+        "77ca63a559b72f9a168d3c88f2cfdccfd879860925574a4ed8dbe15f6b80c7d9"
+      ],
+      "title": "电视",
+      "topic_group": "television"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_source_uncertain_diagnostic",
+      "document_id": "zhwiki-31271",
+      "language": "zh",
+      "new_revision": 9854669,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=9854669",
+      "old_revision": 9854018,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=9854018",
+      "role": "diagnostic",
+      "size_band": "large",
+      "source_sha256": [
+        "499d4c57ca4ee2ef0332cae93edf1251cad9501bfbe632a9cc4bd3941b345dc4",
+        "09d75621cd400e3844422de422ef12b5a64abf18ebbd6ca515fa73852eec567f"
+      ],
+      "title": "葡萄酒",
+      "topic_group": "wine"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_source_uncertain_diagnostic",
+      "document_id": "zhwiki-359766",
+      "language": "zh",
+      "new_revision": 75869920,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=75869920",
+      "old_revision": 73226467,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=73226467",
+      "role": "diagnostic",
+      "size_band": "small",
+      "source_sha256": [
+        "2aec55230652c2ea9aea007324e4179020d285c7f0e94a88d4ee42c562d22ac4",
+        "38d11e51d317835ad6e136120157f2d86efb8c745109094ca127175cf1746a6a"
+      ],
+      "title": "手套",
+      "topic_group": "glove"
+    },
+    {
+      "batch": "runs/supplement_comparison_001_source_uncertain_diagnostic",
+      "document_id": "zhwiki-3720",
+      "language": "zh",
+      "new_revision": 29862544,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=29862544",
+      "old_revision": 29758130,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=29758130",
+      "role": "diagnostic",
+      "size_band": "medium",
+      "source_sha256": [
+        "ecd8032e5712b002ca81824b907cb36b52a59556f186bcb1a80ad0818c6d7939",
+        "a0300d90a538221cfcb04dcd1d31280c02241ddfc30b71ee52cbc2e312486f7f"
+      ],
+      "title": "无线电",
+      "topic_group": "radio"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_source_uncertain_diagnostic",
+      "document_id": "zhwiki-42573",
+      "language": "zh",
+      "new_revision": 13478302,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=13478302",
+      "old_revision": 13340261,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=13340261",
+      "role": "diagnostic",
+      "size_band": "medium",
+      "source_sha256": [
+        "1f9d8288d2aa6f12879e519eca2ca094d06ef0b8476e9cd5ea8b37311ae9fd6c",
+        "b3a282c1a44416b1bb633eda90d3dfcd4e70925c596445515f1245261778a664"
+      ],
+      "title": "銀行",
+      "topic_group": "bank"
+    },
+    {
+      "batch": "runs/supplement_comparison_001_source_uncertain_diagnostic",
+      "document_id": "zhwiki-48695",
+      "language": "zh",
+      "new_revision": 91393349,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=91393349",
+      "old_revision": 91393310,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=91393310",
+      "role": "diagnostic",
+      "size_band": "extreme",
+      "source_sha256": [
+        "b659285ed7f80e276126cbc9f24c1711b3e1093a6e8a1f71f4298bf216906c17",
+        "a8b314c1811e50297c96238b70d43d0ddf4edb81373d53487ceb4a18591c3694"
+      ],
+      "title": "公共汽車",
+      "topic_group": "bus"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_source_uncertain_diagnostic",
+      "document_id": "zhwiki-50122",
+      "language": "zh",
+      "new_revision": 78849193,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=78849193",
+      "old_revision": 77123427,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=77123427",
+      "role": "diagnostic",
+      "size_band": "small",
+      "source_sha256": [
+        "082c782e985c1f6fc2d90a7030971d547bf7fd41555fe6bf5ce51cd5fb8dc5df",
+        "6556fd8065cd52fb5cb90636056ac9a7bb0a1e97b74002fbda8b017d632466cf"
+      ],
+      "title": "隧道",
+      "topic_group": "tunnel"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_source_uncertain_diagnostic",
+      "document_id": "zhwiki-5425422",
+      "language": "zh",
+      "new_revision": 41255191,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=41255191",
+      "old_revision": 41255169,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=41255169",
+      "role": "diagnostic",
+      "size_band": "extreme",
+      "source_sha256": [
+        "8c5f18b11ff1b27ddf258f18685b1680a752c5e7c69b36313c8e3c0bc95d08f3",
+        "2c287d3f3195c7adc49637c7ba490f93533abeb8348e59e08f3a30c54a6a4fa5"
+      ],
+      "title": "食盐",
+      "topic_group": "salt"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_source_uncertain_diagnostic",
+      "document_id": "zhwiki-72874",
+      "language": "zh",
+      "new_revision": 34156482,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=34156482",
+      "old_revision": 34137605,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=34137605",
+      "role": "diagnostic",
+      "size_band": "small",
+      "source_sha256": [
+        "2f167ceb1cbc9905ac72278bd8ce13f83f7323313c62e77bccbe84d3d8bfb636",
+        "1a0f9a539bc3b95ab9f0e9865935237e63d06c6e30a57f7ac22f57ff9676e980"
+      ],
+      "title": "蜂蜜",
+      "topic_group": "honey"
+    },
+    {
+      "batch": "runs/supplement_comparison_001_source_uncertain_diagnostic",
+      "document_id": "zhwiki-75266",
+      "language": "zh",
+      "new_revision": 15175682,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=15175682",
+      "old_revision": 15169185,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=15169185",
+      "role": "diagnostic",
+      "size_band": "large",
+      "source_sha256": [
+        "23bef5b3133fe4653730614313d117a3d326f725b090ffe4cfaaf08dc73e151b",
+        "cc9b3918d62f594cb1a96a6d8ad9cfcfbe3c8c5ed887e1047a2c0ba2b5c9eec8"
+      ],
+      "title": "电池",
+      "topic_group": "battery"
+    },
+    {
+      "batch": "runs/comparison_002",
+      "document_id": "enwiki-10568",
+      "language": "en",
+      "new_revision": 1284624142,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=1284624142",
+      "old_revision": 1284611699,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=1284611699",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "9e8cd1edd94a89f882e52f76d2e076b4895beb3b015576fc2363c54a06c5d8b5",
+        "39039a0e44827713dfe05e37b636972c9031a0a11a854696dc87da31e2ff2887"
+      ],
+      "title": "Association football",
+      "topic_group": "association_football"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "enwiki-11846",
+      "language": "en",
+      "new_revision": 12024174,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=12024174",
+      "old_revision": 12024149,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=12024149",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "5633c8998d556117bd7ba97da19ac128e913395804ccd60d95137c27bf0f6d9f",
+        "39bdd4624891ad62a0b3349d5267318f96c0d6c5e4bac329695fffb6efa44184"
+      ],
+      "title": "Guitar",
+      "topic_group": "guitar"
+    },
+    {
+      "batch": "runs/comparison_002",
+      "document_id": "enwiki-12581",
+      "language": "en",
+      "new_revision": 944603057,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=944603057",
+      "old_revision": 944598274,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=944598274",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "d0b1dda25c8a0a191cb99d2f7c997321f69dafc781cd362342f92ac267162699",
+        "25ae42bac825ac64ca3323f7e41ca0a604642336f9bf5ddc46158962273ff3ee"
+      ],
+      "title": "Glass",
+      "topic_group": "glass"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "enwiki-13712130",
+      "language": "en",
+      "new_revision": 24095612,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=24095612",
+      "old_revision": 24093097,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=24093097",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "9455b5875561bac289644c74148c85f9fbda8a94d0d7833859edff3dd58b83d0",
+        "69d8652e20dc5ec8db10039bf4e8ec853d3da0e1dc649f12a15e4ae8d566e4a5"
+      ],
+      "title": "Skateboard",
+      "topic_group": "skateboard"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "enwiki-14276",
+      "language": "en",
+      "new_revision": 26430371,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=26430371",
+      "old_revision": 26030690,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=26030690",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "3b291fa5fc2bda8da0a183863e444b4741af1fcb374a14dc420616cfe764f24e",
+        "1fcb625de0f7a27f87caf2c9b3a49ff2aea425bc1d6828896b34855db2229045"
+      ],
+      "title": "Hotel",
+      "topic_group": "hotel"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "enwiki-147518",
+      "language": "en",
+      "new_revision": 642702525,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=642702525",
+      "old_revision": 639994228,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=639994228",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "22bc38860f40c1294cb8eb9ad1b01bfdc036c8d402d954be4bfa9abb2b151706",
+        "8c780d94799f6d709040f425d36ac5438032b56279eb4831c0729cc710e30406"
+      ],
+      "title": "Ladder",
+      "topic_group": "ladder"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "enwiki-147728",
+      "language": "en",
+      "new_revision": 86349410,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=86349410",
+      "old_revision": 85051279,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=85051279",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "1d9c0f9fddfeab58f4954783b7d4525f5f1277ac1b12640bcf664e4d99d578b6",
+        "27f4be5c1489d3fd0b6e9efe147ff5496ba93d771f61cbd60a9bef936ac56ecc"
+      ],
+      "title": "Toothbrush",
+      "topic_group": "toothbrush"
+    },
+    {
+      "batch": "runs/supplement_comparison_001_primary_ai_consistent",
+      "document_id": "enwiki-15368428",
+      "language": "en",
+      "new_revision": 1316832729,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=1316832729",
+      "old_revision": 1314792748,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=1314792748",
+      "role": "primary",
+      "size_band": "extreme",
+      "source_sha256": [
+        "41ddd46fe3bababc68817af8057b1a7beba4106e2429444a0b91d4540d5f3968",
+        "da4a11979fb0d1e30aac8a702708204a65ff2f023bba8d8372c04588bf12bb92"
+      ],
+      "title": "Radio",
+      "topic_group": "radio"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "enwiki-165767",
+      "language": "en",
+      "new_revision": 113940903,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=113940903",
+      "old_revision": 113296794,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=113296794",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "a35f32395f20b0386602e7e5bffbe563ccb8aba590c869a1227a0cf3187d53e1",
+        "0f234ac5f441b44304e37eef07272ac9d17a0ed77deafc7667134c4db76459d5"
+      ],
+      "title": "Towel",
+      "topic_group": "towel"
+    },
+    {
+      "batch": "runs/comparison_002",
+      "document_id": "enwiki-166459",
+      "language": "en",
+      "new_revision": 1026063347,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=1026063347",
+      "old_revision": 1026018262,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=1026018262",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "0c4cb9cc007bbd5f02da87bc00a9f653b7445d24557c11a64a8b98c2d8d2d2f2",
+        "00297678124f2ea32d1e339bb5e7fd6e0c398d80599bc16014074d9746fc0d36"
+      ],
+      "title": "Park",
+      "topic_group": "park"
+    },
+    {
+      "batch": "runs/comparison_002",
+      "document_id": "enwiki-172111",
+      "language": "en",
+      "new_revision": 1370129143,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=1370129143",
+      "old_revision": 1370128228,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=1370128228",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "c21bb82c134bac9b7caa91f6c97e532a1a49c3e84cfd28797cf85369031d0cf8",
+        "e74179e97eadc6b83e8d2021f4568914547816a14754e96d152c2736d359dc9a"
+      ],
+      "title": "Washing machine",
+      "topic_group": "washing_machine"
+    },
+    {
+      "batch": "runs/comparison_002",
+      "document_id": "enwiki-17727",
+      "language": "en",
+      "new_revision": 1261777514,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=1261777514",
+      "old_revision": 1261453646,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=1261453646",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "1f6e04123aa0f1302f0a83c01601374ced7f1757c4038b0335373b975ae6534f",
+        "462fc90410627b29cfecd6c09de19504dd04c9288158b39d28e8f53211defbfd"
+      ],
+      "title": "Library",
+      "topic_group": "library"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "enwiki-18062",
+      "language": "en",
+      "new_revision": 9062507,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=9062507",
+      "old_revision": 9062483,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=9062483",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "a51d07099cda3dcefa0372d88c70ce0af0961ad98de23e6f77305a74b9af1dde",
+        "78b5d29b5c710d869a0e9ae304571b1051bad8719498190a1daf550198742194"
+      ],
+      "title": "Leather",
+      "topic_group": "leather"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "enwiki-18842281",
+      "language": "en",
+      "new_revision": 90407539,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=90407539",
+      "old_revision": 90407488,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=90407488",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "8fd6c4eb0f2b82e14b52d2aa0b5bbef84c42eeb560b008ddbdc6885972f2c7cd",
+        "0e2c24e2d8d6ff9396933f921a1a38b2013c9c8c22d7b6520c7ceba20f6dc1e8"
+      ],
+      "title": "Computer keyboard",
+      "topic_group": "computer_keyboard"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "enwiki-18994221",
+      "language": "en",
+      "new_revision": 238303698,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=238303698",
+      "old_revision": 235098454,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=235098454",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "247ae142e38a8407580b15a92125d7e6bccebf902614218ff7724dc2afb07836",
+        "3bb42ce8f04626487b564a3263cc4046d959f1a78517b984bde27c473d19912b"
+      ],
+      "title": "Hospital",
+      "topic_group": "hospital"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "enwiki-192013",
+      "language": "en",
+      "new_revision": 71633772,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=71633772",
+      "old_revision": 71629343,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=71629343",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "e0e22c70b83002802be5bed4b1ce8d19272924c0603e78a2f2b1e20bab0b07c6",
+        "095b212993ded94ccf222ab338d1ebc7541ec9399be96932fb9fcd6f64f8245b"
+      ],
+      "title": "Saw",
+      "topic_group": "saw"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "enwiki-19568",
+      "language": "en",
+      "new_revision": 49644416,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=49644416",
+      "old_revision": 49605670,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=49605670",
+      "role": "primary",
+      "size_band": "large",
+      "source_sha256": [
+        "3e5069b6ce91920bf8cc76ef9e4b24222f9e8d416659c8bdb16991d9e832e536",
+        "4fbaf036dad935023fa1e2ef63215688a0c0917bb043646f70188fcb224bc0ea"
+      ],
+      "title": "Microscope",
+      "topic_group": "microscope"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "enwiki-19714",
+      "language": "en",
+      "new_revision": 38397205,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=38397205",
+      "old_revision": 38397184,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=38397184",
+      "role": "primary",
+      "size_band": "extreme",
+      "source_sha256": [
+        "ae7b5ad585b838e6186acac126795767ac0d70a91cb6cd9cbfc6bf4bb9cbdc08",
+        "1e23d56215066fcbe6697788bc635dce864a03143bf3c25989d4750b5b3bff45"
+      ],
+      "title": "Milk",
+      "topic_group": "milk"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "enwiki-1988889",
+      "language": "en",
+      "new_revision": 382464794,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=382464794",
+      "old_revision": 382457968,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=382457968",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "69cf2d5045325ad91b59f68af467bb3cf8539c3259d34a481ce3791f5e282924",
+        "5d7efc5dc2c31d03372df3e96be13fcfbd6f9fa574d5b13ff88d5a9b4b2fe873"
+      ],
+      "title": "Lipstick",
+      "topic_group": "lipstick"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "enwiki-22112840",
+      "language": "en",
+      "new_revision": 37600424,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=37600424",
+      "old_revision": 37599138,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=37599138",
+      "role": "primary",
+      "size_band": "large",
+      "source_sha256": [
+        "158f4b65da3a6aba83f155efba4b576c57922f4f3cae6bbc30a5b7e19a135bc7",
+        "8157b2d238f6d5ca38e0994efba024c7b9c28cf60524986a970ddad12262677c"
+      ],
+      "title": "Newspaper",
+      "topic_group": "newspaper"
+    },
+    {
+      "batch": "runs/comparison_002",
+      "document_id": "enwiki-24508",
+      "language": "en",
+      "new_revision": 855298761,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=855298761",
+      "old_revision": 853656419,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=853656419",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "d689a776881fdc7dbd800f51d2bb098955acb0ccb7a17416003b8ab76a51970f",
+        "12cfcad45cd426d2708fbc5337b60bfcbf45ce58d9ef324adfb2c4e4ef5b0a18"
+      ],
+      "title": "Pencil",
+      "topic_group": "pencil"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "enwiki-256015",
+      "language": "en",
+      "new_revision": 4046443,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=4046443",
+      "old_revision": 4045061,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=4045061",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "5538e85c477d2e3d77baddfae1ce76316ea3f1fa197e66469485c8dce940ccfd",
+        "51c4fce91b847d12a34d90d00f51bd3a688d3c5dfc7a22841bee6bbe2df15da6"
+      ],
+      "title": "Stairs",
+      "topic_group": "stairs"
+    },
+    {
+      "batch": "runs/supplement_comparison_001_primary_ai_consistent",
+      "document_id": "enwiki-25897",
+      "language": "en",
+      "new_revision": 89256712,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=89256712",
+      "old_revision": 89255789,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=89255789",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "36276f0d1ae45104ed97df9931ba871e9b4e8bc001f5c79ea283a6ecdecd175c",
+        "a986742d1c93ece668348729be2aa74686e37f3c532935b6c543229af5a4123a"
+      ],
+      "title": "Road",
+      "topic_group": "road"
+    },
+    {
+      "batch": "runs/comparison_002",
+      "document_id": "enwiki-27999",
+      "language": "en",
+      "new_revision": 1071953867,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=1071953867",
+      "old_revision": 1071885535,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=1071885535",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "2d5bc2aff3f174471b862565393b906a456b7ae87392bdc23f03cf8c91f373de",
+        "adc993772f9ab1526a69002fe807e53194325b3f795f54055cb0d5be5988a3c4"
+      ],
+      "title": "Swimming",
+      "topic_group": "swimming"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "enwiki-29773",
+      "language": "en",
+      "new_revision": 5836996,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=5836996",
+      "old_revision": 5836965,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=5836965",
+      "role": "primary",
+      "size_band": "large",
+      "source_sha256": [
+        "2a7d3ee28240544c3ac003f44aa0bac0ae59eeafe87681fc9073cf48ebe2f1a2",
+        "af8693d79ea65ab72638532c5862a52c7b82becea88e62c3cbd0b384f64803a8"
+      ],
+      "title": "Tennis",
+      "topic_group": "tennis"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "enwiki-298232",
+      "language": "en",
+      "new_revision": 122833663,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=122833663",
+      "old_revision": 122690777,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=122690777",
+      "role": "primary",
+      "size_band": "large",
+      "source_sha256": [
+        "e5776f27cc97abcf95399d48a59001a984c3d15c83d18dacf091424649ee41cd",
+        "8c6d1435921205631f94ef49af419b01a2c46e35fa2d45bdf7fab1cfa0191c01"
+      ],
+      "title": "Necktie",
+      "topic_group": "necktie"
+    },
+    {
+      "batch": "runs/supplement_comparison_001_primary_ai_consistent",
+      "document_id": "enwiki-29831",
+      "language": "en",
+      "new_revision": 19873864,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=19873864",
+      "old_revision": 19870042,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=19870042",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "d0ac708c6e38f084d6859a35af6200c79e084481195e2a3b93e15fd5fc870ba7",
+        "96f8e4d83393fca2cd6c79bcd01782810231de15e5e143767d9917fbe30ac318"
+      ],
+      "title": "Television",
+      "topic_group": "television"
+    },
+    {
+      "batch": "runs/supplement_comparison_001_primary_ai_consistent",
+      "document_id": "enwiki-30003",
+      "language": "en",
+      "new_revision": 2463233,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=2463233",
+      "old_revision": 2463098,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=2463098",
+      "role": "primary",
+      "size_band": "large",
+      "source_sha256": [
+        "96d5f50fd015dac1cb292f94fc23f884ec5c2268772f410a0d2aa25951a5a655",
+        "38a18166d4654f00475630f7c0f1d9bfb53171a63b26fa5635d3d88e11c8c017"
+      ],
+      "title": "Telephone",
+      "topic_group": "telephone"
+    },
+    {
+      "batch": "runs/comparison_002",
+      "document_id": "enwiki-30598",
+      "language": "en",
+      "new_revision": 1053568605,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=1053568605",
+      "old_revision": 1053566852,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=1053566852",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "2f8bc42a2428e0a1fabd4f39fb317e36cad20e577613be24d31fadb2ee64f8dc",
+        "c9b75be6c4bb9bd8070f8a1663e64554122cf30e97c9401ce7798be89de442ad"
+      ],
+      "title": "Train",
+      "topic_group": "train"
+    },
+    {
+      "batch": "runs/comparison_002",
+      "document_id": "enwiki-3397",
+      "language": "en",
+      "new_revision": 1335399128,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=1335399128",
+      "old_revision": 1335398308,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=1335398308",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "6ac9755ce7f3e53b1a8e7ee14902d20b059fe751689e2089edb7a4631778947b",
+        "7aed39166b0d2c66643b0e20aca4c128baa92707ba34d9a6b88060e77a3ed2da"
+      ],
+      "title": "Bridge",
+      "topic_group": "bridge"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "enwiki-36581",
+      "language": "en",
+      "new_revision": 21590750,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=21590750",
+      "old_revision": 21311743,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=21311743",
+      "role": "primary",
+      "size_band": "extreme",
+      "source_sha256": [
+        "b36cc08bf0560a24efe51d054e42a7b332f7aa668ffe3feecde97e215f1970b6",
+        "e157e3ccd048aed892a94e90d9a85c7a6c2052061b6f9413bec0dfa3f028c0c1"
+      ],
+      "title": "Fishing",
+      "topic_group": "fishing"
+    },
+    {
+      "batch": "runs/comparison_002",
+      "document_id": "enwiki-36969",
+      "language": "en",
+      "new_revision": 1093462285,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=1093462285",
+      "old_revision": 1092950060,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=1092950060",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "6b7043d7b407604ca7f9dccf3204621e200f9c884e3367ce3326b112b5862027",
+        "bca57bba9f96c9653e21ec19df44930bff47059dbbdc5aa5bfc598734e50e0ed"
+      ],
+      "title": "Bread",
+      "topic_group": "bread"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "enwiki-370815",
+      "language": "en",
+      "new_revision": 83754877,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=83754877",
+      "old_revision": 83748697,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=83748697",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "697b384aa88e93489476cfd2da667fa5d0396132cd0bd97a148e40dea7f1d902",
+        "5f74cfd8a7560991167dbf8aedcba849392f1b91e123bdc5f7c0a4867b8879ab"
+      ],
+      "title": "Coffeehouse",
+      "topic_group": "coffeehouse"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "enwiki-373775",
+      "language": "en",
+      "new_revision": 708826135,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=708826135",
+      "old_revision": 704639380,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=704639380",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "7101c30de2d44cc066dec94efe614ac08441887c47b63535f62fe62930672df9",
+        "8b60dc691effe65dfcafa08d95f976cfe1e4782d2c3cadd8d21e142e774c34d8"
+      ],
+      "title": "Comb",
+      "topic_group": "comb"
+    },
+    {
+      "batch": "runs/supplement_comparison_001_primary_ai_consistent",
+      "document_id": "enwiki-37585",
+      "language": "en",
+      "new_revision": 1059550016,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=1059550016",
+      "old_revision": 1059057995,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=1059057995",
+      "role": "primary",
+      "size_band": "large",
+      "source_sha256": [
+        "54a9954687fd5d65d571cc2f5f240b9142be0719778957fad60e5d7b403f2d2c",
+        "a6ba47d397f07dadee82485d4eb133bd7cbec53570ff6333aa539d149649547d"
+      ],
+      "title": "Museum",
+      "topic_group": "museum"
+    },
+    {
+      "batch": "runs/supplement_comparison_001_primary_ai_consistent",
+      "document_id": "enwiki-4146",
+      "language": "en",
+      "new_revision": 1364003944,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=1364003944",
+      "old_revision": 1362796613,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=1362796613",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "ec4471132d8266cd829f37705e79bcacc237eb4f3dd4f5e6127660a9cddd9798",
+        "7eca16344e33667b015a72aa31ae14e019eadd15be7f56501c547074c2a2ae7b"
+      ],
+      "title": "Bus",
+      "topic_group": "bus"
+    },
+    {
+      "batch": "runs/comparison_002",
+      "document_id": "enwiki-43490",
+      "language": "en",
+      "new_revision": 1109920742,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=1109920742",
+      "old_revision": 1109891258,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=1109891258",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "0a27315b314e71f3abaad56f12f4319a1bc8a360458a74bee2ae2acd0df41e64",
+        "44acd4e2365c99c3b266387823c745ec7c579a243c004f86770276860a91430a"
+      ],
+      "title": "Windmill",
+      "topic_group": "windmill"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "enwiki-445536",
+      "language": "en",
+      "new_revision": 399921951,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=399921951",
+      "old_revision": 399606935,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=399606935",
+      "role": "primary",
+      "size_band": "large",
+      "source_sha256": [
+        "dc019c4baa3d0cdcb899e8f1c567c4a2e07043f19bcb2511f4e544d38b2a3cd8",
+        "0a8839f43e51f0023fc36d2801e6634c512403d1da7c651b0d6b23061f9e4a0e"
+      ],
+      "title": "Oven",
+      "topic_group": "oven"
+    },
+    {
+      "batch": "runs/comparison_002",
+      "document_id": "enwiki-44723",
+      "language": "en",
+      "new_revision": 1315481250,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=1315481250",
+      "old_revision": 1315391155,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=1315391155",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "1e91a1faf66b7b9608214d72c3182cf4cf2251fe467e97a79a75c81c26692f8c",
+        "94c5970157b372ac533c624f7c279733dd9f3fc184d775684374082d98922151"
+      ],
+      "title": "Printing",
+      "topic_group": "printing"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "enwiki-45871",
+      "language": "en",
+      "new_revision": 57627181,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=57627181",
+      "old_revision": 57530557,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=57530557",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "0f53c23419fd6e7c6387107ec1aed25d09a2500cacf63c4eadb3a9a2bba0a69d",
+        "a1d5a8f30759dc71a07075b54265bc9e5c105cbd620694dfeb1cdbbeb21adf56"
+      ],
+      "title": "Loudspeaker",
+      "topic_group": "loudspeaker"
+    },
+    {
+      "batch": "runs/supplement_comparison_001_primary_ai_consistent",
+      "document_id": "enwiki-49105",
+      "language": "en",
+      "new_revision": 90805153,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=90805153",
+      "old_revision": 90805088,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=90805088",
+      "role": "primary",
+      "size_band": "large",
+      "source_sha256": [
+        "15138acbc587a20fbfdff110873c0e13468769f930b3d4ad7075c2fcc75b4616",
+        "507f5cccee709cf5ca3751bb52f19ce11119bb6296939d6ab66be7876e2c84a8"
+      ],
+      "title": "Vacuum cleaner",
+      "topic_group": "vacuum_cleaner"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "enwiki-50469",
+      "language": "en",
+      "new_revision": 10082153,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=10082153",
+      "old_revision": 10082128,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=10082128",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "f4d2c251ec75b7dcf374b28b4a5ab6ac4e2a612c67e845ca2cdf98f22049a698",
+        "178b0ee2722341431867cdc48c82c31bf52ba2bc7e9fba927eb2de961960ca6c"
+      ],
+      "title": "Garlic",
+      "topic_group": "garlic"
+    },
+    {
+      "batch": "runs/supplement_comparison_001_primary_ai_consistent",
+      "document_id": "enwiki-50771",
+      "language": "en",
+      "new_revision": 557593687,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=557593687",
+      "old_revision": 556415803,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=556415803",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "c1af3e2a0f71f33aa59ec8756403ba6bdd72f84f39eabc5c4195b8ca1c1ac2f8",
+        "d26bb53b897ae83c084f56ee5aa696606369377dca81b4ec523acdd7eb77e504"
+      ],
+      "title": "Ferry",
+      "topic_group": "ferry"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "enwiki-509748",
+      "language": "en",
+      "new_revision": 66921941,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=66921941",
+      "old_revision": 66069216,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=66069216",
+      "role": "primary",
+      "size_band": "large",
+      "source_sha256": [
+        "ab39f896f020550b5a20d1dc0431909da5aff83133bfcbbae7e5925a95ecdd1a",
+        "f440e9fe59a372107c09e18a98415482d8552143493f04c293d66d89ff8d572c"
+      ],
+      "title": "Parking lot",
+      "topic_group": "parking_lot"
+    },
+    {
+      "batch": "runs/comparison_002",
+      "document_id": "enwiki-51892",
+      "language": "en",
+      "new_revision": 1132140279,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=1132140279",
+      "old_revision": 1132139200,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=1132139200",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "6919821c8a078ea9b0f132bcf9792b14a4afe7ad02dcb6797fc1eff85e28eab0",
+        "1433a6883c1506aed443e8ad6d30de442932f78622c0fa86e954f2f8eb4b3a36"
+      ],
+      "title": "Textile",
+      "topic_group": "textile"
+    },
+    {
+      "batch": "runs/comparison_002",
+      "document_id": "enwiki-52648",
+      "language": "en",
+      "new_revision": 1162008972,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=1162008972",
+      "old_revision": 1161967973,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=1161967973",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "44759e390474af092e93028a11d0fecec8cc9a46fc674e38d2918b215ee00a2c",
+        "00e628b92667b49e317b7ff11cf6c7437168b0465c4297dfd502949736962304"
+      ],
+      "title": "Camera",
+      "topic_group": "camera"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "enwiki-56444",
+      "language": "en",
+      "new_revision": 15372340,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=15372340",
+      "old_revision": 15372030,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=15372030",
+      "role": "primary",
+      "size_band": "large",
+      "source_sha256": [
+        "7220ad92f8b44405988be1e2b229b86ef9760e2124282f27a27916ae7fa47854",
+        "c8236ac3031ed3a0d4081504f70aa53051a2b30801d499530199c4587382579f"
+      ],
+      "title": "Jeans",
+      "topic_group": "jeans"
+    },
+    {
+      "batch": "runs/comparison_002",
+      "document_id": "enwiki-57875",
+      "language": "en",
+      "new_revision": 1151109993,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=1151109993",
+      "old_revision": 1150672964,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=1150672964",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "358bf44bc908a65291d87e76bb23f436259a344216aa2a33c43d5190ce8b814f",
+        "78d906d45df9cd0f2a8e6abe0538109a074692ce9f4904b83b52f91ece5ee059"
+      ],
+      "title": "Soap",
+      "topic_group": "soap"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "enwiki-584469",
+      "language": "en",
+      "new_revision": 611286423,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=611286423",
+      "old_revision": 611285107,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=611285107",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "7f2dd4d4a2f59c3b8be2716b36e1d2309b2e2e425b7c80b52eaf5b4e661c6121",
+        "452cb8d156e386136c6a35eb315023d486da7974559be9fdf71085226346a737"
+      ],
+      "title": "Kitchen stove",
+      "topic_group": "kitchen_stove"
+    },
+    {
+      "batch": "runs/supplement_comparison_001_primary_ai_consistent",
+      "document_id": "enwiki-60883",
+      "language": "en",
+      "new_revision": 12317533,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=12317533",
+      "old_revision": 12314644,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=12314644",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "047b4d21e906146c26fc31e46f0203d71c3402e1b8c96869cc827cb941c4e1f6",
+        "f36f424e0c1dbadfc82cc8567d1bee4783ce26dcab8417fb03254df22debfbbf"
+      ],
+      "title": "Watch",
+      "topic_group": "watch"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "enwiki-61260",
+      "language": "en",
+      "new_revision": 2324916,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=2324916",
+      "old_revision": 2305740,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=2305740",
+      "role": "primary",
+      "size_band": "large",
+      "source_sha256": [
+        "0bad790f3dd7dd0ebdb4c00e92b05715a5d89c807bcb5aed9030c698aad9d5bd",
+        "e216d30d901696e03e400fed36d605e4584f3fb85150133eeb753aa0ffaa9cdb"
+      ],
+      "title": "Filling station",
+      "topic_group": "filling_station"
+    },
+    {
+      "batch": "runs/supplement_comparison_001_primary_ai_consistent",
+      "document_id": "enwiki-6449",
+      "language": "en",
+      "new_revision": 6649471,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=6649471",
+      "old_revision": 6649408,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=6649408",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "b5d56e63798a52974e80797b88d094a60024168fce597b88191bb2731f78aa44",
+        "b1b740e8c0b3a794175a519043956425277fc0698ea821c4557848837abfa766"
+      ],
+      "title": "Clock",
+      "topic_group": "clock"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "enwiki-6458",
+      "language": "en",
+      "new_revision": 265367872,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=265367872",
+      "old_revision": 265367144,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=265367144",
+      "role": "primary",
+      "size_band": "extreme",
+      "source_sha256": [
+        "031ce92140386db6c17b506d1cedb46865405759e4a6f8e5adbb495bddeb44b5",
+        "5bd077982915bc4630dc9a83dac70babd7239fb18f05e0a9fd45778f80f69c0b"
+      ],
+      "title": "Ceramic",
+      "topic_group": "ceramic"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "enwiki-7593",
+      "language": "en",
+      "new_revision": 23522145,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=23522145",
+      "old_revision": 23504857,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=23504857",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "526667f3d6227618b25a098f80e21ac4ce71aece9bfa8a4b7f368189fd66ba54",
+        "86a7804b3e1ffd4a4d166ddc34071b9ef3cd765d0f63e5ab7718092a932619e0"
+      ],
+      "title": "Calculator",
+      "topic_group": "calculator"
+    },
+    {
+      "batch": "runs/supplement_comparison_001_primary_ai_consistent",
+      "document_id": "enwiki-81036",
+      "language": "en",
+      "new_revision": 1328104276,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=1328104276",
+      "old_revision": 1301585486,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=1301585486",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "33ef1d2c3811a951dcbb41048df97771ef037893a92698b0f18d21da8460809c",
+        "71b14a9270ae7dad74bd48bded42bde252bb1d1bdefe626a351368993cb10085"
+      ],
+      "title": "Dishwasher",
+      "topic_group": "dishwasher"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "enwiki-85012",
+      "language": "en",
+      "new_revision": 152486168,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=152486168",
+      "old_revision": 150865923,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=150865923",
+      "role": "primary",
+      "size_band": "large",
+      "source_sha256": [
+        "41952e37bebdd383843a4bd64c21d0b8156f9f40a90801fe6129bd1a195666b8",
+        "e3afa264fb9752472c6b712cc1b97c0f89a869a23f4a4cbf0abbef8fd981c870"
+      ],
+      "title": "Sewing machine",
+      "topic_group": "sewing_machine"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "enwiki-8637",
+      "language": "en",
+      "new_revision": 24441236,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=24441236",
+      "old_revision": 22501595,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=22501595",
+      "role": "primary",
+      "size_band": "large",
+      "source_sha256": [
+        "32782072ccaa4226601ac0fc2644e32a9d30dbae057021901d7abab6e2e1d401",
+        "58395420325a2b344af8732a344ff96f1745ff682d916f79a566de9f43f2552d"
+      ],
+      "title": "Door",
+      "topic_group": "door"
+    },
+    {
+      "batch": "runs/supplement_comparison_001_primary_ai_consistent",
+      "document_id": "enwiki-9096372",
+      "language": "en",
+      "new_revision": 48901166,
+      "new_url": "https://en.wikipedia.org/w/index.php?oldid=48901166",
+      "old_revision": 48546531,
+      "old_url": "https://en.wikipedia.org/w/index.php?oldid=48546531",
+      "role": "primary",
+      "size_band": "extreme",
+      "source_sha256": [
+        "7e6c2d4702e3ef41c10d2b528d84be45f69dd67c8bfd6ac59fd9764d8178802b",
+        "6ffda7b66aeb69fb33efd165418aec8fd2c53b3f3084e42b7e03a23ee2cf8204"
+      ],
+      "title": "Zoo",
+      "topic_group": "zoo"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-100115",
+      "language": "zh",
+      "new_revision": 43602809,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=43602809",
+      "old_revision": 43602655,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=43602655",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "a9cb90dc8eeabbf0b01bcf5eaa6b096d0ff12faee36f848227d96d1e5e018a35",
+        "52e37ebd83a160a71c08a46caadda0b913fb7c0e70ea1eb2e8b3d379d6622f6c"
+      ],
+      "title": "白熾燈",
+      "topic_group": "light_bulb"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-100389",
+      "language": "zh",
+      "new_revision": 42442926,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=42442926",
+      "old_revision": 42018184,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=42018184",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "6293a8fd41612cd1ff06217ef0b2a798ea3523373c28a36ef9bca90b1ae8d06a",
+        "7bfa142dc4f1edfbe7bf1e8bc5ad66b0725b936bf9a954a002c57a8cd3f91d25"
+      ],
+      "title": "番茄",
+      "topic_group": "tomato"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-109872",
+      "language": "zh",
+      "new_revision": 1860030,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=1860030",
+      "old_revision": 1857312,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=1857312",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "42830a31139160395d9aab1b7bab4cf1cc2b541f2b2cdef8fedec8a7e9b40fbe",
+        "587875cacac57750e5d0864dc60a3506f88439558fbb4bfd756aeb59583fce16"
+      ],
+      "title": "窗",
+      "topic_group": "window"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-1124438",
+      "language": "zh",
+      "new_revision": 8399425,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=8399425",
+      "old_revision": 8375348,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=8375348",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "3a341d5fa1a42cb0be26c476389ce96f14beb2ebfe5af93f109addea45d5d2bc",
+        "f0a25269b0c49f1e745f376714ea216f24a950b08473590b02f56e209f2c2b00"
+      ],
+      "title": "豆腐",
+      "topic_group": "tofu"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-1149632",
+      "language": "zh",
+      "new_revision": 19051903,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=19051903",
+      "old_revision": 19051531,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=19051531",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "389980409b2e35e87038a068d991ed9ae75277d9e6e8d716b7bf96a456ec3245",
+        "859874b037b64210bdd044c1d8cb9dbd9249457945042986f58421313f69c6f2"
+      ],
+      "title": "天然橡胶",
+      "topic_group": "natural_rubber"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-116550",
+      "language": "zh",
+      "new_revision": 25110209,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=25110209",
+      "old_revision": 24899428,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=24899428",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "c22de0f4b56c6cf2b78ced58d9af26debef9fe65f27488c336c55190d7d8bd20",
+        "c6ea3a5f2306c242b43458dd2bddf3eb8e8fb9809bea529ffd58b750c477268f"
+      ],
+      "title": "水泥",
+      "topic_group": "cement"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-119740",
+      "language": "zh",
+      "new_revision": 85079465,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=85079465",
+      "old_revision": 82479357,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=82479357",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "889bad0a362201974a5818fe64b6173f916dd7d60264a976e6b845abbcdb4e67",
+        "c1a798cc16115033288d1184487dcc36249bd80ffb7a6824d3d49776fec317b3"
+      ],
+      "title": "牙刷",
+      "topic_group": "toothbrush"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-127806",
+      "language": "zh",
+      "new_revision": 35465457,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=35465457",
+      "old_revision": 35345705,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=35345705",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "7352abe62b0c4b853d5197abeaff3b57f75e55bfb3bcdc54bcbf0b17dce3b4c9",
+        "4e198d59966e550a36fae333f3b03825b52996e8ca94e58166473c54edc50a69"
+      ],
+      "title": "木材",
+      "topic_group": "wood"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-132000",
+      "language": "zh",
+      "new_revision": 40089643,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=40089643",
+      "old_revision": 39632940,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=39632940",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "c3218883f1b3d588f57c1c792341190808e36ae8422f34d7ca9aa3fbe227750a",
+        "acacde372a5068d67fc9cba3f0ba2816a4cb27371a0941f0d4e569c0fc089ddb"
+      ],
+      "title": "醫院",
+      "topic_group": "hospital"
+    },
+    {
+      "batch": "runs/supplement_comparison_001_primary_ai_consistent",
+      "document_id": "zhwiki-132197",
+      "language": "zh",
+      "new_revision": 58239457,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=58239457",
+      "old_revision": 58239065,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=58239065",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "7bc0bc2b72a5312e8c24db500040d5e1e3a411a101323dc94fed14ba722719a1",
+        "56e7aff7b5dc54135b38126c67f69471e7882694ea630865fbbc46aee12a4d79"
+      ],
+      "title": "微波炉",
+      "topic_group": "microwave_oven"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-154220",
+      "language": "zh",
+      "new_revision": 13391042,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=13391042",
+      "old_revision": 13382154,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=13382154",
+      "role": "primary",
+      "size_band": "large",
+      "source_sha256": [
+        "947f554cef41f30e1618eeecdd10048bdb33f74675b4bd250c2a4245d7a00f9e",
+        "755c207c3f6114eeae06f486a810f78aae187e148f5f195a2a6e024d1d59a421"
+      ],
+      "title": "打印机",
+      "topic_group": "printer"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-167859",
+      "language": "zh",
+      "new_revision": 58830243,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=58830243",
+      "old_revision": 58329932,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=58329932",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "84b457a637fefa8cd0f19960aa3750188d0831e8d9c1d3a04dbff813aa207957",
+        "70454b1287939ab75af8cec8eb54ba5521831123274e78e6d6ada3e382e8eaa2"
+      ],
+      "title": "蜡烛",
+      "topic_group": "candle"
+    },
+    {
+      "batch": "runs/comparison_002",
+      "document_id": "zhwiki-16988",
+      "language": "zh",
+      "new_revision": 22560422,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=22560422",
+      "old_revision": 22523749,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=22523749",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "1b7686cfd8a1d5ddd1c37e5b66a6f89633234693da7d67484cf9d65237b92587",
+        "8fdefde341735a6a9817db8c39603189d359b93b895ce087da51a9c107d1b2dc"
+      ],
+      "title": "照相機",
+      "topic_group": "camera"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-182419",
+      "language": "zh",
+      "new_revision": 4709985,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=4709985",
+      "old_revision": 4708501,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=4708501",
+      "role": "primary",
+      "size_band": "large",
+      "source_sha256": [
+        "6bb9c081d3e2948a9b2e3c9b596d3220a5f1fc658611c96faaa95041319aba85",
+        "60d44c068dc7ddc8e5d16079a254517ec4403bfd90c7bf9f71c604a3738b830c"
+      ],
+      "title": "耳機",
+      "topic_group": "headphones"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-185812",
+      "language": "zh",
+      "new_revision": 93396170,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=93396170",
+      "old_revision": 93385173,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=93385173",
+      "role": "primary",
+      "size_band": "large",
+      "source_sha256": [
+        "4e5dc31f6e160fb69803dbfe3a63cf892fac966bc80d4741186060f439c475de",
+        "2b866044f45db5108d829a132cf7b128aac30a8da4f27deb576950536eaaddf5"
+      ],
+      "title": "眼鏡",
+      "topic_group": "glasses"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-185940",
+      "language": "zh",
+      "new_revision": 83332610,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=83332610",
+      "old_revision": 83226833,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=83226833",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "7a742ea3dbe68474b82317a2ce30ae17e557e0ce0d4211d50f3bd86e262f7be0",
+        "6906c554841d6f6ae454e59de842d688fb838aaff04b0dc7d136f2fd2912b928"
+      ],
+      "title": "钉子",
+      "topic_group": "nail"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-194298",
+      "language": "zh",
+      "new_revision": 93441378,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=93441378",
+      "old_revision": 93441284,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=93441284",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "606fe764f41e21764688b5a50ff738eae8870b0aaf8544f2896445aeb784b7a9",
+        "4c9a27e24c629e4267cbef8ee32580b3c0053971cda0cbc022db55779f57de59"
+      ],
+      "title": "酸奶",
+      "topic_group": "yogurt"
+    },
+    {
+      "batch": "runs/supplement_comparison_001_primary_ai_consistent",
+      "document_id": "zhwiki-2107",
+      "language": "zh",
+      "new_revision": 12793436,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=12793436",
+      "old_revision": 12777143,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=12777143",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "615c24cc2538f3a1fffc8a256fd013d5e3d67993eb51a2744790d82140f095e3",
+        "99d3c64c6c2d77e718c1d477136c1857ffdf7c74b0d7b29fcb3fad9647cdfc22"
+      ],
+      "title": "博物馆",
+      "topic_group": "museum"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-213066",
+      "language": "zh",
+      "new_revision": 5368678,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=5368678",
+      "old_revision": 5357736,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=5357736",
+      "role": "primary",
+      "size_band": "large",
+      "source_sha256": [
+        "ec520617b4e36001db63db42a315a12b680ba96ffb9abdec42a461fd769e088f",
+        "53d788609fb99bc5ca63ba84041b79e4110bedaf9039cc4ff2f7da5283adc9d8"
+      ],
+      "title": "黄油",
+      "topic_group": "butter"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-214572",
+      "language": "zh",
+      "new_revision": 13144123,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=13144123",
+      "old_revision": 13141681,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=13141681",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "b42f0859e1d1f1e62d05eaf5cbfffa2ca62e7fe580a50203668bc20b0d929ff6",
+        "1f51448032b1a377bea3d4d8a8c9e8ccedae62e94de1af719d829678609930a7"
+      ],
+      "title": "酒店",
+      "topic_group": "hotel"
+    },
+    {
+      "batch": "runs/comparison_002",
+      "document_id": "zhwiki-221907",
+      "language": "zh",
+      "new_revision": 20943246,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=20943246",
+      "old_revision": 20940632,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=20940632",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "e5e278d6dd2c2b688866d6650157ae75b68720bf328a5a4dc403170e6ad1ff94",
+        "1991216dbdd960b2b4ca19f35c3eda17bacb0b5c30173bdebeab9797b5e26355"
+      ],
+      "title": "洗衣機",
+      "topic_group": "washing_machine"
+    },
+    {
+      "batch": "runs/supplement_comparison_001_primary_ai_consistent",
+      "document_id": "zhwiki-238767",
+      "language": "zh",
+      "new_revision": 71988781,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=71988781",
+      "old_revision": 71667022,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=71667022",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "61db5db4d675372bcd10567d8eb2b9e1e97a7ab9480818ea2f27ff93c9fa64dc",
+        "90fa5615a1e555ad6e74c96d51237554c83c8851fc374ce078765f9f745d15f8"
+      ],
+      "title": "電影院",
+      "topic_group": "cinema"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-24386",
+      "language": "zh",
+      "new_revision": 9062114,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=9062114",
+      "old_revision": 9062112,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=9062112",
+      "role": "primary",
+      "size_band": "large",
+      "source_sha256": [
+        "22dfb40f38a46a0b13329e766ae705a42743aaa22acbd54ed3d6c69377c84ef7",
+        "aa4c065c1b272915c0335f43ce6d89431cfa619b8d53b568a9c8f25cbb8972ba"
+      ],
+      "title": "啤酒",
+      "topic_group": "beer"
+    },
+    {
+      "batch": "runs/comparison_002",
+      "document_id": "zhwiki-24581",
+      "language": "zh",
+      "new_revision": 31337044,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=31337044",
+      "old_revision": 31335317,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=31335317",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "d05c5280a26ca7d5be6f62ee12d13bcfae747f01b069e78c92ebc72a2e6a9e55",
+        "9435ad51e116b59d217adc59636e68056a6fd21add438e456a161162a8d993c4"
+      ],
+      "title": "鐵路列車",
+      "topic_group": "train"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-280914",
+      "language": "zh",
+      "new_revision": 70681264,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=70681264",
+      "old_revision": 70680791,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=70680791",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "1190342d0d0ff76439460e4bbdc63ee281269b9427e53390156956e75ae6a808",
+        "293830feffea93b5b761d0a92a91bbe5db78d3a0b9df1278ff5eb20e6c34d174"
+      ],
+      "title": "楼梯",
+      "topic_group": "stairs"
+    },
+    {
+      "batch": "runs/comparison_002",
+      "document_id": "zhwiki-286259",
+      "language": "zh",
+      "new_revision": 89616496,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=89616496",
+      "old_revision": 87462790,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=87462790",
+      "role": "primary",
+      "size_band": "large",
+      "source_sha256": [
+        "73bd248e92d8807bd88e206b2b068f7f2ce549ee10777f500cc682742da2b807",
+        "46da6eb39ed5c7083b49702e95d863c81fed56fb5085cc4871577aed319679ea"
+      ],
+      "title": "肥皂",
+      "topic_group": "soap"
+    },
+    {
+      "batch": "runs/supplement_comparison_001_primary_ai_consistent",
+      "document_id": "zhwiki-287735",
+      "language": "zh",
+      "new_revision": 5293639,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=5293639",
+      "old_revision": 5269507,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=5269507",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "acbfb5a96bec655c591fca0da717a96daa841c4cd62fccc28cac41f340cadebb",
+        "230d72007ca323d3948a8d700ded662f657c9916185f374a7f30b06532fc62e8"
+      ],
+      "title": "空氣調節",
+      "topic_group": "air_conditioning"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-2976050",
+      "language": "zh",
+      "new_revision": 22667013,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=22667013",
+      "old_revision": 22646615,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=22646615",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "d5025d853fab3fb107f1aa63706c1f193ef6d3e0b461e8cf2b266c9ed4875297",
+        "16e1f505870af6631aa1b0970de81d33c00ed440cfc37d2e1993e022d17415e2"
+      ],
+      "title": "背包",
+      "topic_group": "backpack"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-322837",
+      "language": "zh",
+      "new_revision": 34117636,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=34117636",
+      "old_revision": 34117388,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=34117388",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "7ec7f3f4379e58520555a70dcf28a3e375acc43daacc62bc97a11ba332410baa",
+        "a312a93f255cb036bc9b1faa7e0a5d1c3ca551c0579e801db0f365ac82133d18"
+      ],
+      "title": "螺絲",
+      "topic_group": "screw"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-32760",
+      "language": "zh",
+      "new_revision": 90685021,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=90685021",
+      "old_revision": 90670853,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=90670853",
+      "role": "primary",
+      "size_band": "extreme",
+      "source_sha256": [
+        "dd73b23ab10202a33b2d656bf537eda071f47c2519658c1ca16fbc18878e39e0",
+        "817e060b4887b85d656f45b8f5d158f9a57fa0e00f5a9ef5a71baa085d58b8af"
+      ],
+      "title": "乾酪",
+      "topic_group": "cheese"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-32870",
+      "language": "zh",
+      "new_revision": 9164243,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=9164243",
+      "old_revision": 9080293,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=9080293",
+      "role": "primary",
+      "size_band": "extreme",
+      "source_sha256": [
+        "1e51a8646e4cb85576b445f0b1e4d3dfba20340a9b94e2ff15fce2d938de6855",
+        "142719d706098074a5ef28d3dd5b602b02a59da25e77d79fa7f37a52eee608d7"
+      ],
+      "title": "漢堡包",
+      "topic_group": "hamburger"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-32875",
+      "language": "zh",
+      "new_revision": 3707849,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=3707849",
+      "old_revision": 3707054,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=3707054",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "c862b7576d8dc25856a257e79d4c2aa6d9c4ff430a2e91d57853d4c79c4ad645",
+        "f83193fc6c0e35c5d245672c7be89b854902ac4a7de9a499eedb20ce70d4850b"
+      ],
+      "title": "邮票",
+      "topic_group": "postage_stamp"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-35005",
+      "language": "zh",
+      "new_revision": 78748311,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=78748311",
+      "old_revision": 78748259,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=78748259",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "3a54ccba8850b0b1acde94125a95cd8d096b021ce61ea38b2d0d343704e5572a",
+        "f999dffd7fba14fa2e0e4e994a6ffa70f28ace6bf57c80bc41d2894c3c887c41"
+      ],
+      "title": "報紙",
+      "topic_group": "newspaper"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-352723",
+      "language": "zh",
+      "new_revision": 84490034,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=84490034",
+      "old_revision": 83624043,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=83624043",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "f0e64a5fec17fa1936c30eb776bfe91e0f7abb538b489c5d2d4849fc09d65884",
+        "299ea2d0a68993d7ba271a5b0c4ed9dc028f4972de749dad8bd9f7b4abdc7675"
+      ],
+      "title": "皮革",
+      "topic_group": "leather"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-35698",
+      "language": "zh",
+      "new_revision": 86552227,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=86552227",
+      "old_revision": 86442364,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=86442364",
+      "role": "primary",
+      "size_band": "large",
+      "source_sha256": [
+        "2944745db1d7924d39d8e31e742bac710e7c46182c036a93704d527afac23100",
+        "cd2fdacb903bcb019bbad86746704a0817b3d097d74ba538371d61640db6a083"
+      ],
+      "title": "冰淇淋",
+      "topic_group": "ice_cream"
+    },
+    {
+      "batch": "runs/supplement_comparison_001_primary_ai_consistent",
+      "document_id": "zhwiki-43886",
+      "language": "zh",
+      "new_revision": 66351080,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=66351080",
+      "old_revision": 66350820,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=66350820",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "405ceaa3295b2ad71e31428116550dfc68e978dc641e3bae60189c130585e0d2",
+        "ed8ff92113f7bc55246e60e7b6180a36058a30dfb370b8c5d053597dc11b7f82"
+      ],
+      "title": "有軌電車",
+      "topic_group": "tram"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-4695851",
+      "language": "zh",
+      "new_revision": 91877799,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=91877799",
+      "old_revision": 91010928,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=91010928",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "26bb26a486ec26efeba32c74a39aa55cfd813e21ea163f54f0e91e355dfdb826",
+        "c1c5863a686400404abf114d820f73826bf071a600ed18f2d1f714196ea3a5a8"
+      ],
+      "title": "陶瓷",
+      "topic_group": "ceramic"
+    },
+    {
+      "batch": "runs/comparison_002",
+      "document_id": "zhwiki-4723",
+      "language": "zh",
+      "new_revision": 52192042,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=52192042",
+      "old_revision": 52191833,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=52191833",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "c789e92a9f3232e1fac9fad36c3f3c7079e360920e8af51fa654c508839df0e7",
+        "7b43d96f924069c61aebc10364814027059bccd39fd13cfd1482ace19ef020f1"
+      ],
+      "title": "足球",
+      "topic_group": "association_football"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-491169",
+      "language": "zh",
+      "new_revision": 27757075,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=27757075",
+      "old_revision": 27152733,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=27152733",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "f41d5cc3cb251d6091b9714ae38687dfef75a69cdd1381b924dfce1954a49865",
+        "ea61be77d68802b5bed5c8082974bb79d4572a5ebac520f007c3ef081dd6bbde"
+      ],
+      "title": "揚聲器",
+      "topic_group": "loudspeaker"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-495763",
+      "language": "zh",
+      "new_revision": 28387184,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=28387184",
+      "old_revision": 25919356,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=25919356",
+      "role": "primary",
+      "size_band": "large",
+      "source_sha256": [
+        "d7e755ed9491e125f9f8607813f347cce33a8cf09587c016cf38218c852d8137",
+        "4b1eb57c9fbcc9279ec34746e85cd4199a3db58c9ca2ae7f335025ec793b39f5"
+      ],
+      "title": "滑板",
+      "topic_group": "skateboard"
+    },
+    {
+      "batch": "runs/comparison_002",
+      "document_id": "zhwiki-50203",
+      "language": "zh",
+      "new_revision": 19334115,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=19334115",
+      "old_revision": 19334099,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=19334099",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "ff40d56db34bad9391dbb6b190d22271a90efcace88e2d25b8c8c018acda4b30",
+        "979d2ce65630eccee280b3dc006ee688227cfb0c7b2b48e3cc1e661864390912"
+      ],
+      "title": "印刷",
+      "topic_group": "printing"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-510533",
+      "language": "zh",
+      "new_revision": 12676648,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=12676648",
+      "old_revision": 12113313,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=12113313",
+      "role": "primary",
+      "size_band": "large",
+      "source_sha256": [
+        "b225d7d4eadadc07184f54e369cdd81f0a94e7b7b81f4f754c07fbe11fdf5367",
+        "5c5b40f1d7b9457ef2ece0e2db06284ff1b837597fb075078c390b99e1d1807c"
+      ],
+      "title": "电脑键盘",
+      "topic_group": "computer_keyboard"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-55804",
+      "language": "zh",
+      "new_revision": 13064538,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=13064538",
+      "old_revision": 13055838,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=13055838",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "1ba0f254ea52c4e4f32cb4cb579f1423736aad59cccf8cdd29cb153bbdbb828b",
+        "215238d9da1ce948ba7928f05028b97478ad14fd3d0d5e6a8e4c08d4bf1f3a05"
+      ],
+      "title": "麦克风",
+      "topic_group": "microphone"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-55834",
+      "language": "zh",
+      "new_revision": 34167954,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=34167954",
+      "old_revision": 34167054,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=34167054",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "933a542ff2384c5594dc1aa8d412554a0d5ed4369e6eb5566132cc0383f176b7",
+        "e94cbb2a0d78bd52ced3fb240df5a152a22cb0cbd25582ac8a54778cd912f294"
+      ],
+      "title": "香蕉",
+      "topic_group": "banana"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-5871",
+      "language": "zh",
+      "new_revision": 1707462,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=1707462",
+      "old_revision": 1707370,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=1707370",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "5c5c2a1486ce2d9b1cdcdc57ff60484a4b3d32f57231c8b54078d2ee238b7707",
+        "f09bf6422977349e9072c7747f910d6d83c3bc26aa25971f9a3c79f40ee4e5ea"
+      ],
+      "title": "小提琴",
+      "topic_group": "violin"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-59578",
+      "language": "zh",
+      "new_revision": 40821323,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=40821323",
+      "old_revision": 40406155,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=40406155",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "0a668487406ef4241d1cb341f8f6731fdcfc5c2b5a5ab598bb306346090bd6b1",
+        "de59680b3b9fb5a63b05728a3e838d2f73951297e653ae828896948ff8ce94d3"
+      ],
+      "title": "蒜",
+      "topic_group": "garlic"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-600817",
+      "language": "zh",
+      "new_revision": 35642398,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=35642398",
+      "old_revision": 35632723,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=35632723",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "9581696fb6cdbe6891efde32d15bfc36e4062f1d9890fd9975c21baa04e6c8fb",
+        "2c4e576d3b75e40aee9658a232855d0221259999efaf5702dc79f1a8d3fb1e84"
+      ],
+      "title": "棉花",
+      "topic_group": "cotton"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-631739",
+      "language": "zh",
+      "new_revision": 8385934,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=8385934",
+      "old_revision": 8370801,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=8370801",
+      "role": "primary",
+      "size_band": "large",
+      "source_sha256": [
+        "a7b223e5808eda5b630e358cac9f0181828e753c57611a21a78e5293849fae7e",
+        "a608205d80f9e8c04dd1e66a0165b16b5cc685e8738ca016262a936916be66cb"
+      ],
+      "title": "梳篦",
+      "topic_group": "comb"
+    },
+    {
+      "batch": "runs/comparison_002",
+      "document_id": "zhwiki-64902",
+      "language": "zh",
+      "new_revision": 31874746,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=31874746",
+      "old_revision": 31538594,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=31538594",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "8043624d9a837fa8c3b6e915f814efc8681c4f5aa3e13b9aff16eb6a2ce4e034",
+        "244c1c66c70d0d5c92f01ad7eda9bda813e1432d934e8b251e978d5ed6cc57e9"
+      ],
+      "title": "橋",
+      "topic_group": "bridge"
+    },
+    {
+      "batch": "runs/comparison_002",
+      "document_id": "zhwiki-68653",
+      "language": "zh",
+      "new_revision": 47613737,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=47613737",
+      "old_revision": 47613734,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=47613734",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "97e7f84239f938715d67996119b94cae3acb2d3472e940f13286675cc297e4b8",
+        "e532d9834c147301eca6a9dda24b80e42f52a2cbc92f43f0d624c43e38f5b0b1"
+      ],
+      "title": "铅笔",
+      "topic_group": "pencil"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-69156",
+      "language": "zh",
+      "new_revision": 55115765,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=55115765",
+      "old_revision": 55115675,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=55115675",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "0cdca4084930ca3e3a9c53eb0cbe8b94ebcf29cabe3ac2dea4000870fc06ddd1",
+        "55c7eb07d6eb122cae3364c198edc483d380a963a1a38645919b7ad7716d6f57"
+      ],
+      "title": "香水",
+      "topic_group": "perfume"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-737878",
+      "language": "zh",
+      "new_revision": 67501281,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=67501281",
+      "old_revision": 67428100,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=67428100",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "be6377f56a16204fb7ba7eec86b0fabc6fb9b4a143e7550d8a8baecbb82d4e1c",
+        "47d66eeed177f3c8ae430407e25c3a4d5592af51ed6513027bfee2f5552dfdb6"
+      ],
+      "title": "钓鱼",
+      "topic_group": "fishing"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-78590",
+      "language": "zh",
+      "new_revision": 531786,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=531786",
+      "old_revision": 531637,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=531637",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "df48879c646eabb3fe545355aa6971d6a375b5e669b48c45cbf0ba58f71830c4",
+        "1ca664b74b2e7f7473272e278defecd7860450d71d01d2254f4e4b615fdbaa02"
+      ],
+      "title": "网球",
+      "topic_group": "tennis"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-794234",
+      "language": "zh",
+      "new_revision": 91927681,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=91927681",
+      "old_revision": 91391285,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=91391285",
+      "role": "primary",
+      "size_band": "large",
+      "source_sha256": [
+        "00b472187352c80c6c082c3f3bb1efed96ef5c34f8761df63c90592781167f05",
+        "199a5ab65087f102c04c024fac090d120e97d6bb04c16cb81381c26a3be6eea6"
+      ],
+      "title": "糖",
+      "topic_group": "sugar"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-79510",
+      "language": "zh",
+      "new_revision": 4381668,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=4381668",
+      "old_revision": 4378404,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=4378404",
+      "role": "primary",
+      "size_band": "large",
+      "source_sha256": [
+        "87d8a8dab1e704816dc19190f429f2cee4579dc022d8d440f9bae4ec1ad9fcc1",
+        "68a5e3b2e6750e9669c8deb33c16681e6ba6b38fd2cf921198f600aca646116f"
+      ],
+      "title": "超級市場",
+      "topic_group": "supermarket"
+    },
+    {
+      "batch": "runs/comparison_002",
+      "document_id": "zhwiki-80319",
+      "language": "zh",
+      "new_revision": 28916543,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=28916543",
+      "old_revision": 28906502,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=28906502",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "9dbea9d25d6fea53d114b8e52511ea2a85c39c34171fa4fc38b06842e02844b9",
+        "99fbb9c2040f795b7e567ee1976587762b648d0653a58334c8d31e040a474871"
+      ],
+      "title": "麵包",
+      "topic_group": "bread"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-82097",
+      "language": "zh",
+      "new_revision": 3820718,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=3820718",
+      "old_revision": 3820706,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=3820706",
+      "role": "primary",
+      "size_band": "large",
+      "source_sha256": [
+        "fb97e1e2cb545a26fb8a3f14cf6bfe47c3d4c3f181acbccf78837bdf5109b7d5",
+        "61dc0aae9250f63ba473b3c3545f8094d418b964eaa08a56d4b5e8b24b960fa8"
+      ],
+      "title": "出租車",
+      "topic_group": "taxi"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-89054",
+      "language": "zh",
+      "new_revision": 42618950,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=42618950",
+      "old_revision": 41970400,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=41970400",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "c65223373625e55ba8dbf6e69bd23dcf0c16daebff79cae883e377ee2ed711ae",
+        "f551f35403e1067e590ac65556371df10c9cc4edda22fadddd6d48bbdee2c679"
+      ],
+      "title": "风筝",
+      "topic_group": "kite"
+    },
+    {
+      "batch": "runs/supplement_comparison_001_primary_ai_consistent",
+      "document_id": "zhwiki-92322",
+      "language": "zh",
+      "new_revision": 36544617,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=36544617",
+      "old_revision": 36440338,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=36440338",
+      "role": "primary",
+      "size_band": "small",
+      "source_sha256": [
+        "b0dfb82ea7c598fa76c121c2bf9b5c1e3377a720f04ccacf4f9b596154aec8de",
+        "0582867a9ed3b83a1ec59118957f5bc465cbaff3557be4a8ca5c90375924ce28"
+      ],
+      "title": "電動扶梯",
+      "topic_group": "escalator"
+    },
+    {
+      "batch": "runs/supplement_comparison_005_primary_ai_consistent",
+      "document_id": "zhwiki-9342",
+      "language": "zh",
+      "new_revision": 85411904,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=85411904",
+      "old_revision": 84049197,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=84049197",
+      "role": "primary",
+      "size_band": "large",
+      "source_sha256": [
+        "ed2b9f203cb493c1a36b539c4d721e58e3fde1b015cf3d6d18d54b708f4b4012",
+        "58e41bef4d06d2e225e8055675b43c6e15dd149077423bac8857fa88bae4828a"
+      ],
+      "title": "鼠标",
+      "topic_group": "computer_mouse"
+    },
+    {
+      "batch": "runs/comparison_002",
+      "document_id": "zhwiki-9441",
+      "language": "zh",
+      "new_revision": 6952847,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=6952847",
+      "old_revision": 6952830,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=6952830",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "7d279e1525a1e1eb6fb17c787588ee5224fee5f2ad54977b66c52fec1018614b",
+        "c358f29a3eedde7abf895bb31f92528f3ddecb7927528404b7d57748adb8738c"
+      ],
+      "title": "图书馆",
+      "topic_group": "library"
+    },
+    {
+      "batch": "runs/comparison_002",
+      "document_id": "zhwiki-97710",
+      "language": "zh",
+      "new_revision": 53531403,
+      "new_url": "https://zh.wikipedia.org/w/index.php?oldid=53531403",
+      "old_revision": 52659014,
+      "old_url": "https://zh.wikipedia.org/w/index.php?oldid=52659014",
+      "role": "primary",
+      "size_band": "medium",
+      "source_sha256": [
+        "0078fc53c4851f0baf45d93744a907f02117473447443585f3ca54007a7e373a",
+        "d0f3d7eb019168d2326de4c3fd2cdc9ed260255eb4301034f2d3d34ca0cbfe9f"
+      ],
+      "title": "玻璃",
+      "topic_group": "glass"
+    }
+  ],
+  "run_manifests_sha256": {
+    "runs/calibration_sources_002": "8b783c8b1901ed33bc507479f5312ac17824977c6b7003ad302e9682d71639cb",
+    "runs/comparison_002": "67286537d9c0dd9c0694a2e7f6f5e24e44b15c23d50f00d20d2798ef38fc6f47",
+    "runs/length_calibration_001": "5a8dc4223d737efb65ffbbd873755a68045f6280f96fe0e6ce47a24db63a6d60",
+    "runs/supplement_comparison_001_primary_ai_consistent": "f6fc4beca84d0a170c7a40d23b4503495c42feb71103e7cfdca5e2489d0c71d4",
+    "runs/supplement_comparison_001_source_uncertain_diagnostic": "4fece96df2f06efe143264738562373e16f4be52ad5ad0586f7bc5a89deb8bd8",
+    "runs/supplement_comparison_005_primary_ai_consistent": "498278df087e601a3f8c5f65e363a2565a4f6d9b35d9f6830e8314352e580726",
+    "runs/supplement_comparison_005_source_uncertain_diagnostic": "55c6426ace4c06426aec2f37631b1d3eebd21b00e99089fbc0459251381732ed"
+  },
+  "schema": "paper_benchmark_ids_v1"
+}

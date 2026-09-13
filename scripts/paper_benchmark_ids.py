@@ -18,6 +18,8 @@ ROLES = {
     "runs/comparison_002": "primary",
     "runs/supplement_comparison_001_primary_ai_consistent": "primary",
     "runs/supplement_comparison_001_source_uncertain_diagnostic": "diagnostic",
+    "runs/supplement_comparison_005_primary_ai_consistent": "primary",
+    "runs/supplement_comparison_005_source_uncertain_diagnostic": "diagnostic",
     "runs/length_calibration_001": "calibration",
 }
 

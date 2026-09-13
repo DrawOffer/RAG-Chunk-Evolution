@@ -107,11 +107,23 @@ def prepare(plan_path):
             raise ValueError("Frozen text length gate failed")
     delivery_path = Path(plan["source_delivery_plan"])
     checked_file(delivery_path, source_manifest["plan_sha256"])
-    for p in reviews["provenance"]:
-        for path, sha in p["files_sha256"].items():
+    for provenance in reviews["provenance"]:
+        for path, sha in provenance.get("files_sha256", {}).items():
             checked_file(Path(path), sha)
-    for entry in read_json(delivery_path)["documents"]:
-        audited_review(entry, [q for q in questions if q["case_id"] == entry["case_id"]])
+    for batch in reviews.get("batch_provenance", []):
+        checked_file(Path(batch["draft_specification"]), batch["draft_sha256"])
+        checked_file(Path(batch["review_output"]), batch["review_sha256"])
+        if batch.get("document_scope_questions"):
+            checked_file(
+                Path(batch["document_scope_questions"]),
+                batch["document_scope_sha256"],
+            )
+    delivery_plan = read_json(delivery_path)
+    if "documents" in delivery_plan:
+        for entry in delivery_plan["documents"]:
+            audited_review(entry, [q for q in questions if q["case_id"] == entry["case_id"]])
+    elif "review_batches" not in delivery_plan:
+        raise ValueError("Unsupported source delivery plan")
     output = Path(plan["input_output"])
     output.mkdir(parents=True, exist_ok=False)
     shutil.copyfile(plan_path, output / "plan.json")

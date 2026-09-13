@@ -1,0 +1,49 @@
+{
+  "schema": "phase7_question_refill_summary_v1",
+  "date": "2026-09-12",
+  "status": "drafts_frozen_independent_review_pending",
+  "scope": "phase7_question_drafting_and_programmatic_binding",
+  "method_results_used": false,
+  "human_review": false,
+  "source": {
+    "artifact": "runs/revision_supplement_sources_curated_007",
+    "manifest_sha256": "daa4917dcf22daa6e7b8d95c44a5313e1f0a59c7fcce096e1032f2c53ef5c414",
+    "documents": 98
+  },
+  "refill_drafts": {
+    "specification": "data/raw/revision_supplement_010/specs_002/batch-001.json",
+    "specification_sha256": "ac225ff467f1f143ce46aacf6ac5bce30e14948152e74fcc1596e5654d3c2149",
+    "artifact": "runs/revision_supplement_questions_008",
+    "artifact_sha256": "4f378bf87447fe7da817530083c3fb98a5c8180e4c35ffb7a237a5b371adf3ca",
+    "documents": 21,
+    "questions": 42,
+    "version_labels": 84,
+    "answer_states": {
+      "stable": 25,
+      "introduced": 15,
+      "removed": 2,
+      "changed": 0
+    },
+    "direct_edit_related": 18,
+    "unanswerable_version_labels": 17,
+    "exact_quote_binding": "pass",
+    "answerability_state_contract": "pass",
+    "absence_key_phrase_check": "pass"
+  },
+  "combined_drafts": {
+    "artifact": "runs/revision_supplement_questions_009",
+    "artifact_sha256": "3e07056a5f77209b8fee967e5834bb10519eee51a7cd045dca4ac8242b63e1fc",
+    "documents": 98,
+    "questions": 196,
+    "version_labels": 392,
+    "review_status": "refill_independent_ai_review_pending",
+    "human_gold": false
+  },
+  "review_boundary": {
+    "previous_independently_ai_reviewed_questions": 154,
+    "new_questions_pending_independent_ai_review": 42,
+    "eligible_as_complete_question_delivery": false,
+    "latest_complete_delivery": "runs/revision_supplement_005"
+  },
+  "next_step": "Run an independent full-source review of all 42 refill questions and 84 version labels, repair any rejected items in a new numbered specification, then build a new complete 98-document delivery."
+}

@@ -1,4 +1,6 @@
+import json
 from copy import deepcopy
+from pathlib import Path
 
 import pytest
 import supplement_sources
@@ -172,6 +174,30 @@ def test_following_quick_revert_is_a_source_screen_not_a_method_result():
     page["revisions"][-1]["comment"] = "rv to last stable version"
     plan["revert_shorthand_filter"] = True
     assert candidate_pool(sample, page, plan)[0]["metadata_exclusion"] == "followed_by_revert_hint"
+
+
+def test_history_reuses_only_hash_bound_cache(tmp_path, monkeypatch):
+    raw = tmp_path / "new" / "en"
+    cache = tmp_path / "cache"
+    cached = cache / "en" / "history-00-0-0.json"
+    cached.parent.mkdir(parents=True)
+    payload = {"query": {"pages": [{"pageid": 7, "title": "X", "revisions": []}]}}
+    cached.write_text(json.dumps(payload))
+    plan = {
+        "history_windows": [{"direction": "older", "limit": 1}],
+        "history_cache_directory": str(cache),
+        "_history_cache_sha256": {str(cached): digest(cached.read_bytes())},
+    }
+    monkeypatch.setattr(
+        supplement_sources,
+        "fetch",
+        lambda language, params, destination: json.loads(Path(destination).read_text()),
+    )
+    sample = {"language": "en", "title": "X", "article_order": 0}
+    assert supplement_sources.history(sample, plan, raw)["pageid"] == 7
+    plan["_history_cache_sha256"][str(cached)] = "bad"
+    with pytest.raises(ValueError, match="history cache hash mismatch"):
+        supplement_sources.history(sample, plan, raw)
 
 
 def test_quote_binding_preserves_unicode_conjunction_and_all_exact_alternatives():

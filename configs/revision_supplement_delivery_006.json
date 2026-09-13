@@ -1,0 +1,25 @@
+{
+  "schema": "supplement_batch_delivery_plan_v1",
+  "date": "2026-09-12",
+  "source_run": "runs/revision_supplement_sources_curated_009",
+  "question_file": "runs/revision_supplement_questions_016",
+  "output_directory": "runs/revision_supplement_007",
+  "human_gold": false,
+  "method_results_used": false,
+  "review_policy": "Source selection is controlled by source-only review and adjudication. All retained questions have independent AI review; no AI verdict is promoted to human gold.",
+  "review_batches": [
+    {"draft_specification":"data/raw/revision_supplement_007/specs_v4/batch-001.json","review_output":"data/raw/revision_supplement_007/reviews_v4/batch-001.json","include_document_ids_from_questions":"runs/revision_supplement_questions_006","exclude_document_ids":["zhwiki-213066","zhwiki-185812","zhwiki-100389","enwiki-50469","enwiki-6458","enwiki-298232","enwiki-61260"]},
+    {"draft_specification":"data/raw/revision_supplement_007/specs/batch-002.json","review_output":"data/raw/revision_supplement_007/reviews/batch-002.json","include_document_ids_from_questions":"runs/revision_supplement_questions_006","exclude_document_ids":["zhwiki-213066","zhwiki-185812","zhwiki-100389","enwiki-50469","enwiki-6458","enwiki-298232","enwiki-61260"]},
+    {"draft_specification":"data/raw/revision_supplement_007/specs_v2/batch-003.json","review_output":"data/raw/revision_supplement_007/reviews_v2/batch-003.json","include_document_ids_from_questions":"runs/revision_supplement_questions_006","exclude_document_ids":["zhwiki-213066","zhwiki-185812","zhwiki-100389","enwiki-50469","enwiki-6458","enwiki-298232","enwiki-61260"]},
+    {"draft_specification":"data/raw/revision_supplement_007/specs_v2/batch-004.json","review_output":"data/raw/revision_supplement_007/reviews_v2/batch-004.json","include_document_ids_from_questions":"runs/revision_supplement_questions_006","exclude_document_ids":["zhwiki-213066","zhwiki-185812","zhwiki-100389","enwiki-50469","enwiki-6458","enwiki-298232","enwiki-61260"]},
+    {"draft_specification":"data/raw/revision_supplement_007/specs_v3/batch-005.json","review_output":"data/raw/revision_supplement_007/reviews_v3/batch-005.json","include_document_ids_from_questions":"runs/revision_supplement_questions_006","exclude_document_ids":["zhwiki-213066","zhwiki-185812","zhwiki-100389","enwiki-50469","enwiki-6458","enwiki-298232","enwiki-61260"]},
+    {"draft_specification":"data/raw/revision_supplement_007/specs_v2/batch-006.json","review_output":"data/raw/revision_supplement_007/reviews_v2/batch-006.json","include_document_ids_from_questions":"runs/revision_supplement_questions_006","exclude_document_ids":["zhwiki-213066","zhwiki-185812","zhwiki-100389","enwiki-50469","enwiki-6458","enwiki-298232","enwiki-61260"]},
+    {"draft_specification":"data/raw/revision_supplement_007/specs/batch-007.json","review_output":"data/raw/revision_supplement_007/reviews/batch-007.json","include_document_ids_from_questions":"runs/revision_supplement_questions_006","exclude_document_ids":["zhwiki-213066","zhwiki-185812","zhwiki-100389","enwiki-50469","enwiki-6458","enwiki-298232","enwiki-61260"]},
+    {"draft_specification":"data/raw/revision_supplement_007/specs_repair_001/batch-001.json","review_output":"data/raw/revision_supplement_007/reviews_repair_001/batch-001.json","include_document_ids_from_questions":"runs/revision_supplement_questions_006","include_document_ids":["zhwiki-185812","zhwiki-100389","enwiki-50469"]},
+    {"draft_specification":"data/raw/revision_supplement_007/specs_repair_001/batch-002.json","review_output":"data/raw/revision_supplement_007/reviews_repair_001/batch-002.json","include_document_ids_from_questions":"runs/revision_supplement_questions_006","include_document_ids":["enwiki-6458","enwiki-298232","enwiki-61260"]},
+    {"draft_specification":"data/raw/revision_supplement_007/specs_repair_002/batch-001.json","review_output":"data/raw/revision_supplement_007/reviews_repair_002/batch-001.json","include_document_ids_from_questions":"runs/revision_supplement_questions_006","include_document_ids":["zhwiki-213066"]},
+    {"draft_specification":"data/raw/revision_supplement_010/specs_001/batch-001.json","review_output":"data/raw/revision_supplement_017/reviews_001/batch-001.json","exclude_document_ids":["enwiki-17160","enwiki-32427","enwiki-32961","enwiki-36581","zhwiki-105803","zhwiki-19839","zhwiki-20239","zhwiki-24172","zhwiki-78590"]},
+    {"draft_specification":"data/raw/revision_supplement_016/specs_001/batch-001.json","review_output":"data/raw/revision_supplement_016/reviews_001/batch-001.json","include_document_ids":["enwiki-22112840","enwiki-29773","enwiki-36581"]},
+    {"draft_specification":"data/raw/revision_supplement_018/specs_001/batch-001.json","review_output":"data/raw/revision_supplement_018/reviews_001/batch-001.json","include_document_ids":["zhwiki-78590"]}
+  ]
+}

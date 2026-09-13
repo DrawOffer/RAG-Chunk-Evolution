@@ -1,0 +1,16 @@
+{
+  "schema": "revision_supplement_quota_repair_plan_v1",
+  "date": "2026-09-12",
+  "base_run": "runs/revision_supplement_sources_curated_003",
+  "base_manifest_sha256": "e07822f91987a9f1cf61ac49785e723ace992d7ad294498573a9edc188ceff29",
+  "candidate_run": "runs/revision_supplement_sources_007",
+  "candidate_manifest_sha256": "1795819ae564870368f992160ef555c472b62c363dda74d15d07249c2e686bf8",
+  "review": "reports/phase7_quota_review_001.json",
+  "output_directory": "runs/revision_supplement_sources_curated_004",
+  "accept": ["enwiki-6458-265367144-265367872", "enwiki-298232-122690777-122833663"],
+  "reextract_same_snapshots": ["enwiki-61260-2305740-2324916"],
+  "minimum_source_tokens": 1024,
+  "maximum_source_tokens": 20000,
+  "method_results_used": false,
+  "human_review": false
+}

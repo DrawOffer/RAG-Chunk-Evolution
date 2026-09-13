@@ -6,7 +6,7 @@ from copy import deepcopy
 import pytest
 from dataset_pilot import digest
 from review_server import ReviewStore
-from simplewiki_pilot import canonical, change_groups, evidence_span
+from simplewiki_pilot import WIKI_END_SECTIONS, canonical, change_groups, evidence_span
 
 
 def test_prose_keeps_link_text_and_unicode_but_excludes_non_prose():
@@ -18,6 +18,35 @@ def test_prose_keeps_link_text_and_unicode_but_excludes_non_prose():
     <h2>References</h2><ol><li>REFERENCE</li></ol></div>""")
     )
     assert text == "A bicycle & 🚲.\n\nTypes\n\nSmall bikes\n\nLarge bikes"
+
+
+def test_prose_stops_at_singular_external_link_heading():
+    html = '<div class="mw-parser-output"><p>Body</p><h2>External link</h2><p>Site</p></div>'
+    text, _ = canonical(html)
+    assert text == "Body"
+
+
+def test_prose_excludes_broken_media_template_placeholders_and_citation_errors():
+    html = """<div class="mw-parser-output"><p>Lead
+    <span typeof="mw:Error mw:File"><span>File:broken.jpg</span></span>
+    <a class="new" title="Template:IPA-all">Template:IPA-all</a> tail.</p>
+    <p><span class="cs1-visible-error citation-comment">Missing title</span>Body</p></div>"""
+    text, _ = canonical(html, WIKI_END_SECTIONS)
+    assert text == "Lead tail.\n\nBody"
+
+
+@pytest.mark.parametrize(
+    "heading",
+    (
+        "來源", "来源", "注解及資料來源", "注解及资料来源",
+        "註解及資料來源", "註解及资料来源", "延伸閱讀", "延伸阅读",
+        "書籍", "书籍",
+    ),
+)
+def test_wiki_prose_stops_at_additional_chinese_source_headings(heading):
+    html = f'<div class="mw-parser-output"><p>正文</p><h2>{heading}</h2><p>书目</p></div>'
+    text, _ = canonical(html, WIKI_END_SECTIONS)
+    assert text == "正文"
 
 
 @pytest.mark.parametrize(

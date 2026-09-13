@@ -1,0 +1,26 @@
+{
+  "schema": "phase7_refill_failures_v1",
+  "date": "2026-09-12",
+  "status": "blocked_by_transport",
+  "attempts": [
+    {
+      "plan": "configs/revision_supplement_acquisition_008.json",
+      "plan_sha256": "ecc0f593f948e12683541c95d6cef0448c977e18265ce2000d9eec8f26200462",
+      "run": "runs/revision_supplement_sources_008",
+      "manifest_sha256": "90d5b8897dd2c765ab5d11bbf853b0d159e0d3b1f06ba1aad5221c9bccfb30c2",
+      "failure": "Configured HTTP(S) proxy 127.0.0.1:7897 refused connections (curl exit 7, HTTP 000).",
+      "action": "Interrupted; preserved the failed run and created a new numbered plan."
+    },
+    {
+      "plan": "configs/revision_supplement_acquisition_009.json",
+      "plan_sha256": "deb7870a9f38433253fa9d1dfa4e487a849c5c23a873ab1a3c0cf30336b837e6",
+      "run": "runs/revision_supplement_sources_009",
+      "manifest_sha256": "97e289744f53f18a5c3f887f4ff645761526fd4abf4549b334cd590f4fd67b30",
+      "failure": "Without the failed proxy, strict TLS rejected a certificate whose subject did not match en.wikipedia.org (curl exit 60).",
+      "action": "Interrupted; preserved partial raw responses and did not disable TLS verification."
+    }
+  ],
+  "gates_changed": false,
+  "insecure_tls_used": false,
+  "method_results_used": false
+}

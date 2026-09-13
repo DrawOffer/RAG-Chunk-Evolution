@@ -49,6 +49,7 @@ END_SECTIONS = {
     "other websites",
     "related pages",
     "external links",
+    "external link",
     "sources",
     "further reading",
     "notes",
@@ -82,6 +83,16 @@ WIKI_END_SECTIONS = END_SECTIONS | {
     "参考",
     "參考來源",
     "参考来源",
+    "來源",
+    "来源",
+    "注解及資料來源",
+    "注解及资料来源",
+    "註解及資料來源",
+    "註解及资料来源",
+    "延伸閱讀",
+    "延伸阅读",
+    "書籍",
+    "书籍",
     "圖集",
     "图集",
 }
@@ -106,7 +117,21 @@ class ProseParser(HTMLParser):
         classes = set(attr.get("class", "").split())
         root = "mw-parser-output" in classes or bool(self.stack and self.stack[-1][2])
         self.saw_root |= "mw-parser-output" in classes
-        skip = bool(self.stack and self.stack[-1][1]) or tag in SKIP or bool(classes & SKIP_CLASSES)
+        file_node = "mw:File" in attr.get("typeof", "")
+        broken_template_link = (
+            tag == "a"
+            and "new" in classes
+            and attr.get("title", "").lower().startswith("template:")
+        )
+        citation_error = bool(classes & {"cs1-visible-error", "citation-comment"})
+        skip = (
+            bool(self.stack and self.stack[-1][1])
+            or tag in SKIP
+            or bool(classes & SKIP_CLASSES)
+            or file_node
+            or broken_template_link
+            or citation_error
+        )
         if tag not in VOID:
             self.stack.append((tag, skip, root))
         if not skip and root and tag in BLOCKS and self.buffer is None and not self.stop:

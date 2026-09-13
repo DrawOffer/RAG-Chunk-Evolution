@@ -1,0 +1,158 @@
+{
+  "documents": 93,
+  "human_review": false,
+  "method_results_used": false,
+  "questions": 186,
+  "questions_needing_revision": [],
+  "review_provenance": [
+    {
+      "document_scope_questions": "runs/revision_supplement_questions_006",
+      "document_scope_sha256": "942c8784b8ccff13be49aa4cc6d949dbe048d069d3d630e50ad4b3d966fb85a1",
+      "path": "data/raw/revision_supplement_007/reviews_v4/batch-001.json",
+      "reviewer_model": "inherited_codex_model",
+      "selected_questions": 14,
+      "sha256": "d49ffa68b81e283ab2e7bef85559d5dcda1aaa2394401033e7e4c81b31df3cb9"
+    },
+    {
+      "document_scope_questions": "runs/revision_supplement_questions_006",
+      "document_scope_sha256": "942c8784b8ccff13be49aa4cc6d949dbe048d069d3d630e50ad4b3d966fb85a1",
+      "path": "data/raw/revision_supplement_007/reviews/batch-002.json",
+      "reviewer_model": "gpt-5",
+      "selected_questions": 14,
+      "sha256": "8d8260c1e9b6d47c0ad403aa8e3c7f25144c1be7f54bb62c682560cc9877a103"
+    },
+    {
+      "document_scope_questions": "runs/revision_supplement_questions_006",
+      "document_scope_sha256": "942c8784b8ccff13be49aa4cc6d949dbe048d069d3d630e50ad4b3d966fb85a1",
+      "path": "data/raw/revision_supplement_007/reviews_v2/batch-003.json",
+      "reviewer_model": "gpt-5",
+      "selected_questions": 12,
+      "sha256": "0507fe23cca9cd2aa21e0cd3291bae6c995708d95eb2da924c191f78d722c28f"
+    },
+    {
+      "document_scope_questions": "runs/revision_supplement_questions_006",
+      "document_scope_sha256": "942c8784b8ccff13be49aa4cc6d949dbe048d069d3d630e50ad4b3d966fb85a1",
+      "path": "data/raw/revision_supplement_007/reviews_v2/batch-004.json",
+      "reviewer_model": "gpt-5",
+      "selected_questions": 22,
+      "sha256": "392cbf52bc4c040228c148bea72ac4ba5ddfb558931ec7c89b4369ca4a6af4ca"
+    },
+    {
+      "document_scope_questions": "runs/revision_supplement_questions_006",
+      "document_scope_sha256": "942c8784b8ccff13be49aa4cc6d949dbe048d069d3d630e50ad4b3d966fb85a1",
+      "path": "data/raw/revision_supplement_007/reviews_v3/batch-005.json",
+      "reviewer_model": "gpt-5",
+      "selected_questions": 34,
+      "sha256": "a0babf4fa98ae208d09ed6142fd4732402d8bb334d7f25398e26284a7c009ffd"
+    },
+    {
+      "document_scope_questions": "runs/revision_supplement_questions_006",
+      "document_scope_sha256": "942c8784b8ccff13be49aa4cc6d949dbe048d069d3d630e50ad4b3d966fb85a1",
+      "path": "data/raw/revision_supplement_007/reviews_v2/batch-006.json",
+      "reviewer_model": "gpt-5",
+      "selected_questions": 40,
+      "sha256": "9e5f523ad90700af740f64e445eda03e16a750719765b4b6afbfd5e857a71e4e"
+    },
+    {
+      "document_scope_questions": "runs/revision_supplement_questions_006",
+      "document_scope_sha256": "942c8784b8ccff13be49aa4cc6d949dbe048d069d3d630e50ad4b3d966fb85a1",
+      "path": "data/raw/revision_supplement_007/reviews/batch-007.json",
+      "reviewer_model": "gpt-5",
+      "selected_questions": 4,
+      "sha256": "7be5d7eddb2fe453420e312120159efada59e8933aa2b198b360808eebacf855"
+    },
+    {
+      "document_scope_questions": "runs/revision_supplement_questions_006",
+      "document_scope_sha256": "942c8784b8ccff13be49aa4cc6d949dbe048d069d3d630e50ad4b3d966fb85a1",
+      "path": "data/raw/revision_supplement_007/reviews_repair_001/batch-001.json",
+      "reviewer_model": "gpt-5",
+      "selected_questions": 6,
+      "sha256": "4602c87d2f841cef91ee0bed6091b12f7bf207eb8bbef283cca0e7877c40ead1"
+    },
+    {
+      "document_scope_questions": "runs/revision_supplement_questions_006",
+      "document_scope_sha256": "942c8784b8ccff13be49aa4cc6d949dbe048d069d3d630e50ad4b3d966fb85a1",
+      "path": "data/raw/revision_supplement_007/reviews_repair_001/batch-002.json",
+      "reviewer_model": "gpt-5",
+      "selected_questions": 6,
+      "sha256": "7634ca8e5f9e26010eff09207eae76d3f806de5714141c55742e15b40d23f087"
+    },
+    {
+      "document_scope_questions": "runs/revision_supplement_questions_006",
+      "document_scope_sha256": "942c8784b8ccff13be49aa4cc6d949dbe048d069d3d630e50ad4b3d966fb85a1",
+      "path": "data/raw/revision_supplement_007/reviews_repair_002/batch-001.json",
+      "reviewer_model": "codex",
+      "selected_questions": 2,
+      "sha256": "beffd15eba71a960c74f753722edaf3bbae6154c71bb223d521b824d5ea257f6"
+    },
+    {
+      "document_scope_questions": null,
+      "document_scope_sha256": null,
+      "path": "data/raw/revision_supplement_017/reviews_001/batch-001.json",
+      "reviewer_model": null,
+      "selected_questions": 24,
+      "sha256": "5e2913c47bcde9f5fc51b7c38b4a36a1536dc710ca1fd306e3638640496305cc"
+    },
+    {
+      "document_scope_questions": null,
+      "document_scope_sha256": null,
+      "path": "data/raw/revision_supplement_016/reviews_001/batch-001.json",
+      "reviewer_model": null,
+      "selected_questions": 6,
+      "sha256": "b8c4ebc8f167edcd5f198998958478de1462e2bf548666b5c24efbf5c3cdfede"
+    },
+    {
+      "document_scope_questions": null,
+      "document_scope_sha256": null,
+      "path": "data/raw/revision_supplement_018/reviews_001/batch-001.json",
+      "reviewer_model": null,
+      "selected_questions": 2,
+      "sha256": "6328c5d05df15a71f3b1434ee00836a4662d18889f9605b229ef70933cc952ac"
+    }
+  ],
+  "schema": "phase7_question_audit_v2",
+  "source_scope_counts": {
+    "accept": 166,
+    "revise": 14,
+    "uncertain": 6
+  },
+  "source_scope_documents_needing_review": [
+    "zhwiki-106905",
+    "zhwiki-139616",
+    "zhwiki-18615",
+    "zhwiki-198421",
+    "zhwiki-31271",
+    "zhwiki-359766",
+    "zhwiki-42573",
+    "zhwiki-50122",
+    "zhwiki-5425422",
+    "zhwiki-72874"
+  ],
+  "source_scope_questions_needing_review": [
+    "zhwiki-106905:supplement-q1",
+    "zhwiki-106905:supplement-q2",
+    "zhwiki-139616:supplement-q1",
+    "zhwiki-139616:supplement-q2",
+    "zhwiki-18615:supplement-q1",
+    "zhwiki-18615:supplement-q2",
+    "zhwiki-198421:supplement-q1",
+    "zhwiki-198421:supplement-q2",
+    "zhwiki-31271:supplement-q1",
+    "zhwiki-31271:supplement-q2",
+    "zhwiki-359766:supplement-q1",
+    "zhwiki-359766:supplement-q2",
+    "zhwiki-42573:supplement-q1",
+    "zhwiki-42573:supplement-q2",
+    "zhwiki-50122:supplement-q1",
+    "zhwiki-50122:supplement-q2",
+    "zhwiki-5425422:supplement-q1",
+    "zhwiki-5425422:supplement-q2",
+    "zhwiki-72874:supplement-q1",
+    "zhwiki-72874:supplement-q2"
+  ],
+  "status": "pass_with_source_diagnostic",
+  "verdict_counts": {
+    "accept": 744
+  },
+  "version_labels": 372
+}

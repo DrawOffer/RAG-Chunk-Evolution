@@ -174,10 +174,169 @@ def build(plan_path):
     return summary
 
 
+def select_batch_specs(entry: dict, by_document: dict[str, dict]) -> list[dict]:
+    """Select specs using the same immutable document scope as batched delivery."""
+    batch_specs = read_json(Path(entry["draft_specification"]))["specs"]
+    included = set(entry.get("include_document_ids", []))
+    excluded = set(entry.get("exclude_document_ids", []))
+    scope_questions = entry.get("include_document_ids_from_questions")
+    if scope_questions:
+        scope_ids = {
+            item["document_id"]
+            for item in read_json(Path(scope_questions))["questions"]
+        }
+        included = included & scope_ids if included else scope_ids
+    return [
+        spec for spec in batch_specs
+        if spec["document_id"] in by_document
+        and spec["document_id"] not in excluded
+        and (not included or spec["document_id"] in included)
+    ]
+
+
+def build_batched(plan_path):
+    """Assemble a delivery from independently reviewed multi-document batches."""
+    plan = read_json(plan_path)
+    source_run = Path(plan["source_run"])
+    verify_run(source_run)
+    cases = read_json(source_run / "cases.json")
+    by_document = {case["document_id"]: case for case in cases}
+    if len(by_document) != len(cases):
+        raise ValueError("Duplicate source document")
+
+    specs, reviews, batch_provenance = [], [], []
+    for entry in plan["review_batches"]:
+        spec_path = Path(entry["draft_specification"])
+        review_path = Path(entry["review_output"])
+        batch_specs = select_batch_specs(entry, by_document)
+        scope_questions = entry.get("include_document_ids_from_questions")
+        batch_ids = {spec["document_id"] for spec in batch_specs}
+        if len(batch_ids) != len(batch_specs) or not batch_ids <= set(by_document):
+            raise ValueError("Invalid or duplicate batch specification documents")
+        batch_questions_path = Path("/tmp") / (spec_path.stem + "-delivery-questions.json")
+        batch_questions_path.unlink(missing_ok=True)
+        batch_questions = freeze_questions(
+            [by_document[document_id] for document_id in batch_ids],
+            batch_specs,
+            batch_questions_path,
+        )
+        result = read_json(review_path)
+        input_sha = result.get("input_sha256", result.get("draft_sha256"))
+        if input_sha != digest(spec_path.read_bytes()):
+            raise ValueError("Batch AI review input SHA mismatch")
+        selected_reviews = [item for item in result["items"]
+                            if item["question_id"].split(":", 1)[0] in batch_ids]
+        batch_reviews = list(validate_ai_reviews(batch_questions, selected_reviews).values())
+        specs.extend(batch_specs)
+        reviews.extend(batch_reviews)
+        batch_provenance.append({
+            "draft_specification": str(spec_path),
+            "review_output": str(review_path),
+            "document_ids": sorted(batch_ids),
+            "question_ids": sorted(item["question_id"] for item in batch_reviews),
+            "draft_sha256": digest(spec_path.read_bytes()),
+            "review_sha256": digest(review_path.read_bytes()),
+            "document_scope_questions": scope_questions,
+            "document_scope_sha256": (
+                digest(Path(scope_questions).read_bytes()) if scope_questions else None
+            ),
+            "reviewer_model": result.get("reviewer_model_actual", result.get("reviewer_model_requested",
+                                                                              "inherited_codex_model")),
+        })
+
+    if len(specs) != len(cases) or {spec["document_id"] for spec in specs} != set(by_document):
+        raise ValueError("Batched specifications must cover every source exactly once")
+    output = Path(plan["output_directory"])
+    output.mkdir(parents=True, exist_ok=False)
+    questions = freeze_questions(cases, specs, output / "questions.json")
+    expected = read_json(Path(plan["question_file"]))
+    if expected["questions"] != questions:
+        raise ValueError("Delivered questions differ from the separately frozen question file")
+    ai = validate_ai_reviews(questions, reviews)
+
+    specs_by_document = {spec["document_id"]: spec for spec in specs}
+    reviews_by_question = {review["question_id"]: review for review in reviews}
+    provenance = []
+    for case in cases:
+        document_id = case["document_id"]
+        spec = specs_by_document[document_id]
+        source_verdict = spec.get("source_verdict", "unreviewed")
+        document_reviews = [reviews_by_question[f"{document_id}:supplement-q{i}"] for i in (1, 2)]
+        provenance.append({
+            "document_id": document_id,
+            "case_id": case["id"],
+            "source_sha256": case["source_sha256"],
+            "source_urls": case["source_urls"],
+            "drafter_source_verdict": source_verdict,
+            "drafter_source_verdict_missing": "source_verdict" not in spec,
+            "source_disagreement": source_verdict != "accept"
+                and any(review["source_scope"]["verdict"] == "accept" for review in document_reviews),
+        })
+
+    cov = coverage(cases, questions)
+    write_json(output / "cases.json", cases)
+    write_json(output / "ai_reviews.json", {"schema": "supplement_ai_aggregation_v1", "items": reviews,
+                                             "provenance": provenance,
+                                             "batch_provenance": batch_provenance, "human_gold": False})
+    write_json(output / "coverage.json", cov)
+    primary_documents = {
+        item["document_id"] for item in provenance
+        if item["drafter_source_verdict"] == "accept" and not item["source_disagreement"]
+        and all(ai[f"{item['document_id']}:supplement-q{i}"]["source_scope"]["verdict"] == "accept"
+                for i in (1, 2))
+    }
+    cohort_documents = {
+        "primary_ai_consistent": primary_documents,
+        "source_uncertain_diagnostic": set(by_document) - primary_documents,
+    }
+    cohorts = {}
+    for name, document_ids in cohort_documents.items():
+        cohort_questions = [question["id"] for question in questions
+                            if question["document_id"] in document_ids]
+        cohorts[name] = {
+            "document_ids": sorted(document_ids),
+            "question_ids": sorted(cohort_questions),
+            "documents": len(document_ids),
+            "questions": len(cohort_questions),
+            "version_labels": len(cohort_questions) * 2,
+            "languages": dict(Counter(by_document[document_id]["language"]
+                                      for document_id in document_ids)),
+        }
+    write_json(output / "cohorts.json", {"schema": "supplement_source_cohorts_v1", "cohorts": cohorts,
+                                          "selection_uses_method_results": False,
+                                          "human_source_review": "pending"})
+    summary = {"schema": "revision_supplement_summary_v1", "status": "ai_review_complete_human_pending",
+               "documents": len(cases), "questions": len(questions), "version_labels": len(questions) * 2,
+               "coverage": cov, "batch_count": len(plan["review_batches"]),
+               "models_used": sorted({batch["reviewer_model"] for batch in batch_provenance}),
+               "actual_token_usage": None, "human_reviews_generated": 0, "human_gold": False,
+               "new_method_runs": 0, "G2_alignment_audit": False,
+               "independent_label_verdicts": dict(Counter(review["labels"][side]["verdict"]
+                                                            for review in reviews for side in ("old", "new"))),
+               "source_scope_verdicts": dict(Counter(review["source_scope"]["verdict"] for review in reviews)),
+               "cohort_counts": {name: {key: value for key, value in cohort.items()
+                                         if key in ("documents", "questions", "version_labels", "languages")}
+                                 for name, cohort in cohorts.items()},
+               "source_disagreement_documents": sum(item["source_disagreement"] for item in provenance),
+               "provenance": provenance}
+    write_json(output / "summary.json", summary)
+    write_json(output / "manifest.json", {"schema": "revision_supplement_delivery_v2", "status": "success",
+               "plan_sha256": digest(plan_path.read_bytes()), "human_reviews_generated": 0,
+               "source_manifest_sha256": digest((source_run / "manifest.json").read_bytes()),
+               "question_file_sha256": digest(Path(plan["question_file"]).read_bytes()),
+               "code_sha256": {f"scripts/{name}.py": digest(Path(f"scripts/{name}.py").read_bytes())
+                               for name in ("supplement_delivery", "supplement_review")},
+               "output_sha256": {str(path.relative_to(output)): digest(path.read_bytes())
+                                 for path in sorted(output.rglob("*")) if path.is_file()}})
+    return summary
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", required=True, type=Path)
     parser.add_argument("--curate", action="store_true")
     args = parser.parse_args()
-    result = curate_sources(args.plan) if args.curate else build(args.plan)
+    plan = read_json(args.plan)
+    result = (curate_sources(args.plan) if args.curate else
+              build_batched(args.plan) if "review_batches" in plan else build(args.plan))
     print(f"Prepared {result['documents']} documents; human review remains pending.")

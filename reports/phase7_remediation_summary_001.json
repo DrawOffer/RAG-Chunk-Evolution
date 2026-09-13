@@ -1,0 +1,80 @@
+{
+  "schema": "phase7_remediation_summary_v1",
+  "date": "2026-09-12",
+  "status": "repaired_with_collection_shortfall",
+  "scope": "phase7_collection_and_question_freeze_only",
+  "next_stage_started": false,
+  "method_results_used": false,
+  "human_review": false,
+  "delivery": {
+    "artifact": "runs/revision_supplement_005",
+    "manifest_sha256": "09e7170a8588de670b07a7082e2507449b6693532d3e05943fa64f6e905ab3ef",
+    "status": "ai_review_complete_human_pending",
+    "new_method_runs": 0
+  },
+  "source_collection": {
+    "target_documents": 160,
+    "initial_candidates": 148,
+    "final_documents": 77,
+    "shortfall_documents": 83,
+    "languages": {
+      "en": 26,
+      "zh": 51
+    },
+    "size_bands": {
+      "small": 27,
+      "medium": 19,
+      "large": 23,
+      "extreme": 8
+    },
+    "excluded_or_uncertain_from_initial_candidates": 71,
+    "mechanical_audit_errors": 0,
+    "artifact": "runs/revision_supplement_sources_curated_005",
+    "manifest_sha256": "d43b7e8fecd3823cd3287e001ef0c4978894f6073f5f18ac702994728b9a093a"
+  },
+  "questions": {
+    "target_questions": 320,
+    "final_questions": 154,
+    "shortfall_questions": 166,
+    "version_labels": 308,
+    "language_counts": {
+      "en": 52,
+      "zh": 102
+    },
+    "answer_states": {
+      "stable": 34,
+      "changed": 10,
+      "introduced": 75,
+      "removed": 35
+    },
+    "direct_edit_related": 130,
+    "label_dimension_accepts": 616,
+    "questions_needing_revision": 0,
+    "human_review_pending": 154,
+    "artifact": "runs/revision_supplement_questions_006",
+    "sha256": "942c8784b8ccff13be49aa4cc6d949dbe048d069d3d630e50ad4b3d966fb85a1"
+  },
+  "repairs": [
+    "Restored the benchmark identity export and verified 56 published document identities.",
+    "Re-audited 148 source pairs, independently adjudicated disagreements, and excluded vandalism, rollback, copyright, truncation, and unrelated replacements.",
+    "Re-extracted visible prose after expanding terminal-source and artifact filtering.",
+    "Added three independently accepted frozen quota alternatives.",
+    "Rebound or redrafted 14 affected questions, then independently reviewed all repaired labels.",
+    "Re-extracted zhwiki-213066 after adding the missing traditional-Chinese terminal heading and independently re-reviewed its two questions."
+  ],
+  "remaining_limits": [
+    "Fresh acquisition could not proceed through the configured proxy, then failed strict TLS hostname validation with the proxy removed; TLS verification was not disabled.",
+    "The fixed 160-document and 320-question targets therefore remain short by 83 documents and 166 questions.",
+    "All 154 question records remain AI-reviewed drafts with human_review=pending; they are not human gold.",
+    "Historical per-question source-scope verdicts are preserved in the audit report; later dedicated source re-audit and adjudication control final source selection."
+  ],
+  "evidence": {
+    "benchmark_ids": "reports/paper_benchmark_ids_001.json",
+    "source_reaudit": "reports/phase7_source_reaudit_001.json",
+    "source_adjudication": "reports/phase7_source_adjudication_001.json",
+    "source_history_inspection": "reports/phase7_source_history_inspection_001.json",
+    "quota_review": "reports/phase7_quota_review_001.json",
+    "question_audit": "reports/phase7_question_audit_001.json",
+    "refill_failures": "reports/phase7_refill_failures_001.json"
+  }
+}

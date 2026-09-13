@@ -1,0 +1,6342 @@
+{
+  "schema": "phase7_source_reaudit_v1",
+  "status": "pass",
+  "method_results_used": false,
+  "human_review": false,
+  "source_summary": {
+    "path": "runs/revision_supplement_sources_curated_002",
+    "documents": 148,
+    "manifest_sha256": "9ef2b4a64c3515ebc5f104e2cb6978482165c87c99097f955536a14e37445315"
+  },
+  "programmatic_checks": {
+    "checked_documents": 148,
+    "errors": []
+  },
+  "review_summary": {
+    "files": [
+      "data/raw/revision_supplement_007/source_reviews_001/batch-001.json",
+      "data/raw/revision_supplement_007/source_reviews_001/batch-002.json",
+      "data/raw/revision_supplement_007/source_reviews_001/batch-003.json",
+      "data/raw/revision_supplement_007/source_reviews_001/batch-004.json",
+      "data/raw/revision_supplement_007/source_reviews_001/batch-005.json",
+      "data/raw/revision_supplement_007/source_reviews_001/batch-006.json",
+      "data/raw/revision_supplement_007/source_reviews_001/batch-007.json",
+      "data/raw/revision_supplement_007/source_reviews_001/batch-008.json"
+    ],
+    "reviewed_documents": 148,
+    "verdict_counts": {
+      "accept": 57,
+      "exclude": 81,
+      "revise": 8,
+      "uncertain": 2
+    },
+    "repair_action_counts": {
+      "exclude_pair": 81,
+      "inspect_source_history": 6,
+      "none": 57,
+      "reextract_same_snapshots": 4
+    },
+    "missing_case_ids": [],
+    "extra_case_ids": [],
+    "errors": []
+  },
+  "items": [
+    {
+      "document_id": "enwiki-105803",
+      "case_id": "enwiki-105803-206751738-207975856",
+      "verdict": "exclude",
+      "reason_zh": "新版删除大段正常历史内容并插入露骨破坏文字，下一修订明确回退且大小恢复为旧版，属于破坏版本而非正常修订。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两份 parse 资产均为 pageid 105803、标题 Remote control，修订号与案例一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid=206751738，等于指定旧修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两份冻结正文及三项原始资产 SHA-256 均与清单一致。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版从 3106 atoms 降至 1378，并删除完整历史区段。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版正文插入与遥控器无关的露骨恶作剧段落。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注明 Reverting possible vandalism，size 22316 与旧版相同。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "正文范围标志明确、两版 math_nodes 均为 0，原始 wikitext 与 fetch-time parse 均已留存。"
+        }
+      },
+      "evidence_signals": [
+        "new parentid=206751738",
+        "new_text: A device made for sexual pleasure.",
+        "following comment: Reverting possible vandalism",
+        "following size=22316; old_bytes=22316"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-1147423",
+      "case_id": "enwiki-1147423-141110070-143011847",
+      "verdict": "exclude",
+      "reason_zh": "新版把桌子条目替换成电池技术指南，随后被直接回退到旧版大小，属于无关整页替换。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "parse 元数据仍绑定 pageid 1147423、Table (furniture) 和指定修订。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid=141110070，版本相邻。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "冻结正文与三项资产哈希全部匹配。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "桌子正文被 58 页电池指南全文取代，不再是同一条目的完整正文。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版主题明确为 New Technology Batteries Guide，与条目无关。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注明 Reverted edits，size 9988 与旧版相同。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "范围标志明确且 math_nodes 0→0；异常在原始 wikitext 中，非渲染伪影。"
+        }
+      },
+      "evidence_signals": [
+        "new parentid=141110070",
+        "new_text title: New Technology Batteries Guide",
+        "following comment: Reverted edits",
+        "following size=9988; old_bytes=9988"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-11749910",
+      "case_id": "enwiki-11749910-25690138-25695942",
+      "verdict": "exclude",
+      "reason_zh": "新版用明显虚假的恶作剧句替换奶酪起源的正常多段内容；即使没有即时回退标记，该冻结对也不是正常来源修订。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "pageid、Cheese 标题和两修订号在 revisions/parse 资产中一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid=25690138。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文哈希和三项资产哈希均验证通过。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "Origins 下三段实质内容被压缩为一句无关断言。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "出现明显恶作剧文字 Cheese comes from Mars。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "直接后继注释为 /* Dergbit*/，大小也未恢复为旧版，无即时回退信号。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版范围一致、math_nodes 0→0，破坏句可在原始修订中确认。"
+        }
+      },
+      "evidence_signals": [
+        "new parentid=25690138",
+        "new_text: Cheese comes from Mars.",
+        "old section: Origins",
+        "following comment: /* Dergbit*/"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-11846",
+      "case_id": "enwiki-11846-9866697-9866909",
+      "verdict": "exclude",
+      "reason_zh": "新版原始 wikitext 包含旧版全文并重复页首与整页内容，随后回退到近旧版大小，属于重复损坏。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两版资产均绑定 pageid 11846、Guitar 与指定修订。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid=9866697。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "冻结正文及三项资产哈希全部匹配。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "new raw content 56005 字符，约为旧版 28753 的两倍，并包含旧版全文一次。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "页首介绍和后续页面主体发生重复，属于 duplicate corruption。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注明 Reverted edits，size 28748 接近旧版 28756。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "重复存在于原始 wikitext；parse 与冻结正文身份均可核验。"
+        }
+      },
+      "evidence_signals": [
+        "new parentid=9866697",
+        "new raw content_len=56005; old=28753",
+        "new raw contains old raw exactly once",
+        "following comment: Reverted edits"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-13712130",
+      "case_id": "enwiki-13712130-24093097-24095612",
+      "verdict": "accept",
+      "reason_zh": "身份、相邻关系和哈希有效；新版把原有 risers 段落重命名并补充一组连贯的 obsolete components 内容，两版均为正常滑板条目正文。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "pageid 13712130、Skateboard 标题及修订号在全部资产中一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid=24093097。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两正文与三资产 SHA-256 均匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版正文结构完整，新版新增内容语义连续且未截断。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新增 rails、copers、lappers、nose guard、tail bone 均属于滑板部件。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "直接后继无回退注释，size 7018 也未恢复旧版 5395。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "统一正文范围、math_nodes 0→0，raw 与 parse 资产齐全。"
+        }
+      },
+      "evidence_signals": [
+        "new parentid=24093097",
+        "comment: Obsolete components",
+        "new section: Obsolete components",
+        "following size=7018"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-137327",
+      "case_id": "enwiki-137327-11322371-11325003",
+      "verdict": "exclude",
+      "reason_zh": "新版在澳大利亚游乐展会段落后注入超长药品购买关键词垃圾，随后直接回退，属于链接/搜索垃圾破坏。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "pageid 137327、Amusement park 和修订号匹配。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid=11322371。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "冻结正文及三项原始资产哈希匹配。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版原始内容从 16182 激增到 142229 字符，正文被巨量垃圾淹没。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "Australian shows 段后出现连续 buy 药品关键词。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注明 Reverted edits，size 16188 与旧版相同。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "垃圾在原始 wikitext 与冻结正文中一致，不是 fetch-time 渲染差异。"
+        }
+      },
+      "evidence_signals": [
+        "new parentid=11322371",
+        "new_text: buy 5-ASA buy A-hydroCort",
+        "new raw content_len=142229",
+        "following size=16188; old_bytes=16188"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-14276",
+      "case_id": "enwiki-14276-110909287-110981604",
+      "verdict": "exclude",
+      "reason_zh": "新版无说明地删除约半篇酒店正文，直接后继又恢复到旧版大小并标记回退，属于被回退的破坏性删改。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "pageid 14276、Hotel 和两修订号一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid=110909287。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文及全部资产哈希验证通过。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "atoms 由 2758 降至 1314，多个正常章节被删除。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "大规模无解释删文且紧接明确回退，符合破坏性删除。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注明 Reverted edits，size 19226 与旧版一致。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "raw/parse 身份与范围一致，删除来自原始修订。"
+        }
+      },
+      "evidence_signals": [
+        "new parentid=110909287",
+        "old_atoms=2758; new_atoms=1314",
+        "following comment: Reverted edits",
+        "following size=19226; old_bytes=19226"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-147518",
+      "case_id": "enwiki-147518-639994228-642702525",
+      "verdict": "accept",
+      "reason_zh": "版本身份、相邻关系和哈希均有效；新版仅在梯子安全章节增加正确摆放角度及风险说明，后继只是文字修正。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "pageid 147518、Ladder 与指定修订一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid=639994228。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两正文及三项资产 SHA-256 全部匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版均为完整、连贯的梯子条目正文。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新增内容与 Safety 章节和编辑注释一致。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后继注释为 /* Safety */ fix，大小仅增加 1 字节，无回退迹象。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "正文范围一致、math_nodes 0→0，raw 与 parse 资产完备。"
+        }
+      },
+      "evidence_signals": [
+        "new parentid=639994228",
+        "comment: /* Safety */ add on correct angle of ladder",
+        "new_text: The safest angle for a ladder is 75.5%",
+        "following comment: /* Safety */ fix"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-147728",
+      "case_id": "enwiki-147728-85051279-86349410",
+      "verdict": "accept",
+      "reason_zh": "新版在牙刷历史中补充 William Addis 的制作经过，内容连贯且与编辑注释一致；后继仅移除外链垃圾。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "pageid 147728、Toothbrush 和两修订号一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid=85051279。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "冻结正文及资产哈希全部匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版正文完整，新增历史段落无截断。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新增监狱中制作牙刷的叙述与 William Addis 主题一致。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后继为 External links rm linkspam，size 7513 未恢复旧版 7221。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "范围标志一致、math_nodes 0→0，原始与解析资产齐全。"
+        }
+      },
+      "evidence_signals": [
+        "new parentid=85051279",
+        "comment: Info about William Addis",
+        "new_text: In 1770 he had been placed in jail",
+        "following comment: /* External links */ rm linkspam"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-147735",
+      "case_id": "enwiki-147735-944326782-944892495",
+      "verdict": "exclude",
+      "reason_zh": "新版以 ALL HAIL GARFEILD 和重复随机英语替换牙膏正文，紧接明确回退，属于整页破坏。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "pageid 147735、Toothpaste 与指定修订匹配。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid=944326782。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文和三项资产哈希均匹配。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "正常牙膏条目从 3865 atoms 降为 1320，并被无关文本替换。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "编辑注释和正文均为明显恶作剧及随机生成文字。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注明 Reverted edits，size 44812 与旧版一致。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "破坏内容存在于原始 wikitext，非解析器引入。"
+        }
+      },
+      "evidence_signals": [
+        "comment: ALL HAIL GARFEILD",
+        "new_text: ALL HAIL GARFEILD",
+        "following comment: Reverted edits",
+        "following size=44812; old_bytes=44812"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-151916",
+      "case_id": "enwiki-151916-161003967-162577151",
+      "verdict": "exclude",
+      "reason_zh": "新版将 T-shirt 正文整体替换为大量重复露骨词，下一修订完整恢复旧版大小，属于整页破坏。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "pageid 151916、T-shirt 和修订号均匹配。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid=161003967。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两正文与全部资产哈希一致。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "旧版 2214 atoms 被 8437 atoms 的单一重复词完全替换。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版为重复露骨词，无任何 T-shirt 正常内容。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注明 Reverted edits，size 15106 与旧版一致。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "污染直接存在于原始修订且 parse 身份一致。"
+        }
+      },
+      "evidence_signals": [
+        "atom_edit_fraction=1.0",
+        "new_text repeats: penis",
+        "following comment: Reverted edits",
+        "following size=15106; old_bytes=15106"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-165767",
+      "case_id": "enwiki-165767-27656398-29806254",
+      "verdict": "exclude",
+      "reason_zh": "新版在 hand towel 段落注入大量 BLAH 重复文字，直接后继恢复旧版大小并标记回退，属于破坏。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "pageid 165767、Towel 与两修订号一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid=27656398。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "冻结正文与三项资产哈希验证通过。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "正文虽保留原结构，但核心段落被数千字符重复垃圾污染。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "hand towel 句后连续重复 BLAH。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注明 Reverted edits，size 5783 与旧版一致。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "重复垃圾来自原始 wikitext，范围和 parse 身份可核验。"
+        }
+      },
+      "evidence_signals": [
+        "new parentid=27656398",
+        "new_text repeats: BLAH",
+        "following comment: Reverted edits",
+        "following size=5783; old_bytes=5783"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-16861908",
+      "case_id": "enwiki-16861908-31059829-31088751",
+      "verdict": "exclude",
+      "reason_zh": "新版把 Paper 的完整 Manufacture 章节替换为一句侮辱性恶作剧文字，属于明显破坏，不能作为正常修订。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "pageid 16861908、Paper 及修订号在资产中一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid=31059829。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文及全部资产哈希匹配。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "Manufacture 章节的制浆、成形、干燥内容被整体删除。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "替换文本 Shannon sucks!~!1 明显与纸张无关。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "直接后继注释为 /* Applications */，size 未恢复旧版，无明确即时回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "替换可在 raw wikitext 中确认，非模板或渲染漂移。"
+        }
+      },
+      "evidence_signals": [
+        "new parentid=31059829",
+        "old section: Manufacture",
+        "new_text: Shannon sucks!~!1",
+        "following comment: /* Applications */"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-17160",
+      "case_id": "enwiki-17160-12503570-12503597",
+      "verdict": "exclude",
+      "reason_zh": "新版插入 MediaWiki 编辑器测试垃圾、签名和占位公式，并破坏正文词语；直接后继 rv 且恢复旧版大小。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "pageid 17160、Knife 与修订号一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid=12503570。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两正文及三资产 SHA-256 全部匹配。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "页首与 blade 段被大量占位符和编辑器示例打断。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "出现 Headline text、Insert formula here、Media:Example.ogg 等测试垃圾。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继 comment=rv，size 21120 与旧版相同。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "污染存在于原始 wikitext，parse 与冻结文本均忠实反映。"
+        }
+      },
+      "evidence_signals": [
+        "new_text: Headline text",
+        "new_text: Insert formula here",
+        "following comment: rv",
+        "following size=21120; old_bytes=21120"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-172120",
+      "case_id": "enwiki-172120-8255838-8255907",
+      "verdict": "exclude",
+      "reason_zh": "新版末尾批量插入大量商业手套站点 URL，下一修订明确回退并恢复旧版大小，属于链接垃圾。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "pageid 172120、Glove 和指定修订匹配。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid=8255838。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "冻结正文和三项资产哈希均匹配。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "正常正文末尾追加整段未组织的 URL 列表。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "连续出现 gloves-latexgloves.15ad.com 等商业链接。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "直接后继注明 Reverted edits，size 5000 与旧版一致。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "链接垃圾在 raw 和抽取正文中均存在，非渲染问题。"
+        }
+      },
+      "evidence_signals": [
+        "new parentid=8255838",
+        "new_text URL: gloves-latexgloves.15ad.com",
+        "following comment: Reverted edits",
+        "following size=5000; old_bytes=5000"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-18062",
+      "case_id": "enwiki-18062-9062483-9062507",
+      "verdict": "accept",
+      "reason_zh": "身份、相邻关系和哈希有效；新版正常补充 leather types、suede、top-grain 与厚度说明，和编辑注释一致。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "pageid 18062、Leather 与两修订号一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid=9062483。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文及三项资产 SHA-256 均匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版正文完整，新章节结束自然且后文连续。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新增内容均围绕皮革类型、表面和厚度。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后继继续编辑 Leather types，size 6738 略高于新版 6710。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "统一正文范围、math_nodes 0→0，raw/parse 资产齐全。"
+        }
+      },
+      "evidence_signals": [
+        "new parentid=9062483",
+        "comment: adding section on types of leather",
+        "new section: Leather types",
+        "following comment: /* Leather types */"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-183952",
+      "case_id": "enwiki-183952-453497040-453497160",
+      "verdict": "exclude",
+      "reason_zh": "新版将 Backpacks for outdoor activities 的完整多段正文替换成单个露骨喊话，属于明确破坏。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "pageid 183952、Backpack 及修订号一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid=453497040。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两正文和三项资产哈希全部匹配。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "户外背包章节多段内容被删至一句，正文不完整。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "替换内容 BOOBS!!!!!!! 明显为恶作剧。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "直接后继注释为 Backpacks for travel，size 未恢复旧版，无明确即时回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "破坏文字存在于原始修订，非提取或渲染伪影。"
+        }
+      },
+      "evidence_signals": [
+        "new parentid=453497040",
+        "old section: Backpacks for outdoor activities",
+        "new_text: BOOBS!!!!!!!",
+        "following comment: /* Backpacks for travel */"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-18842002",
+      "case_id": "enwiki-18842002-208408404-208440467",
+      "verdict": "exclude",
+      "reason_zh": "新版把 Shampoo 全文替换为近八万字符的辱骂和重复笑声，19 秒后被机器人回退至旧版大小，属于整页破坏。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "pageid 18842002、Shampoo 和修订号匹配。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid=208408404。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与所有资产 SHA-256 均匹配。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "正常 115 行洗发水正文被单段重复垃圾整体替换。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版以辱骂开头并重复 hahahaha，完全无关。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "后继注明 Reverting possible vandalism，size 14075 与旧版相同。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "污染直接来自 raw wikitext，且其 SHA 与冻结新版正文相同。"
+        }
+      },
+      "evidence_signals": [
+        "new parentid=208408404",
+        "new_text: this is nothing but a bunch of bullshit!",
+        "following comment: Reverting possible vandalism",
+        "following size=14075; old_bytes=14075"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-18842281",
+      "case_id": "enwiki-18842281-90407488-90407539",
+      "verdict": "accept",
+      "reason_zh": "两版身份、相邻和哈希有效；新版按注释删除 Connection types 小节，其余键盘正文连贯，后继继续编辑其他小节。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "pageid 18842281、Computer keyboard 及修订号一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid=90407488。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "冻结正文与三项原始资产哈希全部匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "除明确删除的小节外，两版正文均完整连贯。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "差异仅为删除 AT、PS/2、USB、ADB 连接类型段落。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后继注释为 /* Alternatives */，size 8005 未恢复旧版 9345。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "统一正文范围、math_nodes 0→0，raw 与 parse 资产齐全。"
+        }
+      },
+      "evidence_signals": [
+        "new parentid=90407488",
+        "comment: /* Connection types */",
+        "deleted heading: Connection types",
+        "following comment: /* Alternatives */"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-18994221",
+      "case_id": "enwiki-18994221-15869161-15869349",
+      "verdict": "exclude",
+      "reason_zh": "新版正文开头被大批色情垃圾链接注入，且下一版本明确回退到旧版大小，属于已证实的破坏性编辑。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页面、标题及两个修订号与原始资产一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid 等于旧修订 15869161。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两份正文及三个原始资产哈希均匹配。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版虽保留原正文，但正文首部被超长垃圾链接块严重破坏。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版出现数百个同一色情域名链接，与医院主题无关。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "后续注释明确 Reverted edits，size=8909 与旧版一致。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "污染存在于源修订正文，parse 身份与冻结正文范围一致。"
+        }
+      },
+      "evidence_signals": [
+        "new_text: fuckfromass.info 链接块",
+        "following.comment: Reverted edits",
+        "following.size=8909",
+        "old_bytes=8909"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-19568",
+      "case_id": "enwiki-19568-49605670-49644416",
+      "verdict": "accept",
+      "reason_zh": "该大幅删改把泛化且冗长的显微镜分类清单收窄为光学显微镜内容；新旧正文均连贯，后续仅删除重复图片。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页面、标题及修订号与原始元数据一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid 等于旧修订 49605670。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与全部绑定资产哈希一致。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版均形成连贯文章，新版以其他显微镜的交叉引用正常收束。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "未见垃圾、重复膨胀或无关替换。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续注释为删除重复图，不是回退本次正文调整。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "parse 身份、正文内容和声明的正文抽取范围相符。"
+        }
+      },
+      "evidence_signals": [
+        "comment: refined down to Optical microscope issues",
+        "deleted heading: Types and classification of microscopes",
+        "new tail: For other types of microscope see Electron microscope",
+        "following.comment: rm unecessary duplicate diagram"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-19714",
+      "case_id": "enwiki-19714-38397133-38397184",
+      "verdict": "exclude",
+      "reason_zh": "新版在营养成分列表中途截断并一次删除文章后半部；13 秒后的子修订大小几乎恢复旧版，不能作为正常完整修订。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页面、标题和修订身份均匹配原始资产。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid 等于旧修订 38397133。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文及绑定资产哈希全部一致。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版止于营养列表中的单项，旧版其后 134 行全部消失。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "无说明的大段尾部清除构成明显破坏性截断。"
+        },
+        "following_revert": {
+          "status": "unsure",
+          "reason_zh": "后续无注释，但 13 秒后 size=21915，接近旧版 21925，强烈疑似恢复。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "截断同时存在于源修订，非 parse 或正文抽取错配。"
+        }
+      },
+      "evidence_signals": [
+        "removed_atoms=2264",
+        "new tail: Vitamins D and K - essential for bone health",
+        "following.timestamp=2006-02-06T01:42:29Z",
+        "following.size=21915",
+        "old_bytes=21925"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-1988889",
+      "case_id": "enwiki-1988889-382457968-382464794",
+      "verdict": "accept",
+      "reason_zh": "新版围绕口红历史、地区情况、成分和制造过程补充正文，结构连续；后续继续补充资料而非回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页面、标题与修订身份均与资产一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid 等于旧修订 382457968。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文和三个资产哈希均通过。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新旧正文首尾完整，新增章节可连续阅读。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新增内容均围绕口红主题，未见重复或垃圾注入。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续注释说明继续增加参考资料和信息。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "源修订、parse 身份与冻结正文范围一致。"
+        }
+      },
+      "evidence_signals": [
+        "comment: added more info + links",
+        "new heading: Outside of the U.S.",
+        "new heading: Ingredients",
+        "following.comment: added referneces and more info"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-20545",
+      "case_id": "enwiki-20545-102510892-102778209",
+      "verdict": "exclude",
+      "reason_zh": "新版用超长重复 SUPERSPAM 字符串替换一整段光学正文，是明确垃圾破坏；后续也未提供可将该对视为正常修订的证据。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页面和两个修订身份与资产一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid 等于旧修订 102510892。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与三个原始资产哈希均匹配。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "正文主体仍在，但关键光学段落被巨量垃圾文本破坏。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版明确出现高频重复的 SUPERSPAM 注入。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 size=85066，未回到旧版或新版正常大小，未显示回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "垃圾字符串来自源修订，parse 与正文绑定正常。"
+        }
+      },
+      "evidence_signals": [
+        "new_text: superspam is back",
+        "new_text: SUPERSPAM 重复串",
+        "following.comment 为空",
+        "following.size=85066"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-20691673",
+      "case_id": "enwiki-20691673-161106-161109",
+      "verdict": "accept",
+      "reason_zh": "新版完整新增螺丝尺寸、米制和非米制标准章节，内容与主题一致且后续仅做措辞修正。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页面、标题与修订号均匹配。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid 等于旧修订 161106。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文及全部原始资产哈希匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版正文完整，新增章节结构和段落均连续。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新增内容均为螺丝规格信息，无垃圾或重复膨胀。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续只修改 apart 为 out，大小近似新版。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "parse 身份和冻结正文与源修订一致。"
+        }
+      },
+      "evidence_signals": [
+        "comment: screw dimensions",
+        "new heading: Screw Measurements",
+        "new heading: Metric Screws",
+        "following.comment: apart -> out, better now?"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-21291",
+      "case_id": "enwiki-21291-139430821-139433161",
+      "verdict": "accept",
+      "reason_zh": "新版仅在美制 penny nail 尺寸段补充气动钉和 16d short 的说明；措辞带个人观察但仍是可识别的常规内容编辑。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页面、标题及修订身份一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid 等于旧修订 139430821。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文和三个资产哈希均一致。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版文章均完整，改动局限于一个完整段落。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "补充内容仍围绕钉子规格，未见无关或重复文本。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续继续编辑 Types，未显示撤销本次补充。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "源修订与 parse 正文范围一致。"
+        }
+      },
+      "evidence_signals": [
+        "comment: US penny sizes",
+        "added text: 8 penny nails",
+        "added text: 16d short",
+        "following.comment: Types"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-22026933",
+      "case_id": "enwiki-22026933-61629190-61748613",
+      "verdict": "accept",
+      "reason_zh": "大幅删除对应将各国出租车长章节拆分到独立条目，保留下来的出租车正文首尾完整，属于正常内容重组。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页面、标题与两个修订身份均匹配。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid 等于旧修订 61629190。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文及三个绑定资产哈希一致。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "删除从完整章节边界开始，新版余下文章结构完整。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "未见垃圾、截断句或重复污染。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续大小与新版接近且无回退说明。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "源修订、parse 与冻结正文范围一致。"
+        }
+      },
+      "evidence_signals": [
+        "comment: Split to Taxicabs around the world",
+        "deleted heading: Taxis around the world",
+        "removed_atoms=6909",
+        "following.size=16849"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-22112840",
+      "case_id": "enwiki-22112840-14521511-14521532",
+      "verdict": "exclude",
+      "reason_zh": "新版在文章开头重复插入已有正文，形成 26 个重复非空行；随后版本明确回退，属于重复破坏。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页面、标题与修订号均匹配原始资产。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid 等于旧修订 14521511。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与全部资产哈希一致。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "文章主体重复出现，冻结新版不是正常单份正文。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版首部复制了已有报纸正文，造成明显重复膨胀。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "后续注释明确 Reverted edits，size=26005 接近旧版 26004。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "重复内容来自源修订，非抽取器重复。"
+        }
+      },
+      "evidence_signals": [
+        "new duplicate nonempty lines=26",
+        "following.comment: Reverted edits",
+        "following.size=26005",
+        "old_bytes=26004"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-22419013",
+      "case_id": "enwiki-22419013-34515550-34611795",
+      "verdict": "exclude",
+      "reason_zh": "新版从豆腐皮句子中途截断并删除后续近百行；后续明确回退且大小精确恢复旧版，属于破坏性截断。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页面、标题与修订身份一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid 等于旧修订 34515550。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与三个资产哈希全部匹配。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版以未闭合的豆腐皮句子结束，文章后半部缺失。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "无合理说明的大段尾部清除构成明显内容破坏。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "后续明确 Reverted edits，size=33174 等于旧版。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "截断存在于源修订，parse 绑定无误。"
+        }
+      },
+      "evidence_signals": [
+        "new tail: tofu bamboo 未闭合句",
+        "following.comment: Reverted edits",
+        "following.size=33174",
+        "old_bytes=33174"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-228744",
+      "case_id": "enwiki-228744-118587504-118587720",
+      "verdict": "exclude",
+      "reason_zh": "新版在 water rocket 句后追加极长的重复乱码串，正文长度异常膨胀，属于明确的垃圾编辑。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页面、标题和修订号与原始资产一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid 等于旧修订 118587504。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文及全部绑定资产哈希一致。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "主体尚在，但单句被近两万字符乱码扩展，已失去正常正文形态。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "重复 tohinisenfgonblmdnblmsefn 字符串是明确乱码注入。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续大小继续异常增至 256763，未显示恢复本次破坏。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "乱码存在于源修订，非渲染或抽取附加。"
+        }
+      },
+      "evidence_signals": [
+        "new_text: tohinisenfgonblmdnblmsefn 重复串",
+        "old_atoms=974",
+        "new_atoms=975",
+        "following.size=256763"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-23034",
+      "case_id": "enwiki-23034-49827218-49854233",
+      "verdict": "exclude",
+      "reason_zh": "新版删除钢琴文章大部分内容并在字母 S 处中断；下一版本明确回退且大小恢复旧版，属于截断破坏。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页面、标题及修订身份均匹配。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid 等于旧修订 49827218。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文与三个资产哈希一致。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版正文中途终止于单个字母 S，明显不完整。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "大段删除并截断句子属于破坏性替换。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "后续明确 Reverted edits，size=36161 等于旧版。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "源修订本身即截断，parse 和冻结正文绑定一致。"
+        }
+      },
+      "evidence_signals": [
+        "new tail: sounding lengths. S",
+        "following.comment: Reverted edits",
+        "following.size=36161",
+        "old_bytes=36161"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-23501",
+      "case_id": "enwiki-23501-32273795-32273874",
+      "verdict": "exclude",
+      "reason_zh": "新版把完整的马铃薯命名段替换成明显错误且无关上下文的单句，随即被明确回退，属于破坏性替换。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页面、标题与修订身份一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid 等于旧修订 32273795。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文和全部资产哈希匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两份快照首尾完整，但新版局部内容被恶意替换。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "Potatoes grow in the ocean 替换整段命名历史，明显不适合作为正常来源。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "后续明确 Reverted edits，恢复到接近旧版大小。"
+        },
+        "rendering_scope": {
+          "status": "issue",
+          "reason_zh": "正文还泄漏 Template:Taxobox 占位文本，与排除表格模板的声明不完全一致。"
+        }
+      },
+      "evidence_signals": [
+        "new_text: Potatoes grow in the ocean",
+        "following.comment: Reverted edits",
+        "following.size=22850",
+        "old heading: Naming of the potato",
+        "text prefix: Template:Taxobox"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-24346064",
+      "case_id": "enwiki-24346064-117475618-118065199",
+      "verdict": "exclude",
+      "reason_zh": "新版把 Types 大段重复约 19 次，造成 270 个重复非空行；后续机器人明确回退并精确恢复旧版大小。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页面、标题与修订号均匹配。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid 等于旧修订 117475618。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与三个资产哈希全部一致。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "正文因大段循环复制而非正常单份文章。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "Types 章节及其内容被多次重复插入。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "后续注释 BOT - rv，size=18782 等于旧版。"
+        },
+        "rendering_scope": {
+          "status": "issue",
+          "reason_zh": "正文首部出现 Template:Infobox 占位文本，且重复源内容进一步放大该范围问题。"
+        }
+      },
+      "evidence_signals": [
+        "new heading Types count=19",
+        "new duplicate nonempty lines=270",
+        "following.comment: BOT - rv",
+        "following.size=18782",
+        "old_bytes=18782"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-254938",
+      "case_id": "enwiki-254938-59114203-59114241",
+      "verdict": "exclude",
+      "reason_zh": "新版删除文章导语和剪刀左右手原理开头，使正文从承接句直接开始；数秒后的版本明确回退，属于破坏性删除。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页面、标题与修订身份均一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid 等于旧修订 59114203。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文和全部绑定资产哈希匹配。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版缺少定义性导语，直接从 Using scissors designed 开始。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "无注释删除文章开头，且随即被回退，属于非正常来源。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "后续明确 Reverted edits，发生在 3 秒后。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "删除存在于源修订，非正文抽取漏掉导语。"
+        }
+      },
+      "evidence_signals": [
+        "new head: Using scissors designed for the wrong hand",
+        "following.comment: Reverted edits",
+        "new.timestamp=2006-06-17T15:01:54Z",
+        "following.timestamp=2006-06-17T15:01:57Z"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-256015",
+      "case_id": "enwiki-256015-15029331-15029392",
+      "verdict": "exclude",
+      "reason_zh": "新版删除完整栏杆系统章节，却留下截断的图片语法碎片；该异常直接存在于源修订，无法靠重新抽取同一快照修复。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页面、标题与两个修订身份均匹配。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid 等于旧修订 15029331。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与全部资产哈希一致。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版在原章节位置只剩残缺 Treppenhaus 图片语法。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "完整正文段落被异常删除并由语法碎片取代。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续编辑 Step 且大小继续下降，没有回退信号。"
+        },
+        "rendering_scope": {
+          "status": "issue",
+          "reason_zh": "冻结正文包含本应排除的图片标记碎片；源修订本身也已损坏。"
+        }
+      },
+      "evidence_signals": [
+        "old heading: The railing system",
+        "new raw: Treppenhaus.jpg|thumb|right",
+        "source_scope: body_excludes_tables_images_references=true",
+        "following.comment: Step"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-26118",
+      "case_id": "enwiki-26118-186050718-186079276",
+      "verdict": "accept",
+      "reason_zh": "新版按注释对屋顶正文做多处删繁、措辞和结构调整，文章整体完整且没有回退或污染信号。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页面、标题及修订身份与资产一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid 等于旧修订 186050718。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两份正文与三个资产哈希均匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新旧文章首尾和章节结构完整，改动分布于完整句段。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "未见垃圾、重复膨胀或主题外内容。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续继续编辑 Elements of roof design，未显示回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "parse 身份、源修订与冻结正文范围一致。"
+        }
+      },
+      "evidence_signals": [
+        "comment: Edits for style and wordiness",
+        "atom_edit_fraction=0.03331556503198294",
+        "old/new line counts=151/151",
+        "following.comment: Elements of roof design"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-262642",
+      "case_id": "enwiki-262642-7170159-7170186",
+      "verdict": "accept",
+      "reason_zh": "新版将椅子历史章节移出并加入对应独立条目链接，删除边界完整，余下文章连贯，属于正常拆分。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页面、标题与修订身份一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid 等于旧修订 7170159。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文和全部绑定资产哈希均一致。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "历史章节从完整边界删除，并由明确链接替代。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "未见垃圾、乱码或重复内容。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续仅编辑 References，大小与新版接近。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "源修订、parse 身份与冻结正文一致。"
+        }
+      },
+      "evidence_signals": [
+        "old_comment: Moving off list of chairs",
+        "comment: moving off history of the chair",
+        "new text: See history of the chair",
+        "following.comment: References"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-27178",
+      "case_id": "enwiki-27178-57755044-57755199",
+      "verdict": "exclude",
+      "reason_zh": "新版将带乱码后缀的鞋带段落循环复制约 88 次；下一版本机器人明确回退并恢复到旧版大小附近。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页面、标题与修订号均匹配原始资产。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 parentid 等于旧修订 57755044。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文及三个资产哈希一致。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "正文被大量循环段落占据，已不是正常完整文章。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "鞋带段落重复约 88 次并附加 kgjghdhrijhgjin 等乱码。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "后续注释 BOT - rv，size=14096 接近旧版 14119。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "重复和乱码直接来自源修订，不是抽取器生成。"
+        }
+      },
+      "evidence_signals": [
+        "repeated shoelace paragraph count=88",
+        "new_text: kgjghdhrijhgjin",
+        "following.comment: BOT - rv",
+        "following.size=14096",
+        "old_bytes=14119"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-27712",
+      "case_id": "enwiki-27712-78133088-78168847",
+      "verdict": "exclude",
+      "reason_zh": "新版正文被粗俗破坏并大幅截断，3 秒后的机器人修订明确回退该次编辑，不是正常修订源。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "pageid、标题和两版 revid 与 parse 资产一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "78168847.parentid=78133088。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文及三个命名资产哈希均匹配。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版从 6503 降至 1788 tokens，后半正文被截去。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版含粗俗辱骂、无关 Apple 链接和破坏性替换。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "后续修订 78168852 明示 BOT rv 该 IP 编辑。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版均按同一正文范围渲染，math_nodes 均为 0。"
+        }
+      },
+      "evidence_signals": [
+        "new comment: empty",
+        "following comment: BOT - rv 68.232.50.135",
+        "new text: FUCK YOU BITCH",
+        "source_tokens: 6503→1788"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-29773",
+      "case_id": "enwiki-29773-28681798-28681935",
+      "verdict": "exclude",
+      "reason_zh": "新版夹入明显破坏文字并删去成段历史内容，随后修订明确回退该匿名编辑。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "pageid、标题和 revid 均一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "28681935.parentid=28681798。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文及 raw assets 哈希一致。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版删去历史等大段内容，并出现残缺标题 CHing。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "击球说明被插入 Michael Jackson 等无关破坏文字。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "后续 28682089 明示 Reverted edits by 216.11.35.150。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一正文提取范围，未见数学节点变化。"
+        }
+      },
+      "evidence_signals": [
+        "following comment: Reverted edits by 216.11.35.150",
+        "new text: Michael Jackson",
+        "new heading: CHing",
+        "source_tokens: 5419→4043"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-30993",
+      "case_id": "enwiki-30993-915848018-915848258",
+      "verdict": "exclude",
+      "reason_zh": "新版导语被重复辱骂替换，自动标签和紧随的 ClueBot 回退共同证明是破坏。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "Thermometer 的 pageid/revid/标题一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "915848258.parentid=915848018。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与三个资产哈希均通过。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "未见获取或抽取截断，问题来自源修订内容。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "导语被 FAT ASSES 重复串替换。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "后续 915848270 以 mw-rollback 回退 possible vandalism。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "正文范围一致且 math_nodes=0/0。"
+        }
+      },
+      "evidence_signals": [
+        "tags: references removed",
+        "tags: repeating characters",
+        "tags: shouting",
+        "following tag: mw-rollback",
+        "new text: FAT ASSES"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-314994",
+      "case_id": "enwiki-314994-58539048-59788227",
+      "verdict": "exclude",
+      "reason_zh": "新版末尾新增贬损美国人的伪词源段落，后续明确标为 vandal 并回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "Biscuit 的身份和版本号一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "59788227.parentid=58539048。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "冻结正文和资产哈希均匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版正文完整，异常是源内容新增。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新增段落含伪造词源和侮辱性陈述。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "后续 59862141 评论为 revert vandal。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "提取范围一致，无 math 节点变化。"
+        }
+      },
+      "evidence_signals": [
+        "new comment: /* See also */",
+        "following comment: revert vandal",
+        "new text: Americans are dumb",
+        "source_tokens: 1116→1164"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-32427",
+      "case_id": "enwiki-32427-28132169-28134209",
+      "verdict": "exclude",
+      "reason_zh": "新版无说明地清除小提琴正文大部并留下格式残缺，几十秒后被明确回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "Violin 的 pageid、标题和版本一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "28134209.parentid=28132169。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文及资产 SHA-256 匹配。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版由 10300 降至 2235 tokens，主体大量缺失。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "无注释的大规模清空并遗留字面 ===Acoustics===。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "后续 28134242 明示回退 65.26.240.151。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版使用相同正文口径，math_nodes 不变。"
+        }
+      },
+      "evidence_signals": [
+        "new comment: empty",
+        "following comment: Reverted edits by 65.26.240.151",
+        "source_tokens: 10300→2235",
+        "new text: ===Acoustics==="
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-32558",
+      "case_id": "enwiki-32558-26343307-26370032",
+      "verdict": "exclude",
+      "reason_zh": "新版将排球条目大部清空，仅残留开头和一段室内沙排，随后明确以 blanking 回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "Volleyball 身份与 parse 版本一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "26370032.parentid=26343307。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文及三个命名资产哈希匹配。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版从 7996 降至 1370 tokens，章节大面积消失。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "无注释大规模 blanking，不是正常删节。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "后续 26370258 评论为 rv blanking。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一正文提取范围，math_nodes=0/0。"
+        }
+      },
+      "evidence_signals": [
+        "new comment: empty",
+        "following comment: rv blanking",
+        "source_tokens: 7996→1370",
+        "atom_edit_fraction: 0.7050"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-334990",
+      "case_id": "enwiki-334990-481649195-485563983",
+      "verdict": "accept",
+      "reason_zh": "版本身份、相邻关系和哈希有效；修订新增绳索微型 CT 图库标题，图像按冻结范围排除，前后正文仍连贯。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "Rope 的 pageid、标题和两版 revid 一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "485563983.parentid=481649195。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文及 raw assets 哈希全部匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "主体正文完整，新增图库标题来自完整 parse 快照。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "未见破坏、无关替换或重复污染。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 485816130 是正常 Construction 编辑，未回退本对。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "图库图片被声明范围排除，仅保留标题；两版口径一致。"
+        }
+      },
+      "evidence_signals": [
+        "new comment: /* Braided rope */",
+        "added heading: Gallery of µCT/micro-CT images and animations",
+        "following comment: /* Construction */",
+        "math_nodes: 0→0"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-33550",
+      "case_id": "enwiki-33550-126444609-126444771",
+      "verdict": "exclude",
+      "reason_zh": "新版删除木材条目多节并加入无依据短句，紧随修订明确按 vandalism 回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "Wood 的身份和版本号一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "126444771.parentid=126444609。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "冻结文本与资产哈希一致。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版从 4941 降至 2517 tokens，多节正文被删除。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新增 woods are good for your body，且伴随大段清除。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "后续 126444782 明示 identified as vandalism。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同口径提取且 math_nodes 未变。"
+        }
+      },
+      "evidence_signals": [
+        "new comment: /* Different woods */",
+        "new text: woods are good for your body",
+        "following comment: identified as vandalism",
+        "source_tokens: 4941→2517"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-3363",
+      "case_id": "enwiki-3363-7478677-7479458",
+      "verdict": "accept",
+      "reason_zh": "这是有明确注释的正常内容拆分：各国啤酒长节移至独立条目并保留导向句；两版主体连贯，后续未回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "Beer 的 pageid、标题和 revid 一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "7479458.parentid=7478677。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与三个资产哈希全部匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "大幅缩短由已说明的 spin-off 引起，不是截断。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "保留文本和新增导向句均与 Beer 主题一致。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 7495605 仅为 History 拼写修改。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一正文范围，math_nodes=0/0。"
+        }
+      },
+      "evidence_signals": [
+        "new comment: Created spin-off article for beer and nationality.",
+        "new text: See Beer and nationality",
+        "following comment: minor spelling edit",
+        "source_tokens: 10790→2218"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-36581",
+      "case_id": "enwiki-36581-92939962-92940113",
+      "verdict": "exclude",
+      "reason_zh": "旧版已含钓鱼之神破坏语句，新版又清空整个 Fishing techniques 并强化该破坏，随后立即回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "Fishing 的 pageid、标题和版本一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "92940113.parentid=92939962。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文和 raw assets 哈希匹配。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版从 7131 降至 3465 tokens，完整技术章节被清空。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "旧注释和两版正文均含 Troy fishing god 破坏。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "后续 92940135 明示回退 216.64.41.146。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一正文范围且 math_nodes 不变。"
+        }
+      },
+      "evidence_signals": [
+        "old comment: Troy is a fishing god",
+        "new text: troy is the fishing god",
+        "following comment: Reverted edits by 216.64.41.146",
+        "source_tokens: 7131→3465"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-36806",
+      "case_id": "enwiki-36806-80723307-80941739",
+      "verdict": "exclude",
+      "reason_zh": "新版无注释地删改多节并留下句法残缺，后续明确恢复到本对旧版 80723307。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "Cotton 的身份与两份 parse 一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "80941739.parentid=80723307。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "冻结文本和三个资产哈希一致。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版由 3391 降至 2116 tokens，多个正常段落消失。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "无注释批量删改并产生未闭合括号等残缺。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "后续 80941790 明示 Reverted to version 80723307。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一正文范围，math_nodes=0/0。"
+        }
+      },
+      "evidence_signals": [
+        "new comment: empty",
+        "following comment: Reverted ... to version 80723307",
+        "source_tokens: 3391→2116",
+        "new text: unclosed parenthesis in Mexican caves sentence"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-370815",
+      "case_id": "enwiki-370815-83748697-83754877",
+      "verdict": "accept",
+      "reason_zh": "修订按注释将荷兰大麻咖啡店长节移出并留下简短概述；主体完整连贯，后续不是回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "Coffeehouse 的 pageid、标题和 revid 一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "83754877.parentid=83748697。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文及命名资产 SHA-256 匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "删除范围与 move cannabis content 注释一致。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "无破坏或无关内容，保留句与主题相关。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 84325082 评论 cafeteria，未回退本对。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一正文口径且 math_nodes 未变。"
+        }
+      },
+      "evidence_signals": [
+        "new comment: move cannabis conntent to its own page",
+        "new text: cannabis shops call themselves coffeeshops",
+        "following comment: cafeteria",
+        "source_tokens: 3596→2678"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-37575",
+      "case_id": "enwiki-37575-75226727-76388324",
+      "verdict": "exclude",
+      "reason_zh": "新版无合理说明地清除机场条目后半大部，数分钟后明确回退该匿名编辑。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "Airport 的身份和版本一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "76388324.parentid=75226727。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与 raw assets 哈希均匹配。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版从 6107 降至 1944 tokens，大量章节缺失。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "methods 注释不能解释大规模清空。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "后续 76388544 明示回退 196.21.220.248。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "正文范围一致，math_nodes=0/0。"
+        }
+      },
+      "evidence_signals": [
+        "new comment: methods",
+        "following comment: Reverted edits by 196.21.220.248",
+        "source_tokens: 6107→1944",
+        "atom_edit_fraction: 0.5139"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-3921",
+      "case_id": "enwiki-3921-23993808-24047541",
+      "verdict": "exclude",
+      "reason_zh": "新版无注释删除篮球条目大量内容，下一修订以 rvv 明确回退，属于破坏性清空。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "Basketball 的 pageid、标题和 revid 一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "24047541.parentid=23993808。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "冻结正文和三个资产哈希一致。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版由 6442 降至 3502 tokens，后部内容大量缺失。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "无注释大规模删除，且紧随回退。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "后续 24047616 评论为 rvv。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一正文范围，math_nodes 未变化。"
+        }
+      },
+      "evidence_signals": [
+        "new comment: empty",
+        "following comment: rvv",
+        "source_tokens: 6442→3502",
+        "atom_edit_fraction: 0.3015"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-3956",
+      "case_id": "enwiki-3956-68617038-69182097",
+      "verdict": "exclude",
+      "reason_zh": "新版无注释地截去羽毛球正文尾部并留下残句，15 秒后被明确回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "Badminton 的身份和版本号一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "69182097.parentid=68617038。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文及资产 SHA-256 匹配。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版由 6809 降至 5552 tokens，并在句中结束。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "无注释截断正文，不构成正常修订。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "后续 69182117 明示回退 203.87.203.110。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一正文提取范围，math_nodes=0/0。"
+        }
+      },
+      "evidence_signals": [
+        "new comment: empty",
+        "following comment: Reverted edits by 203.87.203.110",
+        "new text ends: If an opponent tries to anticipate",
+        "source_tokens: 6809→5552"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-44017",
+      "case_id": "enwiki-44017-102081222-102242292",
+      "verdict": "exclude",
+      "reason_zh": "新版用暴力荒谬句替换蜡烛历史节，后续明确恢复到旧版 102081222。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "Candle 的 pageid、标题和版本一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "102242292.parentid=102081222。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "冻结文本与三个资产哈希一致。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "正常 History 节被删除并替换为一条残劣句。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新增内容宣称蜡烛致死并含伤害儿童描述。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "后续 102261806 明示 Revert to revision 102081222。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同口径提取，math_nodes 未变。"
+        }
+      },
+      "evidence_signals": [
+        "new comment: /* History */",
+        "following comment: Revert to revision 102081222",
+        "new text: 1 in 5 batteries will kill someone",
+        "source_tokens: 3246→3090"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-445536",
+      "case_id": "enwiki-445536-399606935-399921951",
+      "verdict": "accept",
+      "reason_zh": "新版按详细注释新增烤箱历史及多种炉型，前后正文连贯，版本链和来源资产均有效。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "Oven 的 pageid、标题和 revid 一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "399921951.parentid=399606935。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与 raw assets 哈希全部匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版均完整，新版新增 History 到 Change Over Time。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新增内容围绕烤箱历史和类型，未见无关替换。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 399929604 无回退说明，正文大小保持。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一正文范围且 math_nodes=0/0。"
+        }
+      },
+      "evidence_signals": [
+        "new comment: added a brief history of the oven",
+        "added heading: History",
+        "added heading: Change Over Time",
+        "source_tokens: 1050→2209"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-4526",
+      "case_id": "enwiki-4526-47031277-47587978",
+      "verdict": "exclude",
+      "reason_zh": "新版在 Brick 条目前插入整篇与 Wikipedia 责任争议有关的外部文章，随后明确回退匿名编辑。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "Brick 的 pageid、标题和两版 revid 一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "47587978.parentid=47031277。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "冻结正文和三个命名资产哈希一致。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版主体被无关长文置换，Brick 正文仅在末尾残留。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "插入 USA TODAY 与 The Register 的 Wikipedia 争议全文。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "后续 47588312 明示回退 82.143.162.72。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "异常在源正文，不是抽取范围或 math 渲染变化。"
+        }
+      },
+      "evidence_signals": [
+        "new comment: empty",
+        "new text starts: USA TODAY",
+        "following comment: Reverted edits by 82.143.162.72",
+        "source_tokens: 1252→5431"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-45871",
+      "case_id": "enwiki-45871-57530557-57627181",
+      "verdict": "accept",
+      "reason_zh": "修订按注释删除冗余家庭影院、无线和多驱动段落并导向细分内容；两版仍完整连贯，后续未回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "Loudspeaker 的 pageid、标题和 revid 一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "57627181.parentid=57530557。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文及三个资产 SHA-256 均匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "删除集中于末部冗余段，主体及收尾仍完整。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "无破坏、无关替换或重复腐化。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 57962401 仅转换 Dynamic loudspeakers 图片为 SVG。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "同一正文口径，后续图像编辑不改变本对判断。"
+        }
+      },
+      "evidence_signals": [
+        "new comment: redundancies removed to talk",
+        "deleted heading: Home cinema speakers",
+        "following comment: converted cross section image to SVG",
+        "source_tokens: 9735→9216"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-46847",
+      "case_id": "enwiki-46847-81700881-81915385",
+      "verdict": "exclude",
+      "reason_zh": "新版删除完整历史章节并插入无关句子，不是正常修订来源。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页 ID、标题和两版 revision 均与原始资产一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "81915385 的 parentid 为 81700881。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版冻结正文及三份资产哈希均匹配。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版整段删除 History 章节，正文完整性遭破坏。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版出现与条目无关的垃圾句。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续修订说明为 Uses，未见回退信号。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版采用相同正文范围且数学节点均为 0。"
+        }
+      },
+      "evidence_signals": [
+        "comment: /* History */",
+        "new_text: i like pie.",
+        "History 章节整段消失",
+        "following comment: /* Uses */"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-47139",
+      "case_id": "enwiki-47139-30201439-30234037",
+      "verdict": "exclude",
+      "reason_zh": "新版无说明地删除文章后半部，下一版明确回退且恢复旧版大小。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页 ID、标题和 revision 身份一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "30234037 的 parentid 为 30201439。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "冻结正文和原始资产哈希全部匹配。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版从卤素灯章节起删除约三分之二正文。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "大段无说明删除被后续编辑认定并回退。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "下一版明确 Reverted edits，大小 27156 与旧版一致。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版正文提取范围一致，数学节点均为 0。"
+        }
+      },
+      "evidence_signals": [
+        "new added_atoms: 0",
+        "new removed_atoms: 2564",
+        "following comment: Reverted edits",
+        "following size: 27156"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-471845",
+      "case_id": "enwiki-471845-113416598-113416926",
+      "verdict": "exclude",
+      "reason_zh": "新旧正文均含明显辱骂，目标修订又加入大量重复破坏文本，随后被回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页 ID、Hat 标题与 revision 均匹配。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "113416926 的 parentid 为 113416598。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文哈希及三份资产哈希无误。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版由大量重复语句主导，不能视为完整百科正文。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "正文含辱骂和重复 AIDS 垃圾文本。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "下一版明确回退该匿名编辑。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "污染来自源修订而非范围或数学渲染变化。"
+        }
+      },
+      "evidence_signals": [
+        "old_text: --FUCK YOU--",
+        "new_text: EVERYONE HAS AIDS",
+        "following comment: Reverted edits",
+        "new added_atoms: 5879"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-48212",
+      "case_id": "enwiki-48212-8020889-8028704",
+      "verdict": "exclude",
+      "reason_zh": "新版开头被截成残句，下一版明确回退并恢复旧版大小。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页 ID、Ice cream 标题和 revision 一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "8028704 的 parentid 为 8020889。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与资产哈希均匹配。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版首段仅剩句尾，导言明显截断。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "截断由异常源编辑造成。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "下一版明确 Reverted edits，大小 11844 与旧版一致。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版范围标志与数学节点一致。"
+        }
+      },
+      "evidence_signals": [
+        "new_text starts: of heat from the ice cream",
+        "new added_atoms: 0",
+        "following comment: Reverted edits",
+        "following size: 11844"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-50469",
+      "case_id": "enwiki-50469-10082128-10082153",
+      "verdict": "revise",
+      "reason_zh": "版本对本身是连贯的内容扩充，但冻结正文残留图片文件名和参考模板错误，应从同一快照重抽取。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页 ID、Garlic 标题和 revision 均一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "10082153 的 parentid 为 10082128。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "现有冻结正文及资产哈希全部匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新旧正文连贯，新版完整增加 Applications 与 Caution。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "未见破坏、回退或无关替换。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续仍编辑 Applications，未见回退信号。"
+        },
+        "rendering_scope": {
+          "status": "issue",
+          "reason_zh": "正文残留 File 标签和参考模板错误，与排除图片/参考区声明不符。"
+        }
+      },
+      "evidence_signals": [
+        "comment: Added Applications, Cautions",
+        "old_text: File:Czosnek2 1511.jpg",
+        "old_text: File:Czosnek 1511.jpg",
+        "text: Missing or empty |title="
+      ],
+      "repair_action": "reextract_same_snapshots"
+    },
+    {
+      "document_id": "enwiki-509748",
+      "case_id": "enwiki-509748-66069216-66921941",
+      "verdict": "accept",
+      "reason_zh": "相邻版本身份和哈希有效，新版是围绕停车场常规信息的完整扩写，未见破坏或回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页 ID、Parking lot 标题和 revision 均匹配。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "66921941 的 parentid 为 66069216。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文与全部资产哈希匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版首尾与章节结构完整，新版新增段落连贯。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新增内容持续围绕停车场布局、使用和管理。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续无回退说明或回退标签。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版同范围提取，数学节点均为 0。"
+        }
+      },
+      "evidence_signals": [
+        "comment: expanded General information section",
+        "added_atoms: 1046",
+        "new section: General information",
+        "following tags: []"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-525465",
+      "case_id": "enwiki-525465-406603697-407130320",
+      "verdict": "exclude",
+      "reason_zh": "新版以不通顺短句替换完整锁具历史并移除参考内容，随后被明确回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页 ID、Lock and key 标题及 revision 一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "407130320 的 parentid 为 406603697。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文和三份资产哈希均匹配。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "完整历史段落被单个残缺短句替换。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "目标版本带 references removed 标签且正文异常。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "下一版明确回退该修订。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "异常与源编辑一致，不是数学节点或提取范围漂移。"
+        }
+      },
+      "evidence_signals": [
+        "tag: references removed",
+        "new_text: lock are an item",
+        "following comment: Reverted edits",
+        "removed_atoms: 388"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-5272",
+      "case_id": "enwiki-5272-115640842-115640952",
+      "verdict": "exclude",
+      "reason_zh": "新版删除大段打印技术正文，下一版明确标记为 vandalism 并回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页 ID、Printer 标题和 revision 均匹配。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "115640952 的 parentid 为 115640842。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与原始资产哈希一致。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版删除 obsolete/special-purpose 技术及其后大量章节。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "后续元数据明确认定目标链为 vandalism。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "下一版 Reverted 3 edits 并标 identified as vandalism。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版使用相同正文抽取范围。"
+        }
+      },
+      "evidence_signals": [
+        "new added_atoms: 0",
+        "new removed_atoms: 1523",
+        "following comment: identified as vandalism",
+        "following comment: Reverted 3 edits"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-5377",
+      "case_id": "enwiki-5377-47455288-47455439",
+      "verdict": "exclude",
+      "reason_zh": "新版无说明删除 Calendar systems 等大段正文，下一版明确回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页 ID、Calendar 标题和 revision 一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "47455439 的 parentid 为 47455288。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文和资产哈希全部一致。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版删除 Calendar systems 及多类历法内容。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "无说明删除被下一版回退。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "下一版明确 Reverted edits。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "数学节点和正文范围一致。"
+        }
+      },
+      "evidence_signals": [
+        "comment: /* Calendar systems */",
+        "new added_atoms: 0",
+        "new removed_atoms: 458",
+        "following comment: Reverted edits"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-56444",
+      "case_id": "enwiki-56444-15372030-15372340",
+      "verdict": "accept",
+      "reason_zh": "这是有明确说明的内容清理：删除不可靠的涉水宣传段落，同时保留完整条目骨架，未被回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页 ID、Jeans 标题和 revision 均一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "15372340 的 parentid 为 15372030。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "冻结正文和全部资产哈希匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新版仍有导言、历史、文化和分类主体，非截断。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "删除项是条目内低质量内容，未出现外部垃圾或无关替换。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续仅处理外链，未回退本次清理。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "新旧提取范围一致且数学节点均为 0。"
+        }
+      },
+      "evidence_signals": [
+        "comment: removing non-verifiables",
+        "comment: silly swimming nonsense",
+        "removed heading: Jeans as water clothing",
+        "following comment: unencyclopedic link"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-584469",
+      "case_id": "enwiki-584469-611285107-611286423",
+      "verdict": "accept",
+      "reason_zh": "新版在其他技术部分加入两段 AGA cooker 历史，内容连贯且后续未回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页 ID、Kitchen stove 标题和 revision 匹配。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "611286423 的 parentid 为 611285107。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文及三份资产哈希均匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新旧正文结构完整，新增段落位于合理章节。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新增内容与炉灶技术和历史直接相关。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续仅修正 ISBN 和标点。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "提取范围一致，数学节点均为 0。"
+        }
+      },
+      "evidence_signals": [
+        "comment: Add, from Gas stove",
+        "added_atoms: 166",
+        "new_text: AGA cooker",
+        "following comment: Fixed ISBN"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-62153",
+      "case_id": "enwiki-62153-274683886-274755831",
+      "verdict": "exclude",
+      "reason_zh": "新版删除 Types 起的大段酱油正文，数秒后被反破坏机器人回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页 ID、Soy sauce 标题和 revision 均匹配。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "274755831 的 parentid 为 274683886。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文及全部原始资产哈希一致。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版从 Types 章节开始删除约半篇正文。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "后续 ClueBot 元数据标为 possible vandalism。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "4 秒后的下一版回退到 SmackBot 版本。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "异常是源修订删除，非渲染范围差异。"
+        }
+      },
+      "evidence_signals": [
+        "comment: /* Types */",
+        "removed_atoms: 1490",
+        "following comment: possible vandalism",
+        "timestamps gap: 4 seconds"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-653173",
+      "case_id": "enwiki-653173-423128681-425273445",
+      "verdict": "exclude",
+      "reason_zh": "新版将钱包定义整段替换为单词 NO，属于明确的正文破坏。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页 ID、Wallet 标题和 revision 一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "425273445 的 parentid 为 423128681。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文和资产哈希匹配。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版导言定义被破坏，仅剩 NO。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "单词 NO 与条目定义无关。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "紧随修订仅有 references removed 标签，未明确回退目标版。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "异常文本存在于源修订，范围标志一致。"
+        }
+      },
+      "evidence_signals": [
+        "new_text first paragraph: NO",
+        "removed_atoms: 73",
+        "comment: empty",
+        "following tag: references removed"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-65886",
+      "case_id": "enwiki-65886-90526678-90563444",
+      "verdict": "exclude",
+      "reason_zh": "新版删除绝大部分麦克风正文并留下截断标题，随后被明确回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页 ID、Microphone 标题和 revision 匹配。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "90563444 的 parentid 为 90526678。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "冻结正文和原始资产哈希均匹配。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版从动态麦克风部分起丢失大部分章节并出现截断标题。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "异常大删改被后续编辑明确回退。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "下一版明确 Reverted edits 并恢复旧版大小。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版正文范围和数学节点计数一致。"
+        }
+      },
+      "evidence_signals": [
+        "removed_atoms: 6549",
+        "new_text: ==== Plu",
+        "following comment: Reverted edits",
+        "following size: 46580"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-6670",
+      "case_id": "enwiki-6670-191978722-191978745",
+      "verdict": "exclude",
+      "reason_zh": "新版删除 Modern cement 等连续章节，3 秒后被明确回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页 ID、Cement 标题和 revision 一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "191978745 的 parentid 为 191978722。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与资产哈希全部匹配。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版删除现代水泥历史和后续连续内容。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "无说明大段删除被下一版回退。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "3 秒后的下一版明确 Reverted edits。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "异常来自源页面删除，提取范围一致。"
+        }
+      },
+      "evidence_signals": [
+        "comment: /* Modern cement */",
+        "removed_atoms: 843",
+        "following comment: Reverted edits",
+        "timestamps gap: 3 seconds"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-7056",
+      "case_id": "enwiki-7056-23757650-23758508",
+      "verdict": "exclude",
+      "reason_zh": "新版几乎整篇被重复 ORT 和 4chan 落款替换，随后以 rvv 回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页 ID、Computer mouse 标题和 revision 匹配。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "23758508 的 parentid 为 23757650。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "冻结正文及三份资产哈希均匹配。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版百科正文几乎全部消失。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "正文由重复 ORT 垃圾及 4chan 落款构成。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "下一版说明 rvv，且恢复接近旧版大小。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "垃圾文本来自源修订，不是抽取器生成。"
+        }
+      },
+      "evidence_signals": [
+        "new_text: ORT ORT ORT",
+        "new_text: Love, 4chan",
+        "following comment: rvv",
+        "atom_edit_fraction: 0.9997189432265318"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-7070301",
+      "case_id": "enwiki-7070301-1083495876-1083499896",
+      "verdict": "exclude",
+      "reason_zh": "旧版从单字符和 Radio telescopes 中段开始，新版恢复缺失的导言及前半部；这是破坏后的恢复链而非正常双侧修订来源。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页 ID、Telescope 标题和 revision 均匹配。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "1083499896 的 parentid 为 1083495876。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文和原始资产哈希一致。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "旧版缺少导言、历史、类型及光学望远镜等前半部。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "旧版首行仅为 t，呈现明显截断/破坏状态。"
+        },
+        "following_revert": {
+          "status": "unsure",
+          "reason_zh": "后续修订带 mw-reverted 标签但说明为空，不能确定是否涉及本版本对。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "缺失与源修订内容一致，两版范围标志和数学节点一致。"
+        }
+      },
+      "evidence_signals": [
+        "old_text first line: t",
+        "old_text starts section: Radio telescopes",
+        "new added_atoms: 1244",
+        "following tag: mw-reverted"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-74844",
+      "case_id": "enwiki-74844-22798702-23321179",
+      "verdict": "exclude",
+      "reason_zh": "新版追加大规模商业式眼镜购买指南，并重复多组镜片说明，不是正常百科修订。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页 ID、Glasses 标题和 revision 均一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "23321179 的 parentid 为 22798702。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文及全部资产哈希匹配。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版被超长购买指南覆盖，且多段内容重复二至三次。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新增文本含购物问答、服务说明和商业建议。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "紧随修订无回退说明或标签。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "重复商业正文存在于源修订，非提取范围漂移。"
+        }
+      },
+      "evidence_signals": [
+        "new heading: ABOUT PRESCRIPTION SUNGLASSES",
+        "new_text: How do I shop for eyeglasses frames?",
+        "duplicate paragraph count: 3",
+        "new added_atoms: 12259"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-7593",
+      "case_id": "enwiki-7593-123817982-123818317",
+      "verdict": "exclude",
+      "reason_zh": "新版删除 1930s to 1960s 等连续计算器历史内容，33 秒后被明确回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "页 ID、Calculator 标题和 revision 匹配。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "123818317 的 parentid 为 123817982。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文和资产哈希均匹配。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版删除计算器现代史的连续章节。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "无说明删除被下一版明确回退。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "33 秒后的下一版明确 Reverted edits。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "异常属于源编辑删除，正文范围一致。"
+        }
+      },
+      "evidence_signals": [
+        "comment: /* 1930s to 1960s */",
+        "removed_atoms: 1138",
+        "following comment: Reverted edits",
+        "timestamps gap: 33 seconds"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-82425",
+      "case_id": "enwiki-82425-75004818-75087830",
+      "verdict": "exclude",
+      "reason_zh": "新版把 Variations 段落截断在“from Blue”，并删除多段正常正文；12 秒后的下一版本明确回退该编辑且恢复到旧版大小，属于破坏性版本，不适合作为自然修订对。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "revisions 与两份 parse 均绑定 enwiki 页面 82425、标题 Sandwich 及指定版本。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 75087830 的 parentid 为旧版 75004818。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文 SHA-256 与 source_sha256 一致，三个来源资产的实算哈希也与 cases 记录一致。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版来源正文在句中截断为“although not made with slices of bread from Blue”，并异常缺失后续多个完整段落。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "无语义缘由的大段删除和孤立的“Blue”构成明确破坏性内容。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "紧随版本 75087856 的注释明确写明 Reverted edits，且 size=9170 与旧版相同。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版均按同一正文范围提取段落、标题和列表，删除范围来自版本内容而非两版取值范围变化。"
+        }
+      },
+      "evidence_signals": [
+        "75087830.parentid=75004818",
+        "新版正文含截断短语 from Blue",
+        "75087856 注释为 Reverted edits，size=9170"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "enwiki-85012",
+      "case_id": "enwiki-85012-150865923-152486168",
+      "verdict": "accept",
+      "reason_zh": "版本身份、相邻性和哈希均可靠；新版按编辑注释从讨论页移入 Stitch formation、Feed mechanisms 等连贯技术正文，未见截断、垃圾文本或随后回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "revisions 与 parse 均绑定 enwiki 页面 85012、Sewing machine 和指定两版。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 152486168 的 parentid 为 150865923。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文哈希及三项资产哈希全部与 cases 中的冻结值相符。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新增的 21 个正文块从 Stitch formation 延续到机型结构，段落首尾完整且均存在于新版渲染资产。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新增内容围绕缝纫机针迹、送料与结构展开，未发现异题、辱骂、广告或机械重复。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续版本 153814856 继续编辑 Feed mechanisms，没有回退或撤销注释。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版都采用相同的正文段落、标题和列表范围；新增范围对应来源中的实际插入。"
+        }
+      },
+      "evidence_signals": [
+        "152486168.parentid=150865923",
+        "编辑注释为 Moved material from talk page",
+        "新版新增 Stitch formation 与 Feed mechanisms 连贯章节"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-8637",
+      "case_id": "enwiki-8637-22501595-24441236",
+      "verdict": "accept",
+      "reason_zh": "新版以 {{1911}} 注释加入门的历史章节，内容主题一致、段落完整；来源身份、父子关系和哈希均通过，后续仅调整参考链接。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "所有来源资产均指向 enwiki 页面 8637、标题 Door 及版本 22501595/24441236。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "24441236 的 parentid 精确等于 22501595。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与资产 SHA-256 均和 cases 冻结记录匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新增 History 章节从古埃及延续至近代门饰，12 个新增正文块在渲染资产中完整出现。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新增材料始终围绕门的历史与构造，未见异题、垃圾链接或破坏性替换。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 24441299 的注释为 External links references，未显示回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版抽取首尾一致，历史章节差异可由新版本原始内容解释。"
+        }
+      },
+      "evidence_signals": [
+        "24441236.parentid=22501595",
+        "编辑注释为 /* Facts */ {{1911}}",
+        "后续 24441299 仅标注 External links references"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "enwiki-951407",
+      "case_id": "enwiki-951407-205618847-205656151",
+      "verdict": "exclude",
+      "reason_zh": "新版将床垫正文替换为辱骂文字并插入 YouTube 链接；46 秒后的版本明确 Undo 且恢复旧版大小，是典型破坏后立即回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "revisions 和 parse 均对应 enwiki 页面 951407、Bed 与指定版本号。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "205656151 的 parentid 为 205618847。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "冻结正文哈希与三个来源资产哈希均核对一致。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版删除了正常床垫说明的大部分内容，只保留被破坏拼接后的短句。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版正文含“DEY USED TO FUCK”和无关 YouTube URL，属于明显破坏。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "紧随版本 205656307 注释明确为 Undid revision 205656151，size=14405 与旧版一致。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版使用相同正文边界，异常缺失和插入直接来自新版来源。"
+        }
+      },
+      "evidence_signals": [
+        "新版含辱骂文字及 youtube.com 链接",
+        "205656307 明确 Undid revision 205656151",
+        "后续 size=14405，与旧版原始字节数相同"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "zhwiki-100115",
+      "case_id": "zhwiki-100115-43602655-43602809",
+      "verdict": "accept",
+      "reason_zh": "该相邻修订围绕条目命名对应关系进行一致替换并删去不再属于白炽灯条目的其他含义，来源与渲染范围稳定，未见破坏或后续回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "来源资产均对应 zhwiki 页面 100115、白熾燈和版本 43602655/43602809。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "43602809.parentid=43602655。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文 SHA-256 与全部资产 SHA-256 均匹配冻结元数据。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版主要正文均从定义延续至各自版本实际结尾，修改后的白熾燈段落完整可读。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "变化集中于白熾燈、鎢絲燈、电灯泡等术语对应和条目范围整理，未见垃圾或异题插入。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 43602831 注释为 TA stuff，未显示撤销 43602809。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版使用同一正文提取规则；末尾范围变化与本次条目内容迁移一致。"
+        }
+      },
+      "evidence_signals": [
+        "编辑注释为 move 對應",
+        "正文系统性将部分電燈泡称谓调整为白熾燈或鎢絲燈",
+        "后续版本无 revert/undo 注释"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-100389",
+      "case_id": "zhwiki-100389-42018184-42442926",
+      "verdict": "revise",
+      "reason_zh": "新版新增的英语词源本身连贯，但冻结渲染把原始 wikitext 中的 IPA 发音模板降级成正文“Template:IPA-all”，导致版本特有的模板污染和信息损失，应从同一快照重新提取并清理失效模板占位。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "资产均绑定 zhwiki 页面 100389、番茄和版本 42018184/42442926。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "42442926 的 parentid 为 42018184。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文及三项资产的实算 SHA-256 均与 cases 记录相符。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "原始 wikitext 含 IPA 参数“ˈtomat͡ɬ”，渲染和正文仅留下失效模板名，发音内容未进入正文。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版正文两处出现“Template:IPA-all”红链占位，属于模板失效造成的技术污染。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 42442958 继续编辑英语词源，没有回退注释。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版主体范围和末尾范围一致；问题来自新版正文内模板渲染，不是选择器范围漂移。"
+        }
+      },
+      "evidence_signals": [
+        "原始新版含 {{IPA-all|ˈtomat͡ɬ|}}",
+        "parse 将其渲染为不存在的 Template:IPA-all 红链",
+        "正文新增英语词源且后续继续编辑该节"
+      ],
+      "repair_action": "reextract_same_snapshots"
+    },
+    {
+      "document_id": "zhwiki-101341",
+      "case_id": "zhwiki-101341-1257682-1257748",
+      "verdict": "revise",
+      "reason_zh": "新版向中文“纸”条目插入大段英文造纸工序，且首句从“he basic”开始，原始 wikitext 本身即缺首字母；这是来源正文不完整并伴随跨语言污染，应检查同页历史寻找干净相邻版本。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "资产正确绑定 zhwiki 页面 101341、纸及版本 1257682/1257748。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "1257748.parentid=1257682。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文和全部来源资产的哈希均与冻结记录一致。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新增工序首句在原始 wikitext 与渲染正文中都从“he basic raw material”起始，明显缺少句首字符。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "中文条目一次插入整段未翻译英文工序，语言与周围正文不一致。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 1257763 继续编辑工序章节，元数据未标示回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版正文首尾范围一致，英文和缺字可追溯到新版原始内容而非抽取范围变化。"
+        }
+      },
+      "evidence_signals": [
+        "新版原始内容以 he basic raw material for the papermaking process is wood 开始",
+        "新增内容位于中文条目的 工序 章节且主体为英文",
+        "后续 1257763 仍编辑 工序"
+      ],
+      "repair_action": "inspect_source_history"
+    },
+    {
+      "document_id": "zhwiki-105803",
+      "case_id": "zhwiki-105803-22579948-22617847",
+      "verdict": "revise",
+      "reason_zh": "新版大段加入品牌导向的时尚宣传文字，并含指向 92nzk.com 的外链；冻结正文还把页尾失效的 Link FA 模板作为正文，来源和渲染均有污染，应检查历史选择更干净的相邻对。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "来源均对应 zhwiki 页面 105803、牛仔裤及指定两版。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "22617847 的 parentid 为 22579948。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文和三项资产的 SHA-256 全部一致。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新增“牛仔裤的风情”“潮流兴卷边牛仔裤”等段落在原始与渲染资产中均完整出现。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新增内容大量宣传具体品牌和穿搭，并含 92nzk.com 外链；页尾另有“Template:Link FA”失效模板占位。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 22617872 编辑同一风情章节，未显示回退。"
+        },
+        "rendering_scope": {
+          "status": "issue",
+          "reason_zh": "两版渲染都把本应属于页尾维护信息的 Link FA 失效模板纳入正文，正文范围混入非文章内容。"
+        }
+      },
+      "evidence_signals": [
+        "新版新增 Miss Sixty、Fornarina 等品牌宣传段落",
+        "新版原始内容含 http://www.92nzk.com 外链",
+        "parse 页尾出现不存在的 Template:Link FA 红链"
+      ],
+      "repair_action": "inspect_source_history"
+    },
+    {
+      "document_id": "zhwiki-106905",
+      "case_id": "zhwiki-106905-13998136-14117359",
+      "verdict": "accept",
+      "reason_zh": "这是幅度较大的机场条目重写和扩充，内容始终围绕定义、基础设施、运营及服务；虽含个别历史文本笔误，但未见破坏、异题污染或后续回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "revisions 与 parse 均绑定 zhwiki 页面 106905、機場及指定版本。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "14117359.parentid=13998136。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文哈希与所有资产哈希均匹配 cases。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新版定义、基础设施、所有权、运营和旅客服务等章节连续完整，均可在渲染来源中定位。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新增与替换内容均属机场主题；“1,5095”等笔误不足以构成破坏性或异题污染。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 14119350 无回退注释，大小继续增加至 13877。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版均按相同正文范围处理，章节数量变化由实际大幅改写产生。"
+        }
+      },
+      "evidence_signals": [
+        "14117359.parentid=13998136",
+        "新版围绕机场新增基础设施、所有权和服务章节",
+        "后续 14119350 未标记 revert/undo"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-108071",
+      "case_id": "zhwiki-108071-11182259-11397471",
+      "verdict": "exclude",
+      "reason_zh": "新版在历史章节连续加入五份完全相同的三明治定义，其中一份还粘接在原段末尾，属于明显机械重复和破坏性编辑，不能作为正常自然修订。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "资产均正确对应 zhwiki 页面 108071、三明治和两版 ID。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "11397471 的 parentid 为 11182259。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文及三个资产哈希全部与 cases 的冻结值一致。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "重复段落和其余正文均完整出现在原始及渲染资产中，没有抽取截断证据。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "同一简体定义连续出现五次，并混入原有历史段落末尾，是明确重复污染。"
+        },
+        "following_revert": {
+          "status": "unsure",
+          "reason_zh": "后续 11397489 编辑“現今的三文治”，元数据未写回退；未绑定后续正文，无法确认是否同时清理重复。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版抽取边界一致，重复可在新版原始 wikitext 中直接确认。"
+        }
+      },
+      "evidence_signals": [
+        "新版同一定义文字连续出现五次",
+        "重复内容直接存在于 11397471 原始 wikitext",
+        "后续 11397489 注释为 /* 現今的三文治 */"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "zhwiki-109872",
+      "case_id": "zhwiki-109872-1857312-1860030",
+      "verdict": "accept",
+      "reason_zh": "新版仅新增“中文释义”小节及《说文》相关解释，主题匹配、文字完整；身份、相邻性、哈希和渲染范围均通过，后续无回退迹象。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "来源资产均绑定 zhwiki 页面 109872、窗和版本 1857312/1860030。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "1860030.parentid=1857312。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文和资产 SHA-256 全部与 cases 中的记录相符。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新增标题与完整释义段落均存在于新版渲染，原有正文首尾保持。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新增内容解释“窗”字含义，与条目主题一致且无广告、辱骂或重复。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 1945577 编辑玻璃章节，未显示回退本次新增。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版主体范围一致，新增两块与原始版本差异精确对应。"
+        }
+      },
+      "evidence_signals": [
+        "新版新增 中文释义 小节",
+        "释义段落引用《说文》并解释囱与窗",
+        "后续版本注释为 /* 玻璃 */"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-1124438",
+      "case_id": "zhwiki-1124438-8375348-8399425",
+      "verdict": "exclude",
+      "reason_zh": "新版注释明确是取消匿名用户编辑，实际删除夸大的保健/抗癌表述并恢复正文；该对以受污染旧版为起点、以回退清理为变化，不应当作普通自然修订。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "revisions 与 parse 均对应 zhwiki 页面 1124438、豆腐和指定版本。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "8399425.parentid=8375348。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文与全部来源资产哈希均通过。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版文章主体完整，删除内容可由新版本的撤销操作解释，并非抽取缺失。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "旧版含“清除血液内有毒重金属、预防癌症”等夸大健康表述，新版将其撤销。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "紧随版本 8404374 只编辑豆腐食品章节，没有显示回退新版。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版抽取范围一致，差异直接对应来源中的撤销清理。"
+        }
+      },
+      "evidence_signals": [
+        "8399425 注释以 取消由匿名 IP 的编辑 开头",
+        "旧版含预防癌症等健康宣称，新版删除",
+        "后续 8404374 编辑 /* 豆腐食品 */"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "zhwiki-11311",
+      "case_id": "zhwiki-11311-47855146-47855150",
+      "verdict": "exclude",
+      "reason_zh": "新版注释明确取消匿名用户编辑并恢复到 Wcam 的最后版本，恢复了此前缺失的比赛用具大节；所选对本质是破坏后回退，不适合作为普通自然修订。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "资产正确绑定 zhwiki 页面 11311、乒乓球和版本 47855146/47855150。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "47855150.parentid=47855146。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文 SHA-256 与三个资产 SHA-256 均一致。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "旧版缺少完整比赛用具章节，新版一次恢复球拍、胶皮、球和球桌等 22 个正文块。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "编辑注释表明旧版为被取消的匿名编辑，版本对包含破坏状态及其恢复。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 48174317 未注明回退，且发生在约三周后。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版采用相同正文范围；用具章节差异来自恢复操作而非提取边界变化。"
+        }
+      },
+      "evidence_signals": [
+        "47855150 注释明确 取消匿名用户编辑并更改回 Wcam 最后版本",
+        "新版恢复完整 比赛用具 章节",
+        "47855150.parentid=47855146"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "zhwiki-1149632",
+      "case_id": "zhwiki-1149632-19051531-19051903",
+      "verdict": "accept",
+      "reason_zh": "新版重组并扩充天然橡胶研究、种植和应用史，内容连贯且主题一致；哈希、相邻性与正文范围均可靠，后续版本无回退迹象。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "来源均对应 zhwiki 页面 1149632、天然橡胶及指定两版。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "19051903.parentid=19051531。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文哈希及全部资产哈希均与 cases 冻结值一致。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新增历史分节和段落首尾完整，旧有定义与用途范围也保留。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新增内容均围绕天然橡胶研究、种植和硫化应用，未见异题或破坏性文本。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 19051925 无回退注释，size 仅由 8953 小幅变为 8957。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版使用一致正文范围，章节重组可由原始版本内容直接解释。"
+        }
+      },
+      "evidence_signals": [
+        "新版新增 近代橡膠研究發展、種植發展、應用發展 分节",
+        "19051903.parentid=19051531",
+        "后续 19051925 未标记 revert/undo"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-116550",
+      "case_id": "zhwiki-116550-24899428-25110209",
+      "verdict": "accept",
+      "reason_zh": "新版在历史章节新增“士敏土”等水泥旧称说明，内容完整且与主题相符；来源身份、父子关系、哈希和两版正文范围均正常。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "所有资产均绑定 zhwiki 页面 116550、水泥和版本 24899428/25110209。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "25110209.parentid=24899428。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文与三项资产 SHA-256 均核验一致。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新增旧称说明为完整段落，原有正文首尾保持连续。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新增内容解释 cement、士敏土、水门汀、洋灰等称谓，未见异题、广告或破坏。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 25350805 为机器人移除跨语言链接，没有回退本次正文。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版均采用同一正文范围，唯一新增段落在原始和渲染来源中一致。"
+        }
+      },
+      "evidence_signals": [
+        "新版新增水泥旧称 士敏土、水门汀、洋灰 的说明",
+        "编辑注释为 /* 歷史 */",
+        "后续为机器人移除跨语言链接"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-119740",
+      "case_id": "zhwiki-119740-82479357-85079465",
+      "verdict": "accept",
+      "reason_zh": "新版在牙刷历史段补入晚唐考古发现、北宋普及和“刷牙子”称谓，修改局部、完整且主题一致，紧随版本继续同节编辑而非回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "来源正确绑定 zhwiki 页面 119740、牙刷和版本 82479357/85079465。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "85079465.parentid=82479357。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文 SHA-256 和三个来源资产 SHA-256 均匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "历史段落修改前后均完整，新增三处短语均可在新版来源中定位。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新增均为牙刷历史信息，无重复、辱骂、广告或异题内容。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "23 秒后的 85079471 继续编辑历史章节，size 仅差 1 字节且无回退注释。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版主体首尾一致，变化局限于同一历史段落。"
+        }
+      },
+      "evidence_signals": [
+        "新版历史段新增晚唐四支牙刷考古信息",
+        "新增北宋普及使用及 刷牙子 称谓",
+        "后续 85079471 继续编辑 /* 历史 */"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-127806",
+      "case_id": "zhwiki-127806-35345705-35465457",
+      "verdict": "revise",
+      "reason_zh": "新版扩充木材历史、建筑和工程木制品，但新增正文含原始 malformed wiki 标记“[栎属]]”及多处翻译腔/语句粘连；不是抽取错误，宜检查来源历史选择更干净的相邻修订。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "资产均对应 zhwiki 页面 127806、木材和版本 35345705/35465457。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "35465457.parentid=35345705。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文及全部来源资产哈希与冻结元数据一致。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新增历史、建筑和工程木制品段落均完整进入渲染正文，未见抽取截断。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版原始正文直接含不成对的“[栎属]]”标记，并有“將近一億立方米依此趨勢”等粘连句。"
+        },
+        "following_revert": {
+          "status": "unsure",
+          "reason_zh": "后续 35465781 无注释且 size 增至 13927；没有后续正文资产，无法判断是否修复这些问题。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版正文范围一致，畸形标记在新版原始 wikitext 和 parse 中都存在。"
+        }
+      },
+      "evidence_signals": [
+        "新版原始 wikitext 与 parse 均含 [栎属]]",
+        "新增 歷史、建築、工程木製品 章节",
+        "后续 35465781 无编辑注释"
+      ],
+      "repair_action": "inspect_source_history"
+    },
+    {
+      "document_id": "zhwiki-132000",
+      "case_id": "zhwiki-132000-21227104-21323935",
+      "verdict": "exclude",
+      "reason_zh": "新版加入一整节无来源、编号粘连且带明显地域偏见的“医院内的风险”文字，并大幅改写导语；内容质量呈破坏/污染特征，紧随版本又立即编辑该节，不宜保留该版本对。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "来源资产正确绑定 zhwiki 页面 132000、醫院和版本 21227104/21323935。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "21323935.parentid=21227104。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文与三项资产的 SHA-256 全部匹配 cases。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新增导语和风险章节在原始与渲染来源中均完整出现，没有抽取截断迹象。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "风险节以五条无来源长句堆叠医疗事故、自杀、双非孕妇和发展中国家风险，含明显偏见与非百科式内容。"
+        },
+        "following_revert": {
+          "status": "unsure",
+          "reason_zh": "3 分钟后的 21323968 继续编辑“醫院內的風險”且 size 略降；未绑定后续正文，无法确认是否回退或仅修订。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版正文范围一致，问题段落直接存在于新版原始来源，不是渲染选择器漂移。"
+        }
+      },
+      "evidence_signals": [
+        "新版新增 醫院內的風險 五条长句",
+        "其中直接出现 雙非孕婦擁入香港医院 等偏见性表述",
+        "后续 21323968 在 3 分钟后继续编辑同一节"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "zhwiki-139616",
+      "case_id": "zhwiki-139616-34834942-34834979",
+      "verdict": "accept",
+      "reason_zh": "版本身份、相邻关系和全部哈希均匹配；新版仅扩充叶片锁的原理与使用说明，内容仍在条目主题范围内，后续修订继续扩充并修正笔误，未见回退或破坏信号。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两份 parse 均为 pageid 139616、标题“锁”，revid 分别为 34834942 和 34834979。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 34834979 的 parentid 为 34834942，构成直接相邻修订。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "旧、新正文 SHA-256 与 cases 中 source_sha256 一致，三个资产哈希也全部匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版正文首尾完整，新增内容可在对应 parse HTML 中定位，未见截断、错误页或空白替代。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新增段落围绕叶片锁工作原理与使用方式，未见无关广告、乱码、重复灌水或大面积破坏。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续修订 34835364 的摘要为继续扩充、修正笔误和维护清理，不显示回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版均以同类标题、段落和列表范围形成正文，表格和图片未混入正文文本。"
+        }
+      },
+      "evidence_signals": [
+        "new.parentid=34834942",
+        "正文 26 段增至 28 段",
+        "following comment 指向继续扩充与笔误修正"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-1446901",
+      "case_id": "zhwiki-1446901-46785877-46785909",
+      "verdict": "exclude",
+      "reason_zh": "两版正文开头均含大段与果蔬汁无关的随机语句，新版继续改写该污染段；这不是可用的正常内容修订，且后续修订没有证据表明污染已被清除。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两份 parse 均为 pageid 1446901、标题“果蔬汁”，修订号与 case 一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 46785909 的 parentid 为 46785877。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文哈希和三个绑定资产哈希均与 cases 声明一致。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "污染段和其后的果汁正文均在 parse HTML 中出现，未见抽取截断。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "正文首段含“人民公正党顾问团”“墨西哥人”等大量随机拼接内容，新版又加入更多无关句子，属于明显污染。"
+        },
+        "following_revert": {
+          "status": "unsure",
+          "reason_zh": "后续修订 46785933 仅标注“营养价值”，大小继续增加，元数据不足以证明已回退或清除首段污染。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版使用一致的正文抽取范围；污染来自源修订内容而非单版渲染范围漂移。"
+        }
+      },
+      "evidence_signals": [
+        "旧、新正文均以随机拼接长段开头",
+        "selected comment 本身为无意义句子",
+        "following size 由 14797 增至 14837"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "zhwiki-154220",
+      "case_id": "zhwiki-154220-13382154-13391042",
+      "verdict": "uncertain",
+      "reason_zh": "新版无摘要地删除喷墨打印机下连续 15 个段落，正文和原始维基文本都同步缩短，说明不是抽取丢失；但现有来源资产无法判断这是合理重构还是破坏性删除，需要查修订历史。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两份 parse 均为 pageid 154220、标题“打印机”，revid 与 case 一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 13391042 的 parentid 为 13382154。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "旧、新正文哈希及三个资产哈希全部匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "删除同时存在于 revisions 原始维基文本和 parse HTML，保留正文首尾，未见抽取器单独截断。"
+        },
+        "contamination": {
+          "status": "unsure",
+          "reason_zh": "一次删除约 1550 个 atom、15 个连续段落且摘要为空，单凭快照无法区分内容整理与破坏性清空。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续修订 13391049 的 size 与新版同为 7963，未显示立即恢复被删内容。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版都保留条目首尾并按相同标题、段落、列表范围抽取；差异对应源修订删除。"
+        }
+      },
+      "evidence_signals": [
+        "正文 38 段降至 23 段",
+        "old_bytes=12728, new_bytes=7963",
+        "selected comment 为空且 following size=7963"
+      ],
+      "repair_action": "inspect_source_history"
+    },
+    {
+      "document_id": "zhwiki-161921",
+      "case_id": "zhwiki-161921-31792973-31793096",
+      "verdict": "exclude",
+      "reason_zh": "新版历史段混入“镜子文化设计”宣传语、微信公众号和大段来源不明的拼接文字，已构成明显正文污染；即使版本和哈希正确，也不宜作为自然修订样本。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两份 parse 均为 pageid 161921、标题“镜”，修订号正确。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 31793096 的 parentid 为 31792973。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文 SHA-256 与 cases 一致，三个绑定资产哈希全部匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新增污染段完整出现在 parse HTML，正文前后均可定位，未见技术性截断。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "历史段含品牌式宣传、“微信公众号：mkmirror”及拼接式长段，属于广告与非百科正文污染。"
+        },
+        "following_revert": {
+          "status": "unsure",
+          "reason_zh": "后续修订 31793142 摘要为空且 size 增至 6951，现有元数据不能证明污染被回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版标题、段落、列表和表格排除方式一致，问题来自源内容。"
+        }
+      },
+      "evidence_signals": [
+        "新增正文出现“微信公众号：mkmirror”",
+        "历史段同时含组织宣传语",
+        "following comment 为空"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "zhwiki-167859",
+      "case_id": "zhwiki-167859-58329932-58830243",
+      "verdict": "accept",
+      "reason_zh": "新版只在蜡烛历史段补充西晋贵族斗富的相关叙述，身份、相邻性和哈希均正确，正文完整且后续继续扩充原料部分，未见回退或污染。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两份 parse 均为 pageid 167859、标题“蜡烛”，revid 与 case 相符。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 58830243 的 parentid 为 58329932。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文哈希及三个资产哈希均匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版均为 23 个正文段落，新增句完整可见，首尾没有异常缺失。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新增内容与蜡烛历史直接相关，未见广告、乱码、重复灌水或破坏性删除。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续修订 60146131 摘要为扩充“原料”，不是回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版采用一致的正文范围，表格与图片均未进入正文文本。"
+        }
+      },
+      "evidence_signals": [
+        "仅历史段新增西晋斗富细节",
+        "atom_edit_fraction=0.0234",
+        "following comment 为原料内容扩充"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-182419",
+      "case_id": "zhwiki-182419-4708501-4709985",
+      "verdict": "exclude",
+      "reason_zh": "所选新版明确是恢复到 SieBot 的旧状态，删除旧版中大段耳机改装教程；该版本对属于对异常或不合适内容的回退恢复，不应作为自然内容修订样本。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两份 parse 均为 pageid 182419、标题“耳机”，修订号正确。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 4709985 的 parentid 为 4708501。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与三个资产的 SHA-256 均与 cases 匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "被删改装教程在旧版原始维基文本和 parse HTML 中完整存在，新版保留其余正文，非抽取丢失。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "旧版含煲耳机、拆滤声布、换线和焊接等大段第一人称操作教程，所选新版将其回退清除。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续修订 4928487 仅编辑“贴耳式”且大小基本不变，没有再次回退所选新版。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版渲染与抽取范围一致，巨大差异来自源修订的恢复操作。"
+        }
+      },
+      "evidence_signals": [
+        "selected comment 明示恢复到 SieBot 版本",
+        "正文 70 段降至 59 段",
+        "旧版含耳机拆改与焊接教程"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "zhwiki-185812",
+      "case_id": "zhwiki-185812-93385173-93396170",
+      "verdict": "revise",
+      "reason_zh": "版本与内容修订本身未见破坏，但冻结正文实际包含“来源”标题及逐条参考文献，和 cases 声明的排除参考链接区范围不符；应在相同快照上按统一正文范围重新抽取。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两份 parse 均为 pageid 185812、标题“眼镜”，revid 分别为 93385173 和 93396170。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 93396170 的 parentid 为 93385173。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "现有冻结正文哈希及三个资产哈希均匹配；问题是抽取范围而非文件漂移。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "正文扩充、相关条目及参考文献均完整可定位，未见截断。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新增内容围绕眼镜历史、镜框和文献来源，未见广告、乱码或破坏性清空。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续修订 93397378 继续编辑“中国”小节且 size 增长，不显示回退。"
+        },
+        "rendering_scope": {
+          "status": "issue",
+          "reason_zh": "两版正文都纳入“来源”段及多条以“^”开头的参考文献，与 body_excludes_tables_images_references=true 的声明不一致。"
+        }
+      },
+      "evidence_signals": [
+        "旧版正文含 8 条来源记录",
+        "新版正文含 10 条来源记录",
+        "source_scope_flags 声明排除 references"
+      ],
+      "repair_action": "reextract_same_snapshots"
+    },
+    {
+      "document_id": "zhwiki-185940",
+      "case_id": "zhwiki-185940-83226833-83332610",
+      "verdict": "accept",
+      "reason_zh": "新版新增钉子材料与制造历史，内容与主题相关；版本链、正文和资产哈希均正确，后续修订未显示回退，未发现破坏性内容。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两份 parse 均为 pageid 185940、标题“钉子”，revid 与 case 一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 83332610 的 parentid 为 83226833。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文与三个绑定资产的 SHA-256 全部匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新增材料小节完整存在于 parse HTML，正文首尾完整，未见抽取中断。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新增段落均讨论钉子的材料、机械制造和防腐处理，无明显无关内容或灌水。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续修订 83671895 的 size 与新版近似且无回退摘要。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版均按相同正文元素抽取，表格和图片未纳入文本。"
+        }
+      },
+      "evidence_signals": [
+        "新增“材料”小节共 3 段",
+        "new.parentid=83226833",
+        "following size 7902 与新版 7908 接近"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-18615",
+      "case_id": "zhwiki-18615-1107275-1114183",
+      "verdict": "exclude",
+      "reason_zh": "旧版正文含两份重复的大段争议性个人论述，新版摘要明确恢复到某 IP 的最后版本并大量删除这些内容；这是污染后的恢复型版本对，应排除。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两份 parse 均为 pageid 18615、标题“指南针”，revid 正确。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 1114183 的 parentid 为 1107275。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文哈希及三个资产哈希均与 cases 一致。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "旧版重复论述和新版恢复后的正文均完整出现在对应 parse HTML，差异不是抽取截断。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "旧版出现两次近乎相同的长篇第一人称争论和贬损性文字，明显偏离百科正文。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续修订 1166824 仅为机器人添加跨语言链接，未显示对新版的回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版范围一致，95 段降至 21 段对应源修订的恢复删除。"
+        }
+      },
+      "evidence_signals": [
+        "selected comment 明示恢复到 IP 最后版本",
+        "正文 95 段降至 21 段",
+        "旧版同一长篇论述重复两次"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "zhwiki-194298",
+      "case_id": "zhwiki-194298-93441284-93441378",
+      "verdict": "accept",
+      "reason_zh": "新版仅在酸奶健康段补充无糖酸奶与天然乳糖说明，版本、哈希和正文均完整；后续继续编辑同一小节并扩充内容，没有回退或明显污染。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两份 parse 均为 pageid 194298、标题“酸奶”，修订号与 case 一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 93441378 的 parentid 为 93441284。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "旧、新正文 SHA-256 与 source_sha256 一致，三个资产哈希全部匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版均保留 15 个正文段落，变化集中在末段且可在 parse HTML 完整定位。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新增内容仍围绕无糖酸奶、乳糖和营养标签，未见无关广告、乱码或批量破坏。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续修订 93441476 继续编辑“健康”并使 size 增至 13323，不是回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版使用一致的正文元素范围，表格、图片未进入冻结文本。"
+        }
+      },
+      "evidence_signals": [
+        "仅末个健康段发生扩充",
+        "atom_edit_fraction=0.0373",
+        "following comment 仍为“健康”"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-19839",
+      "case_id": "zhwiki-19839-13171185-13171195",
+      "verdict": "exclude",
+      "reason_zh": "新版无摘要地删除篮球场地、规则、犯规及组织等 41 个段落，两分钟后的下一修订明确取消该编辑并恢复到此前版本，构成已确认的破坏后回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两份 parse 均为 pageid 19839、标题“篮球”，修订号正确。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 13171195 的 parentid 为 13171185。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文和三个资产的 SHA-256 均与 cases 声明一致。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "大段删除在原始维基文本和 parse HTML 中一致，非抽取故障。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "无说明删除 41 个主题相关段落，且下一修订明确撤销，属于破坏性内容变更。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "后续修订 13171207 明示取消当前编辑并恢复到此前贡献者版本，size 从 8802 恢复到 17795。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版抽取范围一致，64 段降至 23 段来自源修订删除。"
+        }
+      },
+      "evidence_signals": [
+        "正文 64 段降至 23 段",
+        "following comment 明示取消当前编辑",
+        "following size=17795，接近旧版 18381"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "zhwiki-198421",
+      "case_id": "zhwiki-198421-82881326-82893636",
+      "verdict": "exclude",
+      "reason_zh": "新版导言加入多组拼写错误且明显不合百科用语的英文别名及中文直译，如“数字捣弄器”“数字辗压器”，属于正文污染，不宜保留。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两份 parse 均为 pageid 198421、标题“电子计算器”，revid 与 case 一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 82893636 的 parentid 为 82881326。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文哈希和三个绑定资产哈希全部匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "导言新增文字及后续正文完整存在于 parse HTML，未见截断。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "导言新增“Electornic arithmometer”等重复拼写错误别名和“数字捣弄器、数字辗压器”等异常直译。"
+        },
+        "following_revert": {
+          "status": "unsure",
+          "reason_zh": "后续修订 82893675 摘要为空且 size 与新版相同，元数据不能说明是否清理了导言污染。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版均为相同正文范围，污染是源修订导言内容。"
+        }
+      },
+      "evidence_signals": [
+        "新增多个拼为 Electornic 的别名",
+        "新增“电子数字捣弄器/辗压器”",
+        "following size 与新版同为 8209"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "zhwiki-20239",
+      "case_id": "zhwiki-20239-33732095-33732703",
+      "verdict": "revise",
+      "reason_zh": "版本修订本身是望远镜分类相关扩充，未见污染或回退；但两版冻结正文均包含“来源”标题及参考文献，与声明的排除参考链接区口径不符，应使用同一快照重新抽取正文。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两份 parse 均为 pageid 20239、标题“望远镜”，修订号正确。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 33732703 的 parentid 为 33732095。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "现有正文哈希与全部资产哈希匹配，问题不属于文件或哈希漂移。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新增分类内容和条目首尾均完整可定位，未见截断或错误页。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新增内容讨论不同波段、光学系统和望远镜位置分类，均与主题相关。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续修订 33732732 继续调整分类内部链接，未显示回退。"
+        },
+        "rendering_scope": {
+          "status": "issue",
+          "reason_zh": "旧、新正文末尾均纳入“来源”及两条参考文献，与 body_excludes_tables_images_references=true 不一致。"
+        }
+      },
+      "evidence_signals": [
+        "两版正文末尾均含“来源”",
+        "两条参考文献进入冻结正文",
+        "source_scope_flags 声明排除 references"
+      ],
+      "repair_action": "reextract_same_snapshots"
+    },
+    {
+      "document_id": "zhwiki-213066",
+      "case_id": "zhwiki-213066-5357736-5368678",
+      "verdict": "exclude",
+      "reason_zh": "旧版夹有大段未翻译英文和完整注释来源区，新版摘要明确按翻译指引删除未翻译内容；该对是对污染正文的清理恢复，同时抽取范围也违背排除参考区声明，应直接排除该版本对。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两份 parse 均为 pageid 213066、标题“黄油”，revid 与 case 一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 5368678 的 parentid 为 5357736。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文 SHA-256 与 source_sha256 一致，三个资产哈希全部匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "旧版英文段、注释区和新版清理后的正文均完整存在于对应 parse HTML，非抽取截断。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "旧版正文含多段未翻译英文；新版编辑摘要明确说明删除长期未翻译内容，属于污染清理型修订。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续修订 5370364 仅标注修正翻译，size 与新版接近，未恢复被删英文。"
+        },
+        "rendering_scope": {
+          "status": "issue",
+          "reason_zh": "两版均纳入“注解及资料来源”、多条参考记录和延伸阅读，与声明的排除参考链接区范围不符。"
+        }
+      },
+      "evidence_signals": [
+        "selected comment 明示删除未翻译内容",
+        "正文 83 段降至 46 段",
+        "冻结正文包含注释来源和延伸阅读"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "zhwiki-214572",
+      "case_id": "zhwiki-214572-13141681-13144123",
+      "verdict": "accept",
+      "reason_zh": "新版按摘要删除不适当的地区中心细节与琐碎内容，保留酒店主体结构；版本、哈希和抽取均正常，后续只编辑房租小节且未恢复被删内容。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两份 parse 均为 pageid 214572、标题“酒店”，修订号正确。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 13144123 的 parentid 为 13141681。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文与三个绑定资产哈希均匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "删除发生在原始维基文本中，正文首尾和其余小节完整，未见抽取损失。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "修订摘要与差异一致，主要删除具体纠纷和地区性琐碎说明，未见无关灌水或恶意清空。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续修订 13144185 编辑“房租”且 size 保持 6496，没有回退信号。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版以一致的标题、段落和列表范围形成正文。"
+        }
+      },
+      "evidence_signals": [
+        "selected comment 明示删除不适当细节与琐碎内容",
+        "正文 23 段降至 21 段",
+        "following size 与新版相同"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-24172",
+      "case_id": "zhwiki-24172-45762946-45993242",
+      "verdict": "exclude",
+      "reason_zh": "新版在正文开头插入约 1.6 万 atom 的重复“垃圾中伟”灌水，54 秒后的下一修订明确回退且 size 精确恢复旧版，属于确定的破坏性编辑。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两份 parse 均为 pageid 24172、标题“排球”，revid 与 case 相符。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 45993242 的 parentid 为 45762946。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文哈希和三个绑定资产哈希均与 cases 声明一致。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "重复灌水和原有排球正文都完整出现在 parse HTML，非抽取异常。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版首部是超长重复“垃圾中伟”字符串并夹有模板残片，属于明确灌水破坏。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "后续修订 45993249 明示回退一次编辑，时间仅晚 54 秒，size=22779 与旧版完全相同。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版抽取范围一致，异常来自源页面新增的灌水内容。"
+        }
+      },
+      "evidence_signals": [
+        "新增 16150 个 atom",
+        "正文开头重复“垃圾中伟”",
+        "following size 精确恢复为 old_bytes=22779"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "zhwiki-24386",
+      "case_id": "zhwiki-24386-9062112-9062114",
+      "verdict": "exclude",
+      "reason_zh": "所选新版在 19 秒后明确取消旧修订 9062112，并删除整段新增的“世界啤酒业的发展”；无论该段内容质量如何，这一版本对本身是回退恢复，不符合自然修订样本要求。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两份 parse 均为 pageid 24386、标题“啤酒”，修订号正确。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 9062114 的 parentid 为 9062112。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文 SHA-256 与 source_sha256 一致，三个资产哈希全部匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "被回退长段在旧版完整存在，新版其余正文首尾完整，差异来自源修订。"
+        },
+        "contamination": {
+          "status": "unsure",
+          "reason_zh": "被删段落表面与啤酒史相关，但来源资产不能说明其为何在 19 秒后被取消，也不能排除不当粘贴。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续修订 9063860 编辑“德国”小节，未再次回退所选新版。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版以一致范围抽取，169 段降至 168 段对应整段源内容回退。"
+        }
+      },
+      "evidence_signals": [
+        "selected comment 明示取消修订 9062112",
+        "两版时间仅相隔 19 秒",
+        "删除整段“世界啤酒业的发展”"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "zhwiki-2976050",
+      "case_id": "zhwiki-2976050-22646615-22667013",
+      "verdict": "accept",
+      "reason_zh": "新版只在外支架式部分新增一段结构与材料说明，版本、哈希和正文完整性均正常；后续为机器人添加跨语言链接，未见回退、污染或渲染范围漂移。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两份 parse 均为 pageid 2976050、标题“背包”，revid 与 case 一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 22667013 的 parentid 为 22646615。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "旧、新正文哈希及三个资产哈希全部匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版首尾完整，新增外支架式段落可在 parse HTML 完整定位。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新增内容讨论外支架背包的历史、材料、肩带与通风，均与主题相关。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续修订 22697885 为机器人添加拉丁语跨语言链接，不显示回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版使用一致的正文元素范围，表格和图片未进入正文文本。"
+        }
+      },
+      "evidence_signals": [
+        "正文仅新增 1 个外支架式段落",
+        "atom_edit_fraction=0.0444",
+        "following comment 为机器人添加跨语言链接"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-31271",
+      "case_id": "zhwiki-31271-9854018-9854669",
+      "verdict": "exclude",
+      "reason_zh": "新版编辑摘要明确表示撤销前一编辑并恢复更早版本，旧版还含大段非百科式葡萄酒分类和饮用说明；该对属于污染内容的回退清理，不宜作为普通自然修订。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两份解析资产均为页面 31271《葡萄酒》，版本号与 case 绑定一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "原始版本元数据中 9854669 的 parentid 为 9854018。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文 SHA-256 与 source_sha256 一致，三份资产也均匹配 assets_sha256。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版解析均有完整正文根节点，正文从导语延续至加烈葡萄酒，参考区按统一口径排除。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "旧版新增大段低质量、非百科式分类和饮用说明，新版明确执行撤销。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续版本 9902941 直接以 9854669 为父版本，摘要为首段编辑，未显示再次回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版均采用相同 zh 固定解析范围，标题、段落和列表纳入规则一致。"
+        }
+      },
+      "evidence_signals": [
+        "9854669.parentid=9854018",
+        "新版摘要明确写明取消前一编辑并恢复 Nomadcowboy 版本",
+        "正文由 6626 字符降至 4211 字符，删除集中于异常扩写"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "zhwiki-322837",
+      "case_id": "zhwiki-322837-34117388-34117636",
+      "verdict": "accept",
+      "reason_zh": "身份、相邻关系与哈希均成立；新版主要新增螺丝与螺栓区别，正文结构连续，未见破坏、污染或后续回退信号。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "解析资产均指向页面 322837《螺絲》，版本号与标题一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "34117636 的 parentid 为 34117388。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与全部绑定资产的 SHA-256 均通过。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版正文均从导语覆盖到其他固定方式，新增章节完整可读。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新增内容围绕螺丝和螺栓定义，无明显无关、恶意或破坏性内容。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续版本 34117808 以新版为父版本，摘要未显示回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版解析均使用相同正文根与段落、标题、列表范围。"
+        }
+      },
+      "evidence_signals": [
+        "34117636.parentid=34117388",
+        "新增约 374 字符的螺丝和螺栓区别章节",
+        "后续版本直接承接新版"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-32760",
+      "case_id": "zhwiki-32760-90670853-90685021",
+      "verdict": "accept",
+      "reason_zh": "该对为相邻版本，新增分类、食用和烹饪内容结构完整且主题一致；后续虽添加文风与来源维护模板，但没有回退，未构成来源污染证据。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两版均绑定页面 32760《乾酪》，奶酪为请求标题别名。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "90685021 的 parentid 为 90670853。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文哈希及三份资产哈希全部匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新旧正文均有导语、历史、分类、食用及产销量结尾，未见截断。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "扩写内容均围绕奶酪分类、饮食与烹饪，未见无关或破坏性插入。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 90732856 以新版为父版本，仅加入 Copy edit 和 Unreliable sources 维护标记。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版均按相同 zh 解析口径提取正文，参考、图集和外链排除边界一致。"
+        }
+      },
+      "evidence_signals": [
+        "90685021.parentid=90670853",
+        "正文由 3945 增至 7625 字符并新增成组主题章节",
+        "后续仅加维护模板而非回退"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-32870",
+      "case_id": "zhwiki-32870-9080293-9164243",
+      "verdict": "exclude",
+      "reason_zh": "旧版正文含约三万字符的大段未翻译英文，新版以“过期翻译”为摘要大幅删除；这是清理明显污染内容的恢复型编辑，不适合作为正常修订对。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两版资产均为页面 32870《漢堡包》，版本身份一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "9164243 的 parentid 为 9080293。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文哈希和全部资产哈希均匹配清单。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "解析资产完整，巨大差异来自源版本内容删除而非抓取截断。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "旧版多个章节是未翻译英文，明显不符合中文条目正常正文。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 9191103 直接承接新版，摘要为中国大陆章节编辑，未显示回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版解析章节边界相同，正文范围差异来自源内容本身。"
+        }
+      },
+      "evidence_signals": [
+        "9164243.parentid=9080293",
+        "新版摘要为“過期翻譯”",
+        "正文从 31559 降至 2110 字符，删除主体为英文段落"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "zhwiki-32875",
+      "case_id": "zhwiki-32875-3707054-3707849",
+      "verdict": "accept",
+      "reason_zh": "相邻版本仅删除重复的邮票分类引导段，主体章节和正文完整，未见污染、破坏或后续回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两版均为页面 32875《邮票》，版本号和标题一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "3707849 的 parentid 为 3707054。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文和三份来源资产哈希全部匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版均覆盖用途、历史、设计、种类和著名邮票，结尾一致。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "变化为约 99 字符的分类段删除，无异常内容。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 3707855 以新版为父版本，继续编辑邮票种类，未显示回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版采用相同正文抽取范围，参考和外链均未进入正文。"
+        }
+      },
+      "evidence_signals": [
+        "3707849.parentid=3707054",
+        "正文相似度约 0.996",
+        "后续版本继续编辑同一分类主题"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-33062",
+      "case_id": "zhwiki-33062-3183880-3183886",
+      "verdict": "uncertain",
+      "reason_zh": "新版在一分钟后无摘要加入大量第一人称、推测性历史论述及书目，虽主题相关且后续未立即回退，但仅凭冻结快照不能确认这是稳定的百科修订还是来源污染，需查来源历史。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两版解析均为页面 33062《酱油》，版本绑定一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "3183886 的 parentid 为 3183880。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文与三份资产哈希均匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新增起源、出现、风味及参考书目均完整渲染，未见文件截断。"
+        },
+        "contamination": {
+          "status": "unsure",
+          "reason_zh": "新增内容频繁使用“笔者认为”等第一人称推断，风格异常但尚不足以仅凭快照认定破坏。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 3198129 以新版为父版本，摘要为机器人维护跨语言链接，未显示回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版正文提取均使用相同标题、段落范围，新增书目作为源正文的一部分一致呈现。"
+        }
+      },
+      "evidence_signals": [
+        "3183886.parentid=3183880",
+        "两版时间仅相隔 60 秒且新版无编辑摘要",
+        "新增正文含多处“笔者认为”及 15 项参考书目"
+      ],
+      "repair_action": "inspect_source_history"
+    },
+    {
+      "document_id": "zhwiki-35005",
+      "case_id": "zhwiki-35005-78748259-78748311",
+      "verdict": "accept",
+      "reason_zh": "新版新增欧洲、美洲和中东报业史，内容与条目主题一致且章节完整；身份、相邻性和哈希均通过，后续未显示回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两版均为页面 35005《報紙》，请求标题为其简体形式。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "78748311 的 parentid 为 78748259。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与全部绑定资产哈希均一致。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版从导语到报纸列表均连续，新版新增历史分区完整。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新增内容均为报纸和印刷史，未见无关、恶意或破坏性片段。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 78852285 直接承接新版，元数据未显示回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版的正文、注释、参考及外链边界一致。"
+        }
+      },
+      "evidence_signals": [
+        "78748311.parentid=78748259",
+        "新增欧洲、美洲、中东三个历史小节",
+        "后续版本以新版为父版本"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-352723",
+      "case_id": "zhwiki-352723-83624043-84490034",
+      "verdict": "accept",
+      "reason_zh": "该相邻版本仅由 IABot 修补四个来源，正文变化局限于两处存档提示；两版结构和范围一致，无破坏或回退迹象。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两版均绑定页面 352723《皮革》。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "84490034 的 parentid 为 83624043。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文和资产 SHA-256 全部匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版均完整覆盖分类、工艺和现代文化章节。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "差异是来源存档维护提示，无异常正文注入。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 85990547 直接承接新版并补充内容，未显示回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版解析章节和正文范围相同。"
+        }
+      },
+      "evidence_signals": [
+        "84490034.parentid=83624043",
+        "编辑摘要为 IABot 补救 4 个来源",
+        "可见差异为两处页面存档提示"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-35698",
+      "case_id": "zhwiki-35698-86442364-86552227",
+      "verdict": "accept",
+      "reason_zh": "新版按摘要扩充冰淇淋历史与种类，新增内容主题一致、结构完整；后续继续编辑相关历史小节，未显示回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两版均为页面 35698《冰淇淋》。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "86552227 的 parentid 为 86442364。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文哈希和全部资产哈希均通过。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版均从导语覆盖历史、成分、款式和种类，新版新增章节无截断。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "扩写内容来自相关英文条目且围绕冷冻甜点历史，无无关或恶意内容。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 86554656 以新版为父版本并继续编辑早期现代章节。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版采用相同 zh 正文范围，参考与外链边界一致。"
+        }
+      },
+      "evidence_signals": [
+        "86552227.parentid=86442364",
+        "摘要说明内容扩充并来自英文维基百科",
+        "后续继续编辑新增历史章节"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-359766",
+      "case_id": "zhwiki-359766-73226467-75869920",
+      "verdict": "revise",
+      "reason_zh": "新版加入多张 BDSM 单手套图片时把“家事用途”并入上一条目，并将原有说明异常缩成“单手套”；正文源本身出现结构破坏，需检查历史后另选合格相邻对。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两版均为页面 359766《手套》。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "75869920 的 parentid 为 73226467。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文及所有来源资产哈希匹配。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新版源 wikitext 缺少家事用途列表标记，渲染正文把它拼接到战争用途句后。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "编辑集中加入多张 BDSM 图片并造成条目文字和列表结构退化。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 75929582 以新版为父版本，摘要为按用途章节编辑，但未明确写回退。"
+        },
+        "rendering_scope": {
+          "status": "issue",
+          "reason_zh": "范围规则相同，但新版源结构破坏导致一个列表项消失并与前项合并。"
+        }
+      },
+      "evidence_signals": [
+        "75869920.parentid=73226467",
+        "BDSM 用途由“皮革或乳胶制的手套”变为“单手套”",
+        "新版 wikitext 将三张图片和家事用途直接接在战争用途后"
+      ],
+      "repair_action": "inspect_source_history"
+    },
+    {
+      "document_id": "zhwiki-42573",
+      "case_id": "zhwiki-42573-13340261-13478302",
+      "verdict": "exclude",
+      "reason_zh": "新版向中文条目插入大段未翻译英文，并含未闭合引用模板，造成首段在渲染正文中截断；这是明确的来源污染与结构破坏，应排除此对。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两版均绑定页面 42573《銀行》。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "13478302 的 parentid 为 13340261。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文和三份来源资产哈希均匹配。"
+        },
+        "completeness": {
+          "status": "issue",
+          "reason_zh": "新增英文银行史首段因未闭合 ref/cite 结构在正文中停于半句。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "中文条目被插入两大段未翻译英文及错误模板语法。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 13478314 直接以新版为父版本，摘要未明确显示回退。"
+        },
+        "rendering_scope": {
+          "status": "issue",
+          "reason_zh": "虽然两版使用相同解析口径，新版错误引用结构改变了可见正文范围。"
+        }
+      },
+      "evidence_signals": [
+        "13478302.parentid=13340261",
+        "新增正文以“Banks date back to ancient times”开头",
+        "原始 wikitext 中 cite book 引用未闭合，渲染文字停于半句"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "zhwiki-4695851",
+      "case_id": "zhwiki-4695851-91010928-91877799",
+      "verdict": "accept",
+      "reason_zh": "新版仅重写陶瓷导语并补充定义，主体章节、结尾和抽取范围稳定，未见污染、破坏或后续回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两版均为页面 4695851《陶瓷》。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "91877799 的 parentid 为 91010928。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文和全部资产哈希均一致。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版均覆盖材料、历史、考古和特性，末段一致。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "变化为主题相关的导语定义调整，无异常内容。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 91878771 以新版为父版本，未显示回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版标题、段落、列表范围一致。"
+        }
+      },
+      "evidence_signals": [
+        "91877799.parentid=91010928",
+        "主要变化集中在导语约 50 字符",
+        "后续版本直接承接新版"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-491169",
+      "case_id": "zhwiki-491169-27152733-27757075",
+      "verdict": "accept",
+      "reason_zh": "相邻版本在电磁式扬声器章节补充内外音圈和木质音箱说明，内容集中且结构完整，无污染或回退信号。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两版均为页面 491169《揚聲器》。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "27757075 的 parentid 为 27152733。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文与三份来源资产哈希全部匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版均覆盖原理、性能、类型和各振膜章节，结尾完整。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新增内容均与扬声器结构相关，无明显无关或破坏性文本。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 32285474 以新版为父版本，摘要为转换组和扩充，未显示回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版正文范围和章节边界一致。"
+        }
+      },
+      "evidence_signals": [
+        "27757075.parentid=27152733",
+        "新增内音圈、外音圈及木质音箱说明",
+        "后续版本继续扩充"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-495763",
+      "case_id": "zhwiki-495763-25919356-28387184",
+      "verdict": "accept",
+      "reason_zh": "新版在豚跳章节加入完整的动作步骤和注意事项，主题集中且源结构可完整渲染；未见无关、恶意内容或后续回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两版均为页面 495763《滑板》。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "28387184 的 parentid 为 25919356。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文和全部资产哈希均通过。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "新增 Ollie 步骤从起跳到落板完整，后续花式与结尾仍在。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "内容虽偏操作说明，但与指定滑板动作直接相关，未见破坏或异题注入。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 28886575 以新版为父版本，摘要为另一花式章节维护，未显示回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版使用一致的正文抽取范围，既有模板文字也在两版同样出现。"
+        }
+      },
+      "evidence_signals": [
+        "28387184.parentid=25919356",
+        "新增内容集中在豚跳 Ollie 一节",
+        "后续编辑转向 Back Side 50-50 Grind 而非回退"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-50122",
+      "case_id": "zhwiki-50122-77123427-78849193",
+      "verdict": "accept",
+      "reason_zh": "新版主要清理美国隧道条目中的重复标题、语言提示和存档提示，主体内容保持，来源身份和渲染范围稳定。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两版均为页面 50122《隧道》。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "78849193 的 parentid 为 77123427。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文及所有绑定资产哈希匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版均覆盖隧道分类、流体力学和各地区实例，末段完整。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "变化是同一美国隧道条目的格式和重复文字清理。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 83178525 以新版为父版本，未显示回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版章节、列表和正文边界一致。"
+        }
+      },
+      "evidence_signals": [
+        "78849193.parentid=77123427",
+        "编辑摘要指向美国章节",
+        "主要删除重复名称、语言标签和存档提示"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-510533",
+      "case_id": "zhwiki-510533-12113313-12676648",
+      "verdict": "accept",
+      "reason_zh": "新版重组键盘分类并新增 QWERTY、Dvorak、MALT、数字键盘和无线键盘说明，内容连贯且主题一致；后续没有回退信号。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两版均为页面 510533《电脑键盘》。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "12676648 的 parentid 为 12113313。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文和三份资产 SHA-256 均匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版均从导语覆盖设计、连接、标准、用法和游戏，新版分类章节完整。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新增内容均为电脑键盘布局与类型，无明显污染或破坏。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 12691361 以新版为父版本，元数据未显示回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版采用相同正文范围，参见、外链和参考区边界一致。"
+        }
+      },
+      "evidence_signals": [
+        "12676648.parentid=12113313",
+        "新增多个键盘布局和类型章节",
+        "后续版本直接承接新版"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-5425422",
+      "case_id": "zhwiki-5425422-41255169-41255191",
+      "verdict": "exclude",
+      "reason_zh": "旧版是夹杂大量未翻译英文的翻译草稿，新版在两分钟后几乎整页替换为较短中文条目，且编辑摘要只称相关条目；该对明显是污染或异常覆盖后的恢复，不宜保留。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两版均为页面 5425422《食盐》。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "41255191 的 parentid 为 41255169。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文和全部绑定资产哈希一致。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两份解析文件本身完整，巨大差异源于页面内容替换而非抓取中断。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "旧版带 Draft article 和 translating 模板，正文大面积中英混杂并保留未翻译段落。"
+        },
+        "following_revert": {
+          "status": "unsure",
+          "reason_zh": "case 未提供 following_revision_metadata，无法由允许资产判断随后是否再次回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版均以相同 zh 解析器和正文边界处理，范围差异来自源页面结构。"
+        }
+      },
+      "evidence_signals": [
+        "41255191.parentid=41255169",
+        "两版仅相隔 2 分 19 秒",
+        "正文从 21695 降至 3106 字符，旧版含大量英文翻译残留"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "zhwiki-55804",
+      "case_id": "zhwiki-55804-13055838-13064538",
+      "verdict": "exclude",
+      "reason_zh": "新版摘要明确撤销前一编辑并恢复更早版本，旧版含未完成的“试验一、二、三”等说明文残片；这是污染内容回退，不应作为普通自然修订。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "两版均绑定页面 55804《麦克风》。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "13064538 的 parentid 为 13055838。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文 SHA-256 和全部资产 SHA-256 均匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两份解析资产完整，删除内容来自源版本差异而非抽取缺页。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "旧版末尾包含未完成的测试步骤和说明文残片，新版明确将其撤销。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 13304935 以新版为父版本并新增微机电麦克风内容，未显示回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版使用相同正文抽取口径，删除章节是源编辑结果。"
+        }
+      },
+      "evidence_signals": [
+        "13064538.parentid=13055838",
+        "新版摘要明确写明取消前一编辑并恢复 Xqbot 版本",
+        "旧版末尾有未完成的试验占位文字"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "zhwiki-55834",
+      "case_id": "zhwiki-55834-34167054-34167954",
+      "verdict": "accept",
+      "reason_zh": "页面、版本链和快照绑定一致；正文仅有香蕉名称与杂交性质的小幅修订，未见破坏性内容或后续回退。新增的大量分类学同物异名位于表格化模板范围外，正文抽取仍按两版相同口径执行。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "修订资产与两份 parse 快照均指向 pageid 55834、标题“香蕉”，版本号与 case 一致。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 34167954 的 parentid 为旧版 34167054。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文 SHA-256 与 source_sha256 均逐字节一致，三个资产文件哈希也全部匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版正文均从导言连续覆盖到图片说明，未见截断、错误页或缺失主体段落。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "正文差异是名称表达和“自然杂交种”到“人工栽培杂交种”的正常修订，未见广告、整页粘贴或乱码。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "紧随后续版本 34167958 以 34167954 为 parent，空摘要未显示回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版均使用段落、标题和列表正文范围并排除表格、图片及参考区；分类学模板扩展未混入正文。"
+        }
+      },
+      "evidence_signals": [
+        "34167954.parentid=34167054",
+        "正文字符数 2769→2769，非空行 52→52",
+        "following 34167958.parentid=34167954，comment 为空"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-5844",
+      "case_id": "zhwiki-5844-12790926-12900421",
+      "verdict": "exclude",
+      "reason_zh": "虽然版本相邻且快照完整，新版删除了整段钢琴品牌、价位与等级内容，紧随版本明确称其为“错误删除”并执行回退；该过渡不宜作为稳定自然修订样本。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "修订资产及 parse 快照均绑定 pageid 5844、标题“钢琴”和指定两版。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "新版 12900421 的 parentid 为旧版 12790926。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文哈希与 case 声明一致，三个绑定资产哈希均匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "快照完整反映删除前后页面；新版在“中国”人物列表结束是来源修订本身所致，并非文件截断。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "所删内容是带美元价位和品牌分组的低质量列表，删除随后又被编辑者认定为错误并恢复，修订稳定性不足。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "紧随版本 12900423 明示“错误删除，原有章节，回复”，并回退至更早版本。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版均按相同正文范围抽取，删除段落和标题的变化与原始修订一致。"
+        }
+      },
+      "evidence_signals": [
+        "12900421.parentid=12790926",
+        "正文非空行 66→52，删除“钢琴牌子”及四组品牌价位内容",
+        "following 12900423 comment 含“错误删除，原有章节”"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "zhwiki-5871",
+      "case_id": "zhwiki-5871-1707370-1707462",
+      "verdict": "accept",
+      "reason_zh": "两版身份、相邻关系与哈希均一致；新版恢复一段连贯的小提琴历史内容，正文完整且未见污染，后续版本未显示再次回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "三个资产均为 pageid 5871、标题“小提琴”，revid 与 case 相符。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "1707462.parentid=1707370。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文双哈希及三个资产哈希全部匹配声明值。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版均从导言连续覆盖至曲目列表末尾“梁祝”，新增历史段落无截断。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新增内容围绕小提琴起源、阿玛蒂与早期文献，主题一致且结构连贯。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续版本 1725636 以 1707462 为 parent，摘要为空，未显示回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版正文均采用同一段落与标题范围，新增“历史”节被一致纳入。"
+        }
+      },
+      "evidence_signals": [
+        "1707462.parentid=1707370",
+        "comment=恢复到YurikBot的最后一次编辑",
+        "正文字符数 2218→2973，新增完整“历史”节"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-59578",
+      "case_id": "zhwiki-59578-40406155-40821323",
+      "verdict": "accept",
+      "reason_zh": "页面和版本绑定正确，正文只在黑蒜用途段增加一条制作说明；两版主体范围完整一致，未见回退或破坏性编辑。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "修订与 parse 资产均为 pageid 59578、标题“蒜”及指定 revid。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "40821323.parentid=40406155。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文 SHA-256 和三个来源资产 SHA-256 均与 case 元数据一致。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版均从蒜的导言覆盖至宗教饮食段落，新增句子完整。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新增内容仍属于黑蒜制作主题，未含广告链接、联系信息、乱码或大段异题文字。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 41293650 以新版为 parent，摘要为“命名”章节编辑，不是回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版抽取均覆盖相同的正文元素范围，唯一变化落在同一用途段。"
+        }
+      },
+      "evidence_signals": [
+        "40821323.parentid=40406155",
+        "comment=用途 內容擴充",
+        "正文字符数 1802→1865，仅黑蒜段增加一句"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-600817",
+      "case_id": "zhwiki-600817-35632723-35642398",
+      "verdict": "accept",
+      "reason_zh": "来源身份、相邻性与哈希均通过；新版在棉花用途节增加纺织、棉籽和棉短绒等连贯内容，无污染或后续回退迹象。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "三个资产一致指向 pageid 600817、标题“棉花”和指定版本。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "35642398.parentid=35632723。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文与全部绑定资产的 SHA-256 均核对一致。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版正文都从导言覆盖至分类列表末尾，扩充段落未见截断。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新增段落均围绕棉制品、棉籽和纤维用途，未出现广告、页面抓取残留或异题内容。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "紧随后续 35642763 继续编辑“用途”节，未显示回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版均按同样的段落、标题、列表范围渲染和抽取。"
+        }
+      },
+      "evidence_signals": [
+        "35642398.parentid=35632723",
+        "正文字符数 2288→3198，非空行 39→44",
+        "following 35642763 comment=用途"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-631739",
+      "case_id": "zhwiki-631739-8370801-8385934",
+      "verdict": "accept",
+      "reason_zh": "版本链和快照均一致；新版扩充中国宋元及日本梳饰史，并保留原保健内容，正文末尾空“文化”标题来自来源版本本身，不是抽取截断。未见污染或后续回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "修订资产和 parse 快照均绑定 pageid 631739、标题“梳篦”及指定版本。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "8385934.parentid=8370801。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文双哈希和三个资产文件哈希均匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "正文从导言连续到来源中的末尾“文化”标题；空标题在原始修订和 parse 快照中一致，未见文件截断。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新增内容与梳具历史及文化直接相关，未含垃圾链接、营销信息或整页重复。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 8399886 以新版为 parent，摘要为空，未显示回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版正文元素取值范围一致；章节重排和空标题均按来源忠实保留。"
+        }
+      },
+      "evidence_signals": [
+        "8385934.parentid=8370801",
+        "正文字符数 2339→4000",
+        "新版末尾依次为“古埃及”“保健”正文及空“文化”标题"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-65134",
+      "case_id": "zhwiki-65134-8281769-8281778",
+      "verdict": "exclude",
+      "reason_zh": "新版正文被上海仪器商家的关键词、URL、HTML/论坛标签、邮箱和电话大规模污染；后续修订又以撤销该匿名贡献链为摘要。来源虽绑定正确，但该版本对具有明确垃圾内容，应排除。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "三个资产均对应 pageid 65134、标题“顯微鏡”及两指定版本。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "8281778.parentid=8281769。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文及三个资产的哈希都与 case 声明一致。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "快照完整捕获了被污染的版本，正文首尾仍存在；异常来自页面内容而非文件缺失。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版含大量 shbatuo.com 链接、[url] 与 <a href> 标记、公司介绍、邮箱和电话，属于明显商业垃圾注入。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "紧随 8281806 的摘要为取消匿名用户所作修订，且其 parentid 为所选新版，显示对污染链的恢复操作。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版均按同一正文元素范围抽取；垃圾标记作为来源正文被忠实保留，不是范围漂移。"
+        }
+      },
+      "evidence_signals": [
+        "8281778.parentid=8281769",
+        "新版正文含 shbatuo.com、production@、sales@、021-58215150 及大量 [url]/<a href>",
+        "following 8281806 comment=取消由 58.33.58.81 所作出的修订"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "zhwiki-69156",
+      "case_id": "zhwiki-69156-55115675-55115765",
+      "verdict": "accept",
+      "reason_zh": "版本和资产绑定正确。新版主要把品牌项替换为大型香水表格；按冻结口径表格不进入正文，因此正文仅删除“diptyque”。这是范围内的真实小变化，不是抽取丢失或污染。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "修订和 parse 资产均为 pageid 69156、标题“香水”和指定版本。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "55115765.parentid=55115675。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文哈希和三个绑定资产哈希均一致。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "段落、标题和列表正文从导言覆盖至“品牌”；新增内容为表格，依协议不属于正文抽取范围。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "原始新增为香水年份、名称、公司和调香师表格，主题相关，未见破坏性粘贴或垃圾标记。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 55115776 以新版为 parent，摘要为空，未显示回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版均排除表格；parse HTML 体量增加来自新表格，正文范围仍保持一致。"
+        }
+      },
+      "evidence_signals": [
+        "55115765.parentid=55115675",
+        "原始 wikitext 长度 5321→49497，新增内容位于 wikitable",
+        "正文字符数 1761→1751，仅品牌项 diptyque 消失"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-72874",
+      "case_id": "zhwiki-72874-34137605-34156482",
+      "verdict": "accept",
+      "reason_zh": "身份、相邻性和哈希均通过；该修订按“非可靠来源”摘要移除台湾关务署蜂蜜统计表，范围内正文只少了三个表格标题，其他正文完整，后续无回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "三个资产一致对应 pageid 72874、标题“蜂蜜”与指定两版。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "34156482.parentid=34137605。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文 SHA-256 及全部资产 SHA-256 均与元数据匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版正文从定义覆盖到末尾蜂蜜事实列表，删除范围与来源修订一致。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "修订是带 WP:NPS 摘要的来源清理，未见广告、异题内容、乱码或破坏性残片。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 34246577 以新版为 parent，摘要为空，未显示回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版都排除表格主体，正文中仅保留或删除对应标题，范围规则一致。"
+        }
+      },
+      "evidence_signals": [
+        "34156482.parentid=34137605",
+        "comment 含 WP:NPS",
+        "正文字符数 6919→6869，删除三个关务署统计标题"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-737878",
+      "case_id": "zhwiki-737878-67428100-67501281",
+      "verdict": "accept",
+      "reason_zh": "版本链、资产和正文哈希一致；新版重组“意义/钓场”并新增浮钓、底钓、拟钓说明，内容连续且主题相关，后续继续编辑而非回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "修订资产及 parse 快照均绑定 pageid 737878、标题“钓鱼”和指定版本。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "67501281.parentid=67428100。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "双正文哈希及三个来源资产哈希均匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版均从导言覆盖至参考书目末尾，新增三个钓法段落完整。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新增内容为钓鱼方式和钓场解释，未见营销链接、页面抓取残留或无关长文。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "紧随 67501296 编辑“浮钓”节，未显示回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版均采用同一正文范围，章节移动与新增段落被一致呈现。"
+        }
+      },
+      "evidence_signals": [
+        "67501281.parentid=67428100",
+        "正文字符数 3172→3908，非空行 61→68",
+        "following 67501296 comment=浮钓"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-7850",
+      "case_id": "zhwiki-7850-6286218-6287174",
+      "verdict": "exclude",
+      "reason_zh": "旧版苹果条目末尾被注入与水果无关的电影《苹果》长篇影评；新版摘要明确撤销该旧修订。版本和哈希虽正确，但版本对包含大规模异题污染，应排除。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "三个资产均对应 pageid 7850、标题“苹果”及指定 revid。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "6287174.parentid=6286218。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文及三个绑定资产 SHA-256 均匹配声明。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "旧新版快照均完整；长文消失是新版撤销污染的来源变化，不是抽取截断。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "旧版末尾含“题记”及电影《苹果》剧情和评论长文，与水果条目身份无关。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "已提供的后续 6461045 以新版为 parent，摘要为“文化”章节编辑，未显示再次回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "相同正文范围忠实包含旧版污染并在新版移除，没有范围漂移证据。"
+        }
+      },
+      "evidence_signals": [
+        "6287174.parentid=6286218",
+        "新版 comment=取消由 Surpasserster 所作出的修订 6286218",
+        "旧版正文含电影《苹果》题记、剧情和影评，正文字符数 6365→1734"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "zhwiki-78590",
+      "case_id": "zhwiki-78590-5176687-5176695",
+      "verdict": "exclude",
+      "reason_zh": "新版无摘要地删除网球场地、得分和赛制等大段正文，并在接缝处留下“球。对手再有两次发球”的残句；36 秒后的下一版又清空全部内容，显示连续破坏性编辑，应排除。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "修订与 parse 资产均绑定 pageid 78590、标题“网球”和指定版本。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "5176695.parentid=5176687。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文双哈希及三个资产文件哈希均匹配 case。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版快照均完整到“網球手”结尾；中段缺失和残句来自来源修订，不是文件截断。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版删除约 2000 atoms 的连续规则内容并留下句中残片，紧随修订进一步清空全页，属于破坏性序列。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "下一版摘要是“清空全部内容”而非回退；该信号被计入污染/破坏性判断。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版均按相同正文范围抽取，中段大删与原始版本内容一致。"
+        }
+      },
+      "evidence_signals": [
+        "5176695.parentid=5176687，timestamps 相差 36 秒",
+        "正文非空行 91→71，场地、得分和赛制大段消失且留下残句",
+        "following 5176701 在 59 秒后 comment=清空全部内容，size=0"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "zhwiki-794234",
+      "case_id": "zhwiki-794234-91391285-91927681",
+      "verdict": "accept",
+      "reason_zh": "页面、版本和哈希绑定一致；新版扩充糖与健康章节，结构完整且内容仍属主题范围。后续是维护模板规范化，没有回退或来源破坏信号。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "三个资产均为 pageid 794234、标题“糖”和指定版本。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "91927681.parentid=91391285。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文和全部绑定资产的 SHA-256 均匹配声明值。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版均从导言覆盖到密度列表末尾，新版健康分节完整呈现。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "新增内容围绕摄入量、代谢、癌症、认知和龋齿，未见广告、无关长文或页面抓取标记。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 93514327 是维护模板规范化，parentid 为所选新版，不是回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版按相同正文元素范围抽取，健康章节的标题与段落均正常纳入。"
+        }
+      },
+      "evidence_signals": [
+        "91927681.parentid=91391285",
+        "comment=扩充了“糖与健康”部分",
+        "正文字符数 2784→3555，非空行 45→55"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-79510",
+      "case_id": "zhwiki-79510-4378404-4381668",
+      "verdict": "accept",
+      "reason_zh": "来源身份、相邻性和哈希均正常；新版重写导言并增加超市发展及台湾发展内容，正文首尾完整，紧随版本继续编辑分类章节而非回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "修订资产和 parse 快照均指向 pageid 79510、标题“超級市場”及指定版本。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "4381668.parentid=4378404。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文双哈希及三个资产哈希均核对一致。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版均从导言覆盖至松青超市段落末尾，新增长段和章节无截断。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "扩充内容仍围绕超市历史、经营形态和地区发展，未见外链垃圾、联系方式或异题整页粘贴。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 4381676 继续编辑“超市的分類”，未显示回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版均按同样的段落、标题和列表范围抽取。"
+        }
+      },
+      "evidence_signals": [
+        "4381668.parentid=4378404",
+        "comment=內容擴充 超級市場的發展",
+        "正文字符数 1865→3041，following 4381676 comment=超市的分類"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-82097",
+      "case_id": "zhwiki-82097-3820706-3820718",
+      "verdict": "accept",
+      "reason_zh": "版本和来源资产绑定无误；新版删除广州出租车历史与运营细节，但页面其余国家和地区内容首尾完整，删除接缝正常，后续无回退证据，因此保留为大幅真实删改。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "三个资产均对应 pageid 82097、标题“出租車”及指定两版。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "3820718.parentid=3820706。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文与三个资产的 SHA-256 均匹配 case 元数据。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版均从出租车定义覆盖至韩国模范出租车段落，删去的是完整广州专题块而非尾部截断。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "删除前内容虽冗长但与广州出租车相关；新版未留下乱码、残句、广告或异题内容。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "提供的后续 4042279 以新版为 parent，摘要为空，未显示回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版正文范围一致，大段删除与原始修订资产相符。"
+        }
+      },
+      "evidence_signals": [
+        "3820718.parentid=3820706",
+        "正文字符数 6368→2851，完整删除“的士历史”至广州注意事项块",
+        "following 4042279.parentid=3820718，comment 为空"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-89054",
+      "case_id": "zhwiki-89054-39176595-40146150",
+      "verdict": "exclude",
+      "reason_zh": "新版在风筝起源段中途截断句子并删除后续历史段落，约两分钟后的紧随版本明确回退到旧版 39176595。该修订是被立即撤销的破坏性删除，应排除。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "修订与 parse 资产均绑定 pageid 89054、标题“风筝”及指定版本。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "40146150.parentid=39176595。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文双哈希和三个资产哈希全部匹配。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "快照文件完整，正文中断来自来源版本本身而非抓取或抽取丢失。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "新版将句子截在“称爲紙鳶”且移除两个完整历史段，形成明显破坏性内容。"
+        },
+        "following_revert": {
+          "status": "issue",
+          "reason_zh": "紧随 40146168 明确“回退到…修订版本39176595：WHY?”，恢复到所选旧版。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版使用相同正文抽取范围，截断与删除可在原始修订中对应。"
+        }
+      },
+      "evidence_signals": [
+        "40146150.parentid=39176595",
+        "正文字符数 1691→1385，首个历史段在句中结束",
+        "following 40146168 在 140 秒后回退到 39176595"
+      ],
+      "repair_action": "exclude_pair"
+    },
+    {
+      "document_id": "zhwiki-9342",
+      "case_id": "zhwiki-9342-84049197-85411904",
+      "verdict": "accept",
+      "reason_zh": "身份、相邻性、资产和正文哈希均通过；新版按摘要加入鼠标操作、手势和具体用途，内容主题一致且结构完整。虽有自动标签提示新用户及宣传风险，正文核对未发现宣传文本，后续也未回退。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "三个资产均为 pageid 9342、标题“鼠标”和指定版本。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "85411904.parentid=84049197。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "两版正文 SHA-256 与三个绑定资产 SHA-256 均一致。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版正文从导言覆盖到注释末尾，新版“操作”大节各子段完整。"
+        },
+        "contamination": {
+          "status": "pass",
+          "reason_zh": "尽管 tags 含“新用户加入明显宣传性内容”，实际新增正文是 GUI 操作、手势及应用说明，未含品牌推销、联系方式或垃圾链接。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "后续 85629580 为补救失效来源的机器人维护，未显示回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "两版按同一正文元素范围抽取，新章节及列表均一致纳入。"
+        }
+      },
+      "evidence_signals": [
+        "85411904.parentid=84049197",
+        "comment=添加操作列表，原内容来自英文维基百科",
+        "正文字符数 2777→5192；following 85629580 为 IABot 来源维护"
+      ],
+      "repair_action": "none"
+    },
+    {
+      "document_id": "zhwiki-96013",
+      "case_id": "zhwiki-96013-38735132-38735200",
+      "verdict": "exclude",
+      "reason_zh": "旧版羽毛球正文中含整页重复粘贴、目录与“编辑”界面文字、数字 123、ff 等垃圾残片；新版摘要明确撤销匿名用户编辑并恢复正常正文。版本对包含严重污染旧版，应排除。",
+      "checks": {
+        "identity": {
+          "status": "pass",
+          "reason_zh": "修订资产和 parse 快照均绑定 pageid 96013、标题“羽毛球”及指定版本。"
+        },
+        "adjacency": {
+          "status": "pass",
+          "reason_zh": "38735200.parentid=38735132。"
+        },
+        "text_hash": {
+          "status": "pass",
+          "reason_zh": "正文双哈希及三个来源资产哈希均匹配声明。"
+        },
+        "completeness": {
+          "status": "pass",
+          "reason_zh": "两版快照均完整到“羽毛球運動員分類”；旧版异常重复是来源污染，不是抽取文件截断。"
+        },
+        "contamination": {
+          "status": "issue",
+          "reason_zh": "旧版包含多次“羽毛球[编辑] 维基百科”整页复制、目录文本、123、ff 及重复规则段落。"
+        },
+        "following_revert": {
+          "status": "pass",
+          "reason_zh": "提供的后续 38791370 以所选新版为 parent，摘要为发球章节编辑，未显示再次回退。"
+        },
+        "rendering_scope": {
+          "status": "pass",
+          "reason_zh": "相同正文范围忠实捕获旧版污染并在新版恢复，没有证据表明两版选择器范围不同。"
+        }
+      },
+      "evidence_signals": [
+        "38735200.parentid=38735132",
+        "新版 comment=取消 208.87.76.244 的编辑并改回 Lanwi1 最后版本",
+        "旧版正文含多次页面复制、目录[隐藏]、[编辑]、123 和 ff，字符数 14027→5233"
+      ],
+      "repair_action": "exclude_pair"
+    }
+  ]
+}

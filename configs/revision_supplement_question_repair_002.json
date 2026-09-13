@@ -1,0 +1,13 @@
+{
+  "schema": "revision_supplement_question_repair_plan_v1",
+  "date": "2026-09-12",
+  "source_run": "runs/revision_supplement_sources_curated_005",
+  "source_manifest_sha256": "d43b7e8fecd3823cd3287e001ef0c4978894f6073f5f18ac702994728b9a093a",
+  "prior_questions": "runs/revision_supplement_questions_005",
+  "prior_questions_sha256": "c5c1db834e22e346d703a1643bed8b32694a179a191b28e7c39e48b721dcc285",
+  "new_questions": "runs/revision_supplement_questions_repair_002",
+  "new_questions_sha256": "fdd02bac9b2845958201d245292895c1c52a4a19be4c5b38715c38cc8dcc2c5b",
+  "output": "runs/revision_supplement_questions_006",
+  "method_results_used": false,
+  "human_review": false
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "revision_supplement_source_repair_plan_v1",
+  "date": "2026-09-12",
+  "source_run": "runs/revision_supplement_sources_curated_002",
+  "source_manifest_sha256": "9ef2b4a64c3515ebc5f104e2cb6978482165c87c99097f955536a14e37445315",
+  "adjudication": "reports/phase7_source_adjudication_001.json",
+  "adjudication_sha256": "f0c74a5bc045f02d0b9fc90a3528982c8443ffbe02e4575d5b8fadf601891645",
+  "history_inspection": "reports/phase7_source_history_inspection_001.json",
+  "output_directory": "runs/revision_supplement_sources_curated_003",
+  "minimum_source_tokens": 1024,
+  "maximum_source_tokens": 20000,
+  "history_overrides": {
+    "zhwiki-101341-1257682-1257748": "exclude",
+    "zhwiki-105803-22579948-22617847": "exclude",
+    "zhwiki-132000-21227104-21323935": "uncertain",
+    "zhwiki-33062-3183880-3183886": "exclude"
+  },
+  "reextract_same_snapshots": [
+    "enwiki-50469-10082128-10082153",
+    "zhwiki-100389-42018184-42442926",
+    "zhwiki-185812-93385173-93396170",
+    "zhwiki-20239-33732095-33732703",
+    "zhwiki-213066-5357736-5368678"
+  ],
+  "method_results_used": false,
+  "human_review": false
+}
