@@ -1,0 +1,90 @@
+{
+  "by_answer_state": {
+    "changed": {
+      "agreement": 1.0,
+      "items": 8,
+      "no": 0,
+      "uncertain": 0,
+      "yes": 8
+    },
+    "introduced": {
+      "agreement": 0.9286,
+      "items": 14,
+      "no": 1,
+      "uncertain": 0,
+      "yes": 13
+    },
+    "removed": {
+      "agreement": 1.0,
+      "items": 12,
+      "no": 0,
+      "uncertain": 0,
+      "yes": 12
+    },
+    "stable": {
+      "agreement": 1.0,
+      "items": 6,
+      "no": 0,
+      "uncertain": 0,
+      "yes": 6
+    }
+  },
+  "by_answerable": {
+    "answerable": {
+      "agreement": 1.0,
+      "items": 26,
+      "no": 0,
+      "uncertain": 0,
+      "yes": 26
+    },
+    "unanswerable": {
+      "agreement": 0.9286,
+      "items": 14,
+      "no": 1,
+      "uncertain": 0,
+      "yes": 13
+    }
+  },
+  "by_language": {
+    "en": {
+      "agreement": 1.0,
+      "items": 20,
+      "no": 0,
+      "uncertain": 0,
+      "yes": 20
+    },
+    "zh": {
+      "agreement": 0.95,
+      "items": 20,
+      "no": 1,
+      "uncertain": 0,
+      "yes": 19
+    }
+  },
+  "cohorts": [
+    "primary_ai_consistent"
+  ],
+  "disagreements": [
+    {
+      "id": "zhwiki-132000:supplement-q1:v1",
+      "judgment": "no",
+      "language": "zh",
+      "note": "人工复核：旧版本中关于医疗事故、医生工作时间和病床有限的描述已构成语义上可回答，因此原不可回答标签不成立。"
+    }
+  ],
+  "experiments_rerun": false,
+  "human_gold": false,
+  "items_sha256": "5812cadb55f1d72ab65e67be7d8d25dbb02e55ad16152938be03c146f8731f81",
+  "labels_modified": false,
+  "overall": {
+    "agreement": 0.975,
+    "items": 40,
+    "no": 1,
+    "uncertain": 0,
+    "yes": 39
+  },
+  "population": 304,
+  "schema": "label_spot_check_report_v1",
+  "scope": "single-author spot check of AI-reviewed labels; reported as a rate, not used to change labels",
+  "seed": 20260925
+}

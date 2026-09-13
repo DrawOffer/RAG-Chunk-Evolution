@@ -2,7 +2,7 @@
   "schema": "issue_completion_audit_v1",
   "issue": 11,
   "date": "2026-09-13",
-  "status": "pending_human_review_and_final_delivery",
+  "status": "pending_final_paper_delivery",
   "scope_change": {
     "source_expansion_stopped": true,
     "original_primary_threshold": 150,
@@ -60,14 +60,21 @@
     },
     {
       "id": "label_spot_check_002",
-      "status": "blocked_on_real_human_judgments",
+      "status": "complete",
       "evidence": [
         "runs/label_spot_check_002/items.json",
-        "runs/label_spot_check_002/form.md"
+        "runs/label_spot_check_002/form.md",
+        "reports/label_spot_check_002.md",
+        "reports/label_spot_check_002.json"
       ],
       "sampled_items": 40,
-      "completed_judgments": 0,
-      "missing_report": "reports/label_spot_check_002.md"
+      "completed_judgments": 40,
+      "yes": 39,
+      "no": 1,
+      "uncertain": 0,
+      "agreement": 0.975,
+      "labels_modified": false,
+      "experiments_rerun": false
     },
     {
       "id": "paper_freeze_check_002",
@@ -90,9 +97,7 @@
     }
   ],
   "next_required_actions": [
-    "A real reviewer fills all 40 judgments in runs/label_spot_check_002/items.json.",
-    "Generate reports/label_spot_check_002.md and .json with scripts/label_spot_check.py summarise.",
-    "Regenerate paper figures and update the paper only after the preceding checks pass.",
+    "Regenerate paper figures and update the paper from the completed Issue #11 inputs.",
     "Run final tests and traceability checks, then commit the report artifacts without committing raw sources or caches."
   ]
 }
