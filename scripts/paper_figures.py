@@ -58,9 +58,11 @@ def save(fig, path):
 def table1(summary):
     rows = {(t["language"], t["method"]): t for t in summary["primary"]["table1_common"]}
     failures = {(t["language"], t["method"]): t["chunk_failures"] for t in summary["primary"]["table1_full"]}
+    total_failures = sum(failures.values())
     lines = [r"\begin{table}[t]", r"\centering", r"\caption{Mean recompute fraction and AI-reviewed evidence recall@2048 "
              r"on the primary cohort, documents where all three chunkers succeeded. Frozen parameters "
-             r"(fixed 304, recursive 400, CDC 176--352 tokens). CDC failed on two Chinese articles; see supplement.}",
+             rf"(fixed 304, recursive 400, CDC 176--352 tokens). CDC failed on {total_failures} Chinese articles; "
+             r"see supplement.}",
              r"\label{tab:main}", r"\footnotesize", r"\setlength{\tabcolsep}{4pt}",
              r"\begin{tabular}{llrrrr}", r"\toprule",
              r"Lang. & Chunker & $n$ & Recomp.\ (\%) & Recall (\%) & Med.\ len. \\", r"\midrule"]
@@ -73,7 +75,6 @@ def table1(summary):
         if language == "zh":
             lines.append(r"\addlinespace")
     lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
-    total_failures = sum(failures.values())
     return "\n".join(lines), {"chunk_failures_total": total_failures}
 
 
@@ -129,22 +130,28 @@ def supplementary_tables(summary):
     out["tab_s_full.tex"] = "\n".join(lines)
     diag = {(t["language"], t["method"]): t for t in summary["diagnostic"]["table_common"]}
     diag_lines = [r"\addlinespace"]
-    for i, method in enumerate(METHODS):
-        t = diag.get(("zh", method))
-        if t and t["documents_used"]:
-            lang = "Chinese (diag.)" if i == 0 else ""
+    for language in LANGUAGES:
+        present = [diag.get((language, method)) for method in METHODS]
+        if not any(t and t["documents_used"] for t in present):
+            continue
+        for i, method in enumerate(METHODS):
+            t = diag.get((language, method))
+            if not (t and t["documents_used"]):
+                continue
+            lang = f"{LANG_TITLE[language]} (diag.)" if i == 0 else ""
             diag_lines.append(f"{lang} & {LABELS[method]} & {t['documents_used']} & {t['chunk_failures']} & "
                               f"{pct(t['mean_recompute_fraction'])} \\\\")
     out["tab4_full.tex"] = "\n".join([
         r"\begin{table}[t]", r"\centering",
         r"\caption{Mean recompute fraction on the full primary cohort, with chunking failures counted as missing rather "
-        r"than zero, and on the six-article Chinese diagnostic cohort (unresolved source reservations; separate retrieval "
+        r"than zero, and on the source-reservation diagnostic cohort (separate retrieval "
         r"pool, so its absolute values are not comparable with the primary rows).}",
         r"\label{tab:full}", r"\footnotesize", r"\setlength{\tabcolsep}{4pt}", *lines[:-3], *diag_lines,
         r"\bottomrule", r"\end{tabular}", r"\end{table}", ""])
 
     bands = summary["primary"]["by_size_band"]
     by = {(b["language"], b["size_band"], b["method"]): b for b in bands}
+    band_counts = [b["documents"] for b in bands if b["method"] == METHODS[0] and b["documents"]]
     lines = [r"\begin{tabular}{llrrrr}", r"\toprule", r"Lang. & Band & $n$ & Fixed & Recursive & CDC \\", r"\midrule"]
     for language in LANGUAGES:
         for band in ("small", "medium", "large", "extreme"):
@@ -159,15 +166,24 @@ def supplementary_tables(summary):
         r"\begin{table}[t]", r"\centering",
         r"\caption{Mean recompute fraction (\%) by edit-size band on the common-success pool, frozen parameters. "
         r"Bands are assigned on the atom-level edit fraction before chunking (small $\le 5\%$, medium $\le 20\%$, "
-        r"large $\le 50\%$, extreme above). With one to sixteen articles per band the rows are descriptive only.}",
+        rf"large $\le 50\%$, extreme above). With {min(band_counts)} to {max(band_counts)} articles per band the rows "
+        r"are descriptive only.}",
         r"\label{tab:bands}", r"\footnotesize", r"\setlength{\tabcolsep}{4pt}", *lines[:-1], r"\end{table}", ""])
 
     diag = {(t["language"], t["method"]): t for t in summary["diagnostic"]["table_common"]}
-    lines = [r"\begin{tabular}{lrrr}", r"\toprule", r"Chunker & $n$ & Recompute (\%) & Recall (\%) \\", r"\midrule"]
-    for method in METHODS:
-        t = diag.get(("zh", method))
-        if t:
-            lines.append(f"{LABELS[method]} & {t['documents_used']} & {pct(t['mean_recompute_fraction'])} & "
+    lines = [r"\begin{tabular}{llrrr}", r"\toprule",
+             r"Lang. & Chunker & $n$ & Recompute (\%) & Recall (\%) \\", r"\midrule"]
+    for language in LANGUAGES:
+        present = [diag.get((language, method)) for method in METHODS]
+        if not any(t and t["documents_used"] for t in present):
+            continue
+        for i, method in enumerate(METHODS):
+            t = diag.get((language, method))
+            if not (t and t["documents_used"]):
+                continue
+            lang = LANG_TITLE[language] if i == 0 else ""
+            lines.append(f"{lang} & {LABELS[method]} & {t['documents_used']} & "
+                         f"{pct(t['mean_recompute_fraction'])} & "
                          f"{pct(t['mean_evidence_recall'])} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}", ""]
     out["tab_s_diagnostic.tex"] = "\n".join(lines)

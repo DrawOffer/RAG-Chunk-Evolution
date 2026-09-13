@@ -8,6 +8,7 @@ from paper_figures import figure2_data, run, sensitivity_ranges  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 SUMMARY = REPO / "reports/paper_summary_001.json"
+SCALED_SUMMARY = REPO / "reports/paper_summary_002.json"
 VALIDATION = REPO / "reports/basic_validation_001.json"
 
 
@@ -58,6 +59,8 @@ def test_run_is_deterministic_and_traceable(tmp_path):
     summary = read_json(SUMMARY)
     en_rec = next(t for t in summary["primary"]["table1_common"] if t["language"] == "en" and t["method"] == "recursive")
     assert f"{100 * en_rec['mean_recompute_fraction']:.1f}" in tab1
+    failures = sum(t["chunk_failures"] for t in summary["primary"]["table1_full"])
+    assert f"CDC failed on {failures} Chinese articles" in tab1
     assert first["figure1"]["documents"] == summary["primary"]["common_documents"]
     assert sum(len(v) for v in first["figure1"]["points"].values()) == 3 * summary["primary"]["common_documents"]
     tab2 = (tmp_path / "out1/tables/tab2_paired.tex").read_text()
@@ -66,6 +69,8 @@ def test_run_is_deterministic_and_traceable(tmp_path):
     assert r"\label{tab:bands}" in tab3 and "extreme" in tab3
     tab4 = (tmp_path / "out1/tables/tab4_full.tex").read_text()
     assert r"\label{tab:full}" in tab4 and "Chinese (diag.)" in tab4 and "& 15 & 2 &" in tab4
+    diag = (tmp_path / "out1/tables/tab_s_diagnostic.tex").read_text()
+    assert "Lang. & Chunker" in diag and "Chinese & Fixed" in diag
 
 
 @pytest.mark.skipif(not (SUMMARY.exists() and VALIDATION.exists()), reason="reports missing")
@@ -73,3 +78,16 @@ def test_missing_coverage_skips_figure2(tmp_path):
     record = run(SUMMARY, VALIDATION, tmp_path / "out", tmp_path / "absent.json")
     assert record["figure2"]["status"] == "skipped_no_coverage_run"
     assert not (tmp_path / "out/figures/fig2_position.pdf").exists()
+
+
+@pytest.mark.skipif(not (SCALED_SUMMARY.exists() and VALIDATION.exists()), reason="scale-up reports missing")
+def test_scaled_tables_cover_bilingual_diagnostic_and_current_counts(tmp_path):
+    run(SCALED_SUMMARY, VALIDATION, tmp_path / "out", tmp_path / "absent.json")
+    tab1 = (tmp_path / "out/tables/tab1_main.tex").read_text()
+    tab3 = (tmp_path / "out/tables/tab3_bands.tex").read_text()
+    tab4 = (tmp_path / "out/tables/tab4_full.tex").read_text()
+    diagnostic = (tmp_path / "out/tables/tab_s_diagnostic.tex").read_text()
+    assert "CDC failed on 4 Chinese articles" in tab1
+    assert "With 2 to 28 articles per band" in tab3
+    assert "Chinese (diag.)" in tab4 and "English (diag.)" in tab4
+    assert "Chinese & Fixed & 16" in diagnostic and "English & Fixed & 7" in diagnostic

@@ -106,7 +106,7 @@ uv run --locked python scripts/label_spot_check.py summarise --items runs/label_
 uv run --locked --extra paper python scripts/paper_figures.py --summary reports/paper_summary_002.json --png
 ```
 
-论文改动清单：摘要篇数与三法区间；Setup 样本流改三批、总篇数、各语言各幅度分布、第三批自动过滤说明、"质量在其中 M 篇上测"；Results 表 1 到表 3 与图 1 换数，漏检归因重写，分档段给区间；Limitations 样本量、抽查条数与一致率、块长比；Reproducibility 汇总编号与目录数；决策日志 D043；检查表重核；压回 6 页。
+论文改动清单：摘要篇数与三法区间；Setup 样本流改三批、总篇数、各语言各幅度分布、第三批自动过滤说明、"质量在其中 M 篇上测"；Results 表 1 到表 3 与图 1 换数，漏检归因重写，分档段给区间；Limitations 样本量、抽查条数与一致率、块长比；Reproducibility 汇总编号与目录数；决策日志 D048；检查表重核；压回 6 页。
 
 ## 完成标准
 
@@ -115,7 +115,7 @@ uv run --locked --extra paper python scripts/paper_figures.py --summary reports/
 - 冻结检查 002 通过。
 - 论文重新编译 6 页，所有数字可追溯到 002。
 
-当前逐项状态见 `reports/issue_11_completion_audit_001.md`。在人工抽查报告生成前，论文仍保持 44 篇已验证口径。
+当前逐项状态见 `reports/issue_11_completion_audit_001.md`。人工抽查 002 已完成（39/40 同意），论文已切换到 120 篇主组、116 篇共同成功的 `paper_summary_002` 口径。
 
 ## 常见坑
 

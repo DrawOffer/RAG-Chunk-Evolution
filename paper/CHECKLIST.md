@@ -1,6 +1,6 @@
 # 写作检查表
 
-每写完一节勾一次。来源：`docs/paper_plan.md` 3.1、3.2、3.4。2026-09-11 全文核对一遍：数字逐项对到 `reports/paper_summary_001.json`、`basic_experiments_001.md` §5、`supplement_experiment_001.md`、`update_amplification_pilot_001.md`、`paper/figures_data.json`。
+每写完一节勾一次。来源：`docs/paper_plan.md` 3.1、3.2、3.4。2026-09-13 按 Issue #11 最终口径重核：主结果数字逐项对到 `reports/paper_summary_002.json`，人工抽查对到 `reports/label_spot_check_002.json`；参数敏感性和机制证据继续对到 `basic_validation_001.md`、`basic_experiments_001.md`、`update_amplification_pilot_001.md` 与 `paper/figures_data.json`。
 
 ## 禁用表述（一处不留）
 
@@ -16,13 +16,13 @@
 | 主张 | 证据来源 | 强度 | 已核 |
 | --- | --- | --- | --- |
 | fixed 重算最多，所有块长匹配英文条件下都最差 | paper_summary table2；basic_validation groups.ranges | 强 | [x] |
-| 冻结参数下 recursive < CDC < fixed | paper_summary table2 | 中 | [x] |
+| 冻结参数下 fixed 成本最高；recursive 与 CDC 顺序因语言而异 | paper_summary_002 table2 | 中 | [x] |
 | CDC 与 recursive 排序随参数翻转 | basic_validation_001 §4 例子；basic_experiments_001 附录 | 强 | [x] |
 | 未命中块一半逐字存在于旧文（fixed） | basic_experiments_001 §5 | 强 | [x] |
 | 小改动可牵连大量输入 | calibrated_coverage 受控编辑；图 2 | 强 | [x] |
 | 三方法找回率接近，漏检可逐条归因 | paper_summary table1；漏检诊断 | 中 | [x] |
 | 测量可靠 | core_metric_contracts_001 | 强 | [x] |
-| CDC 在文本上不占优 | table2 英文；中文标块长偏差 | 中 | [x] |
+| 不把 recursive 与 CDC 排成跨语言普遍顺序 | paper_summary_002 table2；块长敏感性范围 | 强 | [x] |
 | 按幅度分层 | by_size_band，仅描述 | 弱 | [x] |
 | 编辑量与重算量关系 | 图 1（atom edit fraction） | 中 | [x] |
 
@@ -31,12 +31,12 @@
 - [x] Intro：开场例子、三个 RQ、三条贡献
 - [x] Metrics：复用定义、重算比例公式、atom edit fraction 非正式 ER 声明、无编辑对照
 - [x] Setup：语言 × 幅度小表、三方法参数、BGE-M3、2048 预算、按文档自助
-- [x] Results：表 1、表 2（含敏感性范围行）、图 1、参数翻转例子、中文天花板效应
+- [x] Results：表 1、表 2（含敏感性范围行）、图 1、参数翻转例子、双语找回率与区间
 - [x] Mechanisms：图 2、字面存在比例、CDC 失败原因
-- [x] Limitations：样本量、逐篇块长通过比例、AI 标签与抽查一致率（18/20，已填）、UAF 未报、新参数下未测质量、单模型单语料、KARA 缺席
-- [x] 每个数字可追溯到 `reports/paper_summary_001.json` 字段或阶段 3 报告
+- [x] Limitations：样本量、块长比、AI 标签与抽查一致率（39/40）、UAF 未报、新参数下未测质量、单模型单语料、KARA 缺席
+- [x] 每个主结果数字可追溯到 `reports/paper_summary_002.json`，抽查数字可追溯到 `reports/label_spot_check_002.json`
 
 ## 页数
 
-- [x] 含参考文献 = 6 页（IEEE 双栏；2026-09-11 本地 Tectonic 编译 6 页、0 条 Overfull）
+- [x] 含参考文献 = 6 页（IEEE 双栏；2026-09-13 按 002 口径本地 Tectonic 编译 6 页、0 条 Overfull、无未解析引用）
 - [x] 三表两图全部被引用；表 2 跨双栏，其余单栏（原表 4 退回补充材料）
