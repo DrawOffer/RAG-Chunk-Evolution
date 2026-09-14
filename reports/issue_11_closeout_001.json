@@ -1,0 +1,24 @@
+{
+  "schema": "issue_closeout_v1",
+  "issue": 11,
+  "date": "2026-09-14",
+  "state": "closed",
+  "state_reason": "completed",
+  "pull_request": 18,
+  "merge_commit": "ac22acbf1e0cb34ff3363ac4fbe94686413cfde8",
+  "primary_documents": 120,
+  "common_success_documents": 116,
+  "diagnostic_documents": 23,
+  "third_batch_documents": 93,
+  "third_batch_questions": 186,
+  "acquisition_shortfall_documents": 67,
+  "spot_check": {
+    "items": 40,
+    "yes": 39,
+    "no": 1,
+    "uncertain": 0,
+    "labels_modified": false,
+    "experiments_rerun": false
+  },
+  "supersedes_historical_audit": false
+}

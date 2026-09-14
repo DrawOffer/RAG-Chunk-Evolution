@@ -48,9 +48,11 @@ The 11 misses in the common pool mapped to 4 question versions with budget and r
 
 Six native-behaviour probes and the integration blockers: `docs/kara_integration_assessment_001.md`, `manifests/kara_assessment_001.json`.
 
-## S11. Label spot check
+## S11. Label review and spot check
 
-Sampling and summary script: `scripts/label_spot_check.py`. The current scale-up check (`reports/label_spot_check_002.md`, seed 20260925) sampled 20 version labels per language from 304 labels in the added primary cohort, stratified by answer state and answerability. The author agreed with 39/40 (en 20/20, zh 19/20); all 26 answerable labels agreed and 1 of 14 unanswerable labels disagreed because relevant information was present. The check reports an agreement rate only; labels are not modified and no experiment is rerun. The earlier 20-item check remains in `reports/label_spot_check_001.md`.
+All three batches now have independent model review. The retrospective review of the original 52 questions used the same validation contract as the later batches and accepted 102/104 version labels; the two revise judgments are listed in `reports/comparison_label_review_001.md/json`. In accordance with the frozen protocol, this review records acceptance only: no label is modified and retrieval is not rerun.
+
+Sampling and summary script: `scripts/label_spot_check.py`. The scale-up check (`reports/label_spot_check_002.md`, seed 20260925) sampled 20 version labels per language from 304 labels in the added primary cohort, stratified by answer state and answerability. The author agreed with 39/40 (en 20/20, zh 19/20); all 26 answerable labels agreed and 1 of 14 unanswerable labels disagreed because relevant information was present. This check also reports agreement only; labels are not modified and no experiment is rerun. The earlier 20-item check remains in `reports/label_spot_check_001.md`.
 
 ## S12. Reproduction
 

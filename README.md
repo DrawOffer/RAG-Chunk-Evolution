@@ -61,6 +61,7 @@
 
 | 文档 | 内容 |
 | --- | --- |
+| [RAG 分块演化研究综述与实验方案](./docs/research_overview_and_experimental_plan.md) | 研究导读、核心问题与论点、当前进展、完整实验流程及分阶段验收 |
 | [当前研究方向](./docs/current_direction.md) | 本轮三个问题、必做与暂缓范围、交付及结论边界 |
 | [数据集试水 001](./docs/dataset_pilot_001.md) | 十篇来源核查、五篇试水入口、隔离原因、版本证据与复现方法 |
 | [基础分块试水 001](./docs/chunking_pilot_001.md) | fixed / recursive 实际规则、复用条件、输出和复现方法 |
