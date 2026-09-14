@@ -1,0 +1,101 @@
+{
+  "by_answerable": {
+    "answerable": {
+      "accept": 100,
+      "acceptance": 0.9804,
+      "dimension_yes": {
+        "answer_accuracy": 101,
+        "source_match": 102,
+        "sufficiency": 100
+      },
+      "revise": 2,
+      "uncertain": 0,
+      "version_labels": 102
+    },
+    "unanswerable": {
+      "accept": 2,
+      "acceptance": 1.0,
+      "dimension_yes": {
+        "answer_accuracy": 2,
+        "source_match": 2,
+        "sufficiency": 2
+      },
+      "revise": 0,
+      "uncertain": 0,
+      "version_labels": 2
+    }
+  },
+  "by_language": {
+    "en": {
+      "accept": 60,
+      "acceptance": 1.0,
+      "dimension_yes": {
+        "answer_accuracy": 60,
+        "source_match": 60,
+        "sufficiency": 60
+      },
+      "revise": 0,
+      "uncertain": 0,
+      "version_labels": 60
+    },
+    "zh": {
+      "accept": 42,
+      "acceptance": 0.9545,
+      "dimension_yes": {
+        "answer_accuracy": 43,
+        "source_match": 44,
+        "sufficiency": 42
+      },
+      "revise": 2,
+      "uncertain": 0,
+      "version_labels": 44
+    }
+  },
+  "flagged": [
+    {
+      "question_id": "zhwiki-221907:q1",
+      "reason_zh": "旧版引文只写“早期的洗衣机”，没有明确题目中的“电动”限定；机械时间旋钮这一答案本身与引文一致。",
+      "verdict": "revise",
+      "version": "old"
+    },
+    {
+      "question_id": "zhwiki-286259:q1",
+      "reason_zh": "新版原文为残缺表述“後者则是草木灰的主分”，不足以完整支持草稿中的“主要成分”。",
+      "verdict": "revise",
+      "version": "new"
+    }
+  ],
+  "human_gold": false,
+  "labels_modified": false,
+  "name": "comparison_label_review_001",
+  "overall": {
+    "accept": 102,
+    "acceptance": 0.9808,
+    "dimension_yes": {
+      "answer_accuracy": 103,
+      "source_match": 104,
+      "sufficiency": 102
+    },
+    "revise": 2,
+    "uncertain": 0,
+    "version_labels": 104
+  },
+  "question_level": {
+    "answer_state": {
+      "accept": 52
+    },
+    "edit_relatedness": {
+      "accept": 5,
+      "uncertain": 47
+    },
+    "source_scope": {
+      "accept": 52
+    }
+  },
+  "questions": 52,
+  "questions_path": "runs/dense_retrieval_002/questions.json",
+  "questions_sha256": "5a31d4cd718646d218115b756cb363a518720c4672aefabcf3b657f50d3d1256",
+  "reviewer_model": "gpt-5 (Codex)",
+  "reviews_sha256": "b158521e5fdeeff164275ae74901f3c0969121e1b5b0e67c8747a889bdf067dc",
+  "schema": "batch1_label_review_report_v1"
+}

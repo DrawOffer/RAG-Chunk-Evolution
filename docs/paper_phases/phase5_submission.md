@@ -27,7 +27,7 @@
 
 ### 步骤 4：复现包（半天）
 
-公开仓库包含：`scripts/paper_summary.py`、`scripts/paper_figures.py`、配置、`reports/paper_summary_001.json`、manifests hash、复现命令说明 `docs/paper_reproduction.md`。**不包含**原文全文、PDF、模型权重、`runs/` 批量产物（与现有仓库规则一致）。在干净环境验证 `paper_figures.py` 能仅凭 `reports/paper_summary_001.json` 重新生成表 1、表 2、图 1。图 2 依赖本地 402 例，说明获取方式。
+公开仓库包含：`scripts/paper_summary.py`、`scripts/paper_figures.py`、配置、`reports/paper_summary_002.json`、manifests hash、复现命令说明 `docs/paper_reproduction.md`。**不包含**原文全文、PDF、模型权重、`runs/` 批量产物（与现有仓库规则一致）。在干净环境验证 `paper_figures.py` 能仅凭 `reports/paper_summary_002.json` 重新生成表 1、表 2、图 1。图 2 依赖本地 402 例，说明获取方式。
 
 ### 步骤 5：提交（半天）
 
@@ -43,14 +43,14 @@
 
 - 页数合规、格式合规。
 - 风险表每条有对应段落。
-- 干净环境能从 `reports/paper_summary_001.json` 重建表 1、表 2、图 1。
+- 干净环境能从 `reports/paper_summary_002.json` 重建表 1、表 2、图 1。
 - 决策日志记录提交版本。
 
 ## 常见坑
 
 - 压页时不要删 Limitations，删了比留着更容易被拒。
 - 匿名投稿时检查仓库链接与 manifest 里的路径是否暴露身份。
-- 提交后不要再改 `reports/paper_summary_001.json`，需要改就出 002。
+- 提交后不要覆盖 `reports/paper_summary_002.json`；需要改动时增加新编号。
 
 ## AIBDCC 2026 格式核对结果（2026-09-11，作者对照官网与官方模板）
 

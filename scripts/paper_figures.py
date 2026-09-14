@@ -1,6 +1,6 @@
 """Generate the paper's two tables and two figures from frozen JSON reports.
 
-Inputs are read-only: reports/paper_summary_001.json (tables 1-2, figure 1),
+Inputs are read-only: reports/paper_summary_002.json (tables 1-2, figure 1),
 reports/basic_validation_001.json (parameter-sensitivity ranges for table 2) and, when
 available locally, runs/calibrated_coverage_001/coverage.json (figure 2, controlled edits).
 Output is deterministic: no timestamps in PDFs, fixed ordering, numbers written to
@@ -300,7 +300,7 @@ def run(summary_path, validation_path, output, coverage_path=None, fraction=0.01
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--summary", type=Path, default=Path("reports/paper_summary_001.json"))
+    parser.add_argument("--summary", type=Path, default=Path("reports/paper_summary_002.json"))
     parser.add_argument("--validation", type=Path, default=Path("reports/basic_validation_001.json"))
     parser.add_argument("--coverage", type=Path, default=Path("runs/calibrated_coverage_001/coverage.json"))
     parser.add_argument("--fraction", type=float, default=0.01)

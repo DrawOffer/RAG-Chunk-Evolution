@@ -33,8 +33,8 @@
 - [x] Setup：语言 × 幅度小表、三方法参数、BGE-M3、2048 预算、按文档自助
 - [x] Results：表 1、表 2（含敏感性范围行）、图 1、参数翻转例子、双语找回率与区间
 - [x] Mechanisms：图 2、字面存在比例、CDC 失败原因
-- [x] Limitations：样本量、块长比、AI 标签与抽查一致率（39/40）、UAF 未报、新参数下未测质量、单模型单语料、KARA 缺席
-- [x] 每个主结果数字可追溯到 `reports/paper_summary_002.json`，抽查数字可追溯到 `reports/label_spot_check_002.json`
+- [x] Limitations：样本量、块长比、AI 标签与第一批复核接受率（102/104）、抽查一致率（39/40）、UAF 未报、新参数下未测质量、单模型单语料、KARA 缺席
+- [x] 每个主结果数字可追溯到 `reports/paper_summary_002.json`；模型复核与人工抽查数字分别可追溯到 `reports/comparison_label_review_001.json`、`reports/label_spot_check_002.json`
 
 ## 页数
 
