@@ -1,4 +1,4 @@
-% AIBDCC 2026 — IEEE conference template (IEEEtran). Replace with the official template file if the venue ships its own class.
+% IEEE conference template (IEEEtran). Replace with the official template file if the venue ships its own class.
 % Page budget: 6 pages TOTAL including references. See docs/paper_plan.md §5 and paper/CHECKLIST.md.
 \documentclass[conference]{IEEEtran}
 \usepackage{cite}
@@ -16,18 +16,24 @@
 \title{Chunk Recomputation under Real Document Revisions:\\ Measuring Update Cost and Retrieval Quality of Fixed, Recursive, and Content-Defined Chunking}
 % Working title; ≤ 2 lines in IEEE format.
 
-% AIBDCC 2026 is double-blind. Review submissions must carry no author block; the
-% camera-ready restores it. Toggle with \anonymoustrue / \anonymousfalse.
+% Named-author version. For a venue requiring anonymous review, switch to
+% \anonymoustrue; \anonymousfalse displays the shared affiliation below.
 \newif\ifanonymous
-\anonymoustrue
+\anonymousfalse
 \ifanonymous
 \author{\IEEEauthorblockN{Anonymous authors}
 \IEEEauthorblockA{Paper submitted for double-blind review}}
 \else
-\author{\IEEEauthorblockN{Yuning Bian\textsuperscript{$\dagger$}, Lele Xu\textsuperscript{$\dagger$}, Yifan Yuan\textsuperscript{$\dagger$}, Xinyu Yin\textsuperscript{$\ddagger$}, and Chengyan Zhan\textsuperscript{$\ddagger$}\thanks{\textsuperscript{$\dagger$}Joint first authors. \textsuperscript{$\ddagger$}Joint second authors.}}
-\IEEEauthorblockA{Anhui University of Technology, Ma'anshan, China\\
-% Camera-ready: list an e-mail address for every author, as the submission guidelines require.
-\{email1, email2, email3, email4, email5\}@ahut.edu.cn}}
+% Official English affiliation: https://cs.ahut.edu.cn/ENGL2/au.htm
+% The asterisk denotes co-first authorship; the dagger denotes student status.
+\author{\IEEEauthorblockN{Yuning Bian\textsuperscript{*,$\dagger$}, Lele Xu\textsuperscript{*}, Yifan Yuan\textsuperscript{*}, Xinyu Yin, and Chengyan Zhan}
+\IEEEauthorblockA{School of Computer Science and Technology\\
+Anhui University of Technology\\
+Ma'anshan, China\\
+bianyuning@gmail.com, jixu0090@gmail.com, yyifan355@gmail.com\\
+Stressful0614@outlook.com, zhan82789@gmail.com\\
+\textsuperscript{*}These authors contributed equally and share first authorship.\\
+\textsuperscript{$\dagger$}Undergraduate student}}
 \fi
 
 \maketitle
