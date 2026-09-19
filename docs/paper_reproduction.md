@@ -1,6 +1,6 @@
 # 论文复现说明
 
-对应 `paper/main.tex`。仓库公开的内容足以从冻结的汇总文件重建论文里的每一张表和图 1；图 2 与汇总文件本身需要本地 `runs/` 目录（不入库）。
+对应 `paper/main.tex`。正文以用户提供的修订 PDF 为准，见[2026-09-19 同步记录](paper_reference_sync.md)。仓库中的冻结汇总可重建生成表格与中英文分组柱状图（正文图 1、图 2），并保留逐篇散点图导出；受控编辑图（正文图 3）与汇总文件本身需要本地 `runs/` 目录（不入库）。正文表 4 的外部检查汇总直接保存在 `main.tex`。
 
 ## 公开仓库里有什么、没有什么
 
@@ -16,10 +16,13 @@ uv run --locked --extra paper python -m pytest tests/test_paper_summary.py tests
 uv run --locked --extra paper python scripts/paper_figures.py \
   --summary reports/paper_summary_002.json --output /tmp/paper_rebuild
 diff <(sed 's/[[:space:]]*$//' /tmp/paper_rebuild/tables/tab1_main.tex) <(sed 's/[[:space:]]*$//' paper/tables/tab1_main.tex)
-cmp /tmp/paper_rebuild/figures/fig1_edit_vs_recompute.pdf paper/figures/fig1_edit_vs_recompute.pdf
+cmp /tmp/paper_rebuild/figures/fig1_edit_vs_recompute_zh.pdf paper/figures/fig1_edit_vs_recompute_zh.pdf
+cmp /tmp/paper_rebuild/figures/fig1_edit_vs_recompute_en.pdf paper/figures/fig1_edit_vs_recompute_en.pdf
+cmp /tmp/paper_rebuild/figures/fig_edit_band_means_zh.pdf paper/figures/fig_edit_band_means_zh.pdf
+cmp /tmp/paper_rebuild/figures/fig_edit_band_means_en.pdf paper/figures/fig_edit_band_means_en.pdf
 ```
 
-预期：表 1 到表 4 与三张补充表逐字节一致；图 1 逐字节一致（PDF 元数据已固定）；图 2 被跳过并在 `figures_data.json` 里记为 `skipped_no_coverage_run`。
+预期：表 1 到表 4 与三张补充表逐字节一致；两张分组柱状图及两张保留的散点图逐字节一致（PDF 元数据已固定）；受控编辑图被跳过并在 `figures_data.json` 的历史键 `figure2` 下记为 `skipped_no_coverage_run`。正文图 1、图 2 的数值在 `edit_band_means` 下，直接取自冻结汇总的 `primary.by_size_band`，与表 3 一致；散点图仍使用历史键 `figure1` 保存全部逐篇数据。受控编辑图为正文图 3。
 
 ## 需要本地 `runs/` 的部分
 
@@ -43,7 +46,7 @@ uv run --locked python scripts/paper_summary.py \
   --batch batch3_diagnostic=runs/supplement_comparison_005_source_uncertain_diagnostic,runs/supplement_retrieval_005_source_uncertain_diagnostic,diagnostic \
   --output runs/paper_summary_002_replay
 cmp runs/paper_summary_002_replay/summary.json reports/paper_summary_002.json
-# 2. 图 2 需要 runs/calibrated_coverage_001/coverage.json（402 例受控编辑，冻结参数重跑）
+# 2. 正文图 3 需要 runs/calibrated_coverage_001/coverage.json（402 例受控编辑，冻结参数重跑）
 uv run --locked --extra paper python scripts/paper_figures.py --summary reports/paper_summary_002.json --png
 # 3. 标签抽查
 uv run --locked python scripts/label_spot_check.py sample \
@@ -60,9 +63,11 @@ uv run --locked python scripts/label_spot_check.py sample \
 | 表 2 前两列 | `primary.table2_paired`（seed 20260911，2000 次） |
 | 表 2 网格范围列 | `basic_validation_001.json` → `groups[].ranges[condition_filter=aggregate_length_pass]` |
 | 表 3 | `primary.by_size_band` |
-| 表 4 | `primary.table1_full` 与 `diagnostic.table_common` |
-| 图 1 | `per_document`（role=primary，common_success） |
-| 图 2 | `paper/figures_data.json` → `figure2.points` |
+| 正文表 4 | `reports/arxivedits_cost_check_001.md` 的外部检查；数值存于 `main.tex` |
+| 补充全量表 | `primary.table1_full` 与 `diagnostic.table_common` |
+| 正文图 1、图 2 | `primary.by_size_band`，与表 3 相同的冻结分组均值，按语言分别绘制 |
+| 保留的逐篇散点图 | `per_document`（role=primary，common_success），全部 348 个方法点 |
+| 正文图 3 | `paper/figures_data.json` → `figure2.points`（保留历史键名） |
 | 字面存在比例 | `reports/basic_experiments_001.md` §5 |
 | 漏检归因 | `reports/supplement_experiment_001.md` |
 | Intro 开场例子 | `per_document` 中 `enwiki-3397` |

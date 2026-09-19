@@ -1,4 +1,4 @@
-"""Generate the paper's two tables and two figures from frozen JSON reports.
+"""Generate paper tables, grouped bar charts, and retained raw scatter plots.
 
 Inputs are read-only: reports/paper_summary_002.json (tables 1-2, figure 1),
 reports/basic_validation_001.json (parameter-sensitivity ranges for table 2) and, when
@@ -28,6 +28,8 @@ COLORS = {"fixed": "#2a78d6", "recursive": "#eb6834", "steadlith_projected": "#1
 MARKERS = {"fixed": "o", "recursive": "s", "steadlith_projected": "^"}
 LANGUAGES = ("zh", "en")
 LANG_TITLE = {"zh": "Chinese", "en": "English"}
+SIZE_BANDS = ("small", "medium", "large", "extreme")
+BAND_RANGES = (r"$\leq 5\%$", r"$(5,20]\%$", r"$(20,50]\%$", r"$>50\%$")
 COLUMN_WIDTH_IN = 3.5  # IEEE single column
 CONTRASTS = ("recursive minus fixed", "CDC minus fixed", "CDC minus recursive")
 POSITIONS = ("head", "middle", "tail")
@@ -59,10 +61,10 @@ def table1(summary):
     rows = {(t["language"], t["method"]): t for t in summary["primary"]["table1_common"]}
     failures = {(t["language"], t["method"]): t["chunk_failures"] for t in summary["primary"]["table1_full"]}
     total_failures = sum(failures.values())
-    lines = [r"\begin{table}[t]", r"\centering", r"\caption{Mean recompute fraction and AI-reviewed evidence recall@2048 "
-             r"on the primary cohort, documents where all three chunkers succeeded. Frozen parameters "
+    lines = [r"\begin{table}[t]", r"\centering", r"\caption{Mean recompute fraction and evidence recall@2048 "
+             r"on the primary common-success cohort. Frozen parameters "
              rf"(fixed 304, recursive 400, CDC 176--352 tokens). CDC failed on {total_failures} Chinese articles; "
-             r"see supplement.}",
+             r"those runs are retained as NA.}",
              r"\label{tab:main}", r"\footnotesize", r"\setlength{\tabcolsep}{4pt}",
              r"\begin{tabular}{llrrrr}", r"\toprule",
              r"Lang. & Chunker & $n$ & Recomp.\ (\%) & Recall (\%) & Med.\ len. \\", r"\midrule"]
@@ -109,7 +111,8 @@ def table2(summary, validation):
             rng = ranges.get(language, {}).get(contrast)
             rng_text = f"{rng[0]:+.1f} to {rng[1]:+.1f}" if rng else "--"
             lang = LANG_TITLE[language] if i == 0 else ""
-            lines.append(f"{lang} & {contrast} & {pp(rc['mean'])} [{pp(rc['ci95'][0])}, {pp(rc['ci95'][1])}] & "
+            display_contrast = contrast[0].upper() + contrast[1:]
+            lines.append(f"{lang} & {display_contrast} & {pp(rc['mean'])} [{pp(rc['ci95'][0])}, {pp(rc['ci95'][1])}] & "
                          f"{pp(qu['mean'])} [{pp(qu['ci95'][0])}, {pp(qu['ci95'][1])}] & {rng_text} \\\\")
         if language == "zh":
             lines.append(r"\addlinespace")
@@ -193,39 +196,109 @@ def supplementary_tables(summary):
 # ---------------------------------------------------------------- figures
 def figure1(summary, path):
     rows = [r for r in summary["per_document"] if r["role"] == "primary" and r["common_success"]]
-    fig, axes = plt.subplots(1, 2, figsize=(COLUMN_WIDTH_IN, 2.3), sharey=True)
+    # Include every common-success article, including the smallest real edits.
+    x_limits = (min(r["atom_edit_fraction"] for r in rows) * 0.75, 1.2)
+    # Each language gets its own full-column file and independent paper figure.
+    # Keep identical physical dimensions and scales for a fair visual comparison.
     data = {}
-    for ax, language in zip(axes, LANGUAGES):
-        ax.set_title(LANG_TITLE[language], loc="left")
+    documents_by_language = {}
+    marker_sizes = {"fixed": 28, "recursive": 20, "steadlith_projected": 16}
+    for language in LANGUAGES:
+        fig, ax = plt.subplots(figsize=(COLUMN_WIDTH_IN, 2.9))
         ax.set_xscale("log")
         ax.grid(True, axis="y")
-        # One thin grey connector per article joins its three chunker points, so the
-        # within-article spread is visible even where markers overlap.
-        per_doc = defaultdict(list)
-        for r in rows:
-            if r["language"] == language:
-                per_doc[(r["batch"], r["document_id"])].append(r)
-        for group in per_doc.values():
-            ys = [r["recompute_fraction"] for r in group]
-            ax.plot([group[0]["atom_edit_fraction"]] * 2, [min(ys), max(ys)], color="#b9b9b6",
-                    linewidth=0.7, solid_capstyle="round", zorder=1)
-        for method in METHODS:
+        documents_by_language[language] = len({
+            (r["batch"], r["document_id"]) for r in rows if r["language"] == language
+        })
+        # Hollow circle/square outlines remain visible around the smaller filled
+        # triangle when methods coincide. Do not jitter or aggregate observations.
+        for order, method in enumerate(METHODS):
             pts = sorted((r["atom_edit_fraction"], r["recompute_fraction"]) for r in rows
                          if r["language"] == language and r["method"] == method)
             data[f"{language}/{method}"] = pts
-            ax.scatter([p[0] for p in pts], [p[1] for p in pts], s=22, marker=MARKERS[method],
-                       facecolors=COLORS[method], edgecolors="white", linewidths=0.6,
-                       label=LABELS[method], alpha=0.85, zorder=3)
-        ax.set_xlabel("Atom-level edit fraction")
-        ax.set_ylim(0, 1.02)
-        ax.set_xlim(0.002, 1.2)
-    axes[0].set_ylabel("Recompute fraction")
-    handles, labels = axes[1].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", ncol=3, frameon=False, handletextpad=0.3,
-               columnspacing=1.2, bbox_to_anchor=(0.55, 1.08))
-    fig.tight_layout(w_pad=0.6)
-    save(fig, path)
-    return {"documents": len({(r["batch"], r["document_id"]) for r in rows}), "points": data}
+            ax.scatter([p[0] for p in pts], [p[1] for p in pts],
+                       s=marker_sizes[method], marker=MARKERS[method],
+                       facecolors=COLORS[method] if method == "steadlith_projected" else "none",
+                       edgecolors=COLORS[method], linewidths=0.65,
+                       label=LABELS[method], alpha=0.85, zorder=3 + order)
+        ax.set_ylabel("Recompute fraction", fontsize=9)
+        ax.set_ylim(-0.035, 1.045)
+        ax.set_xlim(*x_limits)
+        ax.set_xlabel("Atom-level edit fraction (log scale)", fontsize=9)
+        ax.tick_params(axis="both", which="major", labelsize=8)
+        fig.text(0.16, 0.965, LANG_TITLE[language], fontsize=10, va="top")
+        fig.text(0.98, 0.965, f"n = {documents_by_language[language]} articles",
+                 fontsize=8, color="#52514e", ha="right", va="top")
+        handles, labels = ax.get_legend_handles_labels()
+        fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.56, 0.905),
+                   ncol=3, frameon=False, handletextpad=0.35, columnspacing=1.25,
+                   borderaxespad=0, fontsize=8)
+        # Explicit margins preserve exactly the same exported canvas per language.
+        fig.subplots_adjust(left=0.16, right=0.98, bottom=0.18, top=0.805)
+        target = path.with_name(f"{path.stem}_{language}{path.suffix}")
+        fig.savefig(target, metadata=PDF_META if target.suffix == ".pdf" else None)
+        plt.close(fig)
+    return {"documents": len({(r["batch"], r["document_id"]) for r in rows}),
+            "layout": "separate_full_column_language_figures",
+            "documents_by_language": documents_by_language, "x_limits": x_limits, "points": data}
+
+
+def band_means_data(summary):
+    """Use exactly the frozen descriptive aggregates also used by Table III."""
+    by = {(r["language"], r["size_band"], r["method"]): r
+          for r in summary["primary"]["by_size_band"]}
+    points = {}
+    for language in LANGUAGES:
+        for band in SIZE_BANDS:
+            cells = [by[(language, band, method)] for method in METHODS]
+            if len({c["documents"] for c in cells}) != 1:
+                raise ValueError(f"Non-paired size-band counts: {language}/{band}")
+            for method, cell in zip(METHODS, cells):
+                points[f"{language}/{band}/{method}"] = {
+                    "mean": cell["mean_recompute_fraction"], "documents": cell["documents"]}
+    return {"source": "primary.by_size_band", "statistic": "arithmetic_mean",
+            "descriptive_only": True, "bands": list(SIZE_BANDS), "points": points}
+
+
+def figure_band_means(data, path):
+    """One full-column grouped bar chart per language, using frozen band means."""
+    for language in LANGUAGES:
+        fig, ax = plt.subplots(figsize=(COLUMN_WIDTH_IN, 2.9))
+        counts = [data["points"][f"{language}/{band}/{METHODS[0]}"]["documents"]
+                  for band in SIZE_BANDS]
+        ax.set_axisbelow(True)
+        ax.grid(True, axis="y")
+        for order, method in enumerate(METHODS):
+            xs, ys = [], []
+            for index, band in enumerate(SIZE_BANDS):
+                cell = data["points"][f"{language}/{band}/{method}"]
+                # Missing groups remain missing, never a zero-valued mean.
+                if cell["documents"] and cell["mean"] is not None:
+                    xs.append(index + (order - 1) * 0.32)
+                    ys.append(100 * cell["mean"])
+            bars = ax.bar(xs, ys, width=0.25, color=COLORS[method],
+                          edgecolor="white", linewidth=0.4, label=LABELS[method], zorder=3)
+            ax.bar_label(bars, labels=[f"{y:.1f}" for y in ys], padding=3, fontsize=6.5)
+        ax.set_xlim(-0.55, 3.55)
+        ax.set_ylim(0, 100)
+        ax.set_yticks(range(0, 101, 20))
+        ax.set_ylabel("Mean recompute fraction (%)", fontsize=9)
+        ax.set_xticks(range(4), [f"{b.title()}\n{r}\nn = {n}"
+                               for b, r, n in zip(SIZE_BANDS, BAND_RANGES, counts)])
+        ax.tick_params(axis="both", labelsize=8)
+        ax.tick_params(axis="x", length=0, pad=6)
+        ax.set_xlabel("Atom-level edit-size band", fontsize=9, labelpad=6)
+        fig.text(0.17, 0.965, LANG_TITLE[language], fontsize=10, va="top")
+        fig.text(0.98, 0.965, f"n = {sum(counts)} articles", fontsize=8,
+                 color="#52514e", ha="right", va="top")
+        handles, labels = ax.get_legend_handles_labels()
+        fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.56, 0.905),
+                   ncol=3, frameon=False, handletextpad=0.35, columnspacing=1.25,
+                   borderaxespad=0, fontsize=8)
+        fig.subplots_adjust(left=0.17, right=0.98, bottom=0.29, top=0.805)
+        target = path.with_name(f"{path.stem}_{language}{path.suffix}")
+        fig.savefig(target, metadata=PDF_META if target.suffix == ".pdf" else None)
+        plt.close(fig)
 
 
 def figure2_data(coverage, fraction):
@@ -283,8 +356,11 @@ def run(summary_path, validation_path, output, coverage_path=None, fraction=0.01
     record["table2_sensitivity_ranges_pp"] = ranges
 
     record["figure1"] = figure1(summary, figures / "fig1_edit_vs_recompute.pdf")
+    record["edit_band_means"] = band_means_data(summary)
+    figure_band_means(record["edit_band_means"], figures / "fig_edit_band_means.pdf")
     if png:
         figure1(summary, figures / "fig1_edit_vs_recompute.png")
+        figure_band_means(record["edit_band_means"], figures / "fig_edit_band_means.png")
 
     if coverage_path and Path(coverage_path).exists():
         data = figure2_data(read_json(coverage_path), fraction)

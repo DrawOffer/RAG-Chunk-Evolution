@@ -1,6 +1,120 @@
 {
+  "edit_band_means": {
+    "bands": [
+      "small",
+      "medium",
+      "large",
+      "extreme"
+    ],
+    "descriptive_only": true,
+    "points": {
+      "en/extreme/fixed": {
+        "documents": 5,
+        "mean": 0.695016581981529
+      },
+      "en/extreme/recursive": {
+        "documents": 5,
+        "mean": 0.6009736523340663
+      },
+      "en/extreme/steadlith_projected": {
+        "documents": 5,
+        "mean": 0.6386357016063399
+      },
+      "en/large/fixed": {
+        "documents": 13,
+        "mean": 0.7263499083826902
+      },
+      "en/large/recursive": {
+        "documents": 13,
+        "mean": 0.5662178359747837
+      },
+      "en/large/steadlith_projected": {
+        "documents": 13,
+        "mean": 0.6308944716574307
+      },
+      "en/medium/fixed": {
+        "documents": 12,
+        "mean": 0.6195451973449615
+      },
+      "en/medium/recursive": {
+        "documents": 12,
+        "mean": 0.3908815273776138
+      },
+      "en/medium/steadlith_projected": {
+        "documents": 12,
+        "mean": 0.48470709652511684
+      },
+      "en/small/fixed": {
+        "documents": 28,
+        "mean": 0.46313685206020777
+      },
+      "en/small/recursive": {
+        "documents": 28,
+        "mean": 0.24691136074996634
+      },
+      "en/small/steadlith_projected": {
+        "documents": 28,
+        "mean": 0.2718100566163503
+      },
+      "zh/extreme/fixed": {
+        "documents": 2,
+        "mean": 0.917712441735389
+      },
+      "zh/extreme/recursive": {
+        "documents": 2,
+        "mean": 0.9306877356796552
+      },
+      "zh/extreme/steadlith_projected": {
+        "documents": 2,
+        "mean": 0.9202690582959641
+      },
+      "zh/large/fixed": {
+        "documents": 12,
+        "mean": 0.7123863828390604
+      },
+      "zh/large/recursive": {
+        "documents": 12,
+        "mean": 0.5967006388551002
+      },
+      "zh/large/steadlith_projected": {
+        "documents": 12,
+        "mean": 0.6768364488008703
+      },
+      "zh/medium/fixed": {
+        "documents": 21,
+        "mean": 0.7111612603663616
+      },
+      "zh/medium/recursive": {
+        "documents": 21,
+        "mean": 0.6129860290476475
+      },
+      "zh/medium/steadlith_projected": {
+        "documents": 21,
+        "mean": 0.6229032409961976
+      },
+      "zh/small/fixed": {
+        "documents": 23,
+        "mean": 0.6240458877015618
+      },
+      "zh/small/recursive": {
+        "documents": 23,
+        "mean": 0.45349282371368965
+      },
+      "zh/small/steadlith_projected": {
+        "documents": 23,
+        "mean": 0.3609330459588731
+      }
+    },
+    "source": "primary.by_size_band",
+    "statistic": "arithmetic_mean"
+  },
   "figure1": {
     "documents": 116,
+    "documents_by_language": {
+      "en": 58,
+      "zh": 58
+    },
+    "layout": "separate_full_column_language_figures",
     "points": {
       "en/fixed": [
         [
@@ -1406,7 +1520,11 @@
           1.0
         ]
       ]
-    }
+    },
+    "x_limits": [
+      6.153088850603002e-05,
+      1.2
+    ]
   },
   "figure2": {
     "coverage": "runs/calibrated_coverage_001/coverage.json",
