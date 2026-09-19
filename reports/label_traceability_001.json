@@ -1,0 +1,89 @@
+{
+  "comparison": {
+    "provenance_upgrade_allowed": false,
+    "reason": "No immutable item-level final manual label file was supplied for comparison.",
+    "status": "missing_final_human_labels"
+  },
+  "comparison_fields": [
+    "question_id",
+    "version",
+    "source_hash",
+    "answerable",
+    "evidence_sets"
+  ],
+  "manual_labels": null,
+  "schema": "label_traceability_report_v1",
+  "scoring_inputs": [
+    {
+      "annotation_provenance": {
+        "agent_draft_not_human_gold": 52
+      },
+      "human_review": {
+        "pending": 52
+      },
+      "path": "runs/dense_retrieval_002/questions.json",
+      "questions": 52,
+      "retrieval_manifest": {
+        "human_gold": false,
+        "path": "runs/dense_retrieval_002/manifest.json",
+        "question_hash_verified": true,
+        "sha256": "43f3ef3c82670225df1210ad77e770e1736b08de0a2433489564563d661bf2be"
+      },
+      "retrieval_results": {
+        "manifest_hash_verified": true,
+        "path": "runs/dense_retrieval_002/results.json",
+        "sha256": "6a54a5c593370fb58b8d312af6ec8fe458ed2f388a181d65319728e6abd7c216"
+      },
+      "sha256": "5a31d4cd718646d218115b756cb363a518720c4672aefabcf3b657f50d3d1256",
+      "version_labels": 104
+    },
+    {
+      "annotation_provenance": {
+        "agent_draft_not_human_gold": 36
+      },
+      "human_review": {
+        "pending": 36
+      },
+      "path": "runs/supplement_retrieval_001_primary_ai_consistent/questions.json",
+      "questions": 36,
+      "retrieval_manifest": {
+        "human_gold": false,
+        "path": "runs/supplement_retrieval_001_primary_ai_consistent/manifest.json",
+        "question_hash_verified": true,
+        "sha256": "92e7ec02b1a9010e1a733ff55f6ccf0c61a15e0a8e1a22a8ad2670875bfa1e14"
+      },
+      "retrieval_results": {
+        "manifest_hash_verified": true,
+        "path": "runs/supplement_retrieval_001_primary_ai_consistent/results.json",
+        "sha256": "da1332e8e141968f0260af9660ee8fe11b075f24758543a08e486c7ca1d8ba36"
+      },
+      "sha256": "9a17ef7e4704cbc21d3deb2e6f1b9275ccdc22d417a6e295c084bbb7a78aed2b",
+      "version_labels": 72
+    },
+    {
+      "annotation_provenance": {
+        "agent_draft_not_human_gold": 152
+      },
+      "human_review": {
+        "pending": 152
+      },
+      "path": "runs/supplement_retrieval_005_primary_ai_consistent/questions.json",
+      "questions": 152,
+      "retrieval_manifest": {
+        "human_gold": false,
+        "path": "runs/supplement_retrieval_005_primary_ai_consistent/manifest.json",
+        "question_hash_verified": true,
+        "sha256": "6e2146af4089fd99bb181d4b492256ae0c8655eee9759ddfcc7bc241c1e7896c"
+      },
+      "retrieval_results": {
+        "manifest_hash_verified": true,
+        "path": "runs/supplement_retrieval_005_primary_ai_consistent/results.json",
+        "sha256": "c09d8c61d83a4ae569befde40622bb02a14940d4f53119ad65b485f80270e5c5"
+      },
+      "sha256": "50ef7bbbd92f38e04f8e9d21f84d934fdb6c4406c04f0240c51b1caed2e40e9f",
+      "version_labels": 304
+    }
+  ],
+  "scoring_questions": 240,
+  "scoring_version_labels": 480
+}
