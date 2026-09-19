@@ -1,5 +1,7 @@
 # 写作检查表
 
+2026-09-19：正文现以用户提供的修订 PDF 为准，见 [同步记录](../docs/paper_reference_sync.md)。摘要及七节正文已比对；按用户最新选择，两张单语分组柱状图分别编号图 1、图 2，原始散点图保留供查阅，受控编辑图为图 3。下方 2026-09-13 检查记录作为历史保留，不用于覆盖本次修订稿的标签状态表述。
+
 每写完一节勾一次。来源：`docs/paper_plan.md` 3.1、3.2、3.4。2026-09-13 按 Issue #11 最终口径重核：主结果数字逐项对到 `reports/paper_summary_002.json`，人工抽查对到 `reports/label_spot_check_002.json`；参数敏感性和机制证据继续对到 `basic_validation_001.md`、`basic_experiments_001.md`、`update_amplification_pilot_001.md` 与 `paper/figures_data.json`。
 
 ## 禁用表述（一处不留）

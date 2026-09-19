@@ -1,10 +1,18 @@
+import statistics
 from pathlib import Path
 
 import pytest
 from dataset_pilot import read_json, write_json
 
 pytest.importorskip("matplotlib")
-from paper_figures import figure2_data, run, sensitivity_ranges  # noqa: E402
+import matplotlib.pyplot as plt  # noqa: E402
+from paper_figures import (  # noqa: E402
+    band_means_data,
+    figure2_data,
+    figure_band_means,
+    run,
+    sensitivity_ranges,
+)
 
 REPO = Path(__file__).resolve().parents[1]
 SUMMARY = REPO / "reports/paper_summary_001.json"
@@ -53,7 +61,9 @@ def test_run_is_deterministic_and_traceable(tmp_path):
     run(SUMMARY, VALIDATION, tmp_path / "out2", cov)
     for name in ("tables/tab1_main.tex", "tables/tab2_paired.tex", "tables/tab3_bands.tex", "tables/tab4_full.tex", "tables/tab_s_full.tex",
                  "tables/tab_s_bands.tex", "tables/tab_s_diagnostic.tex", "figures_data.json",
-                 "figures/fig1_edit_vs_recompute.pdf", "figures/fig2_position.pdf"):
+                 "figures/fig1_edit_vs_recompute_zh.pdf", "figures/fig1_edit_vs_recompute_en.pdf",
+                 "figures/fig_edit_band_means_zh.pdf", "figures/fig_edit_band_means_en.pdf",
+                 "figures/fig2_position.pdf"):
         assert (tmp_path / "out1" / name).read_bytes() == (tmp_path / "out2" / name).read_bytes(), name
     tab1 = (tmp_path / "out1/tables/tab1_main.tex").read_text()
     summary = read_json(SUMMARY)
@@ -62,7 +72,11 @@ def test_run_is_deterministic_and_traceable(tmp_path):
     failures = sum(t["chunk_failures"] for t in summary["primary"]["table1_full"])
     assert f"CDC failed on {failures} Chinese articles" in tab1
     assert first["figure1"]["documents"] == summary["primary"]["common_documents"]
+    assert first["figure1"]["layout"] == "separate_full_column_language_figures"
+    assert sum(first["figure1"]["documents_by_language"].values()) == summary["primary"]["common_documents"]
     assert sum(len(v) for v in first["figure1"]["points"].values()) == 3 * summary["primary"]["common_documents"]
+    low, high = first["figure1"]["x_limits"]
+    assert all(low < x < high for points in first["figure1"]["points"].values() for x, _ in points)
     tab2 = (tmp_path / "out1/tables/tab2_paired.tex").read_text()
     assert "Grid range" in tab2 and "CDC minus recursive" in tab2 and r"\begin{table*}" in tab2
     tab3 = (tmp_path / "out1/tables/tab3_bands.tex").read_text()
@@ -91,3 +105,54 @@ def test_scaled_tables_cover_bilingual_diagnostic_and_current_counts(tmp_path):
     assert "With 2 to 28 articles per band" in tab3
     assert "Chinese (diag.)" in tab4 and "English (diag.)" in tab4
     assert "Chinese & Fixed & 16" in diagnostic and "English & Fixed & 7" in diagnostic
+
+
+def test_band_means_match_frozen_table_and_underlying_paired_articles():
+    summary = read_json(SCALED_SUMMARY)
+    data = band_means_data(summary)
+    assert data["descriptive_only"] is True
+    assert len(data["points"]) == 24
+    for cell in summary["primary"]["by_size_band"]:
+        key = f"{cell['language']}/{cell['size_band']}/{cell['method']}"
+        point = data["points"][key]
+        assert point == {"mean": cell["mean_recompute_fraction"], "documents": cell["documents"]}
+        rows = [r for r in summary["per_document"]
+                if r["role"] == "primary" and r["common_success"]
+                and all(r[k] == cell[k] for k in ("language", "size_band", "method"))]
+        assert len(rows) == point["documents"]
+        assert statistics.mean(r["recompute_fraction"] for r in rows) == pytest.approx(point["mean"])
+    assert data["points"]["zh/extreme/fixed"]["documents"] == 2
+
+
+def test_empty_band_is_missing_not_zero():
+    summary = read_json(SCALED_SUMMARY)
+    for cell in summary["primary"]["by_size_band"]:
+        if cell["language"] == "zh" and cell["size_band"] == "extreme":
+            cell.update(documents=0, mean_recompute_fraction=None)
+    data = band_means_data(summary)
+    assert data["points"]["zh/extreme/fixed"] == {"mean": None, "documents": 0}
+
+
+def test_band_chart_has_twelve_zero_based_bars_and_nonoverlapping_labels(tmp_path, monkeypatch):
+    data = band_means_data(read_json(SCALED_SUMMARY))
+    closed = []
+    original_close = plt.close
+    monkeypatch.setattr(plt, "close", lambda fig: closed.append(fig))
+    try:
+        figure_band_means(data, tmp_path / "bands.pdf")
+        for fig, lang in zip(closed, ("zh", "en")):
+            ax = fig.axes[0]
+            assert len(ax.patches) == 12
+            assert not ax.collections  # No scatter markers.
+            assert ax.get_ylim() == (0, 100)
+            for bars, method in zip(ax.containers, ("fixed", "recursive", "steadlith_projected")):
+                for bar, band in zip(bars, data["bands"]):
+                    assert bar.get_y() == 0
+                    assert bar.get_height() == pytest.approx(100 * data["points"][f"{lang}/{band}/{method}"]["mean"])
+            fig.canvas.draw()
+            bounds = [label.get_window_extent(fig.canvas.get_renderer()) for label in ax.texts]
+            assert len(bounds) == 12
+            assert all(not a.overlaps(b) for i, a in enumerate(bounds) for b in bounds[i + 1:])
+    finally:
+        for fig in closed:
+            original_close(fig)

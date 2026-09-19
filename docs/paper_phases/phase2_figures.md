@@ -27,7 +27,7 @@ matplotlib 放在可选依赖 `paper` 里，普通 `uv sync --locked` 不安装�
 
 依赖：matplotlib（加入 `pyproject.toml` 的可选 extra `paper`，不进默认依赖）。输出目录 `paper/figures/`、`paper/tables/`。
 
-**图 1 `fig1_edit_vs_recompute.pdf`**：横轴 atom_edit_fraction（对数刻度，范围约 0.001–1），纵轴重算比例（0–1）。三方法三种标记与颜色，中英文左右两面板。只画主组共同成功篇。图注写明 44 篇、代理编辑量、CDC 失败 2 篇不在图内。
+**编辑量分组柱状图（当前正文图 1、图 2）**：分别输出 `fig_edit_band_means_zh.pdf` 和 `fig_edit_band_means_en.pdf`，每张独立图均为完整单栏宽、相同尺寸和纵轴。直接采用表 3 的冻结分组均值，横轴为 small、medium、large、extreme 四个编辑量区间，纵轴为平均重算比例（%，0–100）。每种语言 12 根柱，三种方法以固定颜色和组内位置区分，不堆叠；柱顶数值保留一位小数，每组下方标注样本数。中文 extreme 只有 2 篇，图注注明仅作描述性比较。原始逐篇散点图仍输出为 `fig1_edit_vs_recompute_zh.pdf` 和 `fig1_edit_vs_recompute_en.pdf`，全部 348 个方法点保留，不再插入正文。
 
 **图 2 `fig2_position.pdf`**：来自 402 例中的受控编辑。横轴为编辑位置（按 `position` 字段的离散档，如文首/四分之一/中部/四分之三/文末；具体取值以 coverage.json 为准），纵轴为平均重算比例，三方法三条线，固定一种编辑幅度（建议用 1% 插入，与报告里的例子一致）。两个面板：中文三篇、英文三篇各自平均。图注写明这是受控编辑、6 篇来源、CDC 失败例不计入。
 
