@@ -1605,7 +1605,7 @@
     }
   },
   "inputs": {
-    "summary": "reports/paper_summary_003.json",
+    "summary": "reports/paper_summary_002.json",
     "validation": "reports/basic_validation_001.json"
   },
   "schema": "paper_figures_v1",
