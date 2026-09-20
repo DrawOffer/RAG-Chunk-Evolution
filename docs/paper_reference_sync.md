@@ -6,9 +6,9 @@
 
 `paper/main.tex` 的摘要及七节正文按修订稿转写；`paper/snippets/kara.tex` 同步限制表述；`paper/refs.bib` 补充修订稿第 14 项 BGE-M3 引用，并同步修订稿的作者顺序与参考文献说明。表 1 标题、表 2 对比项的大小写在 `scripts/paper_figures.py` 中修改，从冻结汇总重跑也会保持新版文字。数据、冻结运行及历史报告不覆盖。
 
-修订稿明确分子与分母都按不同的完整 embedding 输入去重。这与 `scripts/chunking_pilot.py::compare_payloads` 已有的 `unique_new` / `fresh` 计算一致；本次是论文公式及解释纠正，不修改实验算法、指标定义版本或历史数值。330 个可评分标签、17 篇机制诊断子集、检索差值的区间限制及更加有限的边界漂移结论均照修订稿保留。
+修订稿明确分子与分母都按不同的完整 embedding 输入去重。这与 `scripts/chunking_pilot.py::compare_payloads` 已有的 `unique_new` / `fresh` 计算一致；本次是论文公式及解释纠正，不修改实验算法或指标定义版本。后续三条人工异议裁决使可评分标签由 330 改为 332；两条新增标签经实际重评分后在三种方法下均命中，因此 recall 数值不变。17 篇机制诊断子集、检索差值的区间限制及更加有限的边界漂移结论继续保留。
 
-修订稿关于“480 个版本标签均经人工核验”的表述最初按用户指定来源同步，随后又按作者确认的研究员独立标注流程改写。后续追溯审计确认，仓库没有最终人工结果与三份冻结评分输入之间的逐项对应记录；因此正文恢复为 `AI-reviewed, not human gold`，同时保留作者报告已完成人工核验这一事实，但不据此升级评分输入 provenance。关闭该限制须按 `reports/label_traceability_001.md` 比较全部 480 项，不能只改历史元数据。
+修订稿关于“480 个版本标签均经人工核验”的表述最初按用户指定来源同步，随后又按作者确认的研究员独立标注流程改写。后续追溯审计确认，仓库没有最终人工结果与三份冻结评分输入之间的逐项对应记录；因此正文恢复为 `AI-reviewed, not human gold`，同时保留作者报告已完成人工核验这一事实，但不据此升级评分输入 provenance。三条已有人工异议现已单独裁决并进入 `paper_summary_003`，但这不升级其余标签的 provenance。关闭全量限制仍须按 `reports/label_traceability_001.md` 比较全部 480 项，不能只改历史元数据。
 
 ## 保留的图形改动
 
@@ -23,7 +23,7 @@
 在仓库根目录运行：
 
 ```bash
-uv run --locked --extra paper python scripts/paper_figures.py --summary reports/paper_summary_002.json --png
+uv run --locked --extra paper python scripts/paper_figures.py --summary reports/paper_summary_003.json --png
 tectonic paper/main.tex --keep-logs --keep-intermediates
 uv run --locked --extra paper python -m pytest tests/test_paper_figures.py tests/test_paper_summary.py -q
 ```

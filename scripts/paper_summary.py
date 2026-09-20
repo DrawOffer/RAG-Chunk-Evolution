@@ -6,6 +6,7 @@ recompute fraction (1 - saved_input_fraction); quality is the AI-reviewed eviden
 batches are summarised separately and never pooled. Output folders are never overwritten.
 """
 import argparse
+import copy
 import csv
 import random
 import statistics
@@ -219,6 +220,8 @@ def run(batches, output, seed=DEFAULT_SEED):
                                         "retrieval": str(retrieval) if retrieval else None,
                                         "retrieval_manifest_sha256": digest((retrieval / "manifest.json").read_bytes()) if retrieval else None}
         summary = summarise(primary, diagnostic, seed)
+        summary["schema"] = "paper_summary_v2"
+        summary["input_provenance"] = copy.deepcopy(manifest["inputs"])
         write_json(output / "summary.json", summary)
         write_csv(output / "per_document.csv", summary["per_document"])
         manifest["status"] = "success"

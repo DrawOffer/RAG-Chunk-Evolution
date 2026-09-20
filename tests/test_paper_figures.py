@@ -16,7 +16,7 @@ from paper_figures import (  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 SUMMARY = REPO / "reports/paper_summary_001.json"
-SCALED_SUMMARY = REPO / "reports/paper_summary_002.json"
+SCALED_SUMMARY = REPO / "reports/paper_summary_003.json"
 VALIDATION = REPO / "reports/basic_validation_001.json"
 
 

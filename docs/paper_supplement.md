@@ -22,15 +22,15 @@ Two independent parameter grids on the 24 supplement articles: `reports/basic_va
 
 ## S4. Full-cohort results including CDC failures
 
-Table 1 with all documents (failed CDC rows as NA) and the four CDC failure cases (whitespace-free units of 403--550 tokenizer units exceeding the 352 internal cap): generated from `reports/paper_summary_002.json` (`primary.table1_full`, `primary.chunk_failures`).
+Table 1 with all documents (failed CDC rows as NA) and the four CDC failure cases (whitespace-free units of 403--550 tokenizer units exceeding the 352 internal cap): generated from `reports/paper_summary_003.json` (`primary.table1_full`, `primary.chunk_failures`).
 
 ## S5. Source-uncertain diagnostic cohort
 
-Twenty-three articles (16 Chinese, 7 English) with unresolved source reservations, kept in a separate retrieval pool: `reports/paper_summary_002.json` (`diagnostic`) and `reports/supplement_experiment_002.md` (§来源疑点组).
+Twenty-three articles (16 Chinese, 7 English) with unresolved source reservations, kept in a separate retrieval pool: `reports/paper_summary_003.json` (`diagnostic`) and `reports/supplement_experiment_002.md` (§来源疑点组).
 
 ## S6. Size-band strata
 
-Language × band × method recompute fractions with document counts (descriptive only): `reports/paper_summary_002.json` (`primary.by_size_band`).
+Language × band × method recompute fractions with document counts (descriptive only): `reports/paper_summary_003.json` (`primary.by_size_band`).
 
 ## S7. Controlled edits (402 cases)
 
@@ -52,11 +52,11 @@ Six native-behaviour probes and the integration blockers: `docs/kara_integration
 
 All three batches now have independent model review. The retrospective review of the original 52 questions used the same validation contract as the later batches and accepted 102/104 version labels; the two revise judgments are listed in `reports/comparison_label_review_001.md/json`. In accordance with the frozen protocol, this review records acceptance only: no label is modified and retrieval is not rerun.
 
-Sampling and summary script: `scripts/label_spot_check.py`. The scale-up check (`reports/label_spot_check_002.md`, seed 20260925) sampled 20 version labels per language from 304 labels in the added primary cohort, stratified by answer state and answerability. The author agreed with 39/40 (en 20/20, zh 19/20); all 26 answerable labels agreed and 1 of 14 unanswerable labels disagreed because relevant information was present. This check also reports agreement only; labels are not modified and no experiment is rerun. The earlier 20-item check remains in `reports/label_spot_check_001.md`.
+Sampling and summary script: `scripts/label_spot_check.py`. The two historical checks recorded three disagreements over unanswerable labels. These are now adjudicated in `reports/label_adjudication_001.md/json`: two labels become answerable with source-bound evidence and score 1 under all three methods; the museum label remains unanswerable because its old version supports only two of the four jointly requested categories. Historical spot-check reports and scoring runs remain unchanged.
 
 ## S12. Reproduction
 
-Run folders, manifest hashes and commands: `docs/paper_phases/phase0_freeze_record.md`, `docs/retrieval_diagnostic_001.md`, `docs/automatic_evaluation_002.md`. Current paper tables and Figure 1 regenerate from `reports/paper_summary_002.json` with `scripts/paper_summary.py` and `scripts/paper_figures.py`; Figure 2 remains bound to the frozen controlled-edit run. Full texts, source PDFs, model weights and bulk run products are not distributed with the repository.
+Run folders, manifest hashes and commands: `docs/paper_reproduction.md`. Current paper tables and figures regenerate from `reports/paper_summary_003.json` with `scripts/paper_summary.py` and `scripts/paper_figures.py`; the adjudication rescore is separately replayable without re-embedding. Full texts, source PDFs, model weights and bulk run products are not distributed with the repository.
 
 ## S13. Cost-only external check
 

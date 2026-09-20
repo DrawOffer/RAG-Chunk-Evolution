@@ -405,3 +405,9 @@ arXivEdits dev 文件固定为作者仓库 revision `113913d6`、SHA-256 `225214
 用户要求修复 D053 已明确但正文尚未落实的追溯缺口。审计确认 `paper_summary_002` 使用的三份 `questions.json` 分别含 52、36、152 题，共 480 个版本标签；其 manifest 均为 `human_gold=false`，问题记录仍为 `agent_draft_not_human_gold`、`human_review=pending`。现有人工抽查和模型复核均明确没有修改标签或重跑，不能作为全量对应证明。本结论不否定研究员实际完成人工核验，只限定当前可审计材料能够支持的论文表述。
 
 正文恢复为 `AI-reviewed, not human gold`，并明确作者报告的最终人工复核因缺少不可变的逐项映射而不用于升级评分输入 provenance。新增 `scripts/label_traceability.py`、专项测试和 `reports/label_traceability_001.md/json`：仅当最终人工文件按 `question_id + version + source_hash + answerable + evidence_sets` 对全部 480 项完全一致时，才允许保留现有评分并升级 provenance；若有任何差异，须另存标签并重新评分、汇总。禁止只修改历史 provenance 字段。
+
+### D055 — 闭合三条人工异议并生成新版评分汇总（2026-09-20）
+
+逐条复核固定原文后，`enwiki-81036:supplement-q1:v1` 的旧版同时包含洗涤腔材料、不锈钢优势与美国 24 英寸标准尺寸，改为可回答并绑定两个证据 span；`zhwiki-132000:supplement-q1:v1` 的旧版包含医疗事故、医生工作时间过长和病床有限，改为可回答并绑定一个联合证据 span。`zhwiki-2107:supplement-q1:v1` 的旧版只有植物园和动物园，缺少钱币与集邮，不能完整回答同时询问四类的组合问题，因此仍为不可回答，但缺失理由改为准确记录部分证据与缺失要点。
+
+历史输入和运行不覆盖。新增 `label_adjudication_001` 计划及 evidence-only 重评分脚本，验证来源 hash、旧标签、字符坐标和证据文本 hash 后，利用冻结结果中已保存的 packed chunk 原文坐标重新计算覆盖；查询、向量、排序、预算和装包均不变。共同成功池分母由 330 改为 332（中文 154、英文 178）。两条新增标签在 fixed、recursive、CDC 下均命中，因此文档宏平均 recall、配对差值和 bootstrap 区间经实际重算后与 002 数值一致。论文与复现入口切换到带输入 manifest 绑定的 `paper_summary_003`；整体仍为 `AI-reviewed, not human gold`，三条只标记为人工异议已裁决。

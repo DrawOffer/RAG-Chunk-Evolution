@@ -116,7 +116,10 @@ def validate_questions(questions, cases):
                     if not (type(a) is int and type(b) is int and end <= a < b <= len(text)):
                         raise ValueError("Invalid source-bound evidence")
                     end = b
-        if question["annotation_provenance"] != "agent_draft_not_human_gold":
+        if question["annotation_provenance"] not in {
+            "agent_draft_not_human_gold",
+            "ai_reviewed_with_human_spot_check_adjudication_not_human_gold",
+        }:
             raise ValueError("This runner is for draft-label diagnostics only")
 
 

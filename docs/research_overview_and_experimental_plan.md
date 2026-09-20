@@ -123,7 +123,7 @@
 
 既有校准回归中 fixed/recursive 各 402 例成功，CDC 336 例成功、66 例失败；这 66 次重复受同一长单元限制影响，不是 66 个独立故障。402 例仍只来自 6 篇底稿，作为机制证据而不是 402 个独立自然样本。
 
-依据：[最终汇总](../reports/paper_summary_002.md)、[第三批实验](../reports/supplement_experiment_002.md)、[第一批标签复核](../reports/comparison_label_review_001.md)、[人工抽查](../reports/label_spot_check_002.md)和[指标验证](metric_validation.md)。
+依据：[最终汇总](../reports/paper_summary_003.md)、[三条异议裁决](../reports/label_adjudication_001.md)、[第三批实验](../reports/supplement_experiment_002.md)、[第一批标签复核](../reports/comparison_label_review_001.md)和[指标验证](metric_validation.md)。
 
 ## 3. 仍需完成的工作与证据组织
 

@@ -1,0 +1,122 @@
+{
+  "batches": {
+    "supplement_001": {
+      "base_retrieval": "runs/supplement_retrieval_001_primary_ai_consistent",
+      "cases": "runs/supplement_experiment_inputs_001/primary_ai_consistent/cases.json",
+      "output": "runs/supplement_retrieval_001_primary_adjudicated_001"
+    },
+    "supplement_005": {
+      "base_retrieval": "runs/supplement_retrieval_005_primary_ai_consistent",
+      "cases": "runs/supplement_experiment_inputs_005/primary_ai_consistent/cases.json",
+      "output": "runs/supplement_retrieval_005_primary_adjudicated_001"
+    }
+  },
+  "decisions": [
+    {
+      "batch": "supplement_001",
+      "evidence_text_sha256": [
+        "c8f3fec61dacc280b641236990ccef5e08f2137f33af19c1c1fa9f0e2ed18572",
+        "f16dcf3b58bf0f564e49f42e10df07300dc0136ddf4be611f1b960f1f2d202a8"
+      ],
+      "expected_old_label": {
+        "answerable": false,
+        "evidence_sets": []
+      },
+      "question_id": "enwiki-81036:supplement-q1",
+      "question_updates": {
+        "answer_state": "stable",
+        "change_explanation_zh": "两版均说明洗涤腔可使用塑料或不锈钢、不锈钢的具体优势及美国24英寸标准尺寸；旧版原不可回答判断经人工异议复核后撤销。"
+      },
+      "replacement_label": {
+        "absence_search": null,
+        "answer_draft": "The wash chamber may be made of plastic or stainless steel; stainless steel tubs resist hard water and retain heat, and 24 inches is the standard U.S. cabinet dimension.",
+        "answer_zh": "洗涤腔可用塑料或不锈钢构造；不锈钢内腔耐硬水并有助于保温干燥，美国标准橱柜尺寸为24英寸。",
+        "answerable": true,
+        "evidence_sets": [
+          [
+            [
+              4874,
+              5007
+            ],
+            [
+              7609,
+              7850
+            ]
+          ]
+        ],
+        "na_reason": null,
+        "review_status": "human_spot_check_adjudicated"
+      },
+      "source_hash": "33ef1d2c3811a951dcbb41048df97771ef037893a92698b0f18d21da8460809c",
+      "version": "old"
+    },
+    {
+      "batch": "supplement_001",
+      "evidence_text_sha256": [],
+      "expected_old_label": {
+        "answerable": false,
+        "evidence_sets": []
+      },
+      "question_id": "zhwiki-2107:supplement-q1",
+      "question_updates": {
+        "answer_state": "introduced",
+        "change_explanation_zh": "旧版已列出植物园和动物园，但没有钱币与集邮，不能完整回答同时询问四类博物馆的组合问题；新版首次提供四类的充分列举。"
+      },
+      "replacement_label": {
+        "absence_search": {
+          "alternatives_checked": "旧版已确认植物园和动物园；全文未找到钱币与集邮，无法支持组合问题的全部要点。",
+          "scope": "full_document",
+          "terms": [
+            "錢幣",
+            "集郵",
+            "植物園",
+            "動物園"
+          ]
+        },
+        "answer_draft": "旧版可确认植物园和动物园属于所列类型，但缺少钱币与集邮，不能完整回答该组合问题。",
+        "answer_zh": "旧版可确认植物园和动物园属于所列类型，但缺少钱币与集邮，不能完整回答该组合问题。",
+        "answerable": false,
+        "evidence_sets": [],
+        "na_reason": "旧版列出了植物园和动物园，但全文未找到钱币与集邮，不能充分支持同时询问四类博物馆的组合问题。",
+        "review_status": "human_spot_check_adjudicated"
+      },
+      "source_hash": "615c24cc2538f3a1fffc8a256fd013d5e3d67993eb51a2744790d82140f095e3",
+      "version": "old"
+    },
+    {
+      "batch": "supplement_005",
+      "evidence_text_sha256": [
+        "57c26ad6eb1f3153ad6eff05a736e37ae943166fbfba1137fc7dd117c2ffe4fa"
+      ],
+      "expected_old_label": {
+        "answerable": false,
+        "evidence_sets": []
+      },
+      "question_id": "zhwiki-132000:supplement-q1",
+      "question_updates": {
+        "answer_state": "stable",
+        "change_explanation_zh": "两版均说明医院管理中的病人安全、医事人员过劳与病床资源问题；旧版使用医疗事故、医生工作时间过长和病床有限等语义对应表述。"
+      },
+      "replacement_label": {
+        "absence_search": null,
+        "answer_draft": "医疗事故与病人安全风险、医生工作时间过长和压力过大，以及手术室和病床有限。",
+        "answer_zh": "医疗事故与病人安全风险、医生工作时间过长和压力过大，以及手术室和病床有限。",
+        "answerable": true,
+        "evidence_sets": [
+          [
+            [
+              330,
+              478
+            ]
+          ]
+        ],
+        "na_reason": null,
+        "review_status": "human_spot_check_adjudicated"
+      },
+      "source_hash": "c3218883f1b3d588f57c1c792341190808e36ae8422f34d7ca9aa3fbe227750a",
+      "version": "old"
+    }
+  ],
+  "label_provenance": "ai_reviewed_with_human_spot_check_adjudication_not_human_gold",
+  "schema": "label_adjudication_plan_v1"
+}
