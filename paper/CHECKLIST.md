@@ -2,7 +2,7 @@
 
 ## 投稿前残留检查
 
-2026-09-20：当前标注说明经追溯审计后恢复为 `AI-reviewed, not human gold`，见[追溯检查](../reports/label_traceability_001.md)与决策日志 D054。作者报告已完成人工核验，但在最终人工结果与冻结评分输入缺少逐项映射时，不将后者升级为人工金标准。
+2026-09-20：当前标注说明经追溯审计后恢复为 `AI-reviewed, not human gold`，见[追溯检查](../reports/label_traceability_001.md)与决策日志 D054。作者报告已完成人工核验，但在最终人工结果与冻结评分输入缺少逐项映射时，不将后者升级为人工金标准。三条人工异议已按决策日志 D055 裁决并重评分，当前数字来自 `paper_summary_003`；这项定向裁决不构成全部标签的独立人工金标准。
 
 - 正文用“主实验结果”“外部检查”等研究名称；内部汇总文件名、运行编号和对应字段仅保留在[复现说明](../docs/paper_reproduction.md)及仓库记录中。
 - 检查实际导出的 PDF：搜索内部文件编号、本地路径、TODO、占位符和作者修改指令，再结合上下文人工判断；不将第三方软件版本或必要的方法披露当作残留删除。
@@ -12,7 +12,7 @@
 
 2026-09-19：正文现以用户提供的修订 PDF 为准，见 [同步记录](../docs/paper_reference_sync.md)。摘要及七节正文已比对；按用户最新选择，两张单语分组柱状图分别编号图 1、图 2，原始散点图保留供查阅，受控编辑图为图 3。下方 2026-09-13 检查记录作为历史保留，不用于覆盖本次修订稿的标签状态表述。
 
-每写完一节勾一次。来源：`docs/paper_plan.md` 3.1、3.2、3.4。2026-09-13 按 Issue #11 最终口径重核：主结果数字逐项对到 `reports/paper_summary_002.json`，人工抽查对到 `reports/label_spot_check_002.json`；参数敏感性和机制证据继续对到 `basic_validation_001.md`、`basic_experiments_001.md`、`update_amplification_pilot_001.md` 与 `paper/figures_data.json`。
+每写完一节勾一次。来源：`docs/paper_plan.md` 3.1、3.2、3.4。2026-09-20 重核：主结果数字逐项对到 `reports/paper_summary_003.json`，三条异议对到 `reports/label_adjudication_001.json`；参数敏感性和机制证据继续对到 `basic_validation_001.md`、`basic_experiments_001.md`、`update_amplification_pilot_001.md` 与 `paper/figures_data.json`。
 
 ## 禁用表述（一处不留）
 
@@ -28,13 +28,13 @@
 | 主张 | 证据来源 | 强度 | 已核 |
 | --- | --- | --- | --- |
 | fixed 重算最多，所有块长匹配英文条件下都最差 | paper_summary table2；basic_validation groups.ranges | 强 | [x] |
-| 冻结参数下 fixed 成本最高；recursive 与 CDC 顺序因语言而异 | paper_summary_002 table2 | 中 | [x] |
+| 冻结参数下 fixed 成本最高；recursive 与 CDC 顺序因语言而异 | paper_summary_003 table2 | 中 | [x] |
 | CDC 与 recursive 排序随参数翻转 | basic_validation_001 §4 例子；basic_experiments_001 附录 | 强 | [x] |
 | 未命中块一半逐字存在于旧文（fixed） | basic_experiments_001 §5 | 强 | [x] |
 | 小改动可牵连大量输入 | calibrated_coverage 受控编辑；图 2 | 强 | [x] |
 | 三方法找回率接近，漏检可逐条归因 | paper_summary table1；漏检诊断 | 中 | [x] |
 | 测量可靠 | core_metric_contracts_001 | 强 | [x] |
-| 不把 recursive 与 CDC 排成跨语言普遍顺序 | paper_summary_002 table2；块长敏感性范围 | 强 | [x] |
+| 不把 recursive 与 CDC 排成跨语言普遍顺序 | paper_summary_003 table2；块长敏感性范围 | 强 | [x] |
 | 按幅度分层 | by_size_band，仅描述 | 弱 | [x] |
 | 编辑量与重算量关系 | 图 1（atom edit fraction） | 中 | [x] |
 
@@ -46,9 +46,9 @@
 - [x] Results：表 1、表 2（含敏感性范围行）、图 1、参数翻转例子、双语找回率与区间
 - [x] Mechanisms：图 2、字面存在比例、CDC 失败原因
 - [x] Limitations：样本量、块长比、AI 标签与第一批复核接受率（102/104）、抽查一致率（39/40）、UAF 未报、新参数下未测质量、单模型单语料、KARA 缺席
-- [x] 每个主结果数字可追溯到 `reports/paper_summary_002.json`；模型复核与人工抽查数字分别可追溯到 `reports/comparison_label_review_001.json`、`reports/label_spot_check_002.json`
+- [x] 每个主结果数字可追溯到 `reports/paper_summary_003.json`；三条异议裁决可追溯到 `reports/label_adjudication_001.json`，模型复核与人工抽查记录继续保留
 
 ## 页数
 
-- [x] 含参考文献 = 6 页（IEEE 双栏；2026-09-13 按 002 口径本地 Tectonic 编译 6 页、0 条 Overfull、无未解析引用）
+- [x] 含参考文献 = 6 页（IEEE 双栏；2026-09-20 按 003 口径本地 Tectonic 编译 6 页、0 条 Overfull、无未解析引用）
 - [x] 三表两图全部被引用；表 2 跨双栏，其余单栏（原表 4 退回补充材料）
