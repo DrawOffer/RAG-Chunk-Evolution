@@ -19,19 +19,16 @@
 \title{Chunk Recomputation under Real Document Revisions:\\ Measuring Update Cost and Retrieval Quality of Fixed, Recursive, and Content-Defined Chunking}
 % Working title; ≤ 2 lines in IEEE format.
 
-% AIBDCC 2026 is double-blind. Review submissions must carry no author block; the
-% camera-ready restores it. Toggle with \anonymoustrue / \anonymousfalse.
-\newif\ifanonymous
-\anonymoustrue
-\ifanonymous
-\author{\IEEEauthorblockN{Anonymous authors}
-\IEEEauthorblockA{Paper submitted for double-blind review}}
-\else
-\author{\IEEEauthorblockN{Yuning Bian\textsuperscript{$\dagger$}, Lele Xu\textsuperscript{$\dagger$}, Yifan Yuan\textsuperscript{$\dagger$}, Xinyu Yin\textsuperscript{$\ddagger$}, and Chengyan Zhan\textsuperscript{$\ddagger$}\thanks{\textsuperscript{$\dagger$}Joint first authors. \textsuperscript{$\ddagger$}Joint second authors.}}
-\IEEEauthorblockA{Anhui University of Technology, Ma'anshan, China\\
-% Camera-ready: list an e-mail address for every author, as the submission guidelines require.
-\{email1, email2, email3, email4, email5\}@ahut.edu.cn}}
-\fi
+% Author details confirmed for this submission on 2026-09-23.
+\author{%
+\IEEEauthorblockN{Yuning Bian\textsuperscript{*}, Lele Xu\textsuperscript{*}, Yifan Yuan\textsuperscript{*}, Xinyu Yin, Chengyan Zhan}
+\IEEEauthorblockA{School of Computer Science and Technology\\
+Anhui University of Technology\\
+Ma'anshan, China\\
+bianyuning@gmail.com, jixu0090@gmail.com, yyifan355@gmail.com\\
+Stressful0614@outlook.com, zhan82789@gmail.com\\
+All authors are undergraduate students.\\
+\textsuperscript{*}~These authors are co-first authors.}}
 
 \maketitle
 
@@ -39,6 +36,7 @@
 Chunking strategies for retrieval-augmented generation are almost always evaluated on a static snapshot, yet the documents underlying a knowledge base continue to change. Because chunks are embedded independently, a boundary that moves after an edit forces unchanged text to be re-embedded. We measure this update cost on 120 pairs of adjacent Chinese and English Wikipedia revisions for three stateless chunkers (fixed-size, recursive paragraph-first, and content-defined chunking) under a strict byte-identical reuse rule and a frozen dense encoder. On the 116-article common-success pool, with frozen, length-calibrated parameters, fixed-size chunking recomputes 57--68\% of its full new-version embedding-input workload, recursive chunking 38--56\%, and content-defined chunking 43--54\%, while mean evidence recall under a fixed 2048-token retrieval budget differs by less than two percentage points within either language. A parameter grid on a fixed subset shows that the ranking of the two content-aware chunkers reverses with chunk-length settings, whereas fixed-size chunking has the highest recomputation cost in every length-matched English condition. Controlled edits and a verbatim-presence diagnostic support boundary drift as one contributor to recomputation of text already present in the previous version. Update cost is therefore a substantial, parameter-sensitive dimension that static retrieval evaluations do not expose and that should be reported alongside retrieval quality.
 \end{abstract}
 \begin{IEEEkeywords}
+\itshape
 retrieval-augmented generation, chunking, document revision, embedding reuse, incremental indexing
 \end{IEEEkeywords}
 
@@ -121,7 +119,7 @@ On the 116-article common-success pool, 464 potential version labels yield 330 s
 \end{figure}
 
 \textbf{Update cost (RQ1).}
-Table~\ref{tab:main} reports means for the 116 articles processed by all three chunkers. With frozen parameters, fixed-size windows re-embed 68\% of the new input in Chinese and 57\% in English; recursive chunking 56\% and 38\%; CDC 54\% and 43\%. Recursive-minus-fixed is $-12.7$ percentage points in Chinese (95\% interval $[-19.7, -6.2]$) and $-19.6$ in English ($[-26.2, -13.2]$); CDC-minus-fixed is $-14.4$ ($[-21.5, -7.9]$) and $-14.7$ ($[-20.5, -9.2]$). All successful primary article--method runs passed the no-edit control. On the full Chinese primary cohort, fixed-size and recursive chunking average 67.1\% and 55.2\%; four CDC failures remain NA. The separate 23-article diagnostic cohort is excluded from the primary analysis.
+Table~\ref{tab:main} reports means for the 116 articles processed by all three chunkers; Table~\ref{tab:paired} gives paired differences and bootstrap intervals. With frozen parameters, fixed-size windows re-embed 68\% of the new input in Chinese and 57\% in English; recursive chunking 56\% and 38\%; CDC 54\% and 43\%. Recursive-minus-fixed is $-12.7$ percentage points in Chinese (95\% interval $[-19.7, -6.2]$) and $-19.6$ in English ($[-26.2, -13.2]$); CDC-minus-fixed is $-14.4$ ($[-21.5, -7.9]$) and $-14.7$ ($[-20.5, -9.2]$). All successful primary article--method runs passed the no-edit control. On the full Chinese primary cohort, fixed-size and recursive chunking average 67.1\% and 55.2\%; four CDC failures remain NA. The separate 23-article diagnostic cohort is excluded from the primary analysis.
 
 The differences are largest where edits are small. Among 28 small English edits, fixed-size chunking re-embeds 46\% on average, recursive chunking 25\%, and CDC 27\%; among 23 small Chinese edits the corresponding means are 62\%, 45\% and 36\%. For extreme edits the methods are closer (70\%, 60\%, 64\% in English; about 92\% in Chinese). The bands remain unbalanced (2--28 articles), so Table~\ref{tab:bands} is descriptive rather than a stratum-level estimate.
 
@@ -179,6 +177,12 @@ On real bilingual revisions, the choice of chunker changes the fraction of a doc
 
 \section*{Conflict of Interest}
 The authors declare that there is no conflict of interest regarding the publication of this paper.
+
+\section*{Acknowledgment}
+The authors used ChatGPT and Claude for
+code development, manuscript revision, and methodological
+feedback. The authors made the final decisions and take
+responsibility for this work.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
