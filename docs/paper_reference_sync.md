@@ -60,10 +60,10 @@ uv run --locked --extra paper python -m pytest tests/test_paper_figures.py tests
 
 ## 按会议反馈补作者、关键词斜体与 AI 致谢（2026-09-23）
 
-依据用户截图要求及另一任务传来的已确认信息，补齐五位作者，顺序为 Yuning Bian、Lele Xu、Yifan Yuan、Xinyu Yin、Chengyan Zhan，并按相同顺序列出五个邮箱。统一单位为 School of Computer Science and Technology, Anhui University of Technology, Ma'anshan, China。前三位用星号标记共同第一作者；星号不表示通讯作者。作者栏同时保留已确认的全体本科生说明，替换此前匿名占位，不保留旧共同第二作者标记。
+依据用户截图要求及另一任务传来的已确认信息，补齐五位作者，顺序为 Yuning Bian、Lele Xu、Yifan Yuan、Xinyu Yin、Chengyan Zhan，并按相同顺序列出五个邮箱。统一单位为 School of Computer Science and Technology, Anhui University of Technology, Ma'anshan, China。前三位用星号标记共同第一作者；星号不表示通讯作者。作者栏替换此前匿名占位，不保留旧共同第二作者标记。按用户后续要求，删除全体本科生说明。
 
 原关键词文字保持不变，全部采用斜体。在结论和利益冲突声明之后、参考文献之前增加 Acknowledgment，采用传来的确认原文：ChatGPT 和 Claude 用于 code development、manuscript revision、methodological feedback，最终决定及责任归作者；未扩写模型版本或其他用途。
 
 此次以远端 main 的 44141eb 为基础，保留此前本地表 II 引用和本文件同步记录；未重新带入 PR #26 已撤回的研究修改。与修改前本地源稿逐字比较，除作者块、关键词字体命令和新增致谢外，摘要、正文、统计与参考文献调用均相同。图表、实验输入和历史报告未改。
 
-Tectonic 编译含参考文献共 6 页，0 条 Overfull、无未解析引用或缺字；仍有 Underfull 松散排版警告，六页逐页渲染检查未见裁切、重叠或不可读内容。PDF 文本检查确认五个邮箱及 ChatGPT/Claude 均存在，关键词文本字体为 NimbusRomNo9L-MediItal。PDF SHA-256：`ebacb2d3119d718a1d28a97c2458feef9c595037a5a5e504dd3ab83fedae31d3`。本次仅验证格式，不新增研究验收或 AI 披露合规认证。
+Tectonic 编译含参考文献共 6 页，0 条 Overfull、无未解析引用或缺字；仍有 Underfull 松散排版警告，六页逐页渲染检查未见裁切、重叠或不可读内容。PDF 文本检查确认五个邮箱及 ChatGPT/Claude 均存在，关键词文本字体为 NimbusRomNo9L-MediItal。PDF SHA-256：`ce5a3dc95bd4f7275497df794ce27f4614497d87d261c53609529e1da1d156f9`。本次仅验证格式，不新增研究验收或 AI 披露合规认证。
