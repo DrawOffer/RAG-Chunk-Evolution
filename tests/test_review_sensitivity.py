@@ -11,6 +11,7 @@ from review_sensitivity import (
     gate_analysis,
     overlap_chunks,
     prepare,
+    selected_folders,
     validate_overlap_chunks,
 )
 
@@ -134,3 +135,11 @@ def test_prepare_fills_an_empty_folder_with_a_machine_independent_index(tmp_path
     assert read_json(first / "index.json")["folders"] == index
     with pytest.raises(FileExistsError):
         prepare(plan_path, first)
+
+
+def test_selected_folders_restricts_to_named_conditions():
+    index = {"folders": {"step_down/b1": {}, "step_down/b2": {}, "fixed_overlap_64/b1": {}}}
+    assert selected_folders(index) == ["step_down/b1", "step_down/b2", "fixed_overlap_64/b1"]
+    assert selected_folders(index, ["fixed_overlap_64"]) == ["fixed_overlap_64/b1"]
+    with pytest.raises(ValueError):
+        selected_folders(index, ["step_up"])

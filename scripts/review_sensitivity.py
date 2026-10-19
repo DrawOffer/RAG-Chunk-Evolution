@@ -389,7 +389,18 @@ def prepare(plan_path, output):
     return index
 
 
-def retrieve(plan_path, chunks, output, device, expected_index=None):
+def selected_folders(index, conditions=None):
+    """Prepared folder keys, optionally restricted to the named retrieval conditions."""
+    keys = list(index["folders"])
+    if conditions is None:
+        return keys
+    unknown = set(conditions) - {k.split("/")[0] for k in keys}
+    if unknown:
+        raise ValueError(f"Unknown retrieval conditions: {sorted(unknown)}")
+    return [k for k in keys if k.split("/")[0] in conditions]
+
+
+def retrieve(plan_path, chunks, output, device, expected_index=None, conditions=None):
     from dense_retrieval import run as dense_run
 
     plan, _ = load_plan(plan_path)
@@ -398,9 +409,10 @@ def retrieve(plan_path, chunks, output, device, expected_index=None):
         raise ValueError("Prepared chunks belong to another plan")
     if expected_index and read_json(expected_index)["folders"] != index["folders"]:
         raise ValueError("Prepared chunks differ from the reference preparation")
+    keys = selected_folders(index, conditions)
     batches = {b["name"]: b for b in plan["batches"]}
     output.mkdir(parents=True, exist_ok=False)
-    for key in index["folders"]:
+    for key in keys:
         condition, name = key.split("/")
         questions = ROOT / batches[name]["retrieval"] / "questions.json"
         (output / condition).mkdir(exist_ok=True)
@@ -409,7 +421,7 @@ def retrieve(plan_path, chunks, output, device, expected_index=None):
     shutil.copyfile(chunks / "index.json", output / "chunks_index.json")
 
 
-def summarize(plan_path, chunks, retrieval, output):
+def summarize(plan_path, chunks, retrieval, output, conditions=None):
     from paper_summary import load_batch, method_table, paired_table
 
     plan, summary = load_plan(plan_path)
@@ -418,7 +430,7 @@ def summarize(plan_path, chunks, retrieval, output):
     frozen_rows = {(r["document_id"], r["method"]): r for r in summary["per_document"] if r["role"] == "primary"}
     result = {"schema": "review_sensitivity_retrieval_v1", "plan_sha256": digest(plan_path.read_bytes()),
               "seed": seed, "conditions": {}}
-    for condition in sorted({k.split("/")[0] for k in index["folders"]}):
+    for condition in sorted({k.split("/")[0] for k in selected_folders(index, conditions)}):
         rows = []
         for key in sorted(k for k in index["folders"] if k.startswith(condition + "/")):
             name = key.split("/")[1]
@@ -447,15 +459,16 @@ def main():
     parser.add_argument("--retrieval", type=Path, help="retrieval output folder (summarize)")
     parser.add_argument("--expected-index", type=Path, help="reference index.json from the first preparation")
     parser.add_argument("--device", choices=("mps", "cpu"), default="mps")
+    parser.add_argument("--conditions", nargs="+", help="retrieval conditions to run (retrieve, summarize); default all")
     args = parser.parse_args()
     if args.command == "grid":
         run_grid(args.plan, args.output)
     elif args.command == "prepare":
         prepare(args.plan, args.output)
     elif args.command == "retrieve":
-        retrieve(args.plan, args.chunks, args.output, args.device, args.expected_index)
+        retrieve(args.plan, args.chunks, args.output, args.device, args.expected_index, args.conditions)
     else:
-        summarize(args.plan, args.chunks, args.retrieval, args.output)
+        summarize(args.plan, args.chunks, args.retrieval, args.output, args.conditions)
 
 
 if __name__ == "__main__":

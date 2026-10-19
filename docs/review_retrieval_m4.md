@@ -1,5 +1,7 @@
 # 审稿修订检索：在 Apple M4 上运行（review_sensitivity_001）
 
+> 2026-10-19 范围调整：`step_down` 与 `step_up` 不运行（审稿人 1a 接受只作澄清，论文已满 6 页）。只运行 `fixed_overlap_64`，作为不写入正文的补充检查（D057）。下文命令已加 `--conditions fixed_overlap_64`。
+
 目的：按 [`configs/review_sensitivity_001.json`](../configs/review_sensitivity_001.json) 的 `retrieval_conditions`，对三个预注册条件做冻结 BGE-M3 检索，然后把结果发回。只跑主组三批（batch3_primary、comparison、supplement_primary），问题和标签沿用冻结版本。三个条件为：`step_down`（fixed 256 / recursive 352 / CDC 304）、`step_up`（352 / 448 / 400）、`fixed_overlap_64`（fixed 304 加 64 token 重叠，另两法用冻结参数）。
 
 分块已在开发机上准备完毕，并核对过成本网格与冻结结果。M4 会重新分块一次，`retrieve` 先用参考索引 [`configs/review_sensitivity_001_expected_chunks_index.json`](../configs/review_sensitivity_001_expected_chunks_index.json) 逐目录比对 manifest hash，不一致就停止。该文件只含 hash、文章 ID 和失败列表。
@@ -68,6 +70,7 @@ caffeinate -i .venv/bin/python scripts/review_sensitivity.py retrieve \
   --output runs/review_sensitivity_retrieval_001 \
   --device mps \
   --expected-index configs/review_sensitivity_001_expected_chunks_index.json \
+  --conditions fixed_overlap_64 \
   2>&1 | tee runs/review_sensitivity_retrieval_001.log
 ```
 
@@ -77,7 +80,8 @@ caffeinate -i .venv/bin/python scripts/review_sensitivity.py retrieve \
 .venv/bin/python scripts/review_sensitivity.py summarize \
   --chunks runs/review_sensitivity_chunks_m4_001 \
   --retrieval runs/review_sensitivity_retrieval_001 \
-  --output runs/review_sensitivity_retrieval_001_summary.json
+  --output runs/review_sensitivity_retrieval_001_summary.json \
+  --conditions fixed_overlap_64
 ```
 
 ## 3. 预计耗时
@@ -85,7 +89,7 @@ caffeinate -i .venv/bin/python scripts/review_sensitivity.py retrieve \
 以下是估算，均未在 M4 上实测。
 
 - **分块**：开发机（2 vCPU）用了 36 分钟，其中 `fixed_overlap_64` 约 24 分钟。M4 应明显更快，预计 10–20 分钟。
-- **检索**：缓存移开后，9 个目录累计需编码约 469 万个完整输入 token（不同输入只算一次，含特殊 token 和问题）。按冻结 M4 运行的吞吐量 1,612–1,868 token/秒（`supplement_retrieval_005`：855,192 token / 531 秒；`_001`：316,571 token / 169 秒）计算，空缓存时编码约 42–49 分钟。另有 9 次模型加载和权重 hash 校验，合计约 45–60 分钟。不移开缓存约少 10 分钟，但对照会变弱。
+- **检索**：只跑 `fixed_overlap_64` 的 3 个目录。缓存移开后约占全部 9 个目录编码量（约 469 万 token）的三分之一多一点，按冻结 M4 运行的吞吐量 1,612–1,868 token/秒（`supplement_retrieval_005`：855,192 token / 531 秒；`_001`：316,571 token / 169 秒）估算约 15–20 分钟，加 3 次模型加载，合计约 20–30 分钟。
 
 ## 4. 发回什么
 
@@ -97,7 +101,7 @@ COPYFILE_DISABLE=1 tar -czf review_sensitivity_retrieval_001.tgz \
 shasum -a 256 review_sensitivity_retrieval_001.tgz
 ```
 
-目录内容：9 个子目录 `<条件>/<批次>/`，每个含 `manifest.json`、`runtime.json`、`smoke.json`、`questions.json`、`results.json`，外加顶层的 `chunks_index.json`。解压前约 25 MB，压缩后约 1–2 MB（按冻结检索目录估算）。
+目录内容：3 个子目录 `fixed_overlap_64/<批次>/`，每个含 `manifest.json`、`runtime.json`、`smoke.json`、`questions.json`、`results.json`，外加顶层的 `chunks_index.json`。解压前约 8–10 MB，压缩后约 1 MB（按冻结检索目录估算）。
 
 - `results.json` 只有 ID、原文位置和 token 数，不含块文本。
 - `questions.json` 含问题和答案草稿，属于受控材料。`runs/` 本已被 Git 忽略，不要提交，也不要放到公开位置。
