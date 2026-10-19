@@ -1,6 +1,6 @@
 # 审稿修订检索：在 Apple M4 上运行（review_sensitivity_001）
 
-> 2026-10-19 范围调整：`step_down` 与 `step_up` 不运行（审稿人 1a 接受只作澄清，论文已满 6 页）。只运行 `fixed_overlap_64`，作为不写入正文的补充检查（D057）。下文命令已加 `--conditions fixed_overlap_64`。
+> **未执行（2026-10-19，D057）。** 三个检索条件都不运行：审稿人 1a 接受只作澄清，论文已满 6 页，结果也不会写入正文。本文件与预注册计划、参考索引一起保留，仅作记录；下文命令保持可用（含 `--conditions` 选项），但不要据此运行。
 
 目的：按 [`configs/review_sensitivity_001.json`](../configs/review_sensitivity_001.json) 的 `retrieval_conditions`，对三个预注册条件做冻结 BGE-M3 检索，然后把结果发回。只跑主组三批（batch3_primary、comparison、supplement_primary），问题和标签沿用冻结版本。三个条件为：`step_down`（fixed 256 / recursive 352 / CDC 304）、`step_up`（352 / 448 / 400）、`fixed_overlap_64`（fixed 304 加 64 token 重叠，另两法用冻结参数）。
 
