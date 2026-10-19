@@ -1,0 +1,1400 @@
+{
+  "cdc_failure_imputation": {
+    "failed_document_baseline_recall": {
+      "fixed": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "recursive": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "failed_document_baselines_pp": {
+      "fixed": 48.32,
+      "recursive": 46.83
+    },
+    "failed_documents": [
+      "zhwiki-24386",
+      "zhwiki-43886",
+      "zhwiki-631739",
+      "zhwiki-97710"
+    ],
+    "language": "zh",
+    "note": "Imputed values are sensitivity scenarios, not measurements; CDC recall stays NA.",
+    "rules": [
+      {
+        "documents": 58,
+        "mean_recompute_pp": {
+          "fixed": 68.4,
+          "recursive": 55.73,
+          "steadlith_projected": 54.04
+        },
+        "paired_pp": {
+          "CDC minus fixed": {
+            "ci95_pp": [
+              -21.47,
+              -7.94
+            ],
+            "documents": 58,
+            "mean_pp": -14.36
+          },
+          "CDC minus recursive": {
+            "ci95_pp": [
+              -6.81,
+              3.72
+            ],
+            "documents": 58,
+            "mean_pp": -1.69
+          }
+        },
+        "rule": "exclude_failures"
+      },
+      {
+        "documents": 62,
+        "mean_recompute_pp": {
+          "fixed": 67.1,
+          "recursive": 55.16,
+          "steadlith_projected": 57.01
+        },
+        "paired_pp": {
+          "CDC minus fixed": {
+            "ci95_pp": [
+              -17.93,
+              -2.72
+            ],
+            "documents": 62,
+            "mean_pp": -10.1
+          },
+          "CDC minus recursive": {
+            "ci95_pp": [
+              -4.06,
+              8.07
+            ],
+            "documents": 62,
+            "mean_pp": 1.85
+          }
+        },
+        "rule": "full_recomputation"
+      },
+      {
+        "documents": 62,
+        "mean_recompute_pp": {
+          "fixed": 67.1,
+          "recursive": 55.16,
+          "steadlith_projected": 54.04
+        },
+        "paired_pp": {
+          "CDC minus fixed": {
+            "ci95_pp": [
+              -19.76,
+              -6.76
+            ],
+            "documents": 62,
+            "mean_pp": -13.06
+          },
+          "CDC minus recursive": {
+            "ci95_pp": [
+              -6.59,
+              4.18
+            ],
+            "documents": 62,
+            "mean_pp": -1.11
+          }
+        },
+        "rule": "mean_of_successful_chinese_cdc"
+      },
+      {
+        "documents": 62,
+        "mean_recompute_pp": {
+          "fixed": 67.1,
+          "recursive": 55.16,
+          "steadlith_projected": 54.33
+        },
+        "paired_pp": {
+          "CDC minus fixed": {
+            "ci95_pp": [
+              -19.41,
+              -6.59
+            ],
+            "documents": 62,
+            "mean_pp": -12.78
+          },
+          "CDC minus recursive": {
+            "ci95_pp": [
+              -6.08,
+              4.41
+            ],
+            "documents": 62,
+            "mean_pp": -0.83
+          }
+        },
+        "rule": "size_band_mean_of_successful_chinese_cdc"
+      },
+      {
+        "documents": 62,
+        "mean_recompute_pp": {
+          "fixed": 67.1,
+          "recursive": 55.16,
+          "steadlith_projected": 53.58
+        },
+        "paired_pp": {
+          "CDC minus fixed": {
+            "ci95_pp": [
+              -19.85,
+              -7.42
+            ],
+            "documents": 62,
+            "mean_pp": -13.53
+          },
+          "CDC minus recursive": {
+            "ci95_pp": [
+              -6.68,
+              3.47
+            ],
+            "documents": 62,
+            "mean_pp": -1.58
+          }
+        },
+        "rule": "same_article_recursive"
+      },
+      {
+        "documents": 62,
+        "mean_recompute_pp": {
+          "fixed": 67.1,
+          "recursive": 55.16,
+          "steadlith_projected": 53.67
+        },
+        "paired_pp": {
+          "CDC minus fixed": {
+            "ci95_pp": [
+              -19.82,
+              -7.29
+            ],
+            "documents": 62,
+            "mean_pp": -13.43
+          },
+          "CDC minus recursive": {
+            "ci95_pp": [
+              -6.65,
+              3.65
+            ],
+            "documents": 62,
+            "mean_pp": -1.48
+          }
+        },
+        "rule": "same_article_fixed"
+      },
+      {
+        "documents": 62,
+        "mean_recompute_pp": {
+          "fixed": 67.1,
+          "recursive": 55.16,
+          "steadlith_projected": 53.81
+        },
+        "paired_pp": {
+          "CDC minus fixed": {
+            "ci95_pp": [
+              -19.62,
+              -7.22
+            ],
+            "documents": 62,
+            "mean_pp": -13.29
+          },
+          "CDC minus recursive": {
+            "ci95_pp": [
+              -6.51,
+              3.78
+            ],
+            "documents": 62,
+            "mean_pp": -1.35
+          }
+        },
+        "rule": "same_article_max_of_baselines"
+      }
+    ],
+    "seed": 20260911,
+    "size_band_means_pp": {
+      "extreme": 92.03,
+      "large": 67.68,
+      "medium": 62.29,
+      "small": 36.09
+    },
+    "successful_document_baselines_pp": {
+      "fixed": 68.4,
+      "recursive": 55.73
+    }
+  },
+  "experiments_rerun": false,
+  "grid_length_matching": [
+    {
+      "by_target_pp": {
+        "fixed": {
+          "256": 69.13,
+          "304": 67.44,
+          "352": 71.52,
+          "400": 75.11,
+          "448": 69.24,
+          "496": 68.81
+        },
+        "recursive": {
+          "256": 34.09,
+          "304": 40.99,
+          "352": 46.26,
+          "400": 42.31,
+          "448": 61.52,
+          "496": 61.93
+        },
+        "steadlith_projected": {
+          "256": 52.68,
+          "304": 46.41,
+          "352": 56.46,
+          "400": 48.97,
+          "448": 46.91,
+          "496": 52.76
+        }
+      },
+      "cohort": "primary_ai_consistent",
+      "conditions": 216,
+      "documents": 12,
+      "fixed_minimum_above_maximum": {
+        "recursive": true,
+        "steadlith_projected": true
+      },
+      "gates": [
+        {
+          "cdc_minus_fixed_pp": [
+            -24.61,
+            -10.97
+          ],
+          "conditions": 10,
+          "fixed_above_cdc": 10,
+          "fixed_above_recursive": 10,
+          "fixed_highest": 10,
+          "max_min_ratio_limit": 1.15,
+          "recursive_minus_fixed_pp": [
+            -29.21,
+            -9.99
+          ],
+          "targets": [
+            [
+              256,
+              304,
+              304
+            ],
+            [
+              304,
+              352,
+              352
+            ],
+            [
+              304,
+              352,
+              400
+            ],
+            [
+              304,
+              400,
+              400
+            ],
+            [
+              352,
+              400,
+              400
+            ],
+            [
+              352,
+              400,
+              448
+            ],
+            [
+              352,
+              400,
+              496
+            ],
+            [
+              352,
+              448,
+              448
+            ],
+            [
+              352,
+              448,
+              496
+            ],
+            [
+              400,
+              448,
+              496
+            ]
+          ]
+        },
+        {
+          "cdc_minus_fixed_pp": [
+            -24.61,
+            -10.97
+          ],
+          "conditions": 5,
+          "fixed_above_cdc": 5,
+          "fixed_above_recursive": 5,
+          "fixed_highest": 5,
+          "max_min_ratio_limit": 1.1,
+          "recursive_minus_fixed_pp": [
+            -29.21,
+            -13.59
+          ],
+          "targets": [
+            [
+              256,
+              304,
+              304
+            ],
+            [
+              304,
+              352,
+              352
+            ],
+            [
+              352,
+              400,
+              400
+            ],
+            [
+              352,
+              400,
+              448
+            ],
+            [
+              400,
+              448,
+              496
+            ]
+          ]
+        },
+        {
+          "cdc_minus_fixed_pp": [
+            -24.61,
+            -22.72
+          ],
+          "conditions": 2,
+          "fixed_above_cdc": 2,
+          "fixed_above_recursive": 2,
+          "fixed_highest": 2,
+          "max_min_ratio_limit": 1.05,
+          "recursive_minus_fixed_pp": [
+            -29.21,
+            -28.14
+          ],
+          "targets": [
+            [
+              256,
+              304,
+              304
+            ],
+            [
+              352,
+              400,
+              448
+            ]
+          ]
+        }
+      ],
+      "interpretation": "Grid settings are sensitivity conditions, not independent samples.",
+      "language": "en",
+      "recompute_range_over_targets_pp": {
+        "fixed": [
+          67.44,
+          75.11
+        ],
+        "recursive": [
+          34.09,
+          61.93
+        ],
+        "steadlith_projected": [
+          46.41,
+          56.46
+        ]
+      }
+    },
+    {
+      "by_target_pp": {
+        "fixed": {
+          "256": 49.85,
+          "304": 48.93,
+          "352": 51.53,
+          "400": 47.68,
+          "448": 51.07,
+          "496": 56.83
+        },
+        "recursive": {
+          "256": 32.84,
+          "304": 39.77,
+          "352": 41.54,
+          "400": 38.45,
+          "448": 43.31,
+          "496": 43.73
+        },
+        "steadlith_projected": {
+          "256": 27.77,
+          "304": 37.53,
+          "352": 44.31,
+          "400": 47.62,
+          "448": 50.65,
+          "496": 49.17
+        }
+      },
+      "cohort": "primary_ai_consistent",
+      "conditions": 216,
+      "documents": 5,
+      "fixed_minimum_above_maximum": {
+        "recursive": true,
+        "steadlith_projected": false
+      },
+      "gates": [
+        {
+          "cdc_minus_fixed_pp": [
+            -12.32,
+            2.97
+          ],
+          "conditions": 18,
+          "fixed_above_cdc": 14,
+          "fixed_above_recursive": 18,
+          "fixed_highest": 14,
+          "max_min_ratio_limit": 1.15,
+          "recursive_minus_fixed_pp": [
+            -13.08,
+            -3.95
+          ],
+          "targets": [
+            [
+              256,
+              304,
+              304
+            ],
+            [
+              256,
+              304,
+              352
+            ],
+            [
+              256,
+              352,
+              304
+            ],
+            [
+              256,
+              352,
+              352
+            ],
+            [
+              304,
+              304,
+              304
+            ],
+            [
+              304,
+              304,
+              352
+            ],
+            [
+              304,
+              352,
+              304
+            ],
+            [
+              304,
+              352,
+              352
+            ],
+            [
+              352,
+              400,
+              400
+            ],
+            [
+              352,
+              448,
+              400
+            ],
+            [
+              400,
+              400,
+              400
+            ],
+            [
+              400,
+              448,
+              400
+            ],
+            [
+              400,
+              448,
+              448
+            ],
+            [
+              400,
+              448,
+              496
+            ],
+            [
+              400,
+              496,
+              448
+            ],
+            [
+              400,
+              496,
+              496
+            ],
+            [
+              448,
+              496,
+              448
+            ],
+            [
+              448,
+              496,
+              496
+            ]
+          ]
+        },
+        {
+          "cdc_minus_fixed_pp": [
+            -12.32,
+            2.97
+          ],
+          "conditions": 7,
+          "fixed_above_cdc": 3,
+          "fixed_above_recursive": 7,
+          "fixed_highest": 3,
+          "max_min_ratio_limit": 1.1,
+          "recursive_minus_fixed_pp": [
+            -13.08,
+            -3.95
+          ],
+          "targets": [
+            [
+              256,
+              304,
+              304
+            ],
+            [
+              304,
+              352,
+              352
+            ],
+            [
+              352,
+              400,
+              400
+            ],
+            [
+              400,
+              448,
+              448
+            ],
+            [
+              400,
+              448,
+              496
+            ],
+            [
+              400,
+              496,
+              448
+            ],
+            [
+              400,
+              496,
+              496
+            ]
+          ]
+        },
+        {
+          "cdc_minus_fixed_pp": [
+            -3.91,
+            -3.91
+          ],
+          "conditions": 1,
+          "fixed_above_cdc": 1,
+          "fixed_above_recursive": 1,
+          "fixed_highest": 1,
+          "max_min_ratio_limit": 1.05,
+          "recursive_minus_fixed_pp": [
+            -13.08,
+            -13.08
+          ],
+          "targets": [
+            [
+              352,
+              400,
+              400
+            ]
+          ]
+        }
+      ],
+      "interpretation": "Grid settings are sensitivity conditions, not independent samples.",
+      "language": "zh",
+      "recompute_range_over_targets_pp": {
+        "fixed": [
+          47.68,
+          56.83
+        ],
+        "recursive": [
+          32.84,
+          43.73
+        ],
+        "steadlith_projected": [
+          27.77,
+          50.65
+        ]
+      }
+    },
+    {
+      "by_target_pp": {
+        "fixed": {
+          "256": 54.22,
+          "304": 53.94,
+          "352": 53.29,
+          "400": 55.38,
+          "448": 61.26,
+          "496": 57.11
+        },
+        "recursive": {
+          "256": 40.04,
+          "304": 39.84,
+          "352": 51.41,
+          "400": 50.55,
+          "448": 61.89,
+          "496": 55.16
+        },
+        "steadlith_projected": {
+          "256": 49.93,
+          "304": 47.2,
+          "352": 51.94,
+          "400": 40.29,
+          "448": 53.96,
+          "496": 60.21
+        }
+      },
+      "cohort": "source_uncertain_diagnostic",
+      "conditions": 216,
+      "documents": 4,
+      "fixed_minimum_above_maximum": {
+        "recursive": false,
+        "steadlith_projected": false
+      },
+      "gates": [
+        {
+          "cdc_minus_fixed_pp": [
+            -13.0,
+            3.11
+          ],
+          "conditions": 13,
+          "fixed_above_cdc": 12,
+          "fixed_above_recursive": 10,
+          "fixed_highest": 9,
+          "max_min_ratio_limit": 1.15,
+          "recursive_minus_fixed_pp": [
+            -14.38,
+            6.51
+          ],
+          "targets": [
+            [
+              256,
+              304,
+              256
+            ],
+            [
+              256,
+              304,
+              304
+            ],
+            [
+              304,
+              352,
+              352
+            ],
+            [
+              304,
+              400,
+              352
+            ],
+            [
+              352,
+              400,
+              352
+            ],
+            [
+              352,
+              400,
+              400
+            ],
+            [
+              400,
+              448,
+              448
+            ],
+            [
+              400,
+              496,
+              448
+            ],
+            [
+              448,
+              448,
+              448
+            ],
+            [
+              448,
+              448,
+              496
+            ],
+            [
+              448,
+              496,
+              448
+            ],
+            [
+              448,
+              496,
+              496
+            ],
+            [
+              496,
+              496,
+              496
+            ]
+          ]
+        },
+        {
+          "cdc_minus_fixed_pp": [
+            -13.0,
+            -1.04
+          ],
+          "conditions": 6,
+          "fixed_above_cdc": 6,
+          "fixed_above_recursive": 5,
+          "fixed_highest": 5,
+          "max_min_ratio_limit": 1.1,
+          "recursive_minus_fixed_pp": [
+            -14.38,
+            6.51
+          ],
+          "targets": [
+            [
+              256,
+              304,
+              256
+            ],
+            [
+              256,
+              304,
+              304
+            ],
+            [
+              352,
+              400,
+              352
+            ],
+            [
+              352,
+              400,
+              400
+            ],
+            [
+              400,
+              448,
+              448
+            ],
+            [
+              448,
+              496,
+              496
+            ]
+          ]
+        },
+        {
+          "cdc_minus_fixed_pp": [
+            -1.42,
+            -1.04
+          ],
+          "conditions": 2,
+          "fixed_above_cdc": 2,
+          "fixed_above_recursive": 1,
+          "fixed_highest": 1,
+          "max_min_ratio_limit": 1.05,
+          "recursive_minus_fixed_pp": [
+            -6.1,
+            6.51
+          ],
+          "targets": [
+            [
+              400,
+              448,
+              448
+            ],
+            [
+              448,
+              496,
+              496
+            ]
+          ]
+        }
+      ],
+      "interpretation": "Grid settings are sensitivity conditions, not independent samples.",
+      "language": "zh",
+      "recompute_range_over_targets_pp": {
+        "fixed": [
+          53.29,
+          61.26
+        ],
+        "recursive": [
+          39.84,
+          61.89
+        ],
+        "steadlith_projected": [
+          40.29,
+          60.21
+        ]
+      }
+    }
+  ],
+  "inputs_sha256": {
+    "grid_summary": "5ad76f7ef6eaa5e97424be37670b42e8f1a8566ae5eadf503d372a16744290fc",
+    "reports/label_spot_check_001.json": "15711f3b2c270ac0722136606032d7d973041adc179313e185fc31f8406d8071",
+    "reports/label_spot_check_002.json": "dd28884286ef61842d77834ee0da4b79f1db2a1a54d2a094801a0e04c71cef46",
+    "reports/paper_summary_002.json": "5bfeecc9ef6f1b0ff9ebc87ec8156b51221a3864f2d84017bdf3af330b7a4615"
+  },
+  "label_sensitivity": {
+    "articles": {
+      "en": {
+        "all_methods_full_recall": 51,
+        "documents": 58,
+        "methods_differ": [
+          "enwiki-256015",
+          "enwiki-298232",
+          "enwiki-30598",
+          "enwiki-45871",
+          "enwiki-6449"
+        ],
+        "same_partial_recall": [
+          "enwiki-15368428",
+          "enwiki-36969"
+        ],
+        "single_label_weight_pp": [
+          0.43,
+          1.72
+        ]
+      },
+      "zh": {
+        "all_methods_full_recall": 54,
+        "documents": 58,
+        "methods_differ": [
+          "zhwiki-1149632",
+          "zhwiki-167859",
+          "zhwiki-491169"
+        ],
+        "same_partial_recall": [
+          "zhwiki-55804"
+        ],
+        "single_label_weight_pp": [
+          0.43,
+          1.72
+        ]
+      }
+    },
+    "audit_disagreements_on_unanswerable_labels": 3,
+    "audit_total": {
+      "items": 60,
+      "no": 3,
+      "uncertain": 0,
+      "yes": 57
+    },
+    "audits": [
+      {
+        "by_answerable": {
+          "answerable": {
+            "agreement": 1.0,
+            "items": 12,
+            "no": 0,
+            "uncertain": 0,
+            "yes": 12
+          },
+          "unanswerable": {
+            "agreement": 0.75,
+            "items": 8,
+            "no": 2,
+            "uncertain": 0,
+            "yes": 6
+          }
+        },
+        "disagreements": [
+          "enwiki-81036:supplement-q1:v1",
+          "zhwiki-2107:supplement-q1:v1"
+        ],
+        "items": 20,
+        "no": 2,
+        "population": 72,
+        "report": "reports/label_spot_check_001.json",
+        "seed": 20260911,
+        "uncertain": 0,
+        "yes": 18
+      },
+      {
+        "by_answerable": {
+          "answerable": {
+            "agreement": 1.0,
+            "items": 26,
+            "no": 0,
+            "uncertain": 0,
+            "yes": 26
+          },
+          "unanswerable": {
+            "agreement": 0.9286,
+            "items": 14,
+            "no": 1,
+            "uncertain": 0,
+            "yes": 13
+          }
+        },
+        "disagreements": [
+          "zhwiki-132000:supplement-q1:v1"
+        ],
+        "items": 40,
+        "no": 1,
+        "population": 304,
+        "report": "reports/label_spot_check_002.json",
+        "seed": 20260925,
+        "uncertain": 0,
+        "yes": 39
+      }
+    ],
+    "note": "Single-annotator labels: no inter-annotator agreement exists. Audits report agreement rates only; no label is modified and no retrieval is rerun."
+  },
+  "labels_modified": false,
+  "metric_version": "v0.2",
+  "model_calls": false,
+  "per_article_length_matching": {
+    "en": {
+      "documents": 58,
+      "longest_method": {
+        "fixed": 3,
+        "recursive": 50,
+        "steadlith_projected": 5
+      },
+      "ratio_quartiles": [
+        1.113,
+        1.175,
+        1.29
+      ],
+      "shortest_method": {
+        "fixed": 17,
+        "recursive": 2,
+        "steadlith_projected": 39
+      },
+      "subsets": [
+        {
+          "documents": 58,
+          "max_min_ratio_limit": null,
+          "mean_recompute_pp": {
+            "fixed": 57.45,
+            "recursive": 37.88,
+            "steadlith_projected": 42.8
+          },
+          "paired_pp": {
+            "CDC minus fixed": {
+              "ci95_pp": [
+                -20.52,
+                -9.2
+              ],
+              "documents": 58,
+              "mean_pp": -14.65
+            },
+            "CDC minus recursive": {
+              "ci95_pp": [
+                0.9,
+                9.44
+              ],
+              "documents": 58,
+              "mean_pp": 4.92
+            },
+            "recursive minus fixed": {
+              "ci95_pp": [
+                -26.17,
+                -13.23
+              ],
+              "documents": 58,
+              "mean_pp": -19.57
+            }
+          }
+        },
+        {
+          "documents": 23,
+          "max_min_ratio_limit": 1.15,
+          "mean_recompute_pp": {
+            "fixed": 56.21,
+            "recursive": 38.89,
+            "steadlith_projected": 45.43
+          },
+          "paired_pp": {
+            "CDC minus fixed": {
+              "ci95_pp": [
+                -17.76,
+                -4.64
+              ],
+              "documents": 23,
+              "mean_pp": -10.78
+            },
+            "CDC minus recursive": {
+              "ci95_pp": [
+                0.12,
+                14.62
+              ],
+              "documents": 23,
+              "mean_pp": 6.55
+            },
+            "recursive minus fixed": {
+              "ci95_pp": [
+                -26.49,
+                -8.7
+              ],
+              "documents": 23,
+              "mean_pp": -17.32
+            }
+          }
+        },
+        {
+          "documents": 12,
+          "max_min_ratio_limit": 1.1,
+          "mean_recompute_pp": {
+            "fixed": 45.0,
+            "recursive": 34.48,
+            "steadlith_projected": 39.9
+          },
+          "paired_pp": {
+            "CDC minus fixed": {
+              "ci95_pp": [
+                -12.43,
+                1.15
+              ],
+              "documents": 12,
+              "mean_pp": -5.11
+            },
+            "CDC minus recursive": {
+              "ci95_pp": [
+                0.69,
+                10.37
+              ],
+              "documents": 12,
+              "mean_pp": 5.42
+            },
+            "recursive minus fixed": {
+              "ci95_pp": [
+                -19.43,
+                -2.77
+              ],
+              "documents": 12,
+              "mean_pp": -10.53
+            }
+          }
+        },
+        {
+          "documents": 4,
+          "max_min_ratio_limit": 1.05,
+          "mean_recompute_pp": {
+            "fixed": 58.36,
+            "recursive": 44.49,
+            "steadlith_projected": 47.08
+          },
+          "paired_pp": {
+            "CDC minus fixed": {
+              "ci95_pp": [
+                -22.52,
+                -0.04
+              ],
+              "documents": 4,
+              "mean_pp": -11.28
+            },
+            "CDC minus recursive": {
+              "ci95_pp": [
+                -5.06,
+                12.73
+              ],
+              "documents": 4,
+              "mean_pp": 2.58
+            },
+            "recursive minus fixed": {
+              "ci95_pp": [
+                -27.6,
+                -0.13
+              ],
+              "documents": 4,
+              "mean_pp": -13.87
+            }
+          }
+        }
+      ]
+    },
+    "zh": {
+      "documents": 58,
+      "longest_method": {
+        "recursive": 51,
+        "steadlith_projected": 7
+      },
+      "ratio_quartiles": [
+        1.114,
+        1.186,
+        1.236
+      ],
+      "shortest_method": {
+        "fixed": 37,
+        "recursive": 2,
+        "steadlith_projected": 19
+      },
+      "subsets": [
+        {
+          "documents": 58,
+          "max_min_ratio_limit": null,
+          "mean_recompute_pp": {
+            "fixed": 68.4,
+            "recursive": 55.73,
+            "steadlith_projected": 54.04
+          },
+          "paired_pp": {
+            "CDC minus fixed": {
+              "ci95_pp": [
+                -21.47,
+                -7.94
+              ],
+              "documents": 58,
+              "mean_pp": -14.36
+            },
+            "CDC minus recursive": {
+              "ci95_pp": [
+                -6.81,
+                3.72
+              ],
+              "documents": 58,
+              "mean_pp": -1.69
+            },
+            "recursive minus fixed": {
+              "ci95_pp": [
+                -19.7,
+                -6.19
+              ],
+              "documents": 58,
+              "mean_pp": -12.67
+            }
+          }
+        },
+        {
+          "documents": 22,
+          "max_min_ratio_limit": 1.15,
+          "mean_recompute_pp": {
+            "fixed": 72.12,
+            "recursive": 54.71,
+            "steadlith_projected": 51.79
+          },
+          "paired_pp": {
+            "CDC minus fixed": {
+              "ci95_pp": [
+                -33.42,
+                -7.32
+              ],
+              "documents": 22,
+              "mean_pp": -20.33
+            },
+            "CDC minus recursive": {
+              "ci95_pp": [
+                -13.38,
+                6.35
+              ],
+              "documents": 22,
+              "mean_pp": -2.92
+            },
+            "recursive minus fixed": {
+              "ci95_pp": [
+                -31.02,
+                -5.08
+              ],
+              "documents": 22,
+              "mean_pp": -17.41
+            }
+          }
+        },
+        {
+          "documents": 10,
+          "max_min_ratio_limit": 1.1,
+          "mean_recompute_pp": {
+            "fixed": 57.78,
+            "recursive": 50.03,
+            "steadlith_projected": 47.97
+          },
+          "paired_pp": {
+            "CDC minus fixed": {
+              "ci95_pp": [
+                -29.07,
+                3.91
+              ],
+              "documents": 10,
+              "mean_pp": -9.82
+            },
+            "CDC minus recursive": {
+              "ci95_pp": [
+                -6.75,
+                1.24
+              ],
+              "documents": 10,
+              "mean_pp": -2.06
+            },
+            "recursive minus fixed": {
+              "ci95_pp": [
+                -28.04,
+                7.44
+              ],
+              "documents": 10,
+              "mean_pp": -7.76
+            }
+          }
+        },
+        {
+          "documents": 1,
+          "max_min_ratio_limit": 1.05,
+          "mean_recompute_pp": {
+            "fixed": 4.45,
+            "recursive": 29.4,
+            "steadlith_projected": 29.56
+          },
+          "paired_pp": {
+            "CDC minus fixed": {
+              "ci95_pp": null,
+              "documents": 1,
+              "mean_pp": 25.11
+            },
+            "CDC minus recursive": {
+              "ci95_pp": null,
+              "documents": 1,
+              "mean_pp": 0.17
+            },
+            "recursive minus fixed": {
+              "ci95_pp": null,
+              "documents": 1,
+              "mean_pp": 24.95
+            }
+          }
+        }
+      ]
+    }
+  },
+  "recursive_rule_profile": {
+    "by_language": {
+      "en": {
+        "blocks": 1834,
+        "blocks_over_target": 6,
+        "chunks": 364,
+        "chunks_ending_at_block_boundary": 357,
+        "documents": 12,
+        "single_newlines": 0,
+        "terminators_followed_by_whitespace": 2399,
+        "terminators_inside_blocks": 2722,
+        "versions": 24,
+        "versions_matching_frozen_hash": 24
+      },
+      "zh": {
+        "blocks": 1473,
+        "blocks_over_target": 4,
+        "chunks": 202,
+        "chunks_ending_at_block_boundary": 198,
+        "documents": 12,
+        "single_newlines": 0,
+        "terminators_followed_by_whitespace": 144,
+        "terminators_inside_blocks": 1316,
+        "versions": 24,
+        "versions_matching_frozen_hash": 22
+      }
+    },
+    "note": "Re-rendered snapshots of the frozen grid revisions; counts describe rule usage only.",
+    "target": 400
+  },
+  "schema": "review_response_analysis_v1",
+  "seed": 20260911,
+  "success_rates": {
+    "diagnostic": {
+      "en": {
+        "fixed": {
+          "attempted": 7,
+          "failed": 0,
+          "succeeded": 7
+        },
+        "recursive": {
+          "attempted": 7,
+          "failed": 0,
+          "succeeded": 7
+        },
+        "steadlith_projected": {
+          "attempted": 7,
+          "failed": 0,
+          "succeeded": 7
+        }
+      },
+      "zh": {
+        "fixed": {
+          "attempted": 16,
+          "failed": 0,
+          "succeeded": 16
+        },
+        "recursive": {
+          "attempted": 16,
+          "failed": 0,
+          "succeeded": 16
+        },
+        "steadlith_projected": {
+          "attempted": 16,
+          "failed": 0,
+          "succeeded": 16
+        }
+      }
+    },
+    "primary": {
+      "en": {
+        "fixed": {
+          "attempted": 58,
+          "failed": 0,
+          "succeeded": 58
+        },
+        "recursive": {
+          "attempted": 58,
+          "failed": 0,
+          "succeeded": 58
+        },
+        "steadlith_projected": {
+          "attempted": 58,
+          "failed": 0,
+          "succeeded": 58
+        }
+      },
+      "zh": {
+        "fixed": {
+          "attempted": 62,
+          "failed": 0,
+          "succeeded": 62
+        },
+        "recursive": {
+          "attempted": 62,
+          "failed": 0,
+          "succeeded": 62
+        },
+        "steadlith_projected": {
+          "attempted": 62,
+          "failed": 4,
+          "succeeded": 58
+        }
+      }
+    }
+  }
+}

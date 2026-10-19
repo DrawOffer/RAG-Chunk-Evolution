@@ -1,0 +1,6686 @@
+{
+  "caveats": [
+    "Cost only: recompute fraction under byte-identical reuse; no embedding model, retrieval or label was used.",
+    "Bootstrap intervals are computed per condition over articles; conditions share articles and targets, are not independent, and no multiplicity correction is applied. They are sensitivity conditions, not significance tests.",
+    "A group's grid uses only articles that succeeded for every chunker at every target; Chinese articles on which CDC failed at any target are excluded from the whole grid of their group, and the failures stay NA.",
+    "Targets were not retuned on these results; the frozen parameters and frozen tables are unchanged.",
+    "The overlap variant changes only fixed-size chunking (64-token overlap at the frozen 304-token target); recursive and CDC stay at their frozen settings.",
+    "Primary and source-diagnostic cohorts are reported separately and are never pooled."
+  ],
+  "checks": {
+    "frozen_reproduction": {
+      "checked": 429,
+      "mismatches": []
+    },
+    "no_op_successes": 2680,
+    "rows": 2717,
+    "successes": 2680
+  },
+  "cited_values": [
+    {
+      "display": "256–496, 6 targets",
+      "id": "targets",
+      "source": "plan.sensitivity.targets",
+      "used_in": [
+        "abstract",
+        "paper §V Length settings",
+        "response intro",
+        "response R2-1"
+      ],
+      "value": [
+        256,
+        496,
+        6
+      ]
+    },
+    {
+      "display": "216 per group",
+      "id": "target_triples",
+      "source": "len(summary.groups[].all_triples)",
+      "used_in": [
+        "response R2-1"
+      ],
+      "value": [
+        216
+      ]
+    },
+    {
+      "display": "143",
+      "id": "articles",
+      "source": "len(summary.groups[].attempted_document_ids), summed",
+      "used_in": [
+        "response intro"
+      ],
+      "value": 143
+    },
+    {
+      "display": "429 checked, 0 mismatches",
+      "id": "frozen_reproduction",
+      "source": "summary.frozen_reproduction",
+      "used_in": [
+        "response intro",
+        "response R2-1"
+      ],
+      "value": [
+        429,
+        0
+      ]
+    },
+    {
+      "display": "15",
+      "id": "zh_excluded",
+      "source": "summary.groups[cohort=primary,language=zh].sweep_excluded_document_ids (count)",
+      "used_in": [
+        "paper §V Length settings",
+        "response R2-1"
+      ],
+      "value": 15
+    },
+    {
+      "display": "47/62",
+      "id": "zh_common",
+      "source": "summary.groups[cohort=primary,language=zh].sweep_common_document_ids (count)",
+      "used_in": [
+        "paper §V Length settings",
+        "response R2-1"
+      ],
+      "value": [
+        47,
+        62
+      ]
+    },
+    {
+      "display": "58/58",
+      "id": "en_common",
+      "source": "summary.groups[cohort=primary,language=en].sweep_common_document_ids (count)",
+      "used_in": [
+        "response R2-1"
+      ],
+      "value": [
+        58,
+        58
+      ]
+    },
+    {
+      "display": "65.2–70.8",
+      "id": "primary_zh_fixed_range",
+      "source": "summary.groups[cohort=primary,language=zh].recompute_range_over_targets.fixed",
+      "used_in": [
+        "paper §V Length settings",
+        "response R2-1"
+      ],
+      "value": [
+        65.2,
+        70.8
+      ]
+    },
+    {
+      "display": "61.3",
+      "id": "primary_zh_recursive_max",
+      "source": "summary.groups[cohort=primary,language=zh].recompute_range_over_targets.recursive[1]",
+      "used_in": [
+        "paper §V Length settings",
+        "response R2-1"
+      ],
+      "value": 61.3
+    },
+    {
+      "display": "62.6",
+      "id": "primary_zh_cdc_max",
+      "source": "summary.groups[cohort=primary,language=zh].recompute_range_over_targets.steadlith_projected[1]",
+      "used_in": [
+        "paper §V Length settings",
+        "response R2-1"
+      ],
+      "value": 62.6
+    },
+    {
+      "display": "recursive: True, CDC: True",
+      "id": "primary_zh_fixed_min_above_max",
+      "source": "summary.groups[cohort=primary,language=zh].fixed_minimum_above_maximum",
+      "used_in": [
+        "paper §V Length settings",
+        "response R2-1"
+      ],
+      "value": {
+        "recursive": true,
+        "steadlith_projected": true
+      }
+    },
+    {
+      "display": "15",
+      "id": "primary_zh_gate1.15_conditions",
+      "source": "summary.groups[cohort=primary,language=zh].gates[gate=1.15].conditions",
+      "used_in": [
+        "paper §V Length settings",
+        "response R2-1"
+      ],
+      "value": 15
+    },
+    {
+      "display": "15/15",
+      "id": "primary_zh_gate1.15_fixed_highest",
+      "source": "summary.groups[cohort=primary,language=zh].gates[gate=1.15].fixed_highest / conditions",
+      "used_in": [
+        "abstract",
+        "paper §V Length settings",
+        "conclusion",
+        "response R2-1"
+      ],
+      "value": [
+        15,
+        15
+      ]
+    },
+    {
+      "display": "29/30",
+      "id": "primary_zh_gate1.15_fixed_ci_below_zero",
+      "source": "summary.groups[cohort=primary,language=zh].gates[gate=1.15].fixed_contrasts_with_ci_below_zero / fixed_contrasts",
+      "used_in": [
+        "response R2-1"
+      ],
+      "value": [
+        29,
+        30
+      ]
+    },
+    {
+      "display": "−16.6 to −6.6",
+      "id": "primary_zh_gate1.15_cdc_minus_fixed",
+      "source": "summary.groups[cohort=primary,language=zh].gates[gate=1.15].cdc_minus_fixed_range",
+      "used_in": [
+        "paper §V Length settings",
+        "response R2-1"
+      ],
+      "value": [
+        -16.6,
+        -6.6
+      ]
+    },
+    {
+      "display": "−16.4 to −5.9",
+      "id": "primary_zh_gate1.15_recursive_minus_fixed",
+      "source": "summary.groups[cohort=primary,language=zh].gates[gate=1.15].recursive_minus_fixed_range",
+      "used_in": [
+        "paper §V Length settings",
+        "response R2-1"
+      ],
+      "value": [
+        -16.4,
+        -5.9
+      ]
+    },
+    {
+      "display": "−0.7 to +5.5",
+      "id": "primary_zh_gate1.15_cdc_minus_recursive",
+      "source": "summary.groups[cohort=primary,language=zh].gates[gate=1.15].cdc_minus_recursive_range",
+      "used_in": [
+        "paper §V Length settings",
+        "response R2-1"
+      ],
+      "value": [
+        -0.7,
+        5.5
+      ]
+    },
+    {
+      "display": "7",
+      "id": "primary_zh_gate1.1_conditions",
+      "source": "summary.groups[cohort=primary,language=zh].gates[gate=1.1].conditions",
+      "used_in": [
+        "response R2-1"
+      ],
+      "value": 7
+    },
+    {
+      "display": "7/7",
+      "id": "primary_zh_gate1.1_fixed_highest",
+      "source": "summary.groups[cohort=primary,language=zh].gates[gate=1.1].fixed_highest / conditions",
+      "used_in": [
+        "response R2-1"
+      ],
+      "value": [
+        7,
+        7
+      ]
+    },
+    {
+      "display": "14/14",
+      "id": "primary_zh_gate1.1_fixed_ci_below_zero",
+      "source": "summary.groups[cohort=primary,language=zh].gates[gate=1.1].fixed_contrasts_with_ci_below_zero / fixed_contrasts",
+      "used_in": [
+        "response R2-1"
+      ],
+      "value": [
+        14,
+        14
+      ]
+    },
+    {
+      "display": "4",
+      "id": "primary_zh_gate1.05_conditions",
+      "source": "summary.groups[cohort=primary,language=zh].gates[gate=1.05].conditions",
+      "used_in": [
+        "response R2-1"
+      ],
+      "value": 4
+    },
+    {
+      "display": "4/4",
+      "id": "primary_zh_gate1.05_fixed_highest",
+      "source": "summary.groups[cohort=primary,language=zh].gates[gate=1.05].fixed_highest / conditions",
+      "used_in": [
+        "response R2-1"
+      ],
+      "value": [
+        4,
+        4
+      ]
+    },
+    {
+      "display": "8/8",
+      "id": "primary_zh_gate1.05_fixed_ci_below_zero",
+      "source": "summary.groups[cohort=primary,language=zh].gates[gate=1.05].fixed_contrasts_with_ci_below_zero / fixed_contrasts",
+      "used_in": [
+        "response R2-1"
+      ],
+      "value": [
+        8,
+        8
+      ]
+    },
+    {
+      "display": "−14.7 to −7.1",
+      "id": "primary_zh_gate1.05_cdc_minus_fixed",
+      "source": "summary.groups[cohort=primary,language=zh].gates[gate=1.05].cdc_minus_fixed_range",
+      "used_in": [
+        "response R2-1"
+      ],
+      "value": [
+        -14.7,
+        -7.1
+      ]
+    },
+    {
+      "display": "−16.4 to −8.3",
+      "id": "primary_zh_gate1.05_recursive_minus_fixed",
+      "source": "summary.groups[cohort=primary,language=zh].gates[gate=1.05].recursive_minus_fixed_range",
+      "used_in": [
+        "response R2-1"
+      ],
+      "value": [
+        -16.4,
+        -8.3
+      ]
+    },
+    {
+      "display": "56.5–60.2",
+      "id": "primary_en_fixed_range",
+      "source": "summary.groups[cohort=primary,language=en].recompute_range_over_targets.fixed",
+      "used_in": [
+        "paper §V Length settings",
+        "response R2-1"
+      ],
+      "value": [
+        56.5,
+        60.2
+      ]
+    },
+    {
+      "display": "46.6",
+      "id": "primary_en_recursive_max",
+      "source": "summary.groups[cohort=primary,language=en].recompute_range_over_targets.recursive[1]",
+      "used_in": [
+        "paper §V Length settings",
+        "response R2-1"
+      ],
+      "value": 46.6
+    },
+    {
+      "display": "44.5",
+      "id": "primary_en_cdc_max",
+      "source": "summary.groups[cohort=primary,language=en].recompute_range_over_targets.steadlith_projected[1]",
+      "used_in": [
+        "paper §V Length settings",
+        "response R2-1"
+      ],
+      "value": 44.5
+    },
+    {
+      "display": "recursive: True, CDC: True",
+      "id": "primary_en_fixed_min_above_max",
+      "source": "summary.groups[cohort=primary,language=en].fixed_minimum_above_maximum",
+      "used_in": [
+        "paper §V Length settings",
+        "response R2-1"
+      ],
+      "value": {
+        "recursive": true,
+        "steadlith_projected": true
+      }
+    },
+    {
+      "display": "14",
+      "id": "primary_en_gate1.15_conditions",
+      "source": "summary.groups[cohort=primary,language=en].gates[gate=1.15].conditions",
+      "used_in": [
+        "paper §V Length settings",
+        "response R2-1"
+      ],
+      "value": 14
+    },
+    {
+      "display": "14/14",
+      "id": "primary_en_gate1.15_fixed_highest",
+      "source": "summary.groups[cohort=primary,language=en].gates[gate=1.15].fixed_highest / conditions",
+      "used_in": [
+        "abstract",
+        "paper §V Length settings",
+        "conclusion",
+        "response R2-1"
+      ],
+      "value": [
+        14,
+        14
+      ]
+    },
+    {
+      "display": "28/28",
+      "id": "primary_en_gate1.15_fixed_ci_below_zero",
+      "source": "summary.groups[cohort=primary,language=en].gates[gate=1.15].fixed_contrasts_with_ci_below_zero / fixed_contrasts",
+      "used_in": [
+        "response R2-1"
+      ],
+      "value": [
+        28,
+        28
+      ]
+    },
+    {
+      "display": "−16.4 to −13.7",
+      "id": "primary_en_gate1.15_cdc_minus_fixed",
+      "source": "summary.groups[cohort=primary,language=en].gates[gate=1.15].cdc_minus_fixed_range",
+      "used_in": [
+        "paper §V Length settings",
+        "response R2-1"
+      ],
+      "value": [
+        -16.4,
+        -13.7
+      ]
+    },
+    {
+      "display": "−20.8 to −12.5",
+      "id": "primary_en_gate1.15_recursive_minus_fixed",
+      "source": "summary.groups[cohort=primary,language=en].gates[gate=1.15].recursive_minus_fixed_range",
+      "used_in": [
+        "paper §V Length settings",
+        "response R2-1"
+      ],
+      "value": [
+        -20.8,
+        -12.5
+      ]
+    },
+    {
+      "display": "−2.4 to +6.2",
+      "id": "primary_en_gate1.15_cdc_minus_recursive",
+      "source": "summary.groups[cohort=primary,language=en].gates[gate=1.15].cdc_minus_recursive_range",
+      "used_in": [
+        "paper §V Length settings",
+        "response R2-1"
+      ],
+      "value": [
+        -2.4,
+        6.2
+      ]
+    },
+    {
+      "display": "6",
+      "id": "primary_en_gate1.1_conditions",
+      "source": "summary.groups[cohort=primary,language=en].gates[gate=1.1].conditions",
+      "used_in": [
+        "response R2-1"
+      ],
+      "value": 6
+    },
+    {
+      "display": "6/6",
+      "id": "primary_en_gate1.1_fixed_highest",
+      "source": "summary.groups[cohort=primary,language=en].gates[gate=1.1].fixed_highest / conditions",
+      "used_in": [
+        "response R2-1"
+      ],
+      "value": [
+        6,
+        6
+      ]
+    },
+    {
+      "display": "12/12",
+      "id": "primary_en_gate1.1_fixed_ci_below_zero",
+      "source": "summary.groups[cohort=primary,language=en].gates[gate=1.1].fixed_contrasts_with_ci_below_zero / fixed_contrasts",
+      "used_in": [
+        "response R2-1"
+      ],
+      "value": [
+        12,
+        12
+      ]
+    },
+    {
+      "display": "3",
+      "id": "primary_en_gate1.05_conditions",
+      "source": "summary.groups[cohort=primary,language=en].gates[gate=1.05].conditions",
+      "used_in": [
+        "response R2-1"
+      ],
+      "value": 3
+    },
+    {
+      "display": "3/3",
+      "id": "primary_en_gate1.05_fixed_highest",
+      "source": "summary.groups[cohort=primary,language=en].gates[gate=1.05].fixed_highest / conditions",
+      "used_in": [
+        "response R2-1"
+      ],
+      "value": [
+        3,
+        3
+      ]
+    },
+    {
+      "display": "6/6",
+      "id": "primary_en_gate1.05_fixed_ci_below_zero",
+      "source": "summary.groups[cohort=primary,language=en].gates[gate=1.05].fixed_contrasts_with_ci_below_zero / fixed_contrasts",
+      "used_in": [
+        "response R2-1"
+      ],
+      "value": [
+        6,
+        6
+      ]
+    },
+    {
+      "display": "−15.7 to −14.9",
+      "id": "primary_en_gate1.05_cdc_minus_fixed",
+      "source": "summary.groups[cohort=primary,language=en].gates[gate=1.05].cdc_minus_fixed_range",
+      "used_in": [
+        "response R2-1"
+      ],
+      "value": [
+        -15.7,
+        -14.9
+      ]
+    },
+    {
+      "display": "−20.8 to −14.0",
+      "id": "primary_en_gate1.05_recursive_minus_fixed",
+      "source": "summary.groups[cohort=primary,language=en].gates[gate=1.05].recursive_minus_fixed_range",
+      "used_in": [
+        "response R2-1"
+      ],
+      "value": [
+        -20.8,
+        -14.0
+      ]
+    },
+    {
+      "display": "57 of 58",
+      "id": "primary_gate1.15_fixed_ci_below_zero",
+      "source": "primary_totals['1.15'] (sum over zh, en of gates[gate=1.15].fixed_contrasts_with_ci_below_zero)",
+      "used_in": [
+        "paper §V Length settings",
+        "response R2-1"
+      ],
+      "value": [
+        57,
+        58
+      ]
+    },
+    {
+      "display": "26 of 26",
+      "id": "primary_gate1.1_fixed_ci_below_zero",
+      "source": "primary_totals['1.1'] (sum over zh, en of gates[gate=1.1].fixed_contrasts_with_ci_below_zero)",
+      "used_in": [
+        "paper §V Length settings",
+        "response R2-1"
+      ],
+      "value": [
+        26,
+        26
+      ]
+    },
+    {
+      "display": "14 of 14",
+      "id": "primary_gate1.05_fixed_ci_below_zero",
+      "source": "primary_totals['1.05'] (sum over zh, en of gates[gate=1.05].fixed_contrasts_with_ci_below_zero)",
+      "used_in": [
+        "paper §V Length settings",
+        "response R2-1"
+      ],
+      "value": [
+        14,
+        14
+      ]
+    },
+    {
+      "display": "13 of 29 above zero, 0 below",
+      "id": "primary_gate1.15_cdc_minus_recursive_ci",
+      "source": "primary_totals['1.15'].cdc_minus_recursive_ci_above_zero / _below_zero / conditions",
+      "used_in": [
+        "paper §V Length settings",
+        "response R2-1"
+      ],
+      "value": [
+        13,
+        0,
+        29
+      ]
+    },
+    {
+      "display": "recursive minus fixed at 352/448/400: −5.9 [−13.6, +0.8]",
+      "id": "primary_zh_gate1.15_exception",
+      "source": "summary.groups[cohort=primary,language=zh].gates[gate=1.15].triples[targets].paired",
+      "used_in": [
+        "response R2-1"
+      ],
+      "value": {
+        "ci95_pp": [
+          -13.6,
+          0.8
+        ],
+        "contrast": "recursive minus fixed",
+        "mean_pp": -5.9,
+        "targets": {
+          "fixed": 352,
+          "recursive": 448,
+          "steadlith_projected": 400
+        }
+      }
+    },
+    {
+      "display": "37.9 at 400, 46.2 at 448",
+      "id": "primary_en_recursive_frozen_step_up",
+      "source": "summary.groups[cohort=primary,language=en].per_setting[method=recursive,target=400|448].mean_recompute_fraction",
+      "used_in": [
+        "paper §V Length settings"
+      ],
+      "value": [
+        400,
+        37.9,
+        448,
+        46.2
+      ]
+    },
+    {
+      "display": "13/16",
+      "id": "diagnostic_zh_common",
+      "source": "summary.groups[cohort=diagnostic,language=zh].sweep_common_document_ids (count)",
+      "used_in": [
+        "response R2-1"
+      ],
+      "value": [
+        13,
+        16
+      ]
+    },
+    {
+      "display": "fixed highest 14/14; fixed contrasts with interval below zero 7/28",
+      "id": "diagnostic_zh_gate1.15",
+      "source": "summary.groups[cohort=diagnostic,language=zh].gates[gate=1.15]",
+      "used_in": [
+        "response R2-1"
+      ],
+      "value": {
+        "ci_below_zero": 7,
+        "conditions": 14,
+        "fixed_contrasts": 28,
+        "fixed_highest": 14
+      }
+    },
+    {
+      "display": "7/7",
+      "id": "diagnostic_en_common",
+      "source": "summary.groups[cohort=diagnostic,language=en].sweep_common_document_ids (count)",
+      "used_in": [
+        "response R2-1"
+      ],
+      "value": [
+        7,
+        7
+      ]
+    },
+    {
+      "display": "fixed highest 10/10; fixed contrasts with interval below zero 7/20",
+      "id": "diagnostic_en_gate1.15",
+      "source": "summary.groups[cohort=diagnostic,language=en].gates[gate=1.15]",
+      "used_in": [
+        "response R2-1"
+      ],
+      "value": {
+        "ci_below_zero": 7,
+        "conditions": 10,
+        "fixed_contrasts": 20,
+        "fixed_highest": 10
+      }
+    },
+    {
+      "display": "+1.0 [−0.5, +2.5]",
+      "id": "overlap_zh_minus_fixed",
+      "source": "summary.overlap[cohort=primary,language=zh].paired['overlap minus fixed']",
+      "used_in": [
+        "paper §VII Limitations (mean; interval only as 'including zero')",
+        "response R1-d"
+      ],
+      "value": {
+        "ci95_pp": [
+          -0.5,
+          2.5
+        ],
+        "documents": 62,
+        "mean_pp": 1.0
+      }
+    },
+    {
+      "display": "full +24%, recomputed +26%",
+      "id": "overlap_zh_input_ratios",
+      "source": "summary.overlap[cohort=primary,language=zh].full_new_input_ratio_overlap_vs_fixed / miss_input_ratio_overlap_vs_fixed",
+      "used_in": [
+        "response R1-d"
+      ],
+      "value": [
+        1.242,
+        1.256
+      ]
+    },
+    {
+      "display": "−14.0 [−20.8, −7.6]",
+      "id": "overlap_zh_recursive_minus_overlap",
+      "source": "summary.overlap[cohort=primary,language=zh].paired['recursive minus overlap']",
+      "used_in": [
+        "response R1-d"
+      ],
+      "value": {
+        "ci95_pp": [
+          -20.8,
+          -7.6
+        ],
+        "documents": 58,
+        "mean_pp": -14.0
+      }
+    },
+    {
+      "display": "−15.7 [−22.4, −9.4]",
+      "id": "overlap_zh_cdc_minus_overlap",
+      "source": "summary.overlap[cohort=primary,language=zh].paired['steadlith_projected minus overlap']",
+      "used_in": [
+        "response R1-d"
+      ],
+      "value": {
+        "ci95_pp": [
+          -22.4,
+          -9.4
+        ],
+        "documents": 58,
+        "mean_pp": -15.7
+      }
+    },
+    {
+      "display": "−0.4 [−2.1, +1.1]",
+      "id": "overlap_en_minus_fixed",
+      "source": "summary.overlap[cohort=primary,language=en].paired['overlap minus fixed']",
+      "used_in": [
+        "paper §VII Limitations (mean; interval only as 'including zero')",
+        "response R1-d"
+      ],
+      "value": {
+        "ci95_pp": [
+          -2.1,
+          1.1
+        ],
+        "documents": 58,
+        "mean_pp": -0.4
+      }
+    },
+    {
+      "display": "full +25%, recomputed +24%",
+      "id": "overlap_en_input_ratios",
+      "source": "summary.overlap[cohort=primary,language=en].full_new_input_ratio_overlap_vs_fixed / miss_input_ratio_overlap_vs_fixed",
+      "used_in": [
+        "response R1-d"
+      ],
+      "value": [
+        1.255,
+        1.238
+      ]
+    },
+    {
+      "display": "−19.2 [−25.9, −12.5]",
+      "id": "overlap_en_recursive_minus_overlap",
+      "source": "summary.overlap[cohort=primary,language=en].paired['recursive minus overlap']",
+      "used_in": [
+        "response R1-d"
+      ],
+      "value": {
+        "ci95_pp": [
+          -25.9,
+          -12.5
+        ],
+        "documents": 58,
+        "mean_pp": -19.2
+      }
+    },
+    {
+      "display": "−14.2 [−20.3, −8.7]",
+      "id": "overlap_en_cdc_minus_overlap",
+      "source": "summary.overlap[cohort=primary,language=en].paired['steadlith_projected minus overlap']",
+      "used_in": [
+        "response R1-d"
+      ],
+      "value": {
+        "ci95_pp": [
+          -20.3,
+          -8.7
+        ],
+        "documents": 58,
+        "mean_pp": -14.2
+      }
+    },
+    {
+      "display": "24–26%",
+      "id": "overlap_primary_input_growth_pct",
+      "source": "overlap[cohort=primary].*_ratio_overlap_vs_fixed (min, max)",
+      "used_in": [
+        "paper §VII Limitations"
+      ],
+      "value": [
+        24,
+        26
+      ]
+    },
+    {
+      "display": "14.0–19.2",
+      "id": "overlap_primary_content_aware_gap",
+      "source": "overlap[cohort=primary].paired['recursive|steadlith_projected minus overlap'].mean (negated, min, max)",
+      "used_in": [
+        "paper §VII Limitations",
+        "response R1-d"
+      ],
+      "value": [
+        14.0,
+        19.2
+      ]
+    },
+    {
+      "display": "64-token overlap, 304-token target",
+      "id": "overlap_setting",
+      "source": "plan.overlap",
+      "used_in": [
+        "paper §VII Limitations",
+        "response intro",
+        "response R1-d"
+      ],
+      "value": [
+        64,
+        304
+      ]
+    },
+    {
+      "display": "256: 15, 304: 6, 352: 4, 400: 4, 448: 3, 496: 2",
+      "id": "cdc_failures_primary_zh",
+      "source": "failures (counted by cohort, language, target)",
+      "used_in": [
+        "response R1-c"
+      ],
+      "value": {
+        "256": 15,
+        "304": 6,
+        "352": 4,
+        "400": 4,
+        "448": 3,
+        "496": 2
+      }
+    },
+    {
+      "display": "256: 0, 304: 0, 352: 0, 400: 0, 448: 0, 496: 0",
+      "id": "cdc_failures_primary_en",
+      "source": "failures (counted by cohort, language, target)",
+      "used_in": [
+        "response R1-c"
+      ],
+      "value": {
+        "256": 0,
+        "304": 0,
+        "352": 0,
+        "400": 0,
+        "448": 0,
+        "496": 0
+      }
+    },
+    {
+      "display": "256: 3, 304: 0, 352: 0, 400: 0, 448: 0, 496: 0",
+      "id": "cdc_failures_diagnostic_zh",
+      "source": "failures (counted by cohort, language, target)",
+      "used_in": [
+        "response R1-c"
+      ],
+      "value": {
+        "256": 3,
+        "304": 0,
+        "352": 0,
+        "400": 0,
+        "448": 0,
+        "496": 0
+      }
+    },
+    {
+      "display": "256: 0, 304: 0, 352: 0, 400: 0, 448: 0, 496: 0",
+      "id": "cdc_failures_diagnostic_en",
+      "source": "failures (counted by cohort, language, target)",
+      "used_in": [
+        "response R1-c"
+      ],
+      "value": {
+        "256": 0,
+        "304": 0,
+        "352": 0,
+        "400": 0,
+        "448": 0,
+        "496": 0
+      }
+    },
+    {
+      "display": "CDC only",
+      "id": "failure_methods",
+      "source": "failures (counted by method)",
+      "used_in": [
+        "response R1-c"
+      ],
+      "value": {
+        "steadlith_projected": 37
+      }
+    }
+  ],
+  "design": {
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 20260911,
+    "cdc_rule": "max_tokens = target, min_tokens = target // 2",
+    "frozen_settings": {
+      "fixed": 304,
+      "recursive": 400,
+      "steadlith_projected": 352
+    },
+    "gate_rule": "Document-balanced median chunk length (median over articles of each article's median), max/min across the three methods, applied to both old and new versions.",
+    "gates": [
+      1.15,
+      1.1,
+      1.05
+    ],
+    "overlap": {
+      "method": "fixed",
+      "overlap_tokens": 64,
+      "rule": "Windows of at most 304 content tokens; each later window starts at the token boundary that leaves at most 64 tokens shared with the previous window; payloads are exact source slices.",
+      "source": "docs/research_protocol.md v0.9 section 4 lists overlap=64 as the deferred sensitivity setting.",
+      "target": 304
+    },
+    "targets": [
+      256,
+      304,
+      352,
+      400,
+      448,
+      496
+    ]
+  },
+  "diagnostic_totals": {
+    "1.05": {
+      "cdc_minus_recursive_ci_above_zero": 1,
+      "cdc_minus_recursive_ci_below_zero": 0,
+      "conditions": 5,
+      "fixed_contrasts": 10,
+      "fixed_contrasts_with_ci_below_zero": 3,
+      "fixed_contrasts_with_ci_including_zero": 7,
+      "fixed_highest": 5
+    },
+    "1.1": {
+      "cdc_minus_recursive_ci_above_zero": 1,
+      "cdc_minus_recursive_ci_below_zero": 0,
+      "conditions": 10,
+      "fixed_contrasts": 20,
+      "fixed_contrasts_with_ci_below_zero": 5,
+      "fixed_contrasts_with_ci_including_zero": 15,
+      "fixed_highest": 10
+    },
+    "1.15": {
+      "cdc_minus_recursive_ci_above_zero": 1,
+      "cdc_minus_recursive_ci_below_zero": 0,
+      "conditions": 24,
+      "fixed_contrasts": 48,
+      "fixed_contrasts_with_ci_below_zero": 14,
+      "fixed_contrasts_with_ci_including_zero": 34,
+      "fixed_highest": 24
+    }
+  },
+  "failures": {
+    "articles": {
+      "diagnostic/zh": [
+        "zhwiki-144880",
+        "zhwiki-18615",
+        "zhwiki-48695"
+      ],
+      "primary/zh": [
+        "zhwiki-1149632",
+        "zhwiki-182419",
+        "zhwiki-185812",
+        "zhwiki-24386",
+        "zhwiki-32875",
+        "zhwiki-35698",
+        "zhwiki-43886",
+        "zhwiki-4723",
+        "zhwiki-631739",
+        "zhwiki-64902",
+        "zhwiki-68653",
+        "zhwiki-737878",
+        "zhwiki-89054",
+        "zhwiki-9342",
+        "zhwiki-97710"
+      ]
+    },
+    "by_group": [
+      {
+        "articles_with_any_failure": 3,
+        "by_target": {
+          "256": 3,
+          "304": 0,
+          "352": 0,
+          "400": 0,
+          "448": 0,
+          "496": 0
+        },
+        "cohort": "diagnostic",
+        "language": "zh",
+        "method": "steadlith_projected"
+      },
+      {
+        "articles_with_any_failure": 15,
+        "by_target": {
+          "256": 15,
+          "304": 6,
+          "352": 4,
+          "400": 4,
+          "448": 3,
+          "496": 2
+        },
+        "cohort": "primary",
+        "language": "zh",
+        "method": "steadlith_projected"
+      }
+    ],
+    "error_types": {
+      "ValueError": 37
+    },
+    "methods": {
+      "steadlith_projected": 37
+    },
+    "total": 37
+  },
+  "frozen_numbers_changed": false,
+  "groups": [
+    {
+      "attempted": 62,
+      "by_target": {
+        "fixed": {
+          "256": {
+            "documents": 47,
+            "mean_recompute_pp": 65.2,
+            "new_chunk_p50": 256.0,
+            "old_chunk_p50": 256
+          },
+          "304": {
+            "documents": 47,
+            "mean_recompute_pp": 67.1,
+            "new_chunk_p50": 304,
+            "old_chunk_p50": 304.0
+          },
+          "352": {
+            "documents": 47,
+            "mean_recompute_pp": 67.2,
+            "new_chunk_p50": 352.0,
+            "old_chunk_p50": 352.0
+          },
+          "400": {
+            "documents": 47,
+            "mean_recompute_pp": 69.6,
+            "new_chunk_p50": 400.0,
+            "old_chunk_p50": 400
+          },
+          "448": {
+            "documents": 47,
+            "mean_recompute_pp": 69.6,
+            "new_chunk_p50": 448,
+            "old_chunk_p50": 448
+          },
+          "496": {
+            "documents": 47,
+            "mean_recompute_pp": 70.8,
+            "new_chunk_p50": 496.0,
+            "old_chunk_p50": 496
+          }
+        },
+        "recursive": {
+          "256": {
+            "documents": 47,
+            "mean_recompute_pp": 46.6,
+            "new_chunk_p50": 215.0,
+            "old_chunk_p50": 214
+          },
+          "304": {
+            "documents": 47,
+            "mean_recompute_pp": 49.6,
+            "new_chunk_p50": 262,
+            "old_chunk_p50": 263
+          },
+          "352": {
+            "documents": 47,
+            "mean_recompute_pp": 50.6,
+            "new_chunk_p50": 307,
+            "old_chunk_p50": 306
+          },
+          "400": {
+            "documents": 47,
+            "mean_recompute_pp": 56.8,
+            "new_chunk_p50": 356.0,
+            "old_chunk_p50": 363.0
+          },
+          "448": {
+            "documents": 47,
+            "mean_recompute_pp": 61.3,
+            "new_chunk_p50": 396,
+            "old_chunk_p50": 385
+          },
+          "496": {
+            "documents": 47,
+            "mean_recompute_pp": 58.6,
+            "new_chunk_p50": 435.5,
+            "old_chunk_p50": 434.5
+          }
+        },
+        "steadlith_projected": {
+          "256": {
+            "documents": 47,
+            "mean_recompute_pp": 47.8,
+            "new_chunk_p50": 225.0,
+            "old_chunk_p50": 221
+          },
+          "304": {
+            "documents": 47,
+            "mean_recompute_pp": 50.5,
+            "new_chunk_p50": 267,
+            "old_chunk_p50": 266.5
+          },
+          "352": {
+            "documents": 47,
+            "mean_recompute_pp": 56.1,
+            "new_chunk_p50": 318,
+            "old_chunk_p50": 316.0
+          },
+          "400": {
+            "documents": 47,
+            "mean_recompute_pp": 60.6,
+            "new_chunk_p50": 370.5,
+            "old_chunk_p50": 368
+          },
+          "448": {
+            "documents": 47,
+            "mean_recompute_pp": 61.6,
+            "new_chunk_p50": 406.0,
+            "old_chunk_p50": 403
+          },
+          "496": {
+            "documents": 47,
+            "mean_recompute_pp": 62.6,
+            "new_chunk_p50": 450,
+            "old_chunk_p50": 446.5
+          }
+        }
+      },
+      "cohort": "primary",
+      "common_across_targets": 47,
+      "conditions_total": 216,
+      "excluded_document_ids": [
+        "zhwiki-1149632",
+        "zhwiki-182419",
+        "zhwiki-185812",
+        "zhwiki-24386",
+        "zhwiki-32875",
+        "zhwiki-35698",
+        "zhwiki-43886",
+        "zhwiki-4723",
+        "zhwiki-631739",
+        "zhwiki-64902",
+        "zhwiki-68653",
+        "zhwiki-737878",
+        "zhwiki-89054",
+        "zhwiki-9342",
+        "zhwiki-97710"
+      ],
+      "fixed_minimum_above_maximum": {
+        "recursive": true,
+        "steadlith_projected": true
+      },
+      "gates": [
+        {
+          "cdc_minus_fixed_range_pp": [
+            -16.6,
+            -6.6
+          ],
+          "cdc_minus_recursive_ci": {
+            "above_zero": 6,
+            "below_zero": 0,
+            "including_zero": 9,
+            "no_interval": 0
+          },
+          "cdc_minus_recursive_range_pp": [
+            -0.7,
+            5.5
+          ],
+          "conditions": 15,
+          "fixed_above_cdc": 15,
+          "fixed_above_recursive": 15,
+          "fixed_contrasts": 30,
+          "fixed_contrasts_with_ci_below_zero": 29,
+          "fixed_contrasts_with_ci_including_zero": 1,
+          "fixed_contrasts_with_ci_not_below_zero": [
+            {
+              "ci95_pp": [
+                -13.6,
+                0.8
+              ],
+              "contrast": "recursive minus fixed",
+              "mean_pp": -5.9,
+              "targets": {
+                "fixed": 352,
+                "recursive": 448,
+                "steadlith_projected": 400
+              }
+            }
+          ],
+          "fixed_highest": 15,
+          "gate": 1.15,
+          "recursive_minus_fixed_range_pp": [
+            -16.4,
+            -5.9
+          ],
+          "triples": [
+            {
+              "mean_recompute_pp": {
+                "fixed": 65.2,
+                "recursive": 49.6,
+                "steadlith_projected": 50.5
+              },
+              "new_length_ratio": 1.043,
+              "old_length_ratio": 1.041,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -22.4,
+                    -8.0
+                  ],
+                  "mean_pp": -14.7
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -1.7,
+                    3.7
+                  ],
+                  "mean_pp": 0.9
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -23.3,
+                    -8.4
+                  ],
+                  "mean_pp": -15.6
+                }
+              },
+              "targets": {
+                "fixed": 256,
+                "recursive": 304,
+                "steadlith_projected": 304
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 67.1,
+                "recursive": 50.6,
+                "steadlith_projected": 50.5
+              },
+              "new_length_ratio": 1.15,
+              "old_length_ratio": 1.148,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -23.9,
+                    -10.1
+                  ],
+                  "mean_pp": -16.6
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -5.5,
+                    4.8
+                  ],
+                  "mean_pp": -0.2
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -23.9,
+                    -9.6
+                  ],
+                  "mean_pp": -16.4
+                }
+              },
+              "targets": {
+                "fixed": 304,
+                "recursive": 352,
+                "steadlith_projected": 304
+              },
+              "within_gates": [
+                1.15
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 67.1,
+                "recursive": 50.6,
+                "steadlith_projected": 56.1
+              },
+              "new_length_ratio": 1.046,
+              "old_length_ratio": 1.039,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -17.6,
+                    -4.8
+                  ],
+                  "mean_pp": -10.9
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    1.4,
+                    10.0
+                  ],
+                  "mean_pp": 5.5
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -23.9,
+                    -9.6
+                  ],
+                  "mean_pp": -16.4
+                }
+              },
+              "targets": {
+                "fixed": 304,
+                "recursive": 352,
+                "steadlith_projected": 352
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 67.2,
+                "recursive": 56.8,
+                "steadlith_projected": 56.1
+              },
+              "new_length_ratio": 1.119,
+              "old_length_ratio": 1.149,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -17.8,
+                    -5.1
+                  ],
+                  "mean_pp": -11.1
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -7.2,
+                    5.5
+                  ],
+                  "mean_pp": -0.7
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -17.8,
+                    -3.9
+                  ],
+                  "mean_pp": -10.3
+                }
+              },
+              "targets": {
+                "fixed": 352,
+                "recursive": 400,
+                "steadlith_projected": 352
+              },
+              "within_gates": [
+                1.15
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 67.2,
+                "recursive": 56.8,
+                "steadlith_projected": 60.6
+              },
+              "new_length_ratio": 1.053,
+              "old_length_ratio": 1.045,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -13.4,
+                    -0.8
+                  ],
+                  "mean_pp": -6.6
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    1.1,
+                    6.8
+                  ],
+                  "mean_pp": 3.7
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -17.8,
+                    -3.9
+                  ],
+                  "mean_pp": -10.3
+                }
+              },
+              "targets": {
+                "fixed": 352,
+                "recursive": 400,
+                "steadlith_projected": 400
+              },
+              "within_gates": [
+                1.15,
+                1.1
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 67.2,
+                "recursive": 61.3,
+                "steadlith_projected": 60.6
+              },
+              "new_length_ratio": 1.125,
+              "old_length_ratio": 1.094,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -13.4,
+                    -0.8
+                  ],
+                  "mean_pp": -6.6
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -5.2,
+                    4.2
+                  ],
+                  "mean_pp": -0.7
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -13.6,
+                    0.8
+                  ],
+                  "mean_pp": -5.9
+                }
+              },
+              "targets": {
+                "fixed": 352,
+                "recursive": 448,
+                "steadlith_projected": 400
+              },
+              "within_gates": [
+                1.15
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 69.6,
+                "recursive": 56.8,
+                "steadlith_projected": 60.6
+              },
+              "new_length_ratio": 1.124,
+              "old_length_ratio": 1.102,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -15.4,
+                    -3.9
+                  ],
+                  "mean_pp": -9.0
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    1.1,
+                    6.8
+                  ],
+                  "mean_pp": 3.7
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -19.5,
+                    -6.7
+                  ],
+                  "mean_pp": -12.7
+                }
+              },
+              "targets": {
+                "fixed": 400,
+                "recursive": 400,
+                "steadlith_projected": 400
+              },
+              "within_gates": [
+                1.15
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 69.6,
+                "recursive": 56.8,
+                "steadlith_projected": 61.6
+              },
+              "new_length_ratio": 1.14,
+              "old_length_ratio": 1.11,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -14.9,
+                    -2.1
+                  ],
+                  "mean_pp": -8.0
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -0.5,
+                    9.4
+                  ],
+                  "mean_pp": 4.7
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -19.5,
+                    -6.7
+                  ],
+                  "mean_pp": -12.7
+                }
+              },
+              "targets": {
+                "fixed": 400,
+                "recursive": 400,
+                "steadlith_projected": 448
+              },
+              "within_gates": [
+                1.15
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 69.6,
+                "recursive": 61.3,
+                "steadlith_projected": 60.6
+              },
+              "new_length_ratio": 1.08,
+              "old_length_ratio": 1.087,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -15.4,
+                    -3.9
+                  ],
+                  "mean_pp": -9.0
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -5.2,
+                    4.2
+                  ],
+                  "mean_pp": -0.7
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -15.3,
+                    -2.4
+                  ],
+                  "mean_pp": -8.3
+                }
+              },
+              "targets": {
+                "fixed": 400,
+                "recursive": 448,
+                "steadlith_projected": 400
+              },
+              "within_gates": [
+                1.15,
+                1.1
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 69.6,
+                "recursive": 61.3,
+                "steadlith_projected": 61.6
+              },
+              "new_length_ratio": 1.025,
+              "old_length_ratio": 1.047,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -14.9,
+                    -2.1
+                  ],
+                  "mean_pp": -8.0
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -2.1,
+                    2.9
+                  ],
+                  "mean_pp": 0.3
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -15.3,
+                    -2.4
+                  ],
+                  "mean_pp": -8.3
+                }
+              },
+              "targets": {
+                "fixed": 400,
+                "recursive": 448,
+                "steadlith_projected": 448
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 69.6,
+                "recursive": 58.6,
+                "steadlith_projected": 61.6
+              },
+              "new_length_ratio": 1.089,
+              "old_length_ratio": 1.086,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -14.9,
+                    -2.1
+                  ],
+                  "mean_pp": -8.0
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -2.2,
+                    7.9
+                  ],
+                  "mean_pp": 2.9
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -18.0,
+                    -4.6
+                  ],
+                  "mean_pp": -10.9
+                }
+              },
+              "targets": {
+                "fixed": 400,
+                "recursive": 496,
+                "steadlith_projected": 448
+              },
+              "within_gates": [
+                1.15,
+                1.1
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 69.6,
+                "recursive": 58.6,
+                "steadlith_projected": 62.6
+              },
+              "new_length_ratio": 1.125,
+              "old_length_ratio": 1.116,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -13.5,
+                    -1.1
+                  ],
+                  "mean_pp": -7.0
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    1.1,
+                    7.3
+                  ],
+                  "mean_pp": 3.9
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -18.0,
+                    -4.6
+                  ],
+                  "mean_pp": -10.9
+                }
+              },
+              "targets": {
+                "fixed": 400,
+                "recursive": 496,
+                "steadlith_projected": 496
+              },
+              "within_gates": [
+                1.15
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 69.6,
+                "recursive": 58.6,
+                "steadlith_projected": 61.6
+              },
+              "new_length_ratio": 1.103,
+              "old_length_ratio": 1.112,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -14.9,
+                    -2.1
+                  ],
+                  "mean_pp": -8.1
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -2.2,
+                    7.9
+                  ],
+                  "mean_pp": 2.9
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -17.5,
+                    -5.1
+                  ],
+                  "mean_pp": -11.0
+                }
+              },
+              "targets": {
+                "fixed": 448,
+                "recursive": 496,
+                "steadlith_projected": 448
+              },
+              "within_gates": [
+                1.15
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 69.6,
+                "recursive": 58.6,
+                "steadlith_projected": 62.6
+              },
+              "new_length_ratio": 1.033,
+              "old_length_ratio": 1.031,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -13.2,
+                    -1.6
+                  ],
+                  "mean_pp": -7.1
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    1.1,
+                    7.3
+                  ],
+                  "mean_pp": 3.9
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -17.5,
+                    -5.1
+                  ],
+                  "mean_pp": -11.0
+                }
+              },
+              "targets": {
+                "fixed": 448,
+                "recursive": 496,
+                "steadlith_projected": 496
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 70.8,
+                "recursive": 58.6,
+                "steadlith_projected": 62.6
+              },
+              "new_length_ratio": 1.139,
+              "old_length_ratio": 1.142,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -14.9,
+                    -2.6
+                  ],
+                  "mean_pp": -8.2
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    1.1,
+                    7.3
+                  ],
+                  "mean_pp": 3.9
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -19.2,
+                    -5.9
+                  ],
+                  "mean_pp": -12.1
+                }
+              },
+              "targets": {
+                "fixed": 496,
+                "recursive": 496,
+                "steadlith_projected": 496
+              },
+              "within_gates": [
+                1.15
+              ]
+            }
+          ]
+        },
+        {
+          "cdc_minus_fixed_range_pp": [
+            -14.7,
+            -6.6
+          ],
+          "cdc_minus_recursive_ci": {
+            "above_zero": 3,
+            "below_zero": 0,
+            "including_zero": 4,
+            "no_interval": 0
+          },
+          "cdc_minus_recursive_range_pp": [
+            -0.7,
+            5.5
+          ],
+          "conditions": 7,
+          "fixed_above_cdc": 7,
+          "fixed_above_recursive": 7,
+          "fixed_contrasts": 14,
+          "fixed_contrasts_with_ci_below_zero": 14,
+          "fixed_contrasts_with_ci_including_zero": 0,
+          "fixed_contrasts_with_ci_not_below_zero": [],
+          "fixed_highest": 7,
+          "gate": 1.1,
+          "recursive_minus_fixed_range_pp": [
+            -16.4,
+            -8.3
+          ],
+          "triples": [
+            {
+              "mean_recompute_pp": {
+                "fixed": 65.2,
+                "recursive": 49.6,
+                "steadlith_projected": 50.5
+              },
+              "new_length_ratio": 1.043,
+              "old_length_ratio": 1.041,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -22.4,
+                    -8.0
+                  ],
+                  "mean_pp": -14.7
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -1.7,
+                    3.7
+                  ],
+                  "mean_pp": 0.9
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -23.3,
+                    -8.4
+                  ],
+                  "mean_pp": -15.6
+                }
+              },
+              "targets": {
+                "fixed": 256,
+                "recursive": 304,
+                "steadlith_projected": 304
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 67.1,
+                "recursive": 50.6,
+                "steadlith_projected": 56.1
+              },
+              "new_length_ratio": 1.046,
+              "old_length_ratio": 1.039,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -17.6,
+                    -4.8
+                  ],
+                  "mean_pp": -10.9
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    1.4,
+                    10.0
+                  ],
+                  "mean_pp": 5.5
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -23.9,
+                    -9.6
+                  ],
+                  "mean_pp": -16.4
+                }
+              },
+              "targets": {
+                "fixed": 304,
+                "recursive": 352,
+                "steadlith_projected": 352
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 67.2,
+                "recursive": 56.8,
+                "steadlith_projected": 60.6
+              },
+              "new_length_ratio": 1.053,
+              "old_length_ratio": 1.045,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -13.4,
+                    -0.8
+                  ],
+                  "mean_pp": -6.6
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    1.1,
+                    6.8
+                  ],
+                  "mean_pp": 3.7
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -17.8,
+                    -3.9
+                  ],
+                  "mean_pp": -10.3
+                }
+              },
+              "targets": {
+                "fixed": 352,
+                "recursive": 400,
+                "steadlith_projected": 400
+              },
+              "within_gates": [
+                1.15,
+                1.1
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 69.6,
+                "recursive": 61.3,
+                "steadlith_projected": 60.6
+              },
+              "new_length_ratio": 1.08,
+              "old_length_ratio": 1.087,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -15.4,
+                    -3.9
+                  ],
+                  "mean_pp": -9.0
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -5.2,
+                    4.2
+                  ],
+                  "mean_pp": -0.7
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -15.3,
+                    -2.4
+                  ],
+                  "mean_pp": -8.3
+                }
+              },
+              "targets": {
+                "fixed": 400,
+                "recursive": 448,
+                "steadlith_projected": 400
+              },
+              "within_gates": [
+                1.15,
+                1.1
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 69.6,
+                "recursive": 61.3,
+                "steadlith_projected": 61.6
+              },
+              "new_length_ratio": 1.025,
+              "old_length_ratio": 1.047,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -14.9,
+                    -2.1
+                  ],
+                  "mean_pp": -8.0
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -2.1,
+                    2.9
+                  ],
+                  "mean_pp": 0.3
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -15.3,
+                    -2.4
+                  ],
+                  "mean_pp": -8.3
+                }
+              },
+              "targets": {
+                "fixed": 400,
+                "recursive": 448,
+                "steadlith_projected": 448
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 69.6,
+                "recursive": 58.6,
+                "steadlith_projected": 61.6
+              },
+              "new_length_ratio": 1.089,
+              "old_length_ratio": 1.086,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -14.9,
+                    -2.1
+                  ],
+                  "mean_pp": -8.0
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -2.2,
+                    7.9
+                  ],
+                  "mean_pp": 2.9
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -18.0,
+                    -4.6
+                  ],
+                  "mean_pp": -10.9
+                }
+              },
+              "targets": {
+                "fixed": 400,
+                "recursive": 496,
+                "steadlith_projected": 448
+              },
+              "within_gates": [
+                1.15,
+                1.1
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 69.6,
+                "recursive": 58.6,
+                "steadlith_projected": 62.6
+              },
+              "new_length_ratio": 1.033,
+              "old_length_ratio": 1.031,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -13.2,
+                    -1.6
+                  ],
+                  "mean_pp": -7.1
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    1.1,
+                    7.3
+                  ],
+                  "mean_pp": 3.9
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -17.5,
+                    -5.1
+                  ],
+                  "mean_pp": -11.0
+                }
+              },
+              "targets": {
+                "fixed": 448,
+                "recursive": 496,
+                "steadlith_projected": 496
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            }
+          ]
+        },
+        {
+          "cdc_minus_fixed_range_pp": [
+            -14.7,
+            -7.1
+          ],
+          "cdc_minus_recursive_ci": {
+            "above_zero": 2,
+            "below_zero": 0,
+            "including_zero": 2,
+            "no_interval": 0
+          },
+          "cdc_minus_recursive_range_pp": [
+            0.3,
+            5.5
+          ],
+          "conditions": 4,
+          "fixed_above_cdc": 4,
+          "fixed_above_recursive": 4,
+          "fixed_contrasts": 8,
+          "fixed_contrasts_with_ci_below_zero": 8,
+          "fixed_contrasts_with_ci_including_zero": 0,
+          "fixed_contrasts_with_ci_not_below_zero": [],
+          "fixed_highest": 4,
+          "gate": 1.05,
+          "recursive_minus_fixed_range_pp": [
+            -16.4,
+            -8.3
+          ],
+          "triples": [
+            {
+              "mean_recompute_pp": {
+                "fixed": 65.2,
+                "recursive": 49.6,
+                "steadlith_projected": 50.5
+              },
+              "new_length_ratio": 1.043,
+              "old_length_ratio": 1.041,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -22.4,
+                    -8.0
+                  ],
+                  "mean_pp": -14.7
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -1.7,
+                    3.7
+                  ],
+                  "mean_pp": 0.9
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -23.3,
+                    -8.4
+                  ],
+                  "mean_pp": -15.6
+                }
+              },
+              "targets": {
+                "fixed": 256,
+                "recursive": 304,
+                "steadlith_projected": 304
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 67.1,
+                "recursive": 50.6,
+                "steadlith_projected": 56.1
+              },
+              "new_length_ratio": 1.046,
+              "old_length_ratio": 1.039,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -17.6,
+                    -4.8
+                  ],
+                  "mean_pp": -10.9
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    1.4,
+                    10.0
+                  ],
+                  "mean_pp": 5.5
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -23.9,
+                    -9.6
+                  ],
+                  "mean_pp": -16.4
+                }
+              },
+              "targets": {
+                "fixed": 304,
+                "recursive": 352,
+                "steadlith_projected": 352
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 69.6,
+                "recursive": 61.3,
+                "steadlith_projected": 61.6
+              },
+              "new_length_ratio": 1.025,
+              "old_length_ratio": 1.047,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -14.9,
+                    -2.1
+                  ],
+                  "mean_pp": -8.0
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -2.1,
+                    2.9
+                  ],
+                  "mean_pp": 0.3
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -15.3,
+                    -2.4
+                  ],
+                  "mean_pp": -8.3
+                }
+              },
+              "targets": {
+                "fixed": 400,
+                "recursive": 448,
+                "steadlith_projected": 448
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 69.6,
+                "recursive": 58.6,
+                "steadlith_projected": 62.6
+              },
+              "new_length_ratio": 1.033,
+              "old_length_ratio": 1.031,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -13.2,
+                    -1.6
+                  ],
+                  "mean_pp": -7.1
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    1.1,
+                    7.3
+                  ],
+                  "mean_pp": 3.9
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -17.5,
+                    -5.1
+                  ],
+                  "mean_pp": -11.0
+                }
+              },
+              "targets": {
+                "fixed": 448,
+                "recursive": 496,
+                "steadlith_projected": 496
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            }
+          ]
+        }
+      ],
+      "language": "zh",
+      "recompute_range_over_targets_pp": {
+        "fixed": [
+          65.2,
+          70.8
+        ],
+        "recursive": [
+          46.6,
+          61.3
+        ],
+        "steadlith_projected": [
+          47.8,
+          62.6
+        ]
+      }
+    },
+    {
+      "attempted": 58,
+      "by_target": {
+        "fixed": {
+          "256": {
+            "documents": 58,
+            "mean_recompute_pp": 56.5,
+            "new_chunk_p50": 256.0,
+            "old_chunk_p50": 256.0
+          },
+          "304": {
+            "documents": 58,
+            "mean_recompute_pp": 57.4,
+            "new_chunk_p50": 304.0,
+            "old_chunk_p50": 304.0
+          },
+          "352": {
+            "documents": 58,
+            "mean_recompute_pp": 58.7,
+            "new_chunk_p50": 352.0,
+            "old_chunk_p50": 352.0
+          },
+          "400": {
+            "documents": 58,
+            "mean_recompute_pp": 60.2,
+            "new_chunk_p50": 400.0,
+            "old_chunk_p50": 400.0
+          },
+          "448": {
+            "documents": 58,
+            "mean_recompute_pp": 59.3,
+            "new_chunk_p50": 448.0,
+            "old_chunk_p50": 448.0
+          },
+          "496": {
+            "documents": 58,
+            "mean_recompute_pp": 60.0,
+            "new_chunk_p50": 496.0,
+            "old_chunk_p50": 496.0
+          }
+        },
+        "recursive": {
+          "256": {
+            "documents": 58,
+            "mean_recompute_pp": 33.0,
+            "new_chunk_p50": 213.0,
+            "old_chunk_p50": 212.25
+          },
+          "304": {
+            "documents": 58,
+            "mean_recompute_pp": 36.6,
+            "new_chunk_p50": 256.25,
+            "old_chunk_p50": 254.0
+          },
+          "352": {
+            "documents": 58,
+            "mean_recompute_pp": 38.3,
+            "new_chunk_p50": 295.25,
+            "old_chunk_p50": 298.5
+          },
+          "400": {
+            "documents": 58,
+            "mean_recompute_pp": 37.9,
+            "new_chunk_p50": 342.0,
+            "old_chunk_p50": 342.0
+          },
+          "448": {
+            "documents": 58,
+            "mean_recompute_pp": 46.2,
+            "new_chunk_p50": 395.0,
+            "old_chunk_p50": 393.25
+          },
+          "496": {
+            "documents": 58,
+            "mean_recompute_pp": 46.6,
+            "new_chunk_p50": 432.75,
+            "old_chunk_p50": 433.75
+          }
+        },
+        "steadlith_projected": {
+          "256": {
+            "documents": 58,
+            "mean_recompute_pp": 41.1,
+            "new_chunk_p50": 221.0,
+            "old_chunk_p50": 217.75
+          },
+          "304": {
+            "documents": 58,
+            "mean_recompute_pp": 41.1,
+            "new_chunk_p50": 255.0,
+            "old_chunk_p50": 253.75
+          },
+          "352": {
+            "documents": 58,
+            "mean_recompute_pp": 42.8,
+            "new_chunk_p50": 291.25,
+            "old_chunk_p50": 287.0
+          },
+          "400": {
+            "documents": 58,
+            "mean_recompute_pp": 43.3,
+            "new_chunk_p50": 323.25,
+            "old_chunk_p50": 318.5
+          },
+          "448": {
+            "documents": 58,
+            "mean_recompute_pp": 43.8,
+            "new_chunk_p50": 354.0,
+            "old_chunk_p50": 356.25
+          },
+          "496": {
+            "documents": 58,
+            "mean_recompute_pp": 44.5,
+            "new_chunk_p50": 393.75,
+            "old_chunk_p50": 395.5
+          }
+        }
+      },
+      "cohort": "primary",
+      "common_across_targets": 58,
+      "conditions_total": 216,
+      "excluded_document_ids": [],
+      "fixed_minimum_above_maximum": {
+        "recursive": true,
+        "steadlith_projected": true
+      },
+      "gates": [
+        {
+          "cdc_minus_fixed_range_pp": [
+            -16.4,
+            -13.7
+          ],
+          "cdc_minus_recursive_ci": {
+            "above_zero": 7,
+            "below_zero": 0,
+            "including_zero": 7,
+            "no_interval": 0
+          },
+          "cdc_minus_recursive_range_pp": [
+            -2.4,
+            6.2
+          ],
+          "conditions": 14,
+          "fixed_above_cdc": 14,
+          "fixed_above_recursive": 14,
+          "fixed_contrasts": 28,
+          "fixed_contrasts_with_ci_below_zero": 28,
+          "fixed_contrasts_with_ci_including_zero": 0,
+          "fixed_contrasts_with_ci_not_below_zero": [],
+          "fixed_highest": 14,
+          "gate": 1.15,
+          "recursive_minus_fixed_range_pp": [
+            -20.8,
+            -12.5
+          ],
+          "triples": [
+            {
+              "mean_recompute_pp": {
+                "fixed": 56.5,
+                "recursive": 36.6,
+                "steadlith_projected": 41.1
+              },
+              "new_length_ratio": 1.005,
+              "old_length_ratio": 1.009,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -22.0,
+                    -9.4
+                  ],
+                  "mean_pp": -15.3
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    0.3,
+                    8.9
+                  ],
+                  "mean_pp": 4.5
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -26.9,
+                    -13.3
+                  ],
+                  "mean_pp": -19.8
+                }
+              },
+              "targets": {
+                "fixed": 256,
+                "recursive": 304,
+                "steadlith_projected": 304
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 56.5,
+                "recursive": 36.6,
+                "steadlith_projected": 42.8
+              },
+              "new_length_ratio": 1.138,
+              "old_length_ratio": 1.13,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -19.6,
+                    -8.2
+                  ],
+                  "mean_pp": -13.7
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    1.7,
+                    10.6
+                  ],
+                  "mean_pp": 6.2
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -26.9,
+                    -13.3
+                  ],
+                  "mean_pp": -19.8
+                }
+              },
+              "targets": {
+                "fixed": 256,
+                "recursive": 304,
+                "steadlith_projected": 352
+              },
+              "within_gates": [
+                1.15
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 57.4,
+                "recursive": 38.3,
+                "steadlith_projected": 42.8
+              },
+              "new_length_ratio": 1.044,
+              "old_length_ratio": 1.059,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -20.5,
+                    -9.2
+                  ],
+                  "mean_pp": -14.7
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    0.3,
+                    9.1
+                  ],
+                  "mean_pp": 4.5
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -26.0,
+                    -12.9
+                  ],
+                  "mean_pp": -19.1
+                }
+              },
+              "targets": {
+                "fixed": 304,
+                "recursive": 352,
+                "steadlith_projected": 352
+              },
+              "within_gates": [
+                1.15,
+                1.1
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 57.4,
+                "recursive": 38.3,
+                "steadlith_projected": 43.3
+              },
+              "new_length_ratio": 1.095,
+              "old_length_ratio": 1.067,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -20.7,
+                    -8.4
+                  ],
+                  "mean_pp": -14.2
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    1.1,
+                    8.9
+                  ],
+                  "mean_pp": 4.9
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -26.0,
+                    -12.9
+                  ],
+                  "mean_pp": -19.1
+                }
+              },
+              "targets": {
+                "fixed": 304,
+                "recursive": 352,
+                "steadlith_projected": 400
+              },
+              "within_gates": [
+                1.15,
+                1.1
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 57.4,
+                "recursive": 37.9,
+                "steadlith_projected": 43.3
+              },
+              "new_length_ratio": 1.125,
+              "old_length_ratio": 1.125,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -20.7,
+                    -8.4
+                  ],
+                  "mean_pp": -14.2
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    1.0,
+                    9.8
+                  ],
+                  "mean_pp": 5.4
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -26.2,
+                    -13.2
+                  ],
+                  "mean_pp": -19.6
+                }
+              },
+              "targets": {
+                "fixed": 304,
+                "recursive": 400,
+                "steadlith_projected": 400
+              },
+              "within_gates": [
+                1.15
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 58.7,
+                "recursive": 37.9,
+                "steadlith_projected": 43.3
+              },
+              "new_length_ratio": 1.089,
+              "old_length_ratio": 1.105,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -22.1,
+                    -9.3
+                  ],
+                  "mean_pp": -15.4
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    1.0,
+                    9.8
+                  ],
+                  "mean_pp": 5.4
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -27.4,
+                    -14.6
+                  ],
+                  "mean_pp": -20.8
+                }
+              },
+              "targets": {
+                "fixed": 352,
+                "recursive": 400,
+                "steadlith_projected": 400
+              },
+              "within_gates": [
+                1.15
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 58.7,
+                "recursive": 37.9,
+                "steadlith_projected": 43.8
+              },
+              "new_length_ratio": 1.035,
+              "old_length_ratio": 1.042,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -21.6,
+                    -8.1
+                  ],
+                  "mean_pp": -14.9
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    1.8,
+                    10.1
+                  ],
+                  "mean_pp": 6.0
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -27.4,
+                    -14.6
+                  ],
+                  "mean_pp": -20.8
+                }
+              },
+              "targets": {
+                "fixed": 352,
+                "recursive": 400,
+                "steadlith_projected": 448
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 58.7,
+                "recursive": 46.2,
+                "steadlith_projected": 43.8
+              },
+              "new_length_ratio": 1.122,
+              "old_length_ratio": 1.117,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -21.6,
+                    -8.1
+                  ],
+                  "mean_pp": -14.9
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -7.8,
+                    3.1
+                  ],
+                  "mean_pp": -2.4
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -18.7,
+                    -6.9
+                  ],
+                  "mean_pp": -12.5
+                }
+              },
+              "targets": {
+                "fixed": 352,
+                "recursive": 448,
+                "steadlith_projected": 448
+              },
+              "within_gates": [
+                1.15
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 58.7,
+                "recursive": 46.2,
+                "steadlith_projected": 44.5
+              },
+              "new_length_ratio": 1.122,
+              "old_length_ratio": 1.124,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -20.1,
+                    -8.4
+                  ],
+                  "mean_pp": -14.2
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -7.0,
+                    2.9
+                  ],
+                  "mean_pp": -1.8
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -18.7,
+                    -6.9
+                  ],
+                  "mean_pp": -12.5
+                }
+              },
+              "targets": {
+                "fixed": 352,
+                "recursive": 448,
+                "steadlith_projected": 496
+              },
+              "within_gates": [
+                1.15
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 60.2,
+                "recursive": 46.2,
+                "steadlith_projected": 43.8
+              },
+              "new_length_ratio": 1.13,
+              "old_length_ratio": 1.123,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -23.4,
+                    -9.2
+                  ],
+                  "mean_pp": -16.4
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -7.8,
+                    3.1
+                  ],
+                  "mean_pp": -2.4
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -20.0,
+                    -8.5
+                  ],
+                  "mean_pp": -14.0
+                }
+              },
+              "targets": {
+                "fixed": 400,
+                "recursive": 448,
+                "steadlith_projected": 448
+              },
+              "within_gates": [
+                1.15
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 60.2,
+                "recursive": 46.2,
+                "steadlith_projected": 44.5
+              },
+              "new_length_ratio": 1.016,
+              "old_length_ratio": 1.017,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -21.8,
+                    -9.6
+                  ],
+                  "mean_pp": -15.7
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -7.0,
+                    2.9
+                  ],
+                  "mean_pp": -1.8
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -20.0,
+                    -8.5
+                  ],
+                  "mean_pp": -14.0
+                }
+              },
+              "targets": {
+                "fixed": 400,
+                "recursive": 448,
+                "steadlith_projected": 496
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 60.2,
+                "recursive": 46.6,
+                "steadlith_projected": 44.5
+              },
+              "new_length_ratio": 1.099,
+              "old_length_ratio": 1.097,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -21.8,
+                    -9.6
+                  ],
+                  "mean_pp": -15.7
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -6.2,
+                    2.0
+                  ],
+                  "mean_pp": -2.2
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -19.9,
+                    -7.5
+                  ],
+                  "mean_pp": -13.6
+                }
+              },
+              "targets": {
+                "fixed": 400,
+                "recursive": 496,
+                "steadlith_projected": 496
+              },
+              "within_gates": [
+                1.15,
+                1.1
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 59.3,
+                "recursive": 46.2,
+                "steadlith_projected": 44.5
+              },
+              "new_length_ratio": 1.138,
+              "old_length_ratio": 1.139,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -20.8,
+                    -8.7
+                  ],
+                  "mean_pp": -14.8
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -7.0,
+                    2.9
+                  ],
+                  "mean_pp": -1.8
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -19.0,
+                    -7.7
+                  ],
+                  "mean_pp": -13.0
+                }
+              },
+              "targets": {
+                "fixed": 448,
+                "recursive": 448,
+                "steadlith_projected": 496
+              },
+              "within_gates": [
+                1.15
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 59.3,
+                "recursive": 46.6,
+                "steadlith_projected": 44.5
+              },
+              "new_length_ratio": 1.138,
+              "old_length_ratio": 1.133,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -20.8,
+                    -8.7
+                  ],
+                  "mean_pp": -14.8
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -6.2,
+                    2.0
+                  ],
+                  "mean_pp": -2.2
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -19.1,
+                    -6.6
+                  ],
+                  "mean_pp": -12.6
+                }
+              },
+              "targets": {
+                "fixed": 448,
+                "recursive": 496,
+                "steadlith_projected": 496
+              },
+              "within_gates": [
+                1.15
+              ]
+            }
+          ]
+        },
+        {
+          "cdc_minus_fixed_range_pp": [
+            -15.7,
+            -14.2
+          ],
+          "cdc_minus_recursive_ci": {
+            "above_zero": 4,
+            "below_zero": 0,
+            "including_zero": 2,
+            "no_interval": 0
+          },
+          "cdc_minus_recursive_range_pp": [
+            -2.2,
+            6.0
+          ],
+          "conditions": 6,
+          "fixed_above_cdc": 6,
+          "fixed_above_recursive": 6,
+          "fixed_contrasts": 12,
+          "fixed_contrasts_with_ci_below_zero": 12,
+          "fixed_contrasts_with_ci_including_zero": 0,
+          "fixed_contrasts_with_ci_not_below_zero": [],
+          "fixed_highest": 6,
+          "gate": 1.1,
+          "recursive_minus_fixed_range_pp": [
+            -20.8,
+            -13.6
+          ],
+          "triples": [
+            {
+              "mean_recompute_pp": {
+                "fixed": 56.5,
+                "recursive": 36.6,
+                "steadlith_projected": 41.1
+              },
+              "new_length_ratio": 1.005,
+              "old_length_ratio": 1.009,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -22.0,
+                    -9.4
+                  ],
+                  "mean_pp": -15.3
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    0.3,
+                    8.9
+                  ],
+                  "mean_pp": 4.5
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -26.9,
+                    -13.3
+                  ],
+                  "mean_pp": -19.8
+                }
+              },
+              "targets": {
+                "fixed": 256,
+                "recursive": 304,
+                "steadlith_projected": 304
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 57.4,
+                "recursive": 38.3,
+                "steadlith_projected": 42.8
+              },
+              "new_length_ratio": 1.044,
+              "old_length_ratio": 1.059,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -20.5,
+                    -9.2
+                  ],
+                  "mean_pp": -14.7
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    0.3,
+                    9.1
+                  ],
+                  "mean_pp": 4.5
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -26.0,
+                    -12.9
+                  ],
+                  "mean_pp": -19.1
+                }
+              },
+              "targets": {
+                "fixed": 304,
+                "recursive": 352,
+                "steadlith_projected": 352
+              },
+              "within_gates": [
+                1.15,
+                1.1
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 57.4,
+                "recursive": 38.3,
+                "steadlith_projected": 43.3
+              },
+              "new_length_ratio": 1.095,
+              "old_length_ratio": 1.067,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -20.7,
+                    -8.4
+                  ],
+                  "mean_pp": -14.2
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    1.1,
+                    8.9
+                  ],
+                  "mean_pp": 4.9
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -26.0,
+                    -12.9
+                  ],
+                  "mean_pp": -19.1
+                }
+              },
+              "targets": {
+                "fixed": 304,
+                "recursive": 352,
+                "steadlith_projected": 400
+              },
+              "within_gates": [
+                1.15,
+                1.1
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 58.7,
+                "recursive": 37.9,
+                "steadlith_projected": 43.8
+              },
+              "new_length_ratio": 1.035,
+              "old_length_ratio": 1.042,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -21.6,
+                    -8.1
+                  ],
+                  "mean_pp": -14.9
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    1.8,
+                    10.1
+                  ],
+                  "mean_pp": 6.0
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -27.4,
+                    -14.6
+                  ],
+                  "mean_pp": -20.8
+                }
+              },
+              "targets": {
+                "fixed": 352,
+                "recursive": 400,
+                "steadlith_projected": 448
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 60.2,
+                "recursive": 46.2,
+                "steadlith_projected": 44.5
+              },
+              "new_length_ratio": 1.016,
+              "old_length_ratio": 1.017,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -21.8,
+                    -9.6
+                  ],
+                  "mean_pp": -15.7
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -7.0,
+                    2.9
+                  ],
+                  "mean_pp": -1.8
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -20.0,
+                    -8.5
+                  ],
+                  "mean_pp": -14.0
+                }
+              },
+              "targets": {
+                "fixed": 400,
+                "recursive": 448,
+                "steadlith_projected": 496
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 60.2,
+                "recursive": 46.6,
+                "steadlith_projected": 44.5
+              },
+              "new_length_ratio": 1.099,
+              "old_length_ratio": 1.097,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -21.8,
+                    -9.6
+                  ],
+                  "mean_pp": -15.7
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -6.2,
+                    2.0
+                  ],
+                  "mean_pp": -2.2
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -19.9,
+                    -7.5
+                  ],
+                  "mean_pp": -13.6
+                }
+              },
+              "targets": {
+                "fixed": 400,
+                "recursive": 496,
+                "steadlith_projected": 496
+              },
+              "within_gates": [
+                1.15,
+                1.1
+              ]
+            }
+          ]
+        },
+        {
+          "cdc_minus_fixed_range_pp": [
+            -15.7,
+            -14.9
+          ],
+          "cdc_minus_recursive_ci": {
+            "above_zero": 2,
+            "below_zero": 0,
+            "including_zero": 1,
+            "no_interval": 0
+          },
+          "cdc_minus_recursive_range_pp": [
+            -1.8,
+            6.0
+          ],
+          "conditions": 3,
+          "fixed_above_cdc": 3,
+          "fixed_above_recursive": 3,
+          "fixed_contrasts": 6,
+          "fixed_contrasts_with_ci_below_zero": 6,
+          "fixed_contrasts_with_ci_including_zero": 0,
+          "fixed_contrasts_with_ci_not_below_zero": [],
+          "fixed_highest": 3,
+          "gate": 1.05,
+          "recursive_minus_fixed_range_pp": [
+            -20.8,
+            -14.0
+          ],
+          "triples": [
+            {
+              "mean_recompute_pp": {
+                "fixed": 56.5,
+                "recursive": 36.6,
+                "steadlith_projected": 41.1
+              },
+              "new_length_ratio": 1.005,
+              "old_length_ratio": 1.009,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -22.0,
+                    -9.4
+                  ],
+                  "mean_pp": -15.3
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    0.3,
+                    8.9
+                  ],
+                  "mean_pp": 4.5
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -26.9,
+                    -13.3
+                  ],
+                  "mean_pp": -19.8
+                }
+              },
+              "targets": {
+                "fixed": 256,
+                "recursive": 304,
+                "steadlith_projected": 304
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 58.7,
+                "recursive": 37.9,
+                "steadlith_projected": 43.8
+              },
+              "new_length_ratio": 1.035,
+              "old_length_ratio": 1.042,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -21.6,
+                    -8.1
+                  ],
+                  "mean_pp": -14.9
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    1.8,
+                    10.1
+                  ],
+                  "mean_pp": 6.0
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -27.4,
+                    -14.6
+                  ],
+                  "mean_pp": -20.8
+                }
+              },
+              "targets": {
+                "fixed": 352,
+                "recursive": 400,
+                "steadlith_projected": 448
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 60.2,
+                "recursive": 46.2,
+                "steadlith_projected": 44.5
+              },
+              "new_length_ratio": 1.016,
+              "old_length_ratio": 1.017,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -21.8,
+                    -9.6
+                  ],
+                  "mean_pp": -15.7
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -7.0,
+                    2.9
+                  ],
+                  "mean_pp": -1.8
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -20.0,
+                    -8.5
+                  ],
+                  "mean_pp": -14.0
+                }
+              },
+              "targets": {
+                "fixed": 400,
+                "recursive": 448,
+                "steadlith_projected": 496
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            }
+          ]
+        }
+      ],
+      "language": "en",
+      "recompute_range_over_targets_pp": {
+        "fixed": [
+          56.5,
+          60.2
+        ],
+        "recursive": [
+          33.0,
+          46.6
+        ],
+        "steadlith_projected": [
+          41.1,
+          44.5
+        ]
+      }
+    },
+    {
+      "attempted": 16,
+      "by_target": {
+        "fixed": {
+          "256": {
+            "documents": 13,
+            "mean_recompute_pp": 66.1,
+            "new_chunk_p50": 256,
+            "old_chunk_p50": 256
+          },
+          "304": {
+            "documents": 13,
+            "mean_recompute_pp": 66.0,
+            "new_chunk_p50": 304,
+            "old_chunk_p50": 304
+          },
+          "352": {
+            "documents": 13,
+            "mean_recompute_pp": 65.6,
+            "new_chunk_p50": 352.0,
+            "old_chunk_p50": 352.0
+          },
+          "400": {
+            "documents": 13,
+            "mean_recompute_pp": 67.2,
+            "new_chunk_p50": 400,
+            "old_chunk_p50": 400
+          },
+          "448": {
+            "documents": 13,
+            "mean_recompute_pp": 68.7,
+            "new_chunk_p50": 448,
+            "old_chunk_p50": 448
+          },
+          "496": {
+            "documents": 13,
+            "mean_recompute_pp": 70.7,
+            "new_chunk_p50": 496,
+            "old_chunk_p50": 496
+          }
+        },
+        "recursive": {
+          "256": {
+            "documents": 13,
+            "mean_recompute_pp": 48.2,
+            "new_chunk_p50": 225,
+            "old_chunk_p50": 228.5
+          },
+          "304": {
+            "documents": 13,
+            "mean_recompute_pp": 48.9,
+            "new_chunk_p50": 257,
+            "old_chunk_p50": 264
+          },
+          "352": {
+            "documents": 13,
+            "mean_recompute_pp": 56.1,
+            "new_chunk_p50": 310,
+            "old_chunk_p50": 312.0
+          },
+          "400": {
+            "documents": 13,
+            "mean_recompute_pp": 59.1,
+            "new_chunk_p50": 352,
+            "old_chunk_p50": 359
+          },
+          "448": {
+            "documents": 13,
+            "mean_recompute_pp": 62.1,
+            "new_chunk_p50": 412.0,
+            "old_chunk_p50": 413
+          },
+          "496": {
+            "documents": 13,
+            "mean_recompute_pp": 63.2,
+            "new_chunk_p50": 456,
+            "old_chunk_p50": 466.5
+          }
+        },
+        "steadlith_projected": {
+          "256": {
+            "documents": 13,
+            "mean_recompute_pp": 52.2,
+            "new_chunk_p50": 236,
+            "old_chunk_p50": 233.0
+          },
+          "304": {
+            "documents": 13,
+            "mean_recompute_pp": 55.8,
+            "new_chunk_p50": 267,
+            "old_chunk_p50": 265.5
+          },
+          "352": {
+            "documents": 13,
+            "mean_recompute_pp": 55.7,
+            "new_chunk_p50": 327,
+            "old_chunk_p50": 331.0
+          },
+          "400": {
+            "documents": 13,
+            "mean_recompute_pp": 54.5,
+            "new_chunk_p50": 357.0,
+            "old_chunk_p50": 368
+          },
+          "448": {
+            "documents": 13,
+            "mean_recompute_pp": 64.3,
+            "new_chunk_p50": 419,
+            "old_chunk_p50": 415
+          },
+          "496": {
+            "documents": 13,
+            "mean_recompute_pp": 66.8,
+            "new_chunk_p50": 453,
+            "old_chunk_p50": 460.5
+          }
+        }
+      },
+      "cohort": "diagnostic",
+      "common_across_targets": 13,
+      "conditions_total": 216,
+      "excluded_document_ids": [
+        "zhwiki-144880",
+        "zhwiki-18615",
+        "zhwiki-48695"
+      ],
+      "fixed_minimum_above_maximum": {
+        "recursive": true,
+        "steadlith_projected": false
+      },
+      "gates": [
+        {
+          "cdc_minus_fixed_range_pp": [
+            -13.9,
+            -1.8
+          ],
+          "cdc_minus_recursive_ci": {
+            "above_zero": 1,
+            "below_zero": 0,
+            "including_zero": 13,
+            "no_interval": 0
+          },
+          "cdc_minus_recursive_range_pp": [
+            -4.6,
+            6.9
+          ],
+          "conditions": 14,
+          "fixed_above_cdc": 14,
+          "fixed_above_recursive": 14,
+          "fixed_contrasts": 28,
+          "fixed_contrasts_with_ci_below_zero": 7,
+          "fixed_contrasts_with_ci_including_zero": 21,
+          "fixed_contrasts_with_ci_not_below_zero": [
+            {
+              "ci95_pp": [
+                -23.2,
+                0.4
+              ],
+              "contrast": "CDC minus fixed",
+              "mean_pp": -10.3,
+              "targets": {
+                "fixed": 256,
+                "recursive": 304,
+                "steadlith_projected": 304
+              }
+            },
+            {
+              "ci95_pp": [
+                -22.3,
+                0.1
+              ],
+              "contrast": "CDC minus fixed",
+              "mean_pp": -10.3,
+              "targets": {
+                "fixed": 304,
+                "recursive": 352,
+                "steadlith_projected": 352
+              }
+            },
+            {
+              "ci95_pp": [
+                -23.2,
+                2.2
+              ],
+              "contrast": "recursive minus fixed",
+              "mean_pp": -9.9,
+              "targets": {
+                "fixed": 304,
+                "recursive": 352,
+                "steadlith_projected": 352
+              }
+            },
+            {
+              "ci95_pp": [
+                -21.8,
+                0.1
+              ],
+              "contrast": "CDC minus fixed",
+              "mean_pp": -10.0,
+              "targets": {
+                "fixed": 352,
+                "recursive": 352,
+                "steadlith_projected": 352
+              }
+            },
+            {
+              "ci95_pp": [
+                -22.5,
+                1.4
+              ],
+              "contrast": "recursive minus fixed",
+              "mean_pp": -9.5,
+              "targets": {
+                "fixed": 352,
+                "recursive": 352,
+                "steadlith_projected": 352
+              }
+            },
+            {
+              "ci95_pp": [
+                -21.8,
+                0.1
+              ],
+              "contrast": "CDC minus fixed",
+              "mean_pp": -10.0,
+              "targets": {
+                "fixed": 352,
+                "recursive": 400,
+                "steadlith_projected": 352
+              }
+            },
+            {
+              "ci95_pp": [
+                -19.3,
+                2.2
+              ],
+              "contrast": "recursive minus fixed",
+              "mean_pp": -6.6,
+              "targets": {
+                "fixed": 352,
+                "recursive": 400,
+                "steadlith_projected": 352
+              }
+            },
+            {
+              "ci95_pp": [
+                -19.3,
+                2.2
+              ],
+              "contrast": "recursive minus fixed",
+              "mean_pp": -6.6,
+              "targets": {
+                "fixed": 352,
+                "recursive": 400,
+                "steadlith_projected": 400
+              }
+            },
+            {
+              "ci95_pp": [
+                -20.7,
+                0.9
+              ],
+              "contrast": "recursive minus fixed",
+              "mean_pp": -8.1,
+              "targets": {
+                "fixed": 400,
+                "recursive": 400,
+                "steadlith_projected": 400
+              }
+            },
+            {
+              "ci95_pp": [
+                -9.2,
+                3.6
+              ],
+              "contrast": "CDC minus fixed",
+              "mean_pp": -2.9,
+              "targets": {
+                "fixed": 400,
+                "recursive": 448,
+                "steadlith_projected": 448
+              }
+            },
+            {
+              "ci95_pp": [
+                -17.7,
+                4.8
+              ],
+              "contrast": "recursive minus fixed",
+              "mean_pp": -5.1,
+              "targets": {
+                "fixed": 400,
+                "recursive": 448,
+                "steadlith_projected": 448
+              }
+            },
+            {
+              "ci95_pp": [
+                -11.0,
+                0.8
+              ],
+              "contrast": "CDC minus fixed",
+              "mean_pp": -4.4,
+              "targets": {
+                "fixed": 448,
+                "recursive": 448,
+                "steadlith_projected": 448
+              }
+            },
+            {
+              "ci95_pp": [
+                -19.6,
+                1.7
+              ],
+              "contrast": "recursive minus fixed",
+              "mean_pp": -6.6,
+              "targets": {
+                "fixed": 448,
+                "recursive": 448,
+                "steadlith_projected": 448
+              }
+            },
+            {
+              "ci95_pp": [
+                -16.0,
+                9.5
+              ],
+              "contrast": "CDC minus fixed",
+              "mean_pp": -1.8,
+              "targets": {
+                "fixed": 448,
+                "recursive": 448,
+                "steadlith_projected": 496
+              }
+            },
+            {
+              "ci95_pp": [
+                -19.6,
+                1.7
+              ],
+              "contrast": "recursive minus fixed",
+              "mean_pp": -6.6,
+              "targets": {
+                "fixed": 448,
+                "recursive": 448,
+                "steadlith_projected": 496
+              }
+            },
+            {
+              "ci95_pp": [
+                -11.0,
+                0.8
+              ],
+              "contrast": "CDC minus fixed",
+              "mean_pp": -4.4,
+              "targets": {
+                "fixed": 448,
+                "recursive": 496,
+                "steadlith_projected": 448
+              }
+            },
+            {
+              "ci95_pp": [
+                -19.8,
+                6.9
+              ],
+              "contrast": "recursive minus fixed",
+              "mean_pp": -5.4,
+              "targets": {
+                "fixed": 448,
+                "recursive": 496,
+                "steadlith_projected": 448
+              }
+            },
+            {
+              "ci95_pp": [
+                -16.0,
+                9.5
+              ],
+              "contrast": "CDC minus fixed",
+              "mean_pp": -1.8,
+              "targets": {
+                "fixed": 448,
+                "recursive": 496,
+                "steadlith_projected": 496
+              }
+            },
+            {
+              "ci95_pp": [
+                -19.8,
+                6.9
+              ],
+              "contrast": "recursive minus fixed",
+              "mean_pp": -5.4,
+              "targets": {
+                "fixed": 448,
+                "recursive": 496,
+                "steadlith_projected": 496
+              }
+            },
+            {
+              "ci95_pp": [
+                -15.7,
+                2.9
+              ],
+              "contrast": "CDC minus fixed",
+              "mean_pp": -3.8,
+              "targets": {
+                "fixed": 496,
+                "recursive": 496,
+                "steadlith_projected": 496
+              }
+            },
+            {
+              "ci95_pp": [
+                -20.7,
+                2.1
+              ],
+              "contrast": "recursive minus fixed",
+              "mean_pp": -7.5,
+              "targets": {
+                "fixed": 496,
+                "recursive": 496,
+                "steadlith_projected": 496
+              }
+            }
+          ],
+          "fixed_highest": 14,
+          "gate": 1.15,
+          "recursive_minus_fixed_range_pp": [
+            -17.9,
+            -5.1
+          ],
+          "triples": [
+            {
+              "mean_recompute_pp": {
+                "fixed": 66.1,
+                "recursive": 48.2,
+                "steadlith_projected": 52.2
+              },
+              "new_length_ratio": 1.138,
+              "old_length_ratio": 1.12,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -27.1,
+                    -3.5
+                  ],
+                  "mean_pp": -13.9
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -0.3,
+                    10.6
+                  ],
+                  "mean_pp": 4.0
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -30.5,
+                    -6.4
+                  ],
+                  "mean_pp": -17.9
+                }
+              },
+              "targets": {
+                "fixed": 256,
+                "recursive": 256,
+                "steadlith_projected": 256
+              },
+              "within_gates": [
+                1.15
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 66.1,
+                "recursive": 48.9,
+                "steadlith_projected": 52.2
+              },
+              "new_length_ratio": 1.089,
+              "old_length_ratio": 1.133,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -27.1,
+                    -3.5
+                  ],
+                  "mean_pp": -13.9
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -3.0,
+                    11.9
+                  ],
+                  "mean_pp": 3.4
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -31.0,
+                    -4.4
+                  ],
+                  "mean_pp": -17.3
+                }
+              },
+              "targets": {
+                "fixed": 256,
+                "recursive": 304,
+                "steadlith_projected": 256
+              },
+              "within_gates": [
+                1.15
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 66.1,
+                "recursive": 48.9,
+                "steadlith_projected": 55.8
+              },
+              "new_length_ratio": 1.043,
+              "old_length_ratio": 1.037,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -23.2,
+                    0.4
+                  ],
+                  "mean_pp": -10.3
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    0.3,
+                    16.9
+                  ],
+                  "mean_pp": 6.9
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -31.0,
+                    -4.4
+                  ],
+                  "mean_pp": -17.3
+                }
+              },
+              "targets": {
+                "fixed": 256,
+                "recursive": 304,
+                "steadlith_projected": 304
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 66.0,
+                "recursive": 56.1,
+                "steadlith_projected": 55.7
+              },
+              "new_length_ratio": 1.076,
+              "old_length_ratio": 1.089,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -22.3,
+                    0.1
+                  ],
+                  "mean_pp": -10.3
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -3.1,
+                    1.9
+                  ],
+                  "mean_pp": -0.4
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -23.2,
+                    2.2
+                  ],
+                  "mean_pp": -9.9
+                }
+              },
+              "targets": {
+                "fixed": 304,
+                "recursive": 352,
+                "steadlith_projected": 352
+              },
+              "within_gates": [
+                1.15,
+                1.1
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 65.6,
+                "recursive": 56.1,
+                "steadlith_projected": 55.7
+              },
+              "new_length_ratio": 1.135,
+              "old_length_ratio": 1.128,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -21.8,
+                    0.1
+                  ],
+                  "mean_pp": -10.0
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -3.1,
+                    1.9
+                  ],
+                  "mean_pp": -0.4
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -22.5,
+                    1.4
+                  ],
+                  "mean_pp": -9.5
+                }
+              },
+              "targets": {
+                "fixed": 352,
+                "recursive": 352,
+                "steadlith_projected": 352
+              },
+              "within_gates": [
+                1.15
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 65.6,
+                "recursive": 59.1,
+                "steadlith_projected": 55.7
+              },
+              "new_length_ratio": 1.076,
+              "old_length_ratio": 1.085,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -21.8,
+                    0.1
+                  ],
+                  "mean_pp": -10.0
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -12.8,
+                    2.7
+                  ],
+                  "mean_pp": -3.4
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -19.3,
+                    2.2
+                  ],
+                  "mean_pp": -6.6
+                }
+              },
+              "targets": {
+                "fixed": 352,
+                "recursive": 400,
+                "steadlith_projected": 352
+              },
+              "within_gates": [
+                1.15,
+                1.1
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 65.6,
+                "recursive": 59.1,
+                "steadlith_projected": 54.5
+              },
+              "new_length_ratio": 1.014,
+              "old_length_ratio": 1.045,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -24.0,
+                    -0.2
+                  ],
+                  "mean_pp": -11.1
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -11.9,
+                    0.5
+                  ],
+                  "mean_pp": -4.6
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -19.3,
+                    2.2
+                  ],
+                  "mean_pp": -6.6
+                }
+              },
+              "targets": {
+                "fixed": 352,
+                "recursive": 400,
+                "steadlith_projected": 400
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 67.2,
+                "recursive": 59.1,
+                "steadlith_projected": 54.5
+              },
+              "new_length_ratio": 1.136,
+              "old_length_ratio": 1.114,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -25.0,
+                    -2.3
+                  ],
+                  "mean_pp": -12.7
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -11.9,
+                    0.5
+                  ],
+                  "mean_pp": -4.6
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -20.7,
+                    0.9
+                  ],
+                  "mean_pp": -8.1
+                }
+              },
+              "targets": {
+                "fixed": 400,
+                "recursive": 400,
+                "steadlith_projected": 400
+              },
+              "within_gates": [
+                1.15
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 67.2,
+                "recursive": 62.1,
+                "steadlith_projected": 64.3
+              },
+              "new_length_ratio": 1.048,
+              "old_length_ratio": 1.038,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -9.2,
+                    3.6
+                  ],
+                  "mean_pp": -2.9
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -7.5,
+                    13.8
+                  ],
+                  "mean_pp": 2.2
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -17.7,
+                    4.8
+                  ],
+                  "mean_pp": -5.1
+                }
+              },
+              "targets": {
+                "fixed": 400,
+                "recursive": 448,
+                "steadlith_projected": 448
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 68.7,
+                "recursive": 62.1,
+                "steadlith_projected": 64.3
+              },
+              "new_length_ratio": 1.087,
+              "old_length_ratio": 1.085,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -11.0,
+                    0.8
+                  ],
+                  "mean_pp": -4.4
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -7.5,
+                    13.8
+                  ],
+                  "mean_pp": 2.2
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -19.6,
+                    1.7
+                  ],
+                  "mean_pp": -6.6
+                }
+              },
+              "targets": {
+                "fixed": 448,
+                "recursive": 448,
+                "steadlith_projected": 448
+              },
+              "within_gates": [
+                1.15,
+                1.1
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 68.7,
+                "recursive": 62.1,
+                "steadlith_projected": 66.8
+              },
+              "new_length_ratio": 1.1,
+              "old_length_ratio": 1.115,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -16.0,
+                    9.5
+                  ],
+                  "mean_pp": -1.8
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -0.6,
+                    11.3
+                  ],
+                  "mean_pp": 4.7
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -19.6,
+                    1.7
+                  ],
+                  "mean_pp": -6.6
+                }
+              },
+              "targets": {
+                "fixed": 448,
+                "recursive": 448,
+                "steadlith_projected": 496
+              },
+              "within_gates": [
+                1.15
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 68.7,
+                "recursive": 63.2,
+                "steadlith_projected": 64.3
+              },
+              "new_length_ratio": 1.088,
+              "old_length_ratio": 1.124,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -11.0,
+                    0.8
+                  ],
+                  "mean_pp": -4.4
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -11.6,
+                    14.6
+                  ],
+                  "mean_pp": 1.0
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -19.8,
+                    6.9
+                  ],
+                  "mean_pp": -5.4
+                }
+              },
+              "targets": {
+                "fixed": 448,
+                "recursive": 496,
+                "steadlith_projected": 448
+              },
+              "within_gates": [
+                1.15
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 68.7,
+                "recursive": 63.2,
+                "steadlith_projected": 66.8
+              },
+              "new_length_ratio": 1.018,
+              "old_length_ratio": 1.041,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -16.0,
+                    9.5
+                  ],
+                  "mean_pp": -1.8
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -0.7,
+                    9.6
+                  ],
+                  "mean_pp": 3.6
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -19.8,
+                    6.9
+                  ],
+                  "mean_pp": -5.4
+                }
+              },
+              "targets": {
+                "fixed": 448,
+                "recursive": 496,
+                "steadlith_projected": 496
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 70.7,
+                "recursive": 63.2,
+                "steadlith_projected": 66.8
+              },
+              "new_length_ratio": 1.095,
+              "old_length_ratio": 1.077,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -15.7,
+                    2.9
+                  ],
+                  "mean_pp": -3.8
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -0.7,
+                    9.6
+                  ],
+                  "mean_pp": 3.6
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -20.7,
+                    2.1
+                  ],
+                  "mean_pp": -7.5
+                }
+              },
+              "targets": {
+                "fixed": 496,
+                "recursive": 496,
+                "steadlith_projected": 496
+              },
+              "within_gates": [
+                1.15,
+                1.1
+              ]
+            }
+          ]
+        },
+        {
+          "cdc_minus_fixed_range_pp": [
+            -11.1,
+            -1.8
+          ],
+          "cdc_minus_recursive_ci": {
+            "above_zero": 1,
+            "below_zero": 0,
+            "including_zero": 7,
+            "no_interval": 0
+          },
+          "cdc_minus_recursive_range_pp": [
+            -4.6,
+            6.9
+          ],
+          "conditions": 8,
+          "fixed_above_cdc": 8,
+          "fixed_above_recursive": 8,
+          "fixed_contrasts": 16,
+          "fixed_contrasts_with_ci_below_zero": 2,
+          "fixed_contrasts_with_ci_including_zero": 14,
+          "fixed_contrasts_with_ci_not_below_zero": [
+            {
+              "ci95_pp": [
+                -23.2,
+                0.4
+              ],
+              "contrast": "CDC minus fixed",
+              "mean_pp": -10.3,
+              "targets": {
+                "fixed": 256,
+                "recursive": 304,
+                "steadlith_projected": 304
+              }
+            },
+            {
+              "ci95_pp": [
+                -22.3,
+                0.1
+              ],
+              "contrast": "CDC minus fixed",
+              "mean_pp": -10.3,
+              "targets": {
+                "fixed": 304,
+                "recursive": 352,
+                "steadlith_projected": 352
+              }
+            },
+            {
+              "ci95_pp": [
+                -23.2,
+                2.2
+              ],
+              "contrast": "recursive minus fixed",
+              "mean_pp": -9.9,
+              "targets": {
+                "fixed": 304,
+                "recursive": 352,
+                "steadlith_projected": 352
+              }
+            },
+            {
+              "ci95_pp": [
+                -21.8,
+                0.1
+              ],
+              "contrast": "CDC minus fixed",
+              "mean_pp": -10.0,
+              "targets": {
+                "fixed": 352,
+                "recursive": 400,
+                "steadlith_projected": 352
+              }
+            },
+            {
+              "ci95_pp": [
+                -19.3,
+                2.2
+              ],
+              "contrast": "recursive minus fixed",
+              "mean_pp": -6.6,
+              "targets": {
+                "fixed": 352,
+                "recursive": 400,
+                "steadlith_projected": 352
+              }
+            },
+            {
+              "ci95_pp": [
+                -19.3,
+                2.2
+              ],
+              "contrast": "recursive minus fixed",
+              "mean_pp": -6.6,
+              "targets": {
+                "fixed": 352,
+                "recursive": 400,
+                "steadlith_projected": 400
+              }
+            },
+            {
+              "ci95_pp": [
+                -9.2,
+                3.6
+              ],
+              "contrast": "CDC minus fixed",
+              "mean_pp": -2.9,
+              "targets": {
+                "fixed": 400,
+                "recursive": 448,
+                "steadlith_projected": 448
+              }
+            },
+            {
+              "ci95_pp": [
+                -17.7,
+                4.8
+              ],
+              "contrast": "recursive minus fixed",
+              "mean_pp": -5.1,
+              "targets": {
+                "fixed": 400,
+                "recursive": 448,
+                "steadlith_projected": 448
+              }
+            },
+            {
+              "ci95_pp": [
+                -11.0,
+                0.8
+              ],
+              "contrast": "CDC minus fixed",
+              "mean_pp": -4.4,
+              "targets": {
+                "fixed": 448,
+                "recursive": 448,
+                "steadlith_projected": 448
+              }
+            },
+            {
+              "ci95_pp": [
+                -19.6,
+                1.7
+              ],
+              "contrast": "recursive minus fixed",
+              "mean_pp": -6.6,
+              "targets": {
+                "fixed": 448,
+                "recursive": 448,
+                "steadlith_projected": 448
+              }
+            },
+            {
+              "ci95_pp": [
+                -16.0,
+                9.5
+              ],
+              "contrast": "CDC minus fixed",
+              "mean_pp": -1.8,
+              "targets": {
+                "fixed": 448,
+                "recursive": 496,
+                "steadlith_projected": 496
+              }
+            },
+            {
+              "ci95_pp": [
+                -19.8,
+                6.9
+              ],
+              "contrast": "recursive minus fixed",
+              "mean_pp": -5.4,
+              "targets": {
+                "fixed": 448,
+                "recursive": 496,
+                "steadlith_projected": 496
+              }
+            },
+            {
+              "ci95_pp": [
+                -15.7,
+                2.9
+              ],
+              "contrast": "CDC minus fixed",
+              "mean_pp": -3.8,
+              "targets": {
+                "fixed": 496,
+                "recursive": 496,
+                "steadlith_projected": 496
+              }
+            },
+            {
+              "ci95_pp": [
+                -20.7,
+                2.1
+              ],
+              "contrast": "recursive minus fixed",
+              "mean_pp": -7.5,
+              "targets": {
+                "fixed": 496,
+                "recursive": 496,
+                "steadlith_projected": 496
+              }
+            }
+          ],
+          "fixed_highest": 8,
+          "gate": 1.1,
+          "recursive_minus_fixed_range_pp": [
+            -17.3,
+            -5.1
+          ],
+          "triples": [
+            {
+              "mean_recompute_pp": {
+                "fixed": 66.1,
+                "recursive": 48.9,
+                "steadlith_projected": 55.8
+              },
+              "new_length_ratio": 1.043,
+              "old_length_ratio": 1.037,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -23.2,
+                    0.4
+                  ],
+                  "mean_pp": -10.3
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    0.3,
+                    16.9
+                  ],
+                  "mean_pp": 6.9
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -31.0,
+                    -4.4
+                  ],
+                  "mean_pp": -17.3
+                }
+              },
+              "targets": {
+                "fixed": 256,
+                "recursive": 304,
+                "steadlith_projected": 304
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 66.0,
+                "recursive": 56.1,
+                "steadlith_projected": 55.7
+              },
+              "new_length_ratio": 1.076,
+              "old_length_ratio": 1.089,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -22.3,
+                    0.1
+                  ],
+                  "mean_pp": -10.3
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -3.1,
+                    1.9
+                  ],
+                  "mean_pp": -0.4
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -23.2,
+                    2.2
+                  ],
+                  "mean_pp": -9.9
+                }
+              },
+              "targets": {
+                "fixed": 304,
+                "recursive": 352,
+                "steadlith_projected": 352
+              },
+              "within_gates": [
+                1.15,
+                1.1
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 65.6,
+                "recursive": 59.1,
+                "steadlith_projected": 55.7
+              },
+              "new_length_ratio": 1.076,
+              "old_length_ratio": 1.085,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -21.8,
+                    0.1
+                  ],
+                  "mean_pp": -10.0
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -12.8,
+                    2.7
+                  ],
+                  "mean_pp": -3.4
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -19.3,
+                    2.2
+                  ],
+                  "mean_pp": -6.6
+                }
+              },
+              "targets": {
+                "fixed": 352,
+                "recursive": 400,
+                "steadlith_projected": 352
+              },
+              "within_gates": [
+                1.15,
+                1.1
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 65.6,
+                "recursive": 59.1,
+                "steadlith_projected": 54.5
+              },
+              "new_length_ratio": 1.014,
+              "old_length_ratio": 1.045,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -24.0,
+                    -0.2
+                  ],
+                  "mean_pp": -11.1
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -11.9,
+                    0.5
+                  ],
+                  "mean_pp": -4.6
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -19.3,
+                    2.2
+                  ],
+                  "mean_pp": -6.6
+                }
+              },
+              "targets": {
+                "fixed": 352,
+                "recursive": 400,
+                "steadlith_projected": 400
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 67.2,
+                "recursive": 62.1,
+                "steadlith_projected": 64.3
+              },
+              "new_length_ratio": 1.048,
+              "old_length_ratio": 1.038,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -9.2,
+                    3.6
+                  ],
+                  "mean_pp": -2.9
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -7.5,
+                    13.8
+                  ],
+                  "mean_pp": 2.2
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -17.7,
+                    4.8
+                  ],
+                  "mean_pp": -5.1
+                }
+              },
+              "targets": {
+                "fixed": 400,
+                "recursive": 448,
+                "steadlith_projected": 448
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 68.7,
+                "recursive": 62.1,
+                "steadlith_projected": 64.3
+              },
+              "new_length_ratio": 1.087,
+              "old_length_ratio": 1.085,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -11.0,
+                    0.8
+                  ],
+                  "mean_pp": -4.4
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -7.5,
+                    13.8
+                  ],
+                  "mean_pp": 2.2
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -19.6,
+                    1.7
+                  ],
+                  "mean_pp": -6.6
+                }
+              },
+              "targets": {
+                "fixed": 448,
+                "recursive": 448,
+                "steadlith_projected": 448
+              },
+              "within_gates": [
+                1.15,
+                1.1
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 68.7,
+                "recursive": 63.2,
+                "steadlith_projected": 66.8
+              },
+              "new_length_ratio": 1.018,
+              "old_length_ratio": 1.041,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -16.0,
+                    9.5
+                  ],
+                  "mean_pp": -1.8
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -0.7,
+                    9.6
+                  ],
+                  "mean_pp": 3.6
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -19.8,
+                    6.9
+                  ],
+                  "mean_pp": -5.4
+                }
+              },
+              "targets": {
+                "fixed": 448,
+                "recursive": 496,
+                "steadlith_projected": 496
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 70.7,
+                "recursive": 63.2,
+                "steadlith_projected": 66.8
+              },
+              "new_length_ratio": 1.095,
+              "old_length_ratio": 1.077,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -15.7,
+                    2.9
+                  ],
+                  "mean_pp": -3.8
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -0.7,
+                    9.6
+                  ],
+                  "mean_pp": 3.6
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -20.7,
+                    2.1
+                  ],
+                  "mean_pp": -7.5
+                }
+              },
+              "targets": {
+                "fixed": 496,
+                "recursive": 496,
+                "steadlith_projected": 496
+              },
+              "within_gates": [
+                1.15,
+                1.1
+              ]
+            }
+          ]
+        },
+        {
+          "cdc_minus_fixed_range_pp": [
+            -11.1,
+            -1.8
+          ],
+          "cdc_minus_recursive_ci": {
+            "above_zero": 1,
+            "below_zero": 0,
+            "including_zero": 3,
+            "no_interval": 0
+          },
+          "cdc_minus_recursive_range_pp": [
+            -4.6,
+            6.9
+          ],
+          "conditions": 4,
+          "fixed_above_cdc": 4,
+          "fixed_above_recursive": 4,
+          "fixed_contrasts": 8,
+          "fixed_contrasts_with_ci_below_zero": 2,
+          "fixed_contrasts_with_ci_including_zero": 6,
+          "fixed_contrasts_with_ci_not_below_zero": [
+            {
+              "ci95_pp": [
+                -23.2,
+                0.4
+              ],
+              "contrast": "CDC minus fixed",
+              "mean_pp": -10.3,
+              "targets": {
+                "fixed": 256,
+                "recursive": 304,
+                "steadlith_projected": 304
+              }
+            },
+            {
+              "ci95_pp": [
+                -19.3,
+                2.2
+              ],
+              "contrast": "recursive minus fixed",
+              "mean_pp": -6.6,
+              "targets": {
+                "fixed": 352,
+                "recursive": 400,
+                "steadlith_projected": 400
+              }
+            },
+            {
+              "ci95_pp": [
+                -9.2,
+                3.6
+              ],
+              "contrast": "CDC minus fixed",
+              "mean_pp": -2.9,
+              "targets": {
+                "fixed": 400,
+                "recursive": 448,
+                "steadlith_projected": 448
+              }
+            },
+            {
+              "ci95_pp": [
+                -17.7,
+                4.8
+              ],
+              "contrast": "recursive minus fixed",
+              "mean_pp": -5.1,
+              "targets": {
+                "fixed": 400,
+                "recursive": 448,
+                "steadlith_projected": 448
+              }
+            },
+            {
+              "ci95_pp": [
+                -16.0,
+                9.5
+              ],
+              "contrast": "CDC minus fixed",
+              "mean_pp": -1.8,
+              "targets": {
+                "fixed": 448,
+                "recursive": 496,
+                "steadlith_projected": 496
+              }
+            },
+            {
+              "ci95_pp": [
+                -19.8,
+                6.9
+              ],
+              "contrast": "recursive minus fixed",
+              "mean_pp": -5.4,
+              "targets": {
+                "fixed": 448,
+                "recursive": 496,
+                "steadlith_projected": 496
+              }
+            }
+          ],
+          "fixed_highest": 4,
+          "gate": 1.05,
+          "recursive_minus_fixed_range_pp": [
+            -17.3,
+            -5.1
+          ],
+          "triples": [
+            {
+              "mean_recompute_pp": {
+                "fixed": 66.1,
+                "recursive": 48.9,
+                "steadlith_projected": 55.8
+              },
+              "new_length_ratio": 1.043,
+              "old_length_ratio": 1.037,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -23.2,
+                    0.4
+                  ],
+                  "mean_pp": -10.3
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    0.3,
+                    16.9
+                  ],
+                  "mean_pp": 6.9
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -31.0,
+                    -4.4
+                  ],
+                  "mean_pp": -17.3
+                }
+              },
+              "targets": {
+                "fixed": 256,
+                "recursive": 304,
+                "steadlith_projected": 304
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 65.6,
+                "recursive": 59.1,
+                "steadlith_projected": 54.5
+              },
+              "new_length_ratio": 1.014,
+              "old_length_ratio": 1.045,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -24.0,
+                    -0.2
+                  ],
+                  "mean_pp": -11.1
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -11.9,
+                    0.5
+                  ],
+                  "mean_pp": -4.6
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -19.3,
+                    2.2
+                  ],
+                  "mean_pp": -6.6
+                }
+              },
+              "targets": {
+                "fixed": 352,
+                "recursive": 400,
+                "steadlith_projected": 400
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 67.2,
+                "recursive": 62.1,
+                "steadlith_projected": 64.3
+              },
+              "new_length_ratio": 1.048,
+              "old_length_ratio": 1.038,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -9.2,
+                    3.6
+                  ],
+                  "mean_pp": -2.9
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -7.5,
+                    13.8
+                  ],
+                  "mean_pp": 2.2
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -17.7,
+                    4.8
+                  ],
+                  "mean_pp": -5.1
+                }
+              },
+              "targets": {
+                "fixed": 400,
+                "recursive": 448,
+                "steadlith_projected": 448
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 68.7,
+                "recursive": 63.2,
+                "steadlith_projected": 66.8
+              },
+              "new_length_ratio": 1.018,
+              "old_length_ratio": 1.041,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -16.0,
+                    9.5
+                  ],
+                  "mean_pp": -1.8
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -0.7,
+                    9.6
+                  ],
+                  "mean_pp": 3.6
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -19.8,
+                    6.9
+                  ],
+                  "mean_pp": -5.4
+                }
+              },
+              "targets": {
+                "fixed": 448,
+                "recursive": 496,
+                "steadlith_projected": 496
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            }
+          ]
+        }
+      ],
+      "language": "zh",
+      "recompute_range_over_targets_pp": {
+        "fixed": [
+          65.6,
+          70.7
+        ],
+        "recursive": [
+          48.2,
+          63.2
+        ],
+        "steadlith_projected": [
+          52.2,
+          66.8
+        ]
+      }
+    },
+    {
+      "attempted": 7,
+      "by_target": {
+        "fixed": {
+          "256": {
+            "documents": 7,
+            "mean_recompute_pp": 45.1,
+            "new_chunk_p50": 256,
+            "old_chunk_p50": 256.0
+          },
+          "304": {
+            "documents": 7,
+            "mean_recompute_pp": 45.0,
+            "new_chunk_p50": 304.0,
+            "old_chunk_p50": 304
+          },
+          "352": {
+            "documents": 7,
+            "mean_recompute_pp": 48.9,
+            "new_chunk_p50": 352.0,
+            "old_chunk_p50": 352.0
+          },
+          "400": {
+            "documents": 7,
+            "mean_recompute_pp": 47.9,
+            "new_chunk_p50": 400.0,
+            "old_chunk_p50": 400
+          },
+          "448": {
+            "documents": 7,
+            "mean_recompute_pp": 45.3,
+            "new_chunk_p50": 448,
+            "old_chunk_p50": 448
+          },
+          "496": {
+            "documents": 7,
+            "mean_recompute_pp": 51.9,
+            "new_chunk_p50": 496.0,
+            "old_chunk_p50": 496.0
+          }
+        },
+        "recursive": {
+          "256": {
+            "documents": 7,
+            "mean_recompute_pp": 22.0,
+            "new_chunk_p50": 221.5,
+            "old_chunk_p50": 217.5
+          },
+          "304": {
+            "documents": 7,
+            "mean_recompute_pp": 26.3,
+            "new_chunk_p50": 244,
+            "old_chunk_p50": 262
+          },
+          "352": {
+            "documents": 7,
+            "mean_recompute_pp": 37.4,
+            "new_chunk_p50": 284.0,
+            "old_chunk_p50": 313
+          },
+          "400": {
+            "documents": 7,
+            "mean_recompute_pp": 35.2,
+            "new_chunk_p50": 357.0,
+            "old_chunk_p50": 365
+          },
+          "448": {
+            "documents": 7,
+            "mean_recompute_pp": 36.6,
+            "new_chunk_p50": 363,
+            "old_chunk_p50": 385
+          },
+          "496": {
+            "documents": 7,
+            "mean_recompute_pp": 36.2,
+            "new_chunk_p50": 452,
+            "old_chunk_p50": 445
+          }
+        },
+        "steadlith_projected": {
+          "256": {
+            "documents": 7,
+            "mean_recompute_pp": 25.7,
+            "new_chunk_p50": 207,
+            "old_chunk_p50": 211
+          },
+          "304": {
+            "documents": 7,
+            "mean_recompute_pp": 32.1,
+            "new_chunk_p50": 241,
+            "old_chunk_p50": 236
+          },
+          "352": {
+            "documents": 7,
+            "mean_recompute_pp": 35.8,
+            "new_chunk_p50": 291.5,
+            "old_chunk_p50": 271
+          },
+          "400": {
+            "documents": 7,
+            "mean_recompute_pp": 38.9,
+            "new_chunk_p50": 314,
+            "old_chunk_p50": 316
+          },
+          "448": {
+            "documents": 7,
+            "mean_recompute_pp": 33.2,
+            "new_chunk_p50": 341,
+            "old_chunk_p50": 352
+          },
+          "496": {
+            "documents": 7,
+            "mean_recompute_pp": 44.1,
+            "new_chunk_p50": 403,
+            "old_chunk_p50": 399
+          }
+        }
+      },
+      "cohort": "diagnostic",
+      "common_across_targets": 7,
+      "conditions_total": 216,
+      "excluded_document_ids": [],
+      "fixed_minimum_above_maximum": {
+        "recursive": true,
+        "steadlith_projected": true
+      },
+      "gates": [
+        {
+          "cdc_minus_fixed_range_pp": [
+            -15.7,
+            -1.3
+          ],
+          "cdc_minus_recursive_ci": {
+            "above_zero": 0,
+            "below_zero": 0,
+            "including_zero": 10,
+            "no_interval": 0
+          },
+          "cdc_minus_recursive_range_pp": [
+            -3.4,
+            8.8
+          ],
+          "conditions": 10,
+          "fixed_above_cdc": 10,
+          "fixed_above_recursive": 10,
+          "fixed_contrasts": 20,
+          "fixed_contrasts_with_ci_below_zero": 7,
+          "fixed_contrasts_with_ci_including_zero": 13,
+          "fixed_contrasts_with_ci_not_below_zero": [
+            {
+              "ci95_pp": [
+                -31.8,
+                3.2
+              ],
+              "contrast": "CDC minus fixed",
+              "mean_pp": -13.0,
+              "targets": {
+                "fixed": 256,
+                "recursive": 304,
+                "steadlith_projected": 304
+              }
+            },
+            {
+              "ci95_pp": [
+                -47.1,
+                4.2
+              ],
+              "contrast": "recursive minus fixed",
+              "mean_pp": -18.8,
+              "targets": {
+                "fixed": 256,
+                "recursive": 304,
+                "steadlith_projected": 304
+              }
+            },
+            {
+              "ci95_pp": [
+                -13.0,
+                0.5
+              ],
+              "contrast": "CDC minus fixed",
+              "mean_pp": -6.1,
+              "targets": {
+                "fixed": 304,
+                "recursive": 352,
+                "steadlith_projected": 400
+              }
+            },
+            {
+              "ci95_pp": [
+                -26.4,
+                5.9
+              ],
+              "contrast": "recursive minus fixed",
+              "mean_pp": -7.7,
+              "targets": {
+                "fixed": 304,
+                "recursive": 352,
+                "steadlith_projected": 400
+              }
+            },
+            {
+              "ci95_pp": [
+                -34.8,
+                -0.0
+              ],
+              "contrast": "CDC minus fixed",
+              "mean_pp": -15.7,
+              "targets": {
+                "fixed": 352,
+                "recursive": 400,
+                "steadlith_projected": 448
+              }
+            },
+            {
+              "ci95_pp": [
+                -37.0,
+                2.6
+              ],
+              "contrast": "recursive minus fixed",
+              "mean_pp": -13.7,
+              "targets": {
+                "fixed": 352,
+                "recursive": 400,
+                "steadlith_projected": 448
+              }
+            },
+            {
+              "ci95_pp": [
+                -9.6,
+                -0.0
+              ],
+              "contrast": "CDC minus fixed",
+              "mean_pp": -4.9,
+              "targets": {
+                "fixed": 352,
+                "recursive": 400,
+                "steadlith_projected": 496
+              }
+            },
+            {
+              "ci95_pp": [
+                -37.0,
+                2.6
+              ],
+              "contrast": "recursive minus fixed",
+              "mean_pp": -13.7,
+              "targets": {
+                "fixed": 352,
+                "recursive": 400,
+                "steadlith_projected": 496
+              }
+            },
+            {
+              "ci95_pp": [
+                -34.8,
+                -0.0
+              ],
+              "contrast": "CDC minus fixed",
+              "mean_pp": -15.7,
+              "targets": {
+                "fixed": 352,
+                "recursive": 448,
+                "steadlith_projected": 448
+              }
+            },
+            {
+              "ci95_pp": [
+                -9.6,
+                -0.0
+              ],
+              "contrast": "CDC minus fixed",
+              "mean_pp": -4.9,
+              "targets": {
+                "fixed": 352,
+                "recursive": 448,
+                "steadlith_projected": 496
+              }
+            },
+            {
+              "ci95_pp": [
+                -8.7,
+                0.9
+              ],
+              "contrast": "CDC minus fixed",
+              "mean_pp": -3.8,
+              "targets": {
+                "fixed": 400,
+                "recursive": 400,
+                "steadlith_projected": 496
+              }
+            },
+            {
+              "ci95_pp": [
+                -36.9,
+                4.2
+              ],
+              "contrast": "recursive minus fixed",
+              "mean_pp": -12.6,
+              "targets": {
+                "fixed": 400,
+                "recursive": 400,
+                "steadlith_projected": 496
+              }
+            },
+            {
+              "ci95_pp": [
+                -8.7,
+                0.9
+              ],
+              "contrast": "CDC minus fixed",
+              "mean_pp": -3.8,
+              "targets": {
+                "fixed": 400,
+                "recursive": 448,
+                "steadlith_projected": 496
+              }
+            },
+            {
+              "ci95_pp": [
+                -8.7,
+                0.9
+              ],
+              "contrast": "CDC minus fixed",
+              "mean_pp": -3.8,
+              "targets": {
+                "fixed": 400,
+                "recursive": 496,
+                "steadlith_projected": 496
+              }
+            },
+            {
+              "ci95_pp": [
+                -31.0,
+                5.7
+              ],
+              "contrast": "recursive minus fixed",
+              "mean_pp": -11.6,
+              "targets": {
+                "fixed": 400,
+                "recursive": 496,
+                "steadlith_projected": 496
+              }
+            },
+            {
+              "ci95_pp": [
+                -6.4,
+                2.8
+              ],
+              "contrast": "CDC minus fixed",
+              "mean_pp": -1.3,
+              "targets": {
+                "fixed": 448,
+                "recursive": 496,
+                "steadlith_projected": 496
+              }
+            },
+            {
+              "ci95_pp": [
+                -29.8,
+                9.1
+              ],
+              "contrast": "recursive minus fixed",
+              "mean_pp": -9.1,
+              "targets": {
+                "fixed": 448,
+                "recursive": 496,
+                "steadlith_projected": 496
+              }
+            }
+          ],
+          "fixed_highest": 10,
+          "gate": 1.15,
+          "recursive_minus_fixed_range_pp": [
+            -18.8,
+            -7.7
+          ],
+          "triples": [
+            {
+              "mean_recompute_pp": {
+                "fixed": 45.1,
+                "recursive": 26.3,
+                "steadlith_projected": 32.1
+              },
+              "new_length_ratio": 1.062,
+              "old_length_ratio": 1.11,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -31.8,
+                    3.2
+                  ],
+                  "mean_pp": -13.0
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -4.6,
+                    19.7
+                  ],
+                  "mean_pp": 5.8
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -47.1,
+                    4.2
+                  ],
+                  "mean_pp": -18.8
+                }
+              },
+              "targets": {
+                "fixed": 256,
+                "recursive": 304,
+                "steadlith_projected": 304
+              },
+              "within_gates": [
+                1.15
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 45.0,
+                "recursive": 37.4,
+                "steadlith_projected": 38.9
+              },
+              "new_length_ratio": 1.106,
+              "old_length_ratio": 1.039,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -13.0,
+                    0.5
+                  ],
+                  "mean_pp": -6.1
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -8.3,
+                    14.8
+                  ],
+                  "mean_pp": 1.6
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -26.4,
+                    5.9
+                  ],
+                  "mean_pp": -7.7
+                }
+              },
+              "targets": {
+                "fixed": 304,
+                "recursive": 352,
+                "steadlith_projected": 400
+              },
+              "within_gates": [
+                1.15
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 48.9,
+                "recursive": 35.2,
+                "steadlith_projected": 33.2
+              },
+              "new_length_ratio": 1.047,
+              "old_length_ratio": 1.037,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -34.8,
+                    -0.0
+                  ],
+                  "mean_pp": -15.7
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -16.6,
+                    14.8
+                  ],
+                  "mean_pp": -2.1
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -37.0,
+                    2.6
+                  ],
+                  "mean_pp": -13.7
+                }
+              },
+              "targets": {
+                "fixed": 352,
+                "recursive": 400,
+                "steadlith_projected": 448
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 48.9,
+                "recursive": 35.2,
+                "steadlith_projected": 44.1
+              },
+              "new_length_ratio": 1.145,
+              "old_length_ratio": 1.134,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -9.6,
+                    -0.0
+                  ],
+                  "mean_pp": -4.9
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -6.2,
+                    33.5
+                  ],
+                  "mean_pp": 8.8
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -37.0,
+                    2.6
+                  ],
+                  "mean_pp": -13.7
+                }
+              },
+              "targets": {
+                "fixed": 352,
+                "recursive": 400,
+                "steadlith_projected": 496
+              },
+              "within_gates": [
+                1.15
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 48.9,
+                "recursive": 36.6,
+                "steadlith_projected": 33.2
+              },
+              "new_length_ratio": 1.065,
+              "old_length_ratio": 1.094,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -34.8,
+                    -0.0
+                  ],
+                  "mean_pp": -15.7
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -14.7,
+                    3.9
+                  ],
+                  "mean_pp": -3.4
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -24.3,
+                    -2.2
+                  ],
+                  "mean_pp": -12.3
+                }
+              },
+              "targets": {
+                "fixed": 352,
+                "recursive": 448,
+                "steadlith_projected": 448
+              },
+              "within_gates": [
+                1.15,
+                1.1
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 48.9,
+                "recursive": 36.6,
+                "steadlith_projected": 44.1
+              },
+              "new_length_ratio": 1.145,
+              "old_length_ratio": 1.134,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -9.6,
+                    -0.0
+                  ],
+                  "mean_pp": -4.9
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -2.9,
+                    21.4
+                  ],
+                  "mean_pp": 7.4
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -24.3,
+                    -2.2
+                  ],
+                  "mean_pp": -12.3
+                }
+              },
+              "targets": {
+                "fixed": 352,
+                "recursive": 448,
+                "steadlith_projected": 496
+              },
+              "within_gates": [
+                1.15
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 47.9,
+                "recursive": 35.2,
+                "steadlith_projected": 44.1
+              },
+              "new_length_ratio": 1.129,
+              "old_length_ratio": 1.096,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -8.7,
+                    0.9
+                  ],
+                  "mean_pp": -3.8
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -6.2,
+                    33.5
+                  ],
+                  "mean_pp": 8.8
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -36.9,
+                    4.2
+                  ],
+                  "mean_pp": -12.6
+                }
+              },
+              "targets": {
+                "fixed": 400,
+                "recursive": 400,
+                "steadlith_projected": 496
+              },
+              "within_gates": [
+                1.15
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 47.9,
+                "recursive": 36.6,
+                "steadlith_projected": 44.1
+              },
+              "new_length_ratio": 1.11,
+              "old_length_ratio": 1.039,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -8.7,
+                    0.9
+                  ],
+                  "mean_pp": -3.8
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -2.9,
+                    21.4
+                  ],
+                  "mean_pp": 7.4
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -24.7,
+                    -0.3
+                  ],
+                  "mean_pp": -11.2
+                }
+              },
+              "targets": {
+                "fixed": 400,
+                "recursive": 448,
+                "steadlith_projected": 496
+              },
+              "within_gates": [
+                1.15
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 47.9,
+                "recursive": 36.2,
+                "steadlith_projected": 44.1
+              },
+              "new_length_ratio": 1.13,
+              "old_length_ratio": 1.115,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -8.7,
+                    0.9
+                  ],
+                  "mean_pp": -3.8
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -8.3,
+                    28.1
+                  ],
+                  "mean_pp": 7.8
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -31.0,
+                    5.7
+                  ],
+                  "mean_pp": -11.6
+                }
+              },
+              "targets": {
+                "fixed": 400,
+                "recursive": 496,
+                "steadlith_projected": 496
+              },
+              "within_gates": [
+                1.15
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 45.3,
+                "recursive": 36.2,
+                "steadlith_projected": 44.1
+              },
+              "new_length_ratio": 1.122,
+              "old_length_ratio": 1.123,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -6.4,
+                    2.8
+                  ],
+                  "mean_pp": -1.3
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -8.3,
+                    28.1
+                  ],
+                  "mean_pp": 7.8
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -29.8,
+                    9.1
+                  ],
+                  "mean_pp": -9.1
+                }
+              },
+              "targets": {
+                "fixed": 448,
+                "recursive": 496,
+                "steadlith_projected": 496
+              },
+              "within_gates": [
+                1.15
+              ]
+            }
+          ]
+        },
+        {
+          "cdc_minus_fixed_range_pp": [
+            -15.7,
+            -15.7
+          ],
+          "cdc_minus_recursive_ci": {
+            "above_zero": 0,
+            "below_zero": 0,
+            "including_zero": 2,
+            "no_interval": 0
+          },
+          "cdc_minus_recursive_range_pp": [
+            -3.4,
+            -2.1
+          ],
+          "conditions": 2,
+          "fixed_above_cdc": 2,
+          "fixed_above_recursive": 2,
+          "fixed_contrasts": 4,
+          "fixed_contrasts_with_ci_below_zero": 3,
+          "fixed_contrasts_with_ci_including_zero": 1,
+          "fixed_contrasts_with_ci_not_below_zero": [
+            {
+              "ci95_pp": [
+                -34.8,
+                -0.0
+              ],
+              "contrast": "CDC minus fixed",
+              "mean_pp": -15.7,
+              "targets": {
+                "fixed": 352,
+                "recursive": 400,
+                "steadlith_projected": 448
+              }
+            },
+            {
+              "ci95_pp": [
+                -37.0,
+                2.6
+              ],
+              "contrast": "recursive minus fixed",
+              "mean_pp": -13.7,
+              "targets": {
+                "fixed": 352,
+                "recursive": 400,
+                "steadlith_projected": 448
+              }
+            },
+            {
+              "ci95_pp": [
+                -34.8,
+                -0.0
+              ],
+              "contrast": "CDC minus fixed",
+              "mean_pp": -15.7,
+              "targets": {
+                "fixed": 352,
+                "recursive": 448,
+                "steadlith_projected": 448
+              }
+            }
+          ],
+          "fixed_highest": 2,
+          "gate": 1.1,
+          "recursive_minus_fixed_range_pp": [
+            -13.7,
+            -12.3
+          ],
+          "triples": [
+            {
+              "mean_recompute_pp": {
+                "fixed": 48.9,
+                "recursive": 35.2,
+                "steadlith_projected": 33.2
+              },
+              "new_length_ratio": 1.047,
+              "old_length_ratio": 1.037,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -34.8,
+                    -0.0
+                  ],
+                  "mean_pp": -15.7
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -16.6,
+                    14.8
+                  ],
+                  "mean_pp": -2.1
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -37.0,
+                    2.6
+                  ],
+                  "mean_pp": -13.7
+                }
+              },
+              "targets": {
+                "fixed": 352,
+                "recursive": 400,
+                "steadlith_projected": 448
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            },
+            {
+              "mean_recompute_pp": {
+                "fixed": 48.9,
+                "recursive": 36.6,
+                "steadlith_projected": 33.2
+              },
+              "new_length_ratio": 1.065,
+              "old_length_ratio": 1.094,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -34.8,
+                    -0.0
+                  ],
+                  "mean_pp": -15.7
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -14.7,
+                    3.9
+                  ],
+                  "mean_pp": -3.4
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -24.3,
+                    -2.2
+                  ],
+                  "mean_pp": -12.3
+                }
+              },
+              "targets": {
+                "fixed": 352,
+                "recursive": 448,
+                "steadlith_projected": 448
+              },
+              "within_gates": [
+                1.15,
+                1.1
+              ]
+            }
+          ]
+        },
+        {
+          "cdc_minus_fixed_range_pp": [
+            -15.7,
+            -15.7
+          ],
+          "cdc_minus_recursive_ci": {
+            "above_zero": 0,
+            "below_zero": 0,
+            "including_zero": 1,
+            "no_interval": 0
+          },
+          "cdc_minus_recursive_range_pp": [
+            -2.1,
+            -2.1
+          ],
+          "conditions": 1,
+          "fixed_above_cdc": 1,
+          "fixed_above_recursive": 1,
+          "fixed_contrasts": 2,
+          "fixed_contrasts_with_ci_below_zero": 1,
+          "fixed_contrasts_with_ci_including_zero": 1,
+          "fixed_contrasts_with_ci_not_below_zero": [
+            {
+              "ci95_pp": [
+                -34.8,
+                -0.0
+              ],
+              "contrast": "CDC minus fixed",
+              "mean_pp": -15.7,
+              "targets": {
+                "fixed": 352,
+                "recursive": 400,
+                "steadlith_projected": 448
+              }
+            },
+            {
+              "ci95_pp": [
+                -37.0,
+                2.6
+              ],
+              "contrast": "recursive minus fixed",
+              "mean_pp": -13.7,
+              "targets": {
+                "fixed": 352,
+                "recursive": 400,
+                "steadlith_projected": 448
+              }
+            }
+          ],
+          "fixed_highest": 1,
+          "gate": 1.05,
+          "recursive_minus_fixed_range_pp": [
+            -13.7,
+            -13.7
+          ],
+          "triples": [
+            {
+              "mean_recompute_pp": {
+                "fixed": 48.9,
+                "recursive": 35.2,
+                "steadlith_projected": 33.2
+              },
+              "new_length_ratio": 1.047,
+              "old_length_ratio": 1.037,
+              "paired_pp": {
+                "CDC minus fixed": {
+                  "ci95_pp": [
+                    -34.8,
+                    -0.0
+                  ],
+                  "mean_pp": -15.7
+                },
+                "CDC minus recursive": {
+                  "ci95_pp": [
+                    -16.6,
+                    14.8
+                  ],
+                  "mean_pp": -2.1
+                },
+                "recursive minus fixed": {
+                  "ci95_pp": [
+                    -37.0,
+                    2.6
+                  ],
+                  "mean_pp": -13.7
+                }
+              },
+              "targets": {
+                "fixed": 352,
+                "recursive": 400,
+                "steadlith_projected": 448
+              },
+              "within_gates": [
+                1.15,
+                1.1,
+                1.05
+              ]
+            }
+          ]
+        }
+      ],
+      "language": "en",
+      "recompute_range_over_targets_pp": {
+        "fixed": [
+          45.0,
+          51.9
+        ],
+        "recursive": [
+          22.0,
+          37.4
+        ],
+        "steadlith_projected": [
+          25.7,
+          44.1
+        ]
+      }
+    }
+  ],
+  "inputs": {
+    "grid_code_sha256": {
+      "scripts/basic_length_sensitivity.py": "2ed01fa8c653137fb890ddd8f9c1ce28b9e07ed09f350c8e3c7cf14e9b59a9e9",
+      "scripts/chunking_pilot.py": "6c61ba0dd450105999b140c0b49b06294e72c3f09fcc0e85d9e29fbf558904a5",
+      "scripts/dense_retrieval.py": "af16f26351179791e0a50cb5b7643128c034562e4a16bcad377d1b85362d435f",
+      "scripts/length_calibration.py": "568df8c78bb7e7813860061daea523d9b6dab94609587dec18cf930de518be60",
+      "scripts/paper_summary.py": "558ce778f740bae5fcc562e9ceb0e01ff0501788309ccda61dd65e468271d0ec",
+      "scripts/review_sensitivity.py": "8bb736e31e4c22875cdf8aae86370c1c200fe1f44bc3a2def251d6b9ad938b9b",
+      "scripts/steadlith_adapter.py": "480b851278d3fdd4af56f5556de46106e7e22339b6fd47b7b06bd2174f037b23"
+    },
+    "grid_schema": "review_sensitivity_grid_v1",
+    "manifest_sha256": "07114932440d61a1ef1b8c6d8c86a32a816e9817af0da1444732ebbfb40f140e",
+    "plan": "configs/review_sensitivity_001.json",
+    "plan_sha256": "504cf4e9a6b70140de137a4cdf7edd5564b22b1550f0d772909daf0e412aa09f",
+    "renderer_sha256": {
+      "scripts/review_sensitivity_report.py": "27d600fa9842d9bd4d78ec24c2af7d69fd80990467a66708ea437b240df30f11"
+    },
+    "rows": {
+      "failures_match_summary": true,
+      "recorded": 2717,
+      "statuses": {
+        "failed": 37,
+        "success": 2680
+      },
+      "verified": 2717
+    },
+    "run": "runs/review_sensitivity_grid_001",
+    "summary_schema": "review_sensitivity_grid_result_v1",
+    "summary_sha256": "a8a73c2deab04c82e9fe1f195c4e514cfe6cedfdb1c9322641755aca784e3062"
+  },
+  "labels_read": false,
+  "manifest_flags": {
+    "final_held_out_used": false,
+    "human_gold": false,
+    "labels_read": false,
+    "model_called": false,
+    "status": "success"
+  },
+  "metric_version": "v0.2",
+  "model_calls": false,
+  "overlap": [
+    {
+      "cohort": "primary",
+      "common_success_documents": 58,
+      "documents": 62,
+      "full_new_input_ratio_overlap_vs_fixed": 1.242,
+      "language": "zh",
+      "mean_recompute_pp": {
+        "fixed": 67.1,
+        "fixed_overlap": 68.1
+      },
+      "miss_input_ratio_overlap_vs_fixed": 1.256,
+      "overlap_failures": [],
+      "overlap_successes": 62,
+      "paired_pp": {
+        "overlap minus fixed": {
+          "ci95_pp": [
+            -0.5,
+            2.5
+          ],
+          "documents": 62,
+          "mean_pp": 1.0
+        },
+        "recursive minus overlap": {
+          "ci95_pp": [
+            -20.8,
+            -7.6
+          ],
+          "documents": 58,
+          "mean_pp": -14.0
+        },
+        "steadlith_projected minus overlap": {
+          "ci95_pp": [
+            -22.4,
+            -9.4
+          ],
+          "documents": 58,
+          "mean_pp": -15.7
+        }
+      }
+    },
+    {
+      "cohort": "primary",
+      "common_success_documents": 58,
+      "documents": 58,
+      "full_new_input_ratio_overlap_vs_fixed": 1.255,
+      "language": "en",
+      "mean_recompute_pp": {
+        "fixed": 57.4,
+        "fixed_overlap": 57.0
+      },
+      "miss_input_ratio_overlap_vs_fixed": 1.238,
+      "overlap_failures": [],
+      "overlap_successes": 58,
+      "paired_pp": {
+        "overlap minus fixed": {
+          "ci95_pp": [
+            -2.1,
+            1.1
+          ],
+          "documents": 58,
+          "mean_pp": -0.4
+        },
+        "recursive minus overlap": {
+          "ci95_pp": [
+            -25.9,
+            -12.5
+          ],
+          "documents": 58,
+          "mean_pp": -19.2
+        },
+        "steadlith_projected minus overlap": {
+          "ci95_pp": [
+            -20.3,
+            -8.7
+          ],
+          "documents": 58,
+          "mean_pp": -14.2
+        }
+      }
+    },
+    {
+      "cohort": "diagnostic",
+      "common_success_documents": 16,
+      "documents": 16,
+      "full_new_input_ratio_overlap_vs_fixed": 1.247,
+      "language": "zh",
+      "mean_recompute_pp": {
+        "fixed": 70.8,
+        "fixed_overlap": 72.3
+      },
+      "miss_input_ratio_overlap_vs_fixed": 1.253,
+      "overlap_failures": [],
+      "overlap_successes": 16,
+      "paired_pp": {
+        "overlap minus fixed": {
+          "ci95_pp": [
+            -1.8,
+            5.0
+          ],
+          "documents": 16,
+          "mean_pp": 1.4
+        },
+        "recursive minus overlap": {
+          "ci95_pp": [
+            -20.4,
+            -2.0
+          ],
+          "documents": 16,
+          "mean_pp": -9.9
+        },
+        "steadlith_projected minus overlap": {
+          "ci95_pp": [
+            -20.7,
+            -3.6
+          ],
+          "documents": 16,
+          "mean_pp": -11.6
+        }
+      }
+    },
+    {
+      "cohort": "diagnostic",
+      "common_success_documents": 7,
+      "documents": 7,
+      "full_new_input_ratio_overlap_vs_fixed": 1.249,
+      "language": "en",
+      "mean_recompute_pp": {
+        "fixed": 45.0,
+        "fixed_overlap": 46.4
+      },
+      "miss_input_ratio_overlap_vs_fixed": 1.271,
+      "overlap_failures": [],
+      "overlap_successes": 7,
+      "paired_pp": {
+        "overlap minus fixed": {
+          "ci95_pp": [
+            -2.3,
+            5.4
+          ],
+          "documents": 7,
+          "mean_pp": 1.3
+        },
+        "recursive minus overlap": {
+          "ci95_pp": [
+            -36.2,
+            6.1
+          ],
+          "documents": 7,
+          "mean_pp": -11.1
+        },
+        "steadlith_projected minus overlap": {
+          "ci95_pp": [
+            -26.4,
+            1.5
+          ],
+          "documents": 7,
+          "mean_pp": -10.5
+        }
+      }
+    }
+  ],
+  "primary_totals": {
+    "1.05": {
+      "cdc_minus_recursive_ci_above_zero": 4,
+      "cdc_minus_recursive_ci_below_zero": 0,
+      "conditions": 7,
+      "fixed_contrasts": 14,
+      "fixed_contrasts_with_ci_below_zero": 14,
+      "fixed_contrasts_with_ci_including_zero": 0,
+      "fixed_highest": 7
+    },
+    "1.1": {
+      "cdc_minus_recursive_ci_above_zero": 7,
+      "cdc_minus_recursive_ci_below_zero": 0,
+      "conditions": 13,
+      "fixed_contrasts": 26,
+      "fixed_contrasts_with_ci_below_zero": 26,
+      "fixed_contrasts_with_ci_including_zero": 0,
+      "fixed_highest": 13
+    },
+    "1.15": {
+      "cdc_minus_recursive_ci_above_zero": 13,
+      "cdc_minus_recursive_ci_below_zero": 0,
+      "conditions": 29,
+      "fixed_contrasts": 58,
+      "fixed_contrasts_with_ci_below_zero": 57,
+      "fixed_contrasts_with_ci_including_zero": 1,
+      "fixed_highest": 29
+    }
+  },
+  "protocol_version": "v0.9",
+  "retrieval_run": false,
+  "schema": "review_sensitivity_report_v1"
+}

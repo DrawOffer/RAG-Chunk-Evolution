@@ -1,0 +1,116 @@
+{
+  "code_sha256": {
+    "scripts/basic_length_sensitivity.py": "2ed01fa8c653137fb890ddd8f9c1ce28b9e07ed09f350c8e3c7cf14e9b59a9e9",
+    "scripts/chunking_pilot.py": "6c61ba0dd450105999b140c0b49b06294e72c3f09fcc0e85d9e29fbf558904a5",
+    "scripts/dense_retrieval.py": "af16f26351179791e0a50cb5b7643128c034562e4a16bcad377d1b85362d435f",
+    "scripts/length_calibration.py": "568df8c78bb7e7813860061daea523d9b6dab94609587dec18cf930de518be60",
+    "scripts/paper_summary.py": "558ce778f740bae5fcc562e9ceb0e01ff0501788309ccda61dd65e468271d0ec",
+    "scripts/review_sensitivity.py": "871fa15cefd8334c3282b7296ac7875c88a14ef40dc629fc65e04b7e3a9b8aae",
+    "scripts/steadlith_adapter.py": "480b851278d3fdd4af56f5556de46106e7e22339b6fd47b7b06bd2174f037b23"
+  },
+  "folders": {
+    "fixed_overlap_64/batch3_primary": {
+      "failures": [
+        [
+          "zhwiki-631739",
+          "steadlith_projected"
+        ],
+        [
+          "zhwiki-24386",
+          "steadlith_projected"
+        ]
+      ],
+      "manifest_sha256": "49631cb2fb57118c97c686c8c4f54a59a04af400749c39b18704a306643368a1"
+    },
+    "fixed_overlap_64/comparison": {
+      "failures": [
+        [
+          "zhwiki-97710",
+          "steadlith_projected"
+        ]
+      ],
+      "manifest_sha256": "123586c6b88c4b6b2ccf5de2123f89eb53036e0d163e9dfba1e64962875d16b4"
+    },
+    "fixed_overlap_64/supplement_primary": {
+      "failures": [
+        [
+          "zhwiki-43886",
+          "steadlith_projected"
+        ]
+      ],
+      "manifest_sha256": "abfa7be5cec2daaf9bf0a483014c401463a5faa4b3b45ec9d55ae5ce199602f5"
+    },
+    "step_down/batch3_primary": {
+      "failures": [
+        [
+          "zhwiki-631739",
+          "steadlith_projected"
+        ],
+        [
+          "zhwiki-185812",
+          "steadlith_projected"
+        ],
+        [
+          "zhwiki-24386",
+          "steadlith_projected"
+        ]
+      ],
+      "manifest_sha256": "420c61fddda0ae9bfa32a58d7057a668f407b87784f9be1930ead1fe00442e28"
+    },
+    "step_down/comparison": {
+      "failures": [
+        [
+          "zhwiki-97710",
+          "steadlith_projected"
+        ],
+        [
+          "zhwiki-68653",
+          "steadlith_projected"
+        ]
+      ],
+      "manifest_sha256": "05b353e8cea09f5d32a50b4a07841d4b8b8c49a6704ca40fd8334a2d0eefdc06"
+    },
+    "step_down/supplement_primary": {
+      "failures": [
+        [
+          "zhwiki-43886",
+          "steadlith_projected"
+        ]
+      ],
+      "manifest_sha256": "a2946a238a4fe046d5ac3e2f5fc1ba37a5cdcb0fb5cfcb2594a6b1e905664320"
+    },
+    "step_up/batch3_primary": {
+      "failures": [
+        [
+          "zhwiki-631739",
+          "steadlith_projected"
+        ],
+        [
+          "zhwiki-24386",
+          "steadlith_projected"
+        ]
+      ],
+      "manifest_sha256": "f8f4b629db73bba9a64e7c9d4b88466dfb2ad73a41be52c2eb8976a533f5b979"
+    },
+    "step_up/comparison": {
+      "failures": [
+        [
+          "zhwiki-97710",
+          "steadlith_projected"
+        ]
+      ],
+      "manifest_sha256": "10552946f2ea7745c07f2a6a421ab99ac8dec59db5a00a01a2bac84d4d21ea3e"
+    },
+    "step_up/supplement_primary": {
+      "failures": [
+        [
+          "zhwiki-43886",
+          "steadlith_projected"
+        ]
+      ],
+      "manifest_sha256": "7ca56bb081e821116a6aa697c1626b714e34ed435d0149c674fd9f81948f5a0c"
+    }
+  },
+  "plan_sha256": "504cf4e9a6b70140de137a4cdf7edd5564b22b1550f0d772909daf0e412aa09f",
+  "schema": "review_sensitivity_chunks_v1"
+}

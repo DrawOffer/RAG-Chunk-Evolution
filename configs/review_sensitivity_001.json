@@ -1,0 +1,121 @@
+{
+  "batches": [
+    {
+      "chunking": "runs/supplement_comparison_005_source_uncertain_diagnostic",
+      "chunking_manifest_sha256": "55c6426ace4c06426aec2f37631b1d3eebd21b00e99089fbc0459251381732ed",
+      "name": "batch3_diagnostic",
+      "retrieval": "runs/supplement_retrieval_005_source_uncertain_diagnostic",
+      "retrieval_manifest_sha256": "35a07d7097bfc5f23d3fcb82673a45083cef73ad315ee256bd2f8c1acca7291f",
+      "role": "diagnostic"
+    },
+    {
+      "chunking": "runs/supplement_comparison_005_primary_ai_consistent",
+      "chunking_manifest_sha256": "498278df087e601a3f8c5f65e363a2565a4f6d9b35d9f6830e8314352e580726",
+      "name": "batch3_primary",
+      "retrieval": "runs/supplement_retrieval_005_primary_ai_consistent",
+      "retrieval_manifest_sha256": "6e2146af4089fd99bb181d4b492256ae0c8655eee9759ddfcc7bc241c1e7896c",
+      "role": "primary"
+    },
+    {
+      "chunking": "runs/comparison_002",
+      "chunking_manifest_sha256": "67286537d9c0dd9c0694a2e7f6f5e24e44b15c23d50f00d20d2798ef38fc6f47",
+      "name": "comparison",
+      "retrieval": "runs/dense_retrieval_002",
+      "retrieval_manifest_sha256": "43f3ef3c82670225df1210ad77e770e1736b08de0a2433489564563d661bf2be",
+      "role": "primary"
+    },
+    {
+      "chunking": "runs/supplement_comparison_001_source_uncertain_diagnostic",
+      "chunking_manifest_sha256": "4fece96df2f06efe143264738562373e16f4be52ad5ad0586f7bc5a89deb8bd8",
+      "name": "supplement_diagnostic",
+      "retrieval": "runs/supplement_retrieval_001_source_uncertain_diagnostic",
+      "retrieval_manifest_sha256": "241e9120fc2adb4eb5b64594acf776d4239e48a7b59768953003527f5b1313fe",
+      "role": "diagnostic"
+    },
+    {
+      "chunking": "runs/supplement_comparison_001_primary_ai_consistent",
+      "chunking_manifest_sha256": "f6fc4beca84d0a170c7a40d23b4503495c42feb71103e7cfdca5e2489d0c71d4",
+      "name": "supplement_primary",
+      "retrieval": "runs/supplement_retrieval_001_primary_ai_consistent",
+      "retrieval_manifest_sha256": "92e7ec02b1a9010e1a733ff55f6ccf0c61a15e0a8e1a22a8ad2670875bfa1e14",
+      "role": "primary"
+    }
+  ],
+  "controls": [
+    "Grid rows at the frozen targets must reproduce the paper_summary_002 per-article recompute fraction and status.",
+    "Every successful condition must pass the no-edit control (zero recomputation).",
+    "In fixed_overlap_64 the recursive and CDC chunks equal the frozen chunks; their retrieval rows must reproduce the frozen per-label evidence recall, which checks the execution environment. A mismatch is reported, not hidden."
+  ],
+  "date": "2026-10-19",
+  "final_held_out_used": false,
+  "frozen_before": "Written before any new chunking, cost or retrieval result of this plan was computed. The already published 24-article cost grid (basic_experiments_001) was known; no new number informed the choices below.",
+  "frozen_settings": {
+    "fixed": 304,
+    "recursive": 400,
+    "steadlith_projected": 352
+  },
+  "human_gold": false,
+  "labels_modified": false,
+  "metric_version": "v0.2",
+  "overlap": {
+    "method": "fixed",
+    "overlap_tokens": 64,
+    "rule": "Windows of at most 304 content tokens; each later window starts at the token boundary that leaves at most 64 tokens shared with the previous window; payloads are exact source slices.",
+    "source": "docs/research_protocol.md v0.9 section 4 lists overlap=64 as the deferred sensitivity setting.",
+    "target": 304
+  },
+  "paper_summary": {
+    "manifest": "runs/paper_summary_002/manifest.json",
+    "manifest_sha256": "11010180e12772ba1ca63dfe7d09465214028a19379e5581721df8cea13a373e",
+    "summary_sha256": "5bfeecc9ef6f1b0ff9ebc87ec8156b51221a3864f2d84017bdf3af330b7a4615"
+  },
+  "protocol_version": "v0.9",
+  "purpose": "Camera-ready revision of AIBDCC 2026-C060: reviewer 2 comment 1 (length matching), reviewer 1 comments (a) and (d) (recall beyond the frozen setting; overlapping fixed-size windows).",
+  "reporting": "All conditions, failures and NA are reported; nothing is retuned after results; results are descriptive sensitivity evidence on a development sample.",
+  "retrieval_conditions": {
+    "fixed_overlap_64": {
+      "fixed": {
+        "overlap_tokens": 64,
+        "target": 304
+      },
+      "recursive": 400,
+      "steadlith_projected": 352
+    },
+    "rule": "One grid step (48 tokens) below and above each method's frozen target, plus fixed-size overlap 64 with the other two methods at frozen settings. Primary cohort only, same per-batch pools, frozen questions and labels, BGE-M3 revision 5617a9f on Apple MPS float32, batch 4, budget 2048, candidate cap 100.",
+    "step_down": {
+      "fixed": 256,
+      "recursive": 352,
+      "steadlith_projected": 304
+    },
+    "step_up": {
+      "fixed": 352,
+      "recursive": 448,
+      "steadlith_projected": 400
+    }
+  },
+  "schema": "review_sensitivity_plan_v1",
+  "sensitivity": {
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 20260911,
+    "gate_rule": "Document-balanced median chunk length (median over articles of each article's median), max/min across the three methods, applied to both old and new versions.",
+    "hard_content_limit": 512,
+    "length_ratio_gate": 1.15,
+    "overlap": 0,
+    "selection": "No best-score selection. Every target triple is reported; comparisons use the same successful articles.",
+    "source": "Same targets and gate as configs/basic_experiments_001.json, applied to all 143 paper articles instead of 24.",
+    "stricter_gates": [
+      1.1,
+      1.05
+    ],
+    "targets": [
+      256,
+      304,
+      352,
+      400,
+      448,
+      496
+    ],
+    "unit": "original_document"
+  },
+  "tokenizer_config": "configs/wikipedia_bilingual_001.json"
+}
