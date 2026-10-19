@@ -59,20 +59,22 @@ def save(fig, path):
 # ---------------------------------------------------------------- tables
 def table1(summary):
     rows = {(t["language"], t["method"]): t for t in summary["primary"]["table1_common"]}
-    failures = {(t["language"], t["method"]): t["chunk_failures"] for t in summary["primary"]["table1_full"]}
-    total_failures = sum(failures.values())
+    full = {(t["language"], t["method"]): t for t in summary["primary"]["table1_full"]}
+    total_failures = sum(t["chunk_failures"] for t in full.values())
     lines = [r"\begin{table}[t]", r"\centering", r"\caption{Mean recompute fraction and evidence recall@2048 "
-             r"on the primary common-success cohort. Frozen parameters "
-             rf"(fixed 304, recursive 400, CDC 176--352 tokens). CDC failed on {total_failures} Chinese articles; "
+             r"on the primary common-success cohort ($n$ articles). Frozen parameters "
+             r"(non-overlapping fixed 304, recursive 400, CDC 176--352 tokens). Succ.: articles chunked "
+             rf"successfully out of all primary articles. CDC failed on {total_failures} Chinese articles; "
              r"those runs are retained as NA.}",
-             r"\label{tab:main}", r"\footnotesize", r"\setlength{\tabcolsep}{4pt}",
-             r"\begin{tabular}{llrrrr}", r"\toprule",
-             r"Lang. & Chunker & $n$ & Recomp.\ (\%) & Recall (\%) & Med.\ len. \\", r"\midrule"]
+             r"\label{tab:main}", r"\footnotesize", r"\setlength{\tabcolsep}{3.5pt}",
+             r"\begin{tabular}{llrrrrr}", r"\toprule",
+             r"Lang. & Chunker & Succ. & $n$ & Recomp.\ (\%) & Recall (\%) & Med.\ len. \\", r"\midrule"]
     for language in LANGUAGES:
         for i, method in enumerate(METHODS):
-            t = rows[(language, method)]
+            t, f = rows[(language, method)], full[(language, method)]
             lang = LANG_TITLE[language] if i == 0 else ""
-            lines.append(f"{lang} & {LABELS[method]} & {t['documents_used']} & {pct(t['mean_recompute_fraction'])} & "
+            lines.append(f"{lang} & {LABELS[method]} & {f['documents'] - f['chunk_failures']}/{f['documents']} & "
+                         f"{t['documents_used']} & {pct(t['mean_recompute_fraction'])} & "
                          f"{pct(t['mean_evidence_recall'])} & {t['median_chunk_p50']:.0f} \\\\")
         if language == "zh":
             lines.append(r"\addlinespace")
@@ -98,12 +100,16 @@ def sensitivity_ranges(validation):
 def table2(summary, validation):
     paired = {(d["language"], d["contrast"], d["metric"]): d for d in summary["primary"]["table2_paired"]}
     ranges = sensitivity_ranges(validation)
+    # The last column comes from the earlier development-sample grid (basic_validation_001), not from the
+    # full-cohort review grid (reports/review_sensitivity_001), whose results are cited in the text.
+    pool = ", ".join(f"{ranges[lang]['documents']} {LANG_TITLE[lang]}" for lang in ("en", "zh") if lang in ranges)
     lines = [r"\begin{table*}[t]", r"\centering",
              r"\caption{Paired per-document differences at the frozen parameters (mean and 95\% bootstrap "
-             r"interval over documents, percentage points) and the range of the same recompute difference across "
-             r"length-matched parameter settings in the sensitivity grid (a spread over settings, not an interval).}",
+             r"interval over documents, percentage points). The last column gives the range of the same recompute "
+             r"difference across length-matched settings in an earlier development-sample grid "
+             rf"({pool} articles; a spread over settings, not an interval); full-cohort grid results are in the text.}}",
              r"\label{tab:paired}", r"\small", r"\begin{tabular}{llrrr}", r"\toprule",
-             r"Lang. & Contrast & $\Delta$Recompute [95\% CI] & $\Delta$Recall [95\% CI] & Grid range of $\Delta$Recompute \\", r"\midrule"]
+             r"Lang. & Contrast & $\Delta$Recompute [95\% CI] & $\Delta$Recall [95\% CI] & Dev.-grid range of $\Delta$Recompute \\", r"\midrule"]
     for language in LANGUAGES:
         for i, contrast in enumerate(CONTRASTS):
             rc = paired[(language, contrast, "recompute_fraction")]

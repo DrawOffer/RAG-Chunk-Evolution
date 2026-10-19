@@ -78,7 +78,8 @@ def test_run_is_deterministic_and_traceable(tmp_path):
     low, high = first["figure1"]["x_limits"]
     assert all(low < x < high for points in first["figure1"]["points"].values() for x, _ in points)
     tab2 = (tmp_path / "out1/tables/tab2_paired.tex").read_text()
-    assert "Grid range" in tab2 and "CDC minus recursive" in tab2 and r"\begin{table*}" in tab2
+    assert "Dev.-grid range" in tab2 and "CDC minus recursive" in tab2 and r"\begin{table*}" in tab2
+    assert "earlier development-sample grid (12 English, 5 Chinese articles;" in tab2
     tab3 = (tmp_path / "out1/tables/tab3_bands.tex").read_text()
     assert r"\label{tab:bands}" in tab3 and "extreme" in tab3
     tab4 = (tmp_path / "out1/tables/tab4_full.tex").read_text()
@@ -102,6 +103,8 @@ def test_scaled_tables_cover_bilingual_diagnostic_and_current_counts(tmp_path):
     tab4 = (tmp_path / "out/tables/tab4_full.tex").read_text()
     diagnostic = (tmp_path / "out/tables/tab_s_diagnostic.tex").read_text()
     assert "CDC failed on 4 Chinese articles" in tab1
+    assert "& CDC & 58/62 & 58 &" in tab1 and "& Fixed & 62/62 & 58 &" in tab1
+    assert "non-overlapping fixed 304" in tab1
     assert "With 2 to 28 articles per band" in tab3
     assert "Chinese (diag.)" in tab4 and "English (diag.)" in tab4
     assert "Chinese & Fixed & 16" in diagnostic and "English & Fixed & 7" in diagnostic

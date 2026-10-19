@@ -1,5 +1,21 @@
 # 写作检查表
 
+## 2026-10-19 审稿修订（AIBDCC 2026-C060，两位审稿人均为 Accept (need revision)）
+
+逐条对应见 [回复信草稿](response_to_reviewers.md)，决策见 [D054、D055](../docs/decision_log.md)。冻结结果的复核数字来自 `reports/review_response_001.json`；全量成本网格与 overlap 数字来自 `reports/review_sensitivity_001.json`，逐项来源键见该报告第 9 节。
+
+- [x] R1a：未在新参数下测检索；RQ3 与结论写明成本—质量关系只适用于冻结配置
+- [x] R1b：Setup 写明 canonical 文本与 fixed / recursive 的具体规则；原“then character boundaries”更正为回退到 token 窗口
+- [x] R1c / R2-2：表 1 增加成功率列；Results 增加 CDC 失败与六种插补；第六节说明失败是方法运行特性；回复信 1c 补充网格中按最大块长的失败数（正文因页数未加）
+- [x] R1d：摘要、贡献、结果、限制、结论写明 non-overlapping；限制段改为 overlap 64 的只测成本句（重算比例变化约 1 个百分点，嵌入输入增加 24%–26%），回复信 1d 补数字
+- [x] R2-1：第五节 Length settings and mismatch 以全量成本网格（143 篇、每法 6 档、只测成本）为主要证据，写明中文 47/62 篇在全部档位成功；1.10、1.05 门槛的逐组数字与事后逐篇子集放在 S14 与回复信
+- [x] 表 2 末列标为早期开发样本网格（数值不变，由 `scripts/paper_figures.py` 重新生成）；摘要、限制、结论改为引用全量网格，不对 recursive 与 CDC 排序
+- [ ] 检索敏感性（step_down、step_up、fixed_overlap_64，待 Apple M4 运行）：结果出来前，RQ3、摘要、结论、限制和回复 1a 的“检索只在冻结配置”表述保持不变
+- [x] R2-3：无多标注者一致性；报告 60 项作者抽查（57 同意）与配对设计下单标签影响范围
+- [x] R2 表 IV：删除单行表，数字并入正文
+- [x] XeLaTeX（TinyTeX）编译 6 页，0 Overfull，无未解析引用；逐页渲染检查无裁切或重叠（加入全量网格后重新确认）
+- [ ] 作者确认回复信与正文改动；按会议要求提交修订稿与回复
+
 ## 投稿前残留检查
 
 2026-09-20：当前标注说明按作者补充的研究员独立标注流程更新，投稿清理范围见决策日志 D053；保留此前的人工作业与模型记录，不以早期抽查替代最终覆盖说明。
@@ -27,9 +43,9 @@
 
 | 主张 | 证据来源 | 强度 | 已核 |
 | --- | --- | --- | --- |
-| fixed 重算最多，所有块长匹配英文条件下都最差 | paper_summary table2；basic_validation groups.ranges | 强 | [x] |
+| fixed 重算最多，两种语言全部块长匹配条件下都最高（全量成本网格；开发网格只覆盖英文） | paper_summary table2；review_sensitivity_001 cited_values；basic_validation groups.ranges | 强 | [x] |
 | 冻结参数下 fixed 成本最高；recursive 与 CDC 顺序因语言而异 | paper_summary_002 table2 | 中 | [x] |
-| CDC 与 recursive 排序随参数翻转 | basic_validation_001 §4 例子；basic_experiments_001 附录 | 强 | [x] |
+| CDC 与 recursive 排序随参数翻转 | basic_validation_001 §4 例子；basic_experiments_001 附录；review_sensitivity_001 §5（全量网格中 CDC−recursive 跨零但无区间低于零） | 中 | [x] |
 | 未命中块一半逐字存在于旧文（fixed） | basic_experiments_001 §5 | 强 | [x] |
 | 小改动可牵连大量输入 | calibrated_coverage 受控编辑；图 2 | 强 | [x] |
 | 三方法找回率接近，漏检可逐条归因 | paper_summary table1；漏检诊断 | 中 | [x] |

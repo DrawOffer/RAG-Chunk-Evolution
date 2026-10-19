@@ -1,10 +1,10 @@
 # 论文复现说明
 
-对应 `paper/main.tex`。正文基于用户提供的修订 PDF，见[2026-09-19 同步记录](paper_reference_sync.md)；随后按作者补充说明更新标注流程并清理投稿残留，见[决策日志 D053](decision_log.md)。仓库中的冻结汇总可重建生成表格与中英文分组柱状图（正文图 1、图 2），并保留逐篇散点图导出；受控编辑图（正文图 3）与汇总文件本身需要本地 `runs/` 目录（不入库）。正文表 4 的外部检查汇总直接保存在 `main.tex`。
+对应 `paper/main.tex`。正文基于用户提供的修订 PDF，见[2026-09-19 同步记录](paper_reference_sync.md)；随后按作者补充说明更新标注流程并清理投稿残留，见[决策日志 D053](decision_log.md)。仓库中的冻结汇总可重建生成表格与中英文分组柱状图（正文图 1、图 2），并保留逐篇散点图导出；受控编辑图（正文图 3）与汇总文件本身需要本地 `runs/` 目录（不入库）。外部检查的三个均值自 2026-10-19 审稿修订起直接写在正文（原单行表 4 已删除）。审稿修订新增的敏感性分析见下文“审稿修订分析”。
 
 ## 公开仓库里有什么、没有什么
 
-有：`scripts/paper_summary.py`、`scripts/paper_figures.py`、`scripts/paper_freeze_check.py`、`scripts/label_spot_check.py`、全部配置与 manifest、`reports/paper_summary_002.json`（逐篇明细、配对区间、分层、疑点组）、`reports/basic_validation_001.json`（参数网格）、`paper/figures_data.json`（每个绘图数值）。
+有：`scripts/paper_summary.py`、`scripts/paper_figures.py`、`scripts/paper_freeze_check.py`、`scripts/label_spot_check.py`、全部配置与 manifest、`reports/paper_summary_002.json`（逐篇明细、配对区间、分层、疑点组）、`reports/basic_validation_001.json`（参数网格）、`reports/review_sensitivity_001.json`（审稿修订的全量成本网格汇总，2026-10-19）、`paper/figures_data.json`（每个绘图数值）。
 
 没有：文章全文、PDF、模型权重、`runs/` 批量产物。文章由 revision id 与内容哈希标识，可按 `docs/` 各实验条件文档重新获取。
 
@@ -63,7 +63,9 @@ uv run --locked python scripts/label_spot_check.py sample \
 | --- | --- |
 | 表 1 | `paper_summary_002.json` → `primary.table1_common` |
 | 表 2 前两列 | `primary.table2_paired`（seed 20260911，2000 次） |
-| 表 2 网格范围列 | `basic_validation_001.json` → `groups[].ranges[condition_filter=aggregate_length_pass]` |
+| 表 2 末列（早期开发样本网格，2026-10-19 起标题注明） | `basic_validation_001.json` → `groups[].ranges[condition_filter=aggregate_length_pass]` |
+| 第五节 Length settings and mismatch、摘要与结论的网格表述 | `reports/review_sensitivity_001.json` → `cited_values`（逐项来源键见该报告第 9 节） |
+| 限制段 overlap 成本句 | `reports/review_sensitivity_001.json` → `overlap[cohort=primary]` 与 `cited_values` |
 | 表 3 | `primary.by_size_band` |
 | 正文表 4 | `reports/arxivedits_cost_check_001.md` 的外部检查；数值存于 `main.tex` |
 | 补充全量表 | `primary.table1_full` 与 `diagnostic.table_common` |
@@ -75,3 +77,36 @@ uv run --locked python scripts/label_spot_check.py sample \
 | Intro 开场例子 | `per_document` 中 `enwiki-3397` |
 
 编译：`paper/` 目录下 `tectonic main.tex` 或 `pdflatex` + `bibtex`，需要 IEEEtran 类。
+
+## 审稿修订分析（2026-10-19）
+
+`reports/review_response_001.md/json` 由下列命令生成，只读冻结汇总，不调用模型、不重跑分块或检索、不改标签。CDC 失败插补、逐篇块长子集和标签影响范围只需仓库文件；网格门槛与递归规则统计需要 Actions artifact `10268978420`（`basic-experiments-measurements`，保存至 2026-12-10），脚本会核对其 summary hash 与 `reports/basic_experiments_001.json` 的记录一致，并核对 tokenizer hash。
+
+```bash
+uv run --locked python scripts/review_response_analysis.py --output /tmp/review_response_repo_only
+# 带网格与原文快照（先把 artifact 解压到新目录，例如 /tmp/rce_extract）：
+uv run --locked python scripts/review_response_analysis.py \
+  --grid-summary /tmp/rce_extract/basic_lengths_001/summary.json \
+  --sources /tmp/rce_extract/basic_sources_001 \
+  --tokenizer /tmp/rce_extract/assets/.cache/tokenizers/bge-m3.json \
+  --output /tmp/review_response_replay
+diff <(sed 1d /tmp/review_response_replay.md) <(sed 1d reports/review_response_001.md)
+```
+
+`--tokenizer` 来自同一 artifact 内 `basic_sources_001/assets.tar.gz`。脚本拒绝覆盖已有报告；“排除失败”规则必须逐位重现冻结表 2 的中文配对区间，否则报错。
+
+### 全量成本网格与报告（D055）
+
+`reports/review_sensitivity_001.md/json` 只读 `runs/review_sensitivity_grid_001`（不入库）及计划 `configs/review_sensitivity_001.json`。渲染脚本核对计划与 summary 的 hash 是否等于运行 manifest 的记录，逐行文件存在时重算 hash 并复核失败清单；不调用模型、不跑检索、不读标签，拒绝覆盖已有报告。
+
+```bash
+# 报告重放（需要本地网格运行目录）
+uv run --locked python scripts/review_sensitivity_report.py --output /tmp/review_sensitivity_replay
+cmp /tmp/review_sensitivity_replay.json reports/review_sensitivity_001.json
+cmp /tmp/review_sensitivity_replay.md reports/review_sensitivity_001.md
+# 网格本身（需要计划列出的五个冻结分块运行和固定 tokenizer；输出目录必须不存在；本次未复跑）
+uv run --locked python scripts/review_sensitivity.py grid --output runs/review_sensitivity_grid_001_replay
+cmp runs/review_sensitivity_grid_001_replay/summary.json runs/review_sensitivity_grid_001/summary.json
+```
+
+2026-10-19 报告重放与正式报告逐字节一致。网格运行时 `scripts/review_sensitivity.py` 的 sha256 为 manifest 记录的 `8bb736e3…`；此后该脚本已被修改（报告生成时为 `871fa15c…`），网格复跑结果只有在网格路径未变时才应与原 summary 一致。表 2 改标题后用 `scripts/paper_figures.py` 重新生成：除 `tab2_paired.tex` 的标题与末列表头外，其余表格、图和 `figures_data.json` 逐字节不变。
