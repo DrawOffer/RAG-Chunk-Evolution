@@ -64,8 +64,8 @@ uv run --locked python scripts/label_spot_check.py sample \
 | 表 1 | `paper_summary_002.json` → `primary.table1_common` |
 | 表 2 前两列 | `primary.table2_paired`（seed 20260911，2000 次） |
 | 表 2 末列（早期开发样本网格，2026-10-19 起标题注明） | `basic_validation_001.json` → `groups[].ranges[condition_filter=aggregate_length_pass]` |
-| 第五节 Length settings and mismatch、摘要与结论的网格表述 | `reports/review_sensitivity_001.json` → `cited_values`（逐项来源键见该报告第 9 节） |
-| 限制段 overlap 成本句 | `reports/review_sensitivity_001.json` → `overlap[cohort=primary]` 与 `cited_values` |
+| 第五节 The content-aware ranking is parameter-dependent、摘要、限制与结论的网格表述 | `reports/review_sensitivity_001.json` → `cited_values` 与 `groups[cohort=primary].by_target`（逐项来源键见该报告第 9 节；该节“使用位置”列写于 D057 收窄正文之前） |
+| 补充材料 S14 与回复信 1d 的 overlap 成本检查（不在正文） | `reports/review_sensitivity_001.json` → `overlap[cohort=primary]` 与 `cited_values` |
 | 表 3 | `primary.by_size_band` |
 | 正文表 4 | `reports/arxivedits_cost_check_001.md` 的外部检查；数值存于 `main.tex` |
 | 补充全量表 | `primary.table1_full` 与 `diagnostic.table_common` |
@@ -77,6 +77,24 @@ uv run --locked python scripts/label_spot_check.py sample \
 | Intro 开场例子 | `per_document` 中 `enwiki-3397` |
 
 编译：`paper/` 目录下 `tectonic main.tex` 或 `pdflatex` + `bibtex`，需要 IEEEtran 类。
+
+### 审稿修订稿：干净版与标色版（D057）
+
+两份 PDF 由同一个 `main.tex` 生成。正文与 `scripts/paper_figures.py` 生成的表 1、表 2 用 `\rev{}` 标出相对投稿版新增或改写的文字；默认 `\revmarked=0` 时 `\rev{}` 原样输出参数，构建时预先定义 `\revmarked=1` 则把这些文字显示为蓝色。删除的文字不显示，由回复信列出。构建产物只写到 `/tmp`。
+
+```bash
+cd paper
+latexmk -xelatex -outdir=/tmp/rce_build -interaction=nonstopmode -halt-on-error main.tex
+latexmk -xelatex -outdir=/tmp/rce_build_marked -interaction=nonstopmode -halt-on-error \
+  -usepretex='\def\revmarked{1}' main.tex
+pdftotext -layout /tmp/rce_build/main.pdf /tmp/rce_clean.txt
+pdftotext -layout /tmp/rce_build_marked/main.pdf /tmp/rce_marked.txt
+cmp /tmp/rce_clean.txt /tmp/rce_marked.txt   # 文本层与分页必须逐字节一致
+cp /tmp/rce_build/main.pdf /tmp/AIBDCC2026-C060-revised-clean.pdf
+cp /tmp/rce_build_marked/main.pdf /tmp/AIBDCC2026-C060-revised-marked.pdf
+```
+
+两次构建都须为 6 页、日志中 0 条 Overfull、无未解析引用或文献。
 
 ## 审稿修订分析（2026-10-19）
 
@@ -109,4 +127,4 @@ uv run --locked python scripts/review_sensitivity.py grid --output runs/review_s
 cmp runs/review_sensitivity_grid_001_replay/summary.json runs/review_sensitivity_grid_001/summary.json
 ```
 
-2026-10-19 报告重放与正式报告逐字节一致。网格运行时 `scripts/review_sensitivity.py` 的 sha256 为 manifest 记录的 `8bb736e3…`；此后该脚本已被修改（报告生成时为 `871fa15c…`），网格复跑结果只有在网格路径未变时才应与原 summary 一致。表 2 改标题后用 `scripts/paper_figures.py` 重新生成：除 `tab2_paired.tex` 的标题与末列表头外，其余表格、图和 `figures_data.json` 逐字节不变。
+2026-10-19 报告重放与正式报告逐字节一致。网格运行时 `scripts/review_sensitivity.py` 的 sha256 为 manifest 记录的 `8bb736e3…`；此后该脚本已被修改（报告生成时为 `871fa15c…`），网格复跑结果只有在网格路径未变时才应与原 summary 一致。表 2 改标题后用 `scripts/paper_figures.py` 重新生成：除 `tab2_paired.tex` 的标题与末列表头外，其余表格、图和 `figures_data.json` 逐字节不变。D057 按投稿原文收窄表 1、表 2 标题并加入 `\rev{}` 标记后再次重新生成：只有 `tab1_main.tex` 与 `tab2_paired.tex` 变化，图和 `figures_data.json` 逐字节不变。D057 另核对：用当前代码中断的网格复跑 `runs/review_sensitivity_grid_002`（22 篇、402 个逐行文件）与 `runs/review_sensitivity_grid_001/rows` 的同名文件逐字节一致；完整复跑未做。

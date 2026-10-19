@@ -2,19 +2,21 @@
 
 ## 2026-10-19 审稿修订（AIBDCC 2026-C060，两位审稿人均为 Accept (need revision)）
 
-逐条对应见 [回复信草稿](response_to_reviewers.md)，决策见 [D054、D055](../docs/decision_log.md)。冻结结果的复核数字来自 `reports/review_response_001.json`；全量成本网格与 overlap 数字来自 `reports/review_sensitivity_001.json`，逐项来源键见该报告第 9 节。
+逐条对应见 [回复信草稿](response_to_reviewers.md)，决策见 [D054、D055、D057](../docs/decision_log.md)。范围原则（D057）：正文只改审稿意见要求的内容，以及为保持 6 页和前后一致所必需的最少改动；其余投稿原文逐字恢复。冻结结果的复核数字来自 `reports/review_response_001.json`；全量成本网格与 overlap 数字来自 `reports/review_sensitivity_001.json`，逐项来源键见该报告第 9 节。
 
-- [x] R1a：未在新参数下测检索；RQ3 与结论写明成本—质量关系只适用于冻结配置
+- [x] R1a：不在其他参数下跑检索（采用审稿人给出的替代做法，D057）；RQ3 写明成本—质量关系只适用于冻结配置、网格只测成本，摘要“at these parameters”、结论“at the frozen parameters”
 - [x] R1b：Setup 写明 canonical 文本与 fixed / recursive 的具体规则；原“then character boundaries”更正为回退到 token 窗口
-- [x] R1c / R2-2：表 1 增加成功率列；Results 增加 CDC 失败与六种插补；第六节说明失败是方法运行特性；回复信 1c 补充网格中按最大块长的失败数（正文因页数未加）
-- [x] R1d：摘要、贡献、结果、限制、结论写明 non-overlapping；限制段改为 overlap 64 的只测成本句（重算比例变化约 1 个百分点，嵌入输入增加 24%–26%），回复信 1d 补数字
-- [x] R2-1：第五节 Length settings and mismatch 以全量成本网格（143 篇、每法 6 档、只测成本）为主要证据，写明中文 47/62 篇在全部档位成功；1.10、1.05 门槛的逐组数字与事后逐篇子集放在 S14 与回复信
-- [x] 表 2 末列标为早期开发样本网格（数值不变，由 `scripts/paper_figures.py` 重新生成）；摘要、限制、结论改为引用全量网格，不对 recursive 与 CDC 排序
-- [ ] 检索敏感性（step_down、step_up、fixed_overlap_64，待 Apple M4 运行）：结果出来前，RQ3、摘要、结论、限制和回复 1a 的“检索只在冻结配置”表述保持不变
-- [x] R2-3：无多标注者一致性；报告 60 项作者抽查（57 同意）与配对设计下单标签影响范围
+- [x] R1c / R2-2：表 1 增加成功率列；第五节新增“CDC failure sensitivity”（成功率与六种插补）；第六节“CDC failures”说明失败是方法运行特性；回复信 1c 补充网格中按最大块长的失败数（正文因页数未加）
+- [x] R1d：摘要、贡献、RQ1、Cost in practice、网格段结论、表 1 标题、结论写明 non-overlapping；限制段只加一句非重叠范围说明；overlap 64 成本检查只在 S14 与回复信 1d 的一句话中，标为未写入正文的补充检查
+- [x] R2-1：第五节“The content-aware ranking is parameter-dependent”恢复原段结构，开发网格证据换成全量成本网格（中文 47/62 篇、英文 58 篇；1.15/1.10/1.05 门槛）；第四节说明 1.17 的来源；逐条件数字与事后逐篇子集放在 S14 与回复信
+- [x] 表 2 末列标为早期开发样本网格（数值不变）；摘要、限制、结论改为引用全量网格
+- [x] 检索敏感性（step_down、step_up、fixed_overlap_64）：不运行（D057）；分块准备、计划与 M4 运行手册保留为未执行的预注册计划
+- [x] R2-3：无多标注者一致性；限制段报告 60 项作者抽查（57 同意），RQ3 讨论配对设计下单标签影响范围
 - [x] R2 表 IV：删除单行表，数字并入正文
-- [x] XeLaTeX（TinyTeX）编译 6 页，0 Overfull，无未解析引用；逐页渲染检查无裁切或重叠（加入全量网格后重新确认）
-- [ ] 作者确认回复信与正文改动；按会议要求提交修订稿与回复
+- [x] 为 6 页所做的非审稿改动见回复信末节与 D057（图 1、图 2 标题，第四节检索段去重，RQ1、RQ3、复现与限制段各删减一处）
+- [x] 两份修订稿由同一源文件生成：干净版与标色版（`\rev{}`，构建命令见 `docs/paper_reproduction.md`）；均 6 页、0 Overfull、无未解析引用，`pdftotext -layout` 文本逐字节一致
+- [x] 第三轮修改后全套测试 348 passed（独立核对时运行）；回复信按两份审稿表逐条单独回复（审稿人 2 原合并的 7 条已拆开），开头说明标色规则
+- [ ] 作者确认回复信与正文改动；按会议要求提交两份修订稿与逐条回复
 
 ## 投稿前残留检查
 
@@ -43,7 +45,7 @@
 
 | 主张 | 证据来源 | 强度 | 已核 |
 | --- | --- | --- | --- |
-| fixed 重算最多，两种语言全部块长匹配条件下都最高（全量成本网格；开发网格只覆盖英文） | paper_summary table2；review_sensitivity_001 cited_values；basic_validation groups.ranges | 强 | [x] |
+| fixed（非重叠）重算最多，两种语言全部块长匹配条件下都最高（全量成本网格；开发网格只覆盖英文） | paper_summary table2；review_sensitivity_001 cited_values；basic_validation groups.ranges | 强 | [x] |
 | 冻结参数下 fixed 成本最高；recursive 与 CDC 顺序因语言而异 | paper_summary_002 table2 | 中 | [x] |
 | CDC 与 recursive 排序随参数翻转 | basic_validation_001 §4 例子；basic_experiments_001 附录；review_sensitivity_001 §5（全量网格中 CDC−recursive 跨零但无区间低于零） | 中 | [x] |
 | 未命中块一半逐字存在于旧文（fixed） | basic_experiments_001 §5 | 强 | [x] |

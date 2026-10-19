@@ -68,7 +68,7 @@ Numbers come from two reports. `reports/review_response_001.md/json` reads only 
 
 **Recursive rules in practice.** On re-rendered snapshots of the 24 sensitivity-set revision pairs (48 versions; 46 match the frozen text hash), canonical texts contain no single line breaks, so the line-break level never fires. Inside blocks, 144 of 1,316 Chinese sentence terminators and 2,399 of 2,722 English terminators are followed by whitespace. Only 10 of 3,307 blocks exceed the 400-token recursive target, and 555 of 566 recursive chunks end at a block boundary.
 
-**CDC success and imputation.** CDC succeeded on 58/62 Chinese and 58/58 English primary articles and on all 16 Chinese and 7 English diagnostic articles; fixed-size and recursive chunking succeeded everywhere. For the 62 Chinese primary articles (paired bootstrap over articles, 2,000 resamples, seed 20260911):
+**CDC success and imputation (paper Sec. V, "CDC failure sensitivity").** CDC succeeded on 58/62 Chinese and 58/58 English primary articles and on all 16 Chinese and 7 English diagnostic articles; fixed-size and recursive chunking succeeded everywhere. For the 62 Chinese primary articles (paired bootstrap over articles, 2,000 resamples, seed 20260911):
 
 | Rule for the 4 failures | Articles | CDC mean (%) | CDC − fixed [95% CI] | CDC − recursive [95% CI] |
 | --- | ---: | ---: | ---: | ---: |
@@ -82,7 +82,7 @@ Numbers come from two reports. `reports/review_response_001.md/json` reads only 
 
 The four failed articles averaged 48.3% (fixed-size) and 46.8% (recursive) recomputation versus 68.4% and 55.7% on the other 58, and both baselines scored recall 1 on them.
 
-**Full-cohort cost grid (paper Sec. V, "Length settings and mismatch").** Six targets per chunker (256–496 tokens; for CDC the maximum chunk length, minimum half of it), all 6×6×6 = 216 target triples per group, on every primary and diagnostic article; no retuning. A group's grid keeps only the articles that succeeded for every chunker at every target, so 15 primary and 3 diagnostic Chinese articles on which CDC failed at one or more targets are excluded (failures stay NA). Gates apply to the larger of the old- and new-version document-balanced median-length ratios. Paired bootstrap over articles (2,000 resamples, seed 20260911) is computed per condition; conditions share articles and are not independent, and no multiplicity correction is applied, so these are sensitivity conditions, not significance tests.
+**Full-cohort cost grid (paper Sec. V, "The content-aware ranking is parameter-dependent").** Six targets per chunker (256–496 tokens; for CDC the maximum chunk length, minimum half of it), all 6×6×6 = 216 target triples per group, on every primary and diagnostic article; no retuning. A group's grid keeps only the articles that succeeded for every chunker at every target, so 15 primary and 3 diagnostic Chinese articles on which CDC failed at one or more targets are excluded (failures stay NA). Gates apply to the larger of the old- and new-version document-balanced median-length ratios. Paired bootstrap over articles (2,000 resamples, seed 20260911) is computed per condition; conditions share articles and are not independent, and no multiplicity correction is applied, so these are sensitivity conditions, not significance tests.
 
 Recompute fraction over the six targets (range of the per-target means):
 
@@ -117,7 +117,7 @@ CDC failures (whitespace-delimited unit longer than the maximum; fixed-size, rec
 | Primary Chinese | 15 | 6 | 4 | 4 | 3 | 2 | 15 |
 | Diagnostic Chinese | 3 | 0 | 0 | 0 | 0 | 0 | 3 |
 
-**Overlapping fixed-size windows (cost only; paper Sec. VII, response R1-d).** Fixed-size 304-token windows with up to 64 tokens shared with the previous window; recursive and CDC at their frozen settings. Overlap − fixed and the two input ratios use all articles; recursive / CDC − overlap use the frozen common-success articles. Ratios are overlap over non-overlapping fixed-size totals of full new-version and of recomputed input tokens. Retrieval was not part of this check.
+**Overlapping fixed-size windows (cost only; supplementary check, not in the manuscript; response R1-d).** Fixed-size 304-token windows with up to 64 tokens shared with the previous window; recursive and CDC at their frozen settings. Overlap − fixed and the two input ratios use all articles; recursive / CDC − overlap use the frozen common-success articles. Ratios are overlap over non-overlapping fixed-size totals of full new-version and of recomputed input tokens. Retrieval was not run for this variant (D057); the manuscript reports non-overlapping fixed-size windows only.
 
 | Group | Articles | Fixed 304 (%) | Fixed 304 + overlap 64 (%) | Overlap − fixed [95% CI] | Full input ratio | Recomputed input ratio | Recursive − overlap [95% CI] | CDC − overlap [95% CI] |
 | --- | ---: | ---: | ---: | --- | ---: | ---: | --- | --- |
@@ -137,7 +137,7 @@ CDC failures (whitespace-delimited unit longer than the maximum; fixed-size, rec
 | Chinese | ≤1.10 | 7 | −12.3 to +3.0 | −13.1 to −3.9 | 3 |
 | Chinese | ≤1.05 | 1 | −3.9 | −13.1 | 1 |
 
-**Post hoc per-article subsets (response R2-1, point 3; no longer in the paper).** Subsets of the frozen primary common-success pool, selected on each article's new-version median chunk-length ratio, not on outcomes:
+**Post hoc per-article subsets (response R2-1, point 3; not in the paper).** Subsets of the frozen primary common-success pool, selected on each article's new-version median chunk-length ratio, not on outcomes:
 
 | Language | Ratio limit | Articles | CDC − fixed [95% CI] | Recursive − fixed [95% CI] |
 | --- | --- | ---: | --- | --- |
