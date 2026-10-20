@@ -1,7 +1,8 @@
 """Generate paper tables, grouped bar charts, and retained raw scatter plots.
 
 Inputs are read-only: reports/paper_summary_002.json (tables 1-2, figure 1),
-reports/basic_validation_001.json (parameter-sensitivity ranges for table 2) and, when
+reports/review_sensitivity_001.json (full-cohort grid ranges for table 2), reports/basic_validation_001.json
+(development-grid ranges, recorded in figures_data.json only) and, when
 available locally, runs/calibrated_coverage_001/coverage.json (figure 2, controlled edits).
 Output is deterministic: no timestamps in PDFs, fixed ordering, numbers written to
 figures_data.json so every plotted value is traceable.
@@ -57,22 +58,30 @@ def save(fig, path):
 
 
 # ---------------------------------------------------------------- tables
+def rev(text):
+    r"""Mark text changed in the C060 revision; main.tex renders \rev{} as plain text unless built marked."""
+    return rf"\rev{{{text}}}"
+
+
 def table1(summary):
     rows = {(t["language"], t["method"]): t for t in summary["primary"]["table1_common"]}
-    failures = {(t["language"], t["method"]): t["chunk_failures"] for t in summary["primary"]["table1_full"]}
-    total_failures = sum(failures.values())
+    full = {(t["language"], t["method"]): t for t in summary["primary"]["table1_full"]}
+    total_failures = sum(t["chunk_failures"] for t in full.values())
     lines = [r"\begin{table}[t]", r"\centering", r"\caption{Mean recompute fraction and evidence recall@2048 "
              r"on the primary common-success cohort. Frozen parameters "
-             rf"(fixed 304, recursive 400, CDC 176--352 tokens). CDC failed on {total_failures} Chinese articles; "
+             rf"({rev('non-overlapping')} fixed 304, recursive 400, CDC 176--352 tokens). "
+             rf"{rev('Succ.: successful/all primary articles.')} CDC failed on {total_failures} Chinese articles; "
              r"those runs are retained as NA.}",
-             r"\label{tab:main}", r"\footnotesize", r"\setlength{\tabcolsep}{4pt}",
-             r"\begin{tabular}{llrrrr}", r"\toprule",
-             r"Lang. & Chunker & $n$ & Recomp.\ (\%) & Recall (\%) & Med.\ len. \\", r"\midrule"]
+             r"\label{tab:main}", r"\footnotesize", r"\setlength{\tabcolsep}{3.5pt}",
+             r"\begin{tabular}{llrrrrr}", r"\toprule",
+             rf"Lang. & Chunker & {rev('Succ.')} & $n$ & Recomp.\ (\%) & Recall (\%) & Med.\ len. \\", r"\midrule"]
     for language in LANGUAGES:
         for i, method in enumerate(METHODS):
-            t = rows[(language, method)]
+            t, f = rows[(language, method)], full[(language, method)]
             lang = LANG_TITLE[language] if i == 0 else ""
-            lines.append(f"{lang} & {LABELS[method]} & {t['documents_used']} & {pct(t['mean_recompute_fraction'])} & "
+            succ = rev(f"{f['documents'] - f['chunk_failures']}/{f['documents']}")
+            lines.append(f"{lang} & {LABELS[method]} & {succ} & "
+                         f"{t['documents_used']} & {pct(t['mean_recompute_fraction'])} & "
                          f"{pct(t['mean_evidence_recall'])} & {t['median_chunk_p50']:.0f} \\\\")
         if language == "zh":
             lines.append(r"\addlinespace")
@@ -95,21 +104,41 @@ def sensitivity_ranges(validation):
     return out
 
 
-def table2(summary, validation):
+def review_grid_ranges(review, gate=1.15):
+    """Length-matched ranges of the full-cohort cost grid (reports/review_sensitivity_001.json), primary cohort."""
+    out = {}
+    for group in review["groups"]:
+        if group["cohort"] != "primary":
+            continue
+        g = next(x for x in group["gates"] if float(x["gate"]) == gate)
+        out[group["language"]] = {"conditions": g["conditions"], "gate": gate,
+                                  "recursive minus fixed": g["recursive_minus_fixed_range_pp"],
+                                  "CDC minus fixed": g["cdc_minus_fixed_range_pp"],
+                                  "CDC minus recursive": g["cdc_minus_recursive_range_pp"],
+                                  "documents": group["common_across_targets"]}
+    return out
+
+
+def table2(summary, review):
     paired = {(d["language"], d["contrast"], d["metric"]): d for d in summary["primary"]["table2_paired"]}
-    ranges = sensitivity_ranges(validation)
+    ranges = review_grid_ranges(review)
+    # Since the C060 revision the last column comes from the full-cohort cost grid cited in Sec. V, not from the
+    # earlier 24-article development grid (basic_validation_001), which stays in the supplement (S14).
+    settings = ", ".join(f"{ranges[lang]['conditions']} {LANG_TITLE[lang]}" for lang in LANGUAGES)
     lines = [r"\begin{table*}[t]", r"\centering",
              r"\caption{Paired per-document differences at the frozen parameters (mean and 95\% bootstrap "
              r"interval over documents, percentage points) and the range of the same recompute difference across "
-             r"length-matched parameter settings in the sensitivity grid (a spread over settings, not an interval).}",
+             rf"length-matched parameter settings in {rev(f'the full-cohort cost grid of Sec.~\\ref{{sec:results}} ({settings} settings;')} "
+             r"a spread over settings, not an interval).}",
              r"\label{tab:paired}", r"\small", r"\begin{tabular}{llrrr}", r"\toprule",
-             r"Lang. & Contrast & $\Delta$Recompute [95\% CI] & $\Delta$Recall [95\% CI] & Grid range of $\Delta$Recompute \\", r"\midrule"]
+             r"Lang. & Contrast & $\Delta$Recompute [95\% CI] & $\Delta$Recall [95\% CI] & "
+             r"Grid range of $\Delta$Recompute \\", r"\midrule"]
     for language in LANGUAGES:
         for i, contrast in enumerate(CONTRASTS):
             rc = paired[(language, contrast, "recompute_fraction")]
             qu = paired[(language, contrast, "evidence_recall")]
-            rng = ranges.get(language, {}).get(contrast)
-            rng_text = f"{rng[0]:+.1f} to {rng[1]:+.1f}" if rng else "--"
+            rng = ranges[language][contrast]
+            rng_text = rev(f"{rng[0]:+.1f} to {rng[1]:+.1f}")
             lang = LANG_TITLE[language] if i == 0 else ""
             display_contrast = contrast[0].upper() + contrast[1:]
             lines.append(f"{lang} & {display_contrast} & {pp(rc['mean'])} [{pp(rc['ci95'][0])}, {pp(rc['ci95'][1])}] & "
@@ -261,9 +290,9 @@ def band_means_data(summary):
 
 
 def figure_band_means(data, path):
-    """One full-column grouped bar chart per language, using frozen band means."""
+    """One full-column grouped bar chart per language, using frozen band means (2.0 in tall since the C060 revision)."""
     for language in LANGUAGES:
-        fig, ax = plt.subplots(figsize=(COLUMN_WIDTH_IN, 2.9))
+        fig, ax = plt.subplots(figsize=(COLUMN_WIDTH_IN, 2.0))
         counts = [data["points"][f"{language}/{band}/{METHODS[0]}"]["documents"]
                   for band in SIZE_BANDS]
         ax.set_axisbelow(True)
@@ -288,14 +317,14 @@ def figure_band_means(data, path):
         ax.tick_params(axis="both", labelsize=8)
         ax.tick_params(axis="x", length=0, pad=6)
         ax.set_xlabel("Atom-level edit-size band", fontsize=9, labelpad=6)
-        fig.text(0.17, 0.965, LANG_TITLE[language], fontsize=10, va="top")
-        fig.text(0.98, 0.965, f"n = {sum(counts)} articles", fontsize=8,
+        fig.text(0.17, 0.95, LANG_TITLE[language], fontsize=10, va="top")
+        fig.text(0.98, 0.95, f"n = {sum(counts)} articles", fontsize=8,
                  color="#52514e", ha="right", va="top")
         handles, labels = ax.get_legend_handles_labels()
-        fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.56, 0.905),
+        fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.56, 0.862),
                    ncol=3, frameon=False, handletextpad=0.35, columnspacing=1.25,
                    borderaxespad=0, fontsize=8)
-        fig.subplots_adjust(left=0.17, right=0.98, bottom=0.29, top=0.805)
+        fig.subplots_adjust(left=0.17, right=0.98, bottom=0.35, top=0.717)
         target = path.with_name(f"{path.stem}_{language}{path.suffix}")
         fig.savefig(target, metadata=PDF_META if target.suffix == ".pdf" else None)
         plt.close(fig)
@@ -319,7 +348,7 @@ def figure2_data(coverage, fraction):
 
 
 def figure2(data, path, fraction):
-    fig, axes = plt.subplots(1, 2, figsize=(COLUMN_WIDTH_IN, 1.9), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(COLUMN_WIDTH_IN, 1.6), sharey=True)
     for ax, language in zip(axes, LANGUAGES):
         ax.set_title(LANG_TITLE[language], loc="left")
         ax.grid(True, axis="y")
@@ -333,14 +362,16 @@ def figure2(data, path, fraction):
     axes[0].set_ylabel("Recompute fraction")
     handles, labels = axes[1].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", ncol=3, frameon=False, handletextpad=0.3,
-               columnspacing=1.2, bbox_to_anchor=(0.55, 1.08))
+               columnspacing=1.2, bbox_to_anchor=(0.55, 1.095))
     fig.tight_layout(w_pad=0.6)
     save(fig, path)
 
 
-def run(summary_path, validation_path, output, coverage_path=None, fraction=0.01, png=False):
+def run(summary_path, validation_path, output, coverage_path=None, fraction=0.01, png=False,
+        review_path=Path("reports/review_sensitivity_001.json")):
     summary = read_json(summary_path)
     validation = read_json(validation_path)
+    review = read_json(review_path)
     figures, tables = output / "figures", output / "tables"
     figures.mkdir(parents=True, exist_ok=True)
     tables.mkdir(parents=True, exist_ok=True)
@@ -348,12 +379,14 @@ def run(summary_path, validation_path, output, coverage_path=None, fraction=0.01
 
     tex, meta = table1(summary)
     (tables / "tab1_main.tex").write_text(tex)
-    tex, ranges = table2(summary, validation)
+    tex, ranges = table2(summary, review)
     (tables / "tab2_paired.tex").write_text(tex)
     for name, tex in supplementary_tables(summary).items():
         (tables / name).write_text(tex)
     record["table1"] = meta
     record["table2_sensitivity_ranges_pp"] = ranges
+    record["inputs"]["review_grid"] = str(review_path)
+    record["development_grid_ranges_pp"] = sensitivity_ranges(validation)
 
     record["figure1"] = figure1(summary, figures / "fig1_edit_vs_recompute.pdf")
     record["edit_band_means"] = band_means_data(summary)
@@ -382,8 +415,11 @@ def main():
     parser.add_argument("--fraction", type=float, default=0.01)
     parser.add_argument("--output", type=Path, default=Path("paper"))
     parser.add_argument("--png", action="store_true", help="also write PNG previews")
+    parser.add_argument("--review-grid", type=Path, default=Path("reports/review_sensitivity_001.json"),
+                        help="full-cohort cost grid report for the last column of Table II")
     args = parser.parse_args()
-    record = run(args.summary, args.validation, args.output, args.coverage, args.fraction, args.png)
+    record = run(args.summary, args.validation, args.output, args.coverage, args.fraction, args.png,
+                 args.review_grid)
     print(json.dumps({k: v for k, v in record.items() if k != "figure1"}, ensure_ascii=False, indent=1)[:1500])
 
 

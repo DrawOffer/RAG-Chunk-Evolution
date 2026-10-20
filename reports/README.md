@@ -1,5 +1,11 @@
 # 实验报告
 
+审稿修订（2026-10-19）：[审稿意见复核分析 001](review_response_001.md)回应 AIBDCC 2026-C060 两位审稿人，只读冻结汇总、标签抽查和与记录 hash 一致的块长网格，不重跑实验、不改标签。内容为 CDC 成功率与六种失败插补、更严格块长匹配、递归规则触发统计和配对设计下的标签误差影响范围；插补值是情景，不是测量。决策见 [D054](../docs/decision_log.md)。
+
+审稿修订全量成本网格（2026-10-19）：[审稿修订全量成本网格报告 001](review_sensitivity_001.md)渲染 `runs/review_sensitivity_grid_001`，在 143 篇论文文章的冻结正文上重新分块、只测重算比例（每法 6 档 target，另加 fixed 304 + 重叠 64），不调用模型、不跑检索、不读标签；冻结 target 下 429 个文章×方法与 `paper_summary_002` 一致。CDC 在中文上失败 37 次并保留为 NA，中文主组网格只用 47/62 篇。第 9 节列出正文与回复信引用的每个数值及其来源键（2026-10-19 按 D057 收窄正文后，overlap 数值只用于补充材料 S14 与回复信，不再出现在正文；报告本身不改）。三个预注册检索条件不运行。决策见 [D055](../docs/decision_log.md)、[D057](../docs/decision_log.md)。
+
+审稿修订重叠检索（2026-10-20）：[审稿修订重叠检索报告 002](review_overlap_002.md)读取 M4 上按 `configs/review_sensitivity_002.json` 完成的检索（fixed 304 加重叠 32 / 64，recursive 与 CDC 冻结），与非重叠 fixed 在共同成功 58/58 篇上配对比较：重算比例相差不超过 1.3 个百分点，嵌入输入多 10%–26%，找回率中文变化 −0.9 与 +0.0、英文下降 3.0 与 3.9 个百分点；recursive 与 CDC 行逐标签复现冻结找回率。决策见 [D058](../docs/decision_log.md)。
+
 阶段 6 外部核验：[论文基准文章清单 001](paper_benchmark_ids_001.md)公开 44 篇主组、6 篇来源疑点组和 6 篇校准文章的 revision 身份与冻结正文哈希，不含正文；[arXivEdits 外部一致性检查 001](arxivedits_cost_check_001.md)在固定参数下抽取 30 篇只测成本，正式运行与重放逐字节一致，不与维基百科主表合并。
 
 Issue #11 当前严格结果（2026-09-13）：用户决定不再扩大采集，保留[采集与复核总结 003](phase7_refill_summary_003.md)记录的 93 篇 / 186 题及 67 篇原计划缺口；[补充实验 002](supplement_experiment_002.md)完成主组 76 篇、来源疑点组 17 篇的三法分片与固定模型检索；[论文数据汇总 002](paper_summary_002.md)合并为主组 120 篇、共同成功 116 篇、诊断组 23 篇。[人工抽查 002](label_spot_check_002.md)完成 40 项判断（39 同意、1 不同意），不修改标签或重跑实验；论文正文和表图现按 002 口径更新。[完成度审计 001](issue_11_completion_audit_001.md)保留合并前快照，[关闭记录 001](issue_11_closeout_001.md)补充 PR #18 合并与 Issue 关闭状态。[arXivEdits 外部检查](arxivedits_cost_check_001.md)与[论文样本身份清单 002](paper_benchmark_ids_002.md)已经生成。
@@ -22,6 +28,9 @@ Issue #12（2026-09-14）：[第一批标签独立模型复核 001](comparison_l
 
 | 执行记录 | 样本与主要产物 | 结果范围 |
 | --- | --- | --- |
+| [审稿修订重叠检索报告 002](review_overlap_002.md) | runs/review_sensitivity_retrieval_002（M4）、runs/review_sensitivity_chunks_002；计划 review_sensitivity_002 | 重叠 fixed 重算 ±1.3 个百分点、输入 +10%–26%；找回率中文 −0.9 / +0.0、英文 −3.0 / −3.9；recursive 与 CDC 行复现冻结结果 |
+| [审稿修订全量成本网格报告 001](review_sensitivity_001.md) | runs/review_sensitivity_grid_001：143 篇 × 3 法 × 6 档 + overlap 变体，共 2,717 行；计划 review_sensitivity_001 | 主组两种语言全部块长匹配条件下 fixed 重算最高（58 个 fixed 对比中 57 个区间低于零）；CDC−recursive 跨零、无区间低于零；overlap 64 使 fixed 重算比例变化约 1 个百分点、嵌入输入增加 24%–26%；只测成本 |
+| [审稿意见复核分析 001](review_response_001.md) | paper_summary_002 逐篇行、标签抽查 001/002、artifact 10268978420 的块长网格与 24 篇重渲染快照 | 中文 CDC 插补后对 fixed 仍为负且区间不含零；更严格块长匹配下英文 fixed 仍最高；不改冻结数字 |
 | [arXivEdits 外部一致性检查 001](arxivedits_cost_check_001.md) | 75 篇中 63 篇合格，seed 20260911 抽 30 篇，三法固定参数成本检查 | fixed 94.5%、recursive 81.4%、CDC 80.2%；只测重算比例，抽取噪声与无段落边界限制保留 |
 | [论文基准文章清单 001](paper_benchmark_ids_001.md) | 56 篇的文档 id、revision URL、冻结正文哈希、幅度与角色 | 不含文章正文；供复取来源版本和核对重建表示 |
 | [论文数据汇总 002](paper_summary_002.md) | 旧主组与阶段 7 主组合并，共 120 篇、共同成功 116 篇；诊断组 23 篇 | 保留 4 个 CDC 失败；Issue 范围变更与人工抽查完成，论文正文和表图已切换到 002 |

@@ -399,3 +399,88 @@ arXivEdits dev 文件固定为作者仓库 revision `113913d6`、SHA-256 `225214
 作者确认研究员独立完成标注，并要求采用常规的人工标注写法，不在正文叙述管理者监督过程。当前正文据此说明全部 480 个版本标签由人工依据冻结原文标注，替换修订稿中笼统的自动标注准备表述，并将历史抽查与最终覆盖范围的交接式说明移出正文；仍保留缺少多名标注者独立裁决及残余标注误差的限制。这项流程说明来源于作者陈述，本次未独立核验逐条人工记录，未生成或改写人工判断，也不将历史模型记录重标为人工结果。样本筛选与标签标注是不同步骤；筛选来源不能由这一标注说明推断。
 
 正文中的内部汇总代号改为研究名称，文件及字段对应关系留在复现说明。投稿检查表补充导出 PDF 的正文、属性及附件检查。历史协议、报告、冻结标签、实验数值和图表保留；本次没有重跑检索评测，也不以文稿修改证明人工标签与冻结评测输入已经逐项一致。
+
+### D054 — 按两份审稿意见修订论文，只用冻结产物做敏感性分析（2026-10-19）
+
+AIBDCC 2026-C060 的两位审稿人均为 Accept (need revision)。本次修订不重跑分块或检索、不修改标签、不改协议 v0.9 与指标 v0.2；新增 `scripts/review_response_analysis.py` 与 `reports/review_response_001.md/json`，只读 `paper_summary_002`、两次标签抽查报告，以及 Actions artifact `10268978420` 中的块长网格汇总（hash 与 `basic_experiments_001` 记录一致）和同一运行的重渲染原文快照（48 个版本中 46 个与冻结正文 hash 一致）。“排除失败”规则在脚本内逐位重现冻结表 2 的中文区间。
+
+- 审稿人 1a：新参数下检索未运行（当前环境没有逐版本问题与证据包，网格只测成本），按审稿人给出的替代做法，在 RQ3 与结论中写明成本—质量关系只适用于冻结配置，不新增质量结论。
+- 审稿人 1b：Setup 写明 canonical 文本（段落、标题、列表项各为一块，块间空行）与 fixed / recursive 规则；原稿“then character boundaries”不准确，实际回退为 token 窗口，已更正。规则统计：3,307 个块中 10 个超过 400，566 个递归块中 555 个在块边界结束；中文块内句末标点 1,316 个中只有 144 个后接空白。
+- 审稿人 1c 与 2-2：表 1 增加成功率列（中文 CDC 58/62，其余 100%；诊断组 CDC 23/23）。六种插补下中文 CDC−fixed 为 −13.5 至 −10.1 个百分点且区间均不含零（全量重算最坏 [−17.9, −2.7]），CDC−recursive 为 −1.6 至 +1.9 且区间均含零；失败的 4 篇在两基线下重算偏低（fixed 48.3%，其余 68.4%）。第六节说明失败是该 CDC 以空白切分单元的运行特性，中文部署需分词或回退切分，未评估。插补值是情景，不是测量。
+- 审稿人 1d：摘要、贡献、结果、限制、结论写明 non-overlapping，并说明 overlap 未评估。
+- 审稿人 2-1：新增 Length mismatch 段。fixed 在 6 档自身参数下英文 67.4–75.1%，高于 recursive（最高 61.9%）与 CDC（最高 56.5%）的任意档；中文 47.7–56.8%，高于 recursive 任意档但与 CDC 重叠。门槛收紧到 1.05 后英文剩 2 组，fixed 仍高 22.7–24.6（对 CDC）与 28.1–29.2（对 recursive）个百分点。主组事后逐篇子集（≤1.15：中文 22、英文 23 篇）四个 fixed 对比区间均不含零；≤1.10 时点估计同号但 3/4 区间含零。网格只有 12 篇英文、5 篇中文，事后子集按块长而非成绩筛选，均为描述性证据。（开发网格数字已由 D055 的全量网格取代）
+- 审稿人 2-3：标签未多人标注，没有标注者间一致性。正文报告作者对第二、三批 60 个分层抽样标签的抽查（57 同意，3 项不同意均为不可回答标签），并说明配对设计下单个标签占语言均值 0.43–1.72 个百分点、116 篇中 105 篇三法全部找回，因此不按找回率排序方法。正文既有的标注来源表述沿用 D053，本次未改；新增的抽查描述与 `label_spot_check_001/002` 记录一致。
+- 审稿人 2 关于表 IV：删除仅一行的 arXivEdits 表，三个均值并入正文。
+
+为保持含参考文献 6 页，删除与第三节重复的“Cost in practice”段、Setup 中重复的检索打包描述和若干重复句，压缩图 1、图 2 图注；压缩过程中一度误删“按编辑量分组”段落，已原样恢复。本地用 TinyTeX XeLaTeX 编译为 6 页、0 Overfull、无未解析引用，逐页渲染未见裁切或重叠；未用 Tectonic 复核。回复信草稿为 `paper/response_to_reviewers.md`，需作者确认后提交。未完成：新参数下的检索质量、多标注者一致性。
+
+### D055 — 全量成本网格与 overlap 成本作为审稿回应的敏感性分析（2026-10-19）
+
+为回应审稿人 2-1（块长匹配）与 1d（overlap），按新结果计算前冻结的计划 `configs/review_sensitivity_001.json`（sha256 `504cf4e9…`）在 143 篇论文文章（主组中文 62、英文 58；诊断组中文 16、英文 7）的冻结正文上运行 `scripts/review_sensitivity.py grid`，产物为 `runs/review_sensitivity_grid_001`（summary sha256 `a8a73c2d…`，与 manifest 记录一致）。该运行重新分块但只测重算比例：不调用模型、不跑检索、不读标签；冻结 target 下 429 个文章×方法与 `paper_summary_002` 逐篇一致。新增 `scripts/review_sensitivity_report.py` 与 `reports/review_sensitivity_001.md/json`：核对计划、summary 与 2,717 个逐行文件的 hash，复核失败清单与区间计数，第 9 节列出正文和回复信引用的每个网格数值及其 JSON 键。这是敏感性分析，不是指标修改：指标 v0.2、协议 v0.9、冻结参数、标签与表 1–3 数值均不变，不新增指标版本。网格运行时 `scripts/review_sensitivity.py` 的 hash 为 manifest 记录的 `8bb736e3…`；报告生成时该脚本已被另一项工作修改（`871fa15c…`），复跑网格前须确认网格路径未变。
+
+- 设计：每法 6 档 target（256–496；CDC 最大值等于 target、最小值为 target//2），每组 216 个组合；门槛 1.15、1.10、1.05 同时作用于新旧两版的文档平衡中位块长比。CDC 在中文上失败 37 次（主组 15 篇、诊断组 3 篇；256 档共 18 篇），fixed、recursive 与 overlap 变体无失败。失败保留为 NA；每组网格只用全部档位都成功的文章，中文主组因此为 47/62 篇，正文与回复信均写明。
+- 主组：fixed 在 6 档上英文 56.5–60.2%、中文 65.2–70.8%，高于 recursive 与 CDC 的任一档。块长匹配条件（英文 14、中文 15）下 fixed 全部最高；58 个 fixed 对比中 57 个区间低于零，唯一例外是中文 recursive−fixed 在 352/448/400 的 −5.9 [−13.6, +0.8]；1.10 与 1.05 门槛下全部低于零。CDC−recursive 英文 −2.4 至 +6.2、中文 −0.7 至 +5.5，没有区间低于零，13/29 高于零，因此网格不支持“CDC 比 recursive 省”，论文继续不对二者排序。诊断组 fixed 在全部匹配条件下也最高，但多数区间含零；诊断组中文 fixed 最小值 65.6% 不高于 CDC 最大值 66.8%。
+- overlap（fixed 304 token、重叠 64 token，只测成本）：主组重算比例相对非重叠 fixed 英文 −0.4 [−2.1, +1.1]、中文 +1.0 [−0.5, +2.5] 个百分点；完整新版输入与重算输入增加 24%–26%；recursive 与 CDC 仍低 14.0–19.2 个百分点，区间不含零。
+- 区间逐条件计算，条件共享文章、互不独立，也未做多重比较校正，只称敏感性条件，不作显著性检验。
+- 论文：第五节原“排序随参数变化”与“Length mismatch”两段合并为“Length settings and mismatch”，以全量主组数字替换开发网格数字，事后逐篇子集移到 S14 和回复信。摘要、限制与结论改为引用全量网格：fixed 在两种语言的全部块长匹配条件下最高，recursive 与 CDC 的顺序随设置变化，不对二者作一般性结论。限制段把“只评估非重叠块”改为 overlap 成本句。表 2 数值不变，只把标题与末列表头注明为早期开发样本网格（12 英文、5 中文），由 `scripts/paper_figures.py` 重新生成，其余表图逐字节不变。第六节受页数限制未加入网格失败数，改放回复信 1c 与 S14。
+- 回复信：开头不再写“未重跑分块”，改为说明新增只测成本的网格，检索未重跑、标签与表 1–3 数值未变；1c 加入按最大块长的失败数；1d 加入 overlap 成本；2-1 以全量网格为主要证据。RQ3、摘要“at these parameters”、结论“at the frozen parameters”、限制“Retrieval quality was measured only at frozen parameters”和回复 1a 的“检索只在冻结配置”表述暂不改。
+- 编译：TinyTeX XeLaTeX（latexmk，输出目录在 `/tmp`）6 页、0 Overfull、无未解析引用。未完成：step_down、step_up、fixed_overlap_64 三个条件下的检索（待在 Apple M4 上运行）；多标注者一致性；网格本身未复跑。
+- 独立核对（约 300 个数值由独立代码重算）后的措辞修正：删去第五节关于 recursive 随 target 上升的未经检验的机制解释句；1.17 一律注明为新版中位块长比（按两版计旧版为中文 1.18、英文 1.19）；“recursive 最长 101/116”改为“最长或并列最长”（1 篇中文并列）；第六节小标题改为“Why CDC fails”；回复 2-2 改为只有 fixed 与 recursive 均值因排除而升高（67.1%→68.4%、55.2%→55.7%），CDC 在失败文章上无观测；回复 2-1 把“不敏感”改为“变化不足 4（英文）与 6（中文）个百分点”；S14 一个插补区间上界由二次舍入的 +3.7 更正为 +3.6。
+- 后续变更（以 D057 为准）：第六节小标题恢复为投稿原文“CDC failures.”；第五节 recursive 机制句按投稿原文保留；1.17 的“new-version”只保留在第四节，限制段恢复投稿原句。
+
+### D056 — 审稿回应检索条件的分块准备（2026-10-19）
+
+`configs/review_sensitivity_001.json` 的三个检索条件（step_down：fixed 256 / recursive 352 / CDC 304；step_up：352 / 448 / 400；fixed_overlap_64：fixed 304 重叠 64、另两法冻结参数）只用主组三批，已在开发机上分块：`runs/review_sensitivity_chunks_001`（先清空 2026-10-19 中断运行留下的部分内容再重跑，目录本身保留）。每个条件 360 行；CDC 中文失败依次为 6、4、4 篇，保留为 NA，与成本网格同参数下的失败一致。step_down 与 step_up 的成功行与成本网格逐行一致（工作量精确相等，重算比例误差不超过 1e-12）；fixed_overlap_64 中 fixed 行与网格 overlap 行一致，recursive 与 CDC 的状态和重算比例与 `paper_summary_002` 精确相同。分块在不同进程、路径与 `PYTHONHASHSEED` 下逐字节可复现，manifest 不含机器相关字段。`prepare` 改为接受空目录、仍拒绝非空目录。参考索引 `configs/review_sensitivity_001_expected_chunks_index.json`（sha256 `e13a1930…`，只含 hash、文章 ID 与失败列表）供 M4 上 `retrieve --expected-index` 校验。BGE-M3 检索尚未运行，按 `docs/review_retrieval_m4.md` 在 Apple M4（MPS）上执行；执行前移开向量缓存，使 fixed_overlap_64 中 recursive 与 CDC 的对照真正重新推理。指标与冻结参数不变。
+
+### D057 — 审稿修订按“精确修改”收窄；三个检索条件不运行（2026-10-19）
+
+用户原则：本轮只做针对审稿意见的精确修改，不做大范围改写；审稿人要求的实验可以做，但有更简单的回应方式或超出 6 页时不加。据此，正文相对投稿版（`origin/main:paper/main.tex`）只保留两类改动：审稿意见要求的内容，以及为保持 6 页和前后一致所必需的最少改动；其余投稿原文逐字恢复。D054、D055 中与此不符的正文措辞以本条为准，历史记录不改。
+
+- 逐字恢复：第五节“Cost in practice”（只加 non-overlapping，审稿人 1d）；第六节两句逐字存在性说明；第三节“Retrieval quality”；第六节小标题“CDC failures.”（第五节新段改名“CDC failure sensitivity.”）；结论（只加 1a、1d 限定，并因网格覆盖两种语言删去“English”）；RQ1 的“four CDC failures remain NA”；限制段校准句只把已不成立的“网格只覆盖 24 篇”改为“recursive 与 CDC 的顺序随网格设置变化”，保留“universal”。表 1 标题删去“($n$ articles)”，成功率说明压成一句；表 2 标题回到投稿原句，只把“the sensitivity grid”改为早期开发样本网格（12 英文、5 中文）。
+- 网格段：恢复“The content-aware ranking is parameter-dependent”的标题、首句和结构，不再保留单独的“Length settings and mismatch”段。开发网格证据换成全量网格（`reports/review_sensitivity_001.json`）：说明 1.17 超过 1.15、未重调参数、中文只用 CDC 在各档都成功的 47 篇；块长匹配条件下 CDC−recursive 英文 −2.4 至 +6.2、中文 −0.7 至 +5.5，无区间低于零、13/29 高于零；fixed 在每个匹配条件下最高，对 CDC 高 13.7–16.4（英文）与 6.6–16.6（中文）个百分点，58 个 fixed 对比区间中 57 个低于零，1.10 与 1.05 门槛下全部低于零。机制句保留：全量英文 58 篇中 recursive 目标 400→448 时重算由 37.9% 升至 46.2%，CDC 同一步为 43.3%→43.8%（正文写 448 时 43.8%），数据支持“recursive 在同一步长上升明显多于 CDC”；该句仍是带“can”的解释，未经检验。摘要原句只改为“cost-only parameter grid”、删去“on a fixed subset”和“English”，“reverses”改为“changes”，因为点估计虽在两种语言中都变号，但没有区间低于零。
+- 从正文删除：限制段的 overlap 64 成本句，改为一句“Fixed-size results use non-overlapping windows only.”；overlap 成本只留在 S14 和回复信 1d 的一句话中，标为未写入正文的补充检查。
+- 因页数未能恢复（试编恢复 RQ1、RQ3 或复现段中的任何一处都使论文变为 7 页；其余各项更长，未逐一试编）：RQ1“The separate 23-article diagnostic cohort is excluded from the primary analysis.”；RQ3“Unanswerable versions remain outside the denominator.”；限制段“Residual annotation error…”与“The small observed recall differences do not establish equivalence.”（并入抽查句末“residual errors could still obscure…”）；第四节检索段的预算短语与重复的找回率定义（打包规则保留）；复现段的压缩措辞；图 1、图 2 的压缩标题。为腾出版面，审稿人要求的新增文字也做了压缩（第四节分块段末句、RQ3 标签误差讨论、第六节运行特性句、限制段抽查句），数字不变。
+- 检索：step_down、step_up、fixed_overlap_64 三个条件均不运行。审稿人 1a 允许以澄清代替，正文已满 6 页。D056 的分块准备、计划 `configs/review_sensitivity_001.json`、参考索引、`--conditions` 选项（commit 71c43ca）和 `docs/review_retrieval_m4.md` 保留为未执行的预注册计划，不据此报告任何检索结果。
+- 标签来源勘误：用户确认正文“Human annotators assigned all 480 version-level labels”正确。数据记录中的 AI 复核口径（例如 `reports/paper_summary_002.json` 的 `scope: development_data_ai_reviewed_labels_not_human_gold`）是错误记录；正文不改，冻结报告与运行不重写，以本条为勘误。
+- 网格代码核对：报告生成后 `scripts/review_sensitivity.py` 的 hash 由 `8bb736e3…` 变为 `871fa15c…`（按协调者核对，只改了 `prepare`）。用该代码中断的复跑 `runs/review_sensitivity_grid_002` 有 22 篇、402 个逐行文件，本次逐一核对与 `runs/review_sensitivity_grid_001/rows` 同名文件逐字节一致，因此该改动不影响网格；完整复跑未完成。
+- 两份修订稿：会议要求提交标色版与干净版。`main.tex` 定义 `\rev{}`（默认原样输出，预先定义 `\revmarked=1` 时为蓝色），只包住相对投稿版新增或改写的文字；表 1、表 2 的标记由 `scripts/paper_figures.py` 生成，相应测试已更新。构建命令见 `docs/paper_reproduction.md`。两份 PDF 均 6 页、0 Overfull、无未解析引用，`pdftotext -layout` 文本逐字节一致；去掉 `\rev{}` 后的源文件与标记前的版本相同，干净版文本与标记前构建逐字节一致。删除的文字不在标色版中显示，列在回复信末节。
+- 回复信改为逐条回应两份表格中的全部意见（含审稿人 2 对原创性、动机、篇幅、标题、摘要、数学表述和结论的评语以及表 IV 问题），1a 只作澄清，1d 只用一句话报告补充 overlap 成本检查，末节列出全部为页数所做的非审稿改动。指标 v0.2、协议 v0.9、冻结参数、标签与表 1–3 数值均不变。
+
+### D058 — 审稿修订补做重叠 fixed 的检索；表 2 末列改用全量网格；图表保留（2026-10-20）
+
+用户在复核后决定：审稿人 1a 维持澄清写法，不在其他块长目标下跑检索；审稿人 1d 补做带重叠 fixed 的检索，不只报告成本；第二名标注者仍不做；图 1、图 2 保留，不为腾版面删图。两处复核发现的问题一并处理。
+
+- 检索计划：新建 `configs/review_sensitivity_002.json`（sha256 `ac4f4f2d…`），在任何检索结果产生前写定。条件为 `fixed_overlap_32` 与 `fixed_overlap_64`（fixed 304 token、与前一窗口最多共享 32 或 64 token，约占窗口 10% 与 21%；recursive 400、CDC 176/352 为冻结设置），只用主组三批，沿用冻结问题、标签、BGE-M3 revision 5617a9f、预算 2048（重叠文本每次打包都计入）、候选上限 100。加 32 这一档是为了让结论不依赖单一重叠值。计划 001 不改（其 hash 已记入网格 manifest），其 step_down、step_up 与 fixed_overlap_64 检索条件由 002 取代，保持未执行。
+- 控制：两个条件下 recursive 与 CDC 的分块等于冻结分块，其检索行须复现冻结逐标签找回率（`summarize` 的环境检查由只认 `fixed_overlap_64` 改为所有 `fixed_overlap*` 条件）；`fixed_overlap_64` 的分块目录须与 `runs/review_sensitivity_chunks_001` 逐字节一致；证据覆盖按打包块 source span 的并集计算（`dense_retrieval.evidence_found`），重叠窗口不会重复计数或漏算。
+- 版面：试编表明在当前稿上加约 65 词即超页。图 1、图 2 的高度由 2.9 英寸改为 2.4 英寸（`scripts/paper_figures.py`，柱、数值标签、图例不变），之后可容纳约 40 词的重叠结果句；如仍不足，再把图 3 由 1.9 英寸压到 1.6 英寸（试编可容纳 65 词）。不删图、不删表。
+- 表 2 末列：投稿版与第一次修订保留的早期开发网格范围（12 英文、5 中文；中文 CDC−fixed 上界 +3.0）与摘要、结论"每个块长匹配条件下 fixed 最高"的全量网格结论并列时会显得矛盾。改为全量网格 1.15 门槛下主组的范围（`reports/review_sensitivity_001.json` → `gates[gate=1.15].*_range_pp`：中文 −16.4~−5.9 / −16.6~−6.6 / −0.7~+5.5，英文 −20.8~−12.5 / −16.4~−13.7 / −2.4~+6.2），标题指向第五节；标题与数值标色。表 2 前两列、表 1、表 3 不变。开发网格范围保留在 S14 与 `figures_data.json`。回复信开头与 2-1 相应改写。
+- 正文引用：第五节原"24-article second-round sensitivity set"定义句已在第一次修订中随网格段替换，第四节新句与第六节原句因此引用了无定义的集合；改为"a fixed 24-article development subset"（第四节）与"the 24-article development subset (Sec. IV)"（第六节，标色）。
+- 分块准备（开发机，2 vCPU）：`runs/review_sensitivity_chunks_002`，两个条件各 360 行，共约 31 分钟（05:26–05:57 UTC）；`fixed_overlap_64` 的 369 个 JSON 与计划 001 的准备逐字节一致；CDC 中文失败在两个条件下都只有冻结的 4 篇，fixed 与 recursive 无失败。重叠 fixed 的成本（只测成本，未进正文）：重叠 32 时中文 66.9%、英文 57.3%，重叠 64 时 68.1%、57.0%，非重叠为 67.1%、57.4%。参考索引 `configs/review_sensitivity_002_expected_chunks_index.json`。
+- 检索（2026-10-20，Apple M4、MPS、float32、BGE-M3 revision 5617a9f，回传包 sha256 `fa3b9e82…`）：6 个目录全部 success，分块 manifest 与参考索引一致，smoke 检查有限、单位范数、重复推理差 0；两个条件下 recursive 与 CDC 的 236 个文章×方法行（找回率与重算比例）和 1,888 个逐标签行（两个检索池）均与冻结结果一致（0 不一致）。结果由 `scripts/review_overlap_report.py` 写入 `reports/review_overlap_002.md/json`（配对 bootstrap，seed 20260911）：共同成功 58/58 篇上，重叠 fixed 的重算比例与非重叠 fixed 相差不超过 1.3 个百分点（区间都含零），嵌入输入多 10%–11%（32）与 24%–26%（64）；找回率中文变化 −0.9 [−4.3, +1.7] 与 +0.0 [−2.6, +2.6]（区间含零，不能据此说不变），英文下降 3.0 [−7.8, +0.7] 与 3.9 [−7.2, −1.1] 个百分点，与重叠文本占用固定预算的解释一致（解释，未验证机制）。同一条件内 recursive、CDC 仍比重叠 fixed 少重算 12.7–19.4 个百分点。
+- 写入：第五节 RQ3 段一句（标色）；限制段"Retrieval quality was measured only at frozen parameters. Fixed-size results use non-overlapping windows only."改为"…only at the frozen chunk-length targets; overlap was varied only for fixed-size windows"；S14 两张表；回复信开头与 1d。两版 PDF 均 6 页、0 Overfull，文本层一致；交付件 `/home/ubuntu/C060_revision/`：clean sha256 `df8d99bc…`、marked `7ea60549…`（2026-10-20 构建）。全套测试 pytest 通过（2026-10-20 独立复核时复跑：350 passed）。
+- 独立复核（2026-10-20）：从 `runs/review_sensitivity_retrieval_002`、`runs/review_sensitivity_chunks_002` 与冻结运行目录独立重算，报告 `reports/review_overlap_002` 与表 2 末列（`reports/review_sensitivity_001.json` 1.15 门槛三元组）全部数值复现；recursive/CDC 分块除 1 个两边都失败的 CDC 文件外与冻结分块一致，`fixed_overlap_64` 与计划 001 准备逐字节一致。按报告口径（全部 fixed 文章），输入增幅为完整输入 10.6%–25.5%、重算输入 10.4%–25.6%，合并为 10%–26%；正文 RQ3 的“11–26%”需改为“10–26%”，“Chinese recall is unchanged”需改为给出 −0.9 与 +0.0 的写法，RQ3 的“refer only to the frozen configuration”建议改为“frozen chunk-length targets”以与限制段一致（均待改 `main.tex` 并重编两版 PDF）。回复信与 S14 已更正：1d 中“unchanged in Chinese”“brackets”与“−1.9 to +4.0”（应为 +0.9 to +4.0）、1a 中关于限制段和“further configurations”的旧说法、1c 中“not added to the paper for space”、1b 与 2-1 中 24 篇子集的名称；S14 的输入增幅与对照行数说明。
+- 复核后正文修正（2026-10-20，均在原有 `\rev{}` 内）：RQ3 重叠句 "embed 11--26%" 改为 "10--26%"（完整输入 10.6%–25.5%、重算输入 10.4%–25.6%，按全部 fixed 文章计）；"Chinese recall is unchanged" 改为 "changes by −0.9 and +0.0 points"；RQ3 "refer only to the frozen configuration" 改为 "…frozen chunk-length targets"，与限制段一致（回复信 1a 同步）。重编后两版 PDF 均 6 页、0 Overfull、无未解析引用，文本层逐字节一致；交付件更新为 clean sha256 `ddc8b8e1…`、marked `64b394b5…`。
+
+### D059 — 回复信改为一封邮件，只描述正文中的正式修改（2026-10-20）
+
+用户说明：两位审稿人的意见是一起发来的，回复通过一封邮件完成；致谢写一次即可，不必逐条严格回复；回复信不谈额外话题，以论文中的正式修改为准，做了但没有写进修订稿的内容不在信中提及。据此重写回复信：正文为 `paper/response_to_reviewers_email.txt`（含主题、称呼、两个附件名、署名占位），`paper/response_to_reviewers.md` 为同一内容。审稿人 2 的七条肯定性评语与审稿人 1 的总体评价合并为一句致谢；保留审稿人 1 的 (a)–(d) 与审稿人 2 的表 IV、意见 1–3。删去只在补充材料 S14 或分析报告中的内容：S14 引用、网格按最大块长的失败数、诊断组结果、事后逐篇子集、各档块长下的 fixed 范围、重叠检索中 recursive/CDC 相对重叠 fixed 的差值、框架默认重叠值、冻结运行复现与检索对照的过程说明。为页数所做的改动压缩为一句。信中 59 个数值经脚本核对均出现在修订稿正文或表 1、表 2 中。删除内容不在标色版中标注：相对投稿版，正文删去 291 词、新增 729 词，其中无替代的删除只有若干短语、两句重复说明和单行表 IV。
+
+
+### D060 — 投稿版的正确来源；修订稿换上投稿版前置部分后压回 6 页（2026-10-20）
+
+- 投稿版：真正提交的 PDF 是 `AIBDCC2026_Chunk_Recomputation-2.pdf`（sha256 `b89657f3…`，Creator tectonic，2026-09-24 03:18 UTC 构建，6 页），来源为用户本地分支 `paper/supplied-pdf-title-cleanup-20260920` 的 commit `ba73fc3`（未推送；源码 zip 内 manifest `paper_final_20260924.json`，`paper/main.tex` sha256 `60453829…`，模板为作者提供的 IEEEtran V1.8b）。`origin/main:paper/main.tex` 与它只差前置部分：头部注释、`\IEEEoverridecommandlockouts`、`\ifanonymous` 开关、五个独立作者块（第二行用 `\and[\hfill\mbox{}\par\mbox{}\hfill]` 居中）与 Yuning Bian 的星号 `\thanks` 脚注、正体关键词、致谢段换行；正文逐字相同。此前曾按 PDF 重建前置部分（逐行核对一致），现以作者源码为准：协调者把 `diff origin/main 投稿版 main.tex` 作为补丁打到修订稿上；修订相对投稿源码的差异仍是 52 行，与相对 `origin/main` 相同。用本机 `latexmk -xelatex` 编译投稿源码，文本版面与投稿 PDF 逐行一致（忽略空白，0 处差异）。新增作者提供的 `paper/IEEEtran.cls`（V1.8b，与系统类文件只差 CRLF 换行，sha256 `c972aca1…`）。前置部分相对投稿版不是修改，不加 `\rev{}`、不标色。
+- 问题：作者块变高后修订稿成为 7 页，第 7 页约 21 行参考文献（[12]–[14]）。
+- 最终做法（三项，按用户 2026-10-20 的指示：优先缩小作者块与正文之间的空白，其次压图，措辞只在必要时改）：
+  1. 版面：`\maketitle` 前加 `\IEEEaftertitletext{\vspace{-2\baselineskip}}`（作者块与摘要之间少 24pt，加一行注释；不动作者块、标题、字体与页边距，不标色）。试编：−1.5、−1.75 行仍为 7 页，−1.9 行起为 6 页，取 −2 行留余量。只靠这一项不够：正文措辞不变时，即使 −3 行也仍多出 4 行参考文献。
+  2. 图高（`scripts/paper_figures.py`，数据、柱、数值标签、图例不变，标题与图例的绝对位置不变）：图 1、图 2 由 2.4 英寸改为 2.0 英寸（`top` 0.764→0.717，标题 y 0.958→0.95，图例 0.885→0.862，`bottom` 仍为 0.35，使纵轴标题完整落在画布内）；图 3 由 1.9 英寸改为 1.6 英寸（图例锚点 1.08→1.095，保持与坐标轴的绝对距离）。试编：图 1、图 2 取 2.1 或 2.2 英寸，或图 3 恢复 1.9 英寸，均为 7 页；三图全部恢复原高为第 7 页 14 行。数值标签互不重叠（`tests/test_paper_figures.py` 现有检查）、无元素超出画布；重新生成后表格与 `figures_data.json` 逐字节不变。
+  3. 措辞（均为修订新增的 `\rev{}` 文字，回复信未引用；试编：只删末句而图注不变、只压图注而保留末句、或删末句但保留“Sec. V examines its effect”，均为 7 页）：
+     - 第四节分块段末句："…in 101 of 116 articles; Sec.~V examines its effect. CDC failed on four Chinese articles, which we retain as NA and exclude from the common-success pool." → "…in 101 of 116 articles."（NA 处理已见表 1 标题“those runs are retained as NA”、第四节共同成功池定义与 RQ1“four CDC failures remain NA”；该段少 2 行）。
+     - 图 1 图注："…58 Chinese common-success primary articles, frozen parameters (Table III); counts below bands are articles per method. Descriptive only; the extreme band has two articles." → "…58 Chinese common-success primary articles, frozen parameters (Table III); descriptive only."（3 行→2 行；每档篇数仍印在图中）。
+     - 图 2 图注："…58 English common-success primary articles, frozen parameters (Table III); counts below bands are articles per method. Descriptive only, with no interpolation between bands." → "…frozen parameters (Table III); descriptive only."（3 行→2 行）。
+- 曾试过、未保留：在不缩小空白时，需要另外压缩回复信引用的审稿新增文字（第四节分块规则、CDC 失败敏感性段、网格段、RQ3 重叠句与标签误差句、第六节交叉引用）并把图 1、图 2 图注压成一行；表 2 标题缩成三行对页数无效。用户改为允许缩小空白后，这些改动全部撤回，`scripts/paper_figures.py` 的表 2 标题与相应测试回到原样。
+- 结果：干净版与标色版均 6 页、0 Overfull、日志无警告、无未解析引用或文献，`pdftotext -layout` 文本逐字节一致；参考文献在末栏距底约 39pt 结束，在结论后再加 12pt 仍为 6 页、加 24pt 变 7 页。回复信邮件中的 58 个数值（统一负号与连接号、去掉 `$` 和 `\%` 后）全部出现在 `main.tex`、表 1 或表 2 中。全套测试 350 passed。交付件 `/home/ubuntu/C060_revision/`：clean sha256 `5b877787…`、marked `346b6eea…`。回复信“为保持 6 页”一句相应改为图 1–3 压低高度；作者块下方空白的缩小属于版面调整，信中未提。指标、协议、冻结参数、标签与表 1–3 数值均不变。
+
+### D061 — 修订稿已提交（2026-10-20）
+
+作者于 2026-10-20 通过邮件向 AIBDCC 2026 提交修订稿与对两位审稿人的回复。首封邮件误附了旧版本附件，随后发送更正邮件，附件为标签 `c060-revised-2026-10-20` 的标色版（sha256 `346b6eea…`）与纯净版（`5b877787…`），回复说明为作者在 `paper/response_to_reviewers_email.txt` 基础上润色的版本（内容核对见会话记录：所有数值与说法均与修订稿一致）。PR #28 合入 main；main 此后为修订稿。审稿修订期间的远端操作授权到此结束，之后的论文改动（如录用后的终稿要求）另行确认。
+

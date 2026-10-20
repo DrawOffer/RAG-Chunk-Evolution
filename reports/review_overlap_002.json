@@ -1,0 +1,766 @@
+{
+  "chunks_index_sha256": "06abb7966b5768f32d07fe3caee1397c8495c65597423cb6654a20575710180f",
+  "conditions": {
+    "fixed_overlap_32": {
+      "chunk_failures": {
+        "fixed_overlap_32/batch3_primary": [
+          [
+            "zhwiki-631739",
+            "steadlith_projected"
+          ],
+          [
+            "zhwiki-24386",
+            "steadlith_projected"
+          ]
+        ],
+        "fixed_overlap_32/comparison": [
+          [
+            "zhwiki-97710",
+            "steadlith_projected"
+          ]
+        ],
+        "fixed_overlap_32/supplement_primary": [
+          [
+            "zhwiki-43886",
+            "steadlith_projected"
+          ]
+        ]
+      },
+      "frozen_method_control": {
+        "recall_mismatches": [],
+        "rows": 236
+      },
+      "overlap_fraction_of_window": 0.10526315789473684,
+      "overlap_tokens": 32,
+      "paired_within_condition": [
+        {
+          "bootstrap_replicates": 2000,
+          "ci95": [
+            -0.21447471657840092,
+            -0.07815877580148059
+          ],
+          "contrast": "CDC minus fixed",
+          "documents": 58,
+          "language": "zh",
+          "mean": -0.14386745435866632,
+          "metric": "recompute_fraction",
+          "pool": "common",
+          "seed": 20260911,
+          "unit": "original_document",
+          "unit_note": "fraction, not percentage points"
+        },
+        {
+          "bootstrap_replicates": 2000,
+          "ci95": [
+            -0.017241379310344827,
+            0.05172413793103448
+          ],
+          "contrast": "CDC minus fixed",
+          "documents": 58,
+          "language": "zh",
+          "mean": 0.017241379310344827,
+          "metric": "evidence_recall",
+          "pool": "common",
+          "seed": 20260911,
+          "unit": "original_document",
+          "unit_note": "fraction, not percentage points"
+        },
+        {
+          "bootstrap_replicates": 2000,
+          "ci95": [
+            -0.06813803353778716,
+            0.03717302729421776
+          ],
+          "contrast": "CDC minus recursive",
+          "documents": 58,
+          "language": "zh",
+          "mean": -0.016893466773437348,
+          "metric": "recompute_fraction",
+          "pool": "common",
+          "seed": 20260911,
+          "unit": "original_document",
+          "unit_note": "fraction, not percentage points"
+        },
+        {
+          "bootstrap_replicates": 2000,
+          "ci95": [
+            -0.02586206896551724,
+            0.02586206896551724
+          ],
+          "contrast": "CDC minus recursive",
+          "documents": 58,
+          "language": "zh",
+          "mean": 0.0,
+          "metric": "evidence_recall",
+          "pool": "common",
+          "seed": 20260911,
+          "unit": "original_document",
+          "unit_note": "fraction, not percentage points"
+        },
+        {
+          "bootstrap_replicates": 2000,
+          "ci95": [
+            -0.19679852188804678,
+            -0.06419197709700374
+          ],
+          "contrast": "recursive minus fixed",
+          "documents": 58,
+          "language": "zh",
+          "mean": -0.126973987585229,
+          "metric": "recompute_fraction",
+          "pool": "common",
+          "seed": 20260911,
+          "unit": "original_document",
+          "unit_note": "fraction, not percentage points"
+        },
+        {
+          "bootstrap_replicates": 2000,
+          "ci95": [
+            -0.017241379310344827,
+            0.05172413793103448
+          ],
+          "contrast": "recursive minus fixed",
+          "documents": 58,
+          "language": "zh",
+          "mean": 0.017241379310344827,
+          "metric": "evidence_recall",
+          "pool": "common",
+          "seed": 20260911,
+          "unit": "original_document",
+          "unit_note": "fraction, not percentage points"
+        },
+        {
+          "bootstrap_replicates": 2000,
+          "ci95": [
+            -0.20450407461917552,
+            -0.09002144212790517
+          ],
+          "contrast": "CDC minus fixed",
+          "documents": 58,
+          "language": "en",
+          "mean": -0.14489879805073813,
+          "metric": "recompute_fraction",
+          "pool": "common",
+          "seed": 20260911,
+          "unit": "original_document",
+          "unit_note": "fraction, not percentage points"
+        },
+        {
+          "bootstrap_replicates": 2000,
+          "ci95": [
+            -0.02442528735632184,
+            0.0617816091954023
+          ],
+          "contrast": "CDC minus fixed",
+          "documents": 58,
+          "language": "en",
+          "mean": 0.01293103448275862,
+          "metric": "evidence_recall",
+          "pool": "common",
+          "seed": 20260911,
+          "unit": "original_document",
+          "unit_note": "fraction, not percentage points"
+        },
+        {
+          "bootstrap_replicates": 2000,
+          "ci95": [
+            0.009024202005019393,
+            0.094355875271222
+          ],
+          "contrast": "CDC minus recursive",
+          "documents": 58,
+          "language": "en",
+          "mean": 0.049175462487320125,
+          "metric": "recompute_fraction",
+          "pool": "common",
+          "seed": 20260911,
+          "unit": "original_document",
+          "unit_note": "fraction, not percentage points"
+        },
+        {
+          "bootstrap_replicates": 2000,
+          "ci95": [
+            -0.04454022988505747,
+            0.0
+          ],
+          "contrast": "CDC minus recursive",
+          "documents": 58,
+          "language": "en",
+          "mean": -0.01867816091954023,
+          "metric": "evidence_recall",
+          "pool": "common",
+          "seed": 20260911,
+          "unit": "original_document",
+          "unit_note": "fraction, not percentage points"
+        },
+        {
+          "bootstrap_replicates": 2000,
+          "ci95": [
+            -0.26156381215256247,
+            -0.1303274376038757
+          ],
+          "contrast": "recursive minus fixed",
+          "documents": 58,
+          "language": "en",
+          "mean": -0.19407426053805824,
+          "metric": "recompute_fraction",
+          "pool": "common",
+          "seed": 20260911,
+          "unit": "original_document",
+          "unit_note": "fraction, not percentage points"
+        },
+        {
+          "bootstrap_replicates": 2000,
+          "ci95": [
+            0.0,
+            0.07758620689655173
+          ],
+          "contrast": "recursive minus fixed",
+          "documents": 58,
+          "language": "en",
+          "mean": 0.031609195402298854,
+          "metric": "evidence_recall",
+          "pool": "common",
+          "seed": 20260911,
+          "unit": "original_document",
+          "unit_note": "fraction, not percentage points"
+        }
+      ],
+      "table_common": [
+        {
+          "chunk_failures": 0,
+          "documents": 62,
+          "documents_used": 58,
+          "language": "zh",
+          "mean_evidence_recall": 0.9655172413793104,
+          "mean_recompute_fraction": 0.684298551258263,
+          "median_chunk_p50": 304.0,
+          "method": "fixed",
+          "pool": "common",
+          "quality_documents": 58
+        },
+        {
+          "chunk_failures": 0,
+          "documents": 62,
+          "documents_used": 58,
+          "language": "zh",
+          "mean_evidence_recall": 0.9827586206896551,
+          "mean_recompute_fraction": 0.557324563673034,
+          "median_chunk_p50": 356.0,
+          "method": "recursive",
+          "pool": "common",
+          "quality_documents": 58
+        },
+        {
+          "chunk_failures": 4,
+          "documents": 62,
+          "documents_used": 58,
+          "language": "zh",
+          "mean_evidence_recall": 0.9827586206896551,
+          "mean_recompute_fraction": 0.5404310968995967,
+          "median_chunk_p50": 314.0,
+          "method": "steadlith_projected",
+          "pool": "common",
+          "quality_documents": 58
+        },
+        {
+          "chunk_failures": 0,
+          "documents": 58,
+          "documents_used": 58,
+          "language": "en",
+          "mean_evidence_recall": 0.9367816091954023,
+          "mean_recompute_fraction": 0.5728638563806951,
+          "median_chunk_p50": 304.0,
+          "method": "fixed",
+          "pool": "common",
+          "quality_documents": 58
+        },
+        {
+          "chunk_failures": 0,
+          "documents": 58,
+          "documents_used": 58,
+          "language": "en",
+          "mean_evidence_recall": 0.9683908045977011,
+          "mean_recompute_fraction": 0.37878959584263694,
+          "median_chunk_p50": 342.0,
+          "method": "recursive",
+          "pool": "common",
+          "quality_documents": 58
+        },
+        {
+          "chunk_failures": 0,
+          "documents": 58,
+          "documents_used": 58,
+          "language": "en",
+          "mean_evidence_recall": 0.9497126436781609,
+          "mean_recompute_fraction": 0.42796505832995707,
+          "median_chunk_p50": 291.25,
+          "method": "steadlith_projected",
+          "pool": "common",
+          "quality_documents": 58
+        }
+      ],
+      "target": 304,
+      "versus_frozen_fixed": {
+        "en": {
+          "articles_recall_changed": {
+            "down": 5,
+            "up": 1
+          },
+          "common_success_documents": 58,
+          "frozen_mean_recall": 0.9669540229885057,
+          "frozen_mean_recompute": 0.5744828611156547,
+          "full_new_input_ratio_overlap_vs_fixed": 1.1116097272893282,
+          "miss_input_ratio_overlap_vs_fixed": 1.107294649709914,
+          "overlap_mean_recall": 0.9367816091954023,
+          "overlap_mean_recompute": 0.5728638563806951,
+          "paired_recall_overlap_minus_frozen": {
+            "bootstrap_replicates": 2000,
+            "ci95": [
+              -0.07758620689655173,
+              0.0071839080459770105
+            ],
+            "documents": 58,
+            "mean": -0.03017241379310345,
+            "seed": 20260911,
+            "unit": "original_document"
+          },
+          "paired_recompute_overlap_minus_frozen": {
+            "bootstrap_replicates": 2000,
+            "ci95": [
+              -0.01265389156834103,
+              0.008984738741485665
+            ],
+            "documents": 58,
+            "mean": -0.0016190047349595115,
+            "seed": 20260911,
+            "unit": "original_document"
+          },
+          "workload_documents": 58
+        },
+        "zh": {
+          "articles_recall_changed": {
+            "down": 2,
+            "up": 1
+          },
+          "common_success_documents": 58,
+          "frozen_mean_recall": 0.9741379310344828,
+          "frozen_mean_recompute": 0.6839914372822244,
+          "full_new_input_ratio_overlap_vs_fixed": 1.1064311164699985,
+          "miss_input_ratio_overlap_vs_fixed": 1.1044358187049803,
+          "overlap_mean_recall": 0.9655172413793104,
+          "overlap_mean_recompute": 0.684298551258263,
+          "paired_recall_overlap_minus_frozen": {
+            "bootstrap_replicates": 2000,
+            "ci95": [
+              -0.04310344827586207,
+              0.017241379310344827
+            ],
+            "documents": 58,
+            "mean": -0.008620689655172414,
+            "seed": 20260911,
+            "unit": "original_document"
+          },
+          "paired_recompute_overlap_minus_frozen": {
+            "bootstrap_replicates": 2000,
+            "ci95": [
+              -0.014455617077904104,
+              0.013893601524054588
+            ],
+            "documents": 58,
+            "mean": 0.0003071139760385399,
+            "seed": 20260911,
+            "unit": "original_document"
+          },
+          "workload_documents": 62
+        }
+      }
+    },
+    "fixed_overlap_64": {
+      "chunk_failures": {
+        "fixed_overlap_64/batch3_primary": [
+          [
+            "zhwiki-631739",
+            "steadlith_projected"
+          ],
+          [
+            "zhwiki-24386",
+            "steadlith_projected"
+          ]
+        ],
+        "fixed_overlap_64/comparison": [
+          [
+            "zhwiki-97710",
+            "steadlith_projected"
+          ]
+        ],
+        "fixed_overlap_64/supplement_primary": [
+          [
+            "zhwiki-43886",
+            "steadlith_projected"
+          ]
+        ]
+      },
+      "frozen_method_control": {
+        "recall_mismatches": [],
+        "rows": 236
+      },
+      "overlap_fraction_of_window": 0.21052631578947367,
+      "overlap_tokens": 64,
+      "paired_within_condition": [
+        {
+          "bootstrap_replicates": 2000,
+          "ci95": [
+            -0.22376326886186843,
+            -0.09415513540336781
+          ],
+          "contrast": "CDC minus fixed",
+          "documents": 58,
+          "language": "zh",
+          "mean": -0.15650641878558744,
+          "metric": "recompute_fraction",
+          "pool": "common",
+          "seed": 20260911,
+          "unit": "original_document",
+          "unit_note": "fraction, not percentage points"
+        },
+        {
+          "bootstrap_replicates": 2000,
+          "ci95": [
+            -0.017241379310344827,
+            0.04310344827586207
+          ],
+          "contrast": "CDC minus fixed",
+          "documents": 58,
+          "language": "zh",
+          "mean": 0.008620689655172414,
+          "metric": "evidence_recall",
+          "pool": "common",
+          "seed": 20260911,
+          "unit": "original_document",
+          "unit_note": "fraction, not percentage points"
+        },
+        {
+          "bootstrap_replicates": 2000,
+          "ci95": [
+            -0.06813803353778716,
+            0.03717302729421776
+          ],
+          "contrast": "CDC minus recursive",
+          "documents": 58,
+          "language": "zh",
+          "mean": -0.016893466773437348,
+          "metric": "recompute_fraction",
+          "pool": "common",
+          "seed": 20260911,
+          "unit": "original_document",
+          "unit_note": "fraction, not percentage points"
+        },
+        {
+          "bootstrap_replicates": 2000,
+          "ci95": [
+            -0.02586206896551724,
+            0.02586206896551724
+          ],
+          "contrast": "CDC minus recursive",
+          "documents": 58,
+          "language": "zh",
+          "mean": 0.0,
+          "metric": "evidence_recall",
+          "pool": "common",
+          "seed": 20260911,
+          "unit": "original_document",
+          "unit_note": "fraction, not percentage points"
+        },
+        {
+          "bootstrap_replicates": 2000,
+          "ci95": [
+            -0.2079351640621386,
+            -0.0764607681312272
+          ],
+          "contrast": "recursive minus fixed",
+          "documents": 58,
+          "language": "zh",
+          "mean": -0.1396129520121501,
+          "metric": "recompute_fraction",
+          "pool": "common",
+          "seed": 20260911,
+          "unit": "original_document",
+          "unit_note": "fraction, not percentage points"
+        },
+        {
+          "bootstrap_replicates": 2000,
+          "ci95": [
+            -0.017241379310344827,
+            0.04310344827586207
+          ],
+          "contrast": "recursive minus fixed",
+          "documents": 58,
+          "language": "zh",
+          "mean": 0.008620689655172414,
+          "metric": "evidence_recall",
+          "pool": "common",
+          "seed": 20260911,
+          "unit": "original_document",
+          "unit_note": "fraction, not percentage points"
+        },
+        {
+          "bootstrap_replicates": 2000,
+          "ci95": [
+            -0.20312472455611724,
+            -0.08679853678925523
+          ],
+          "contrast": "CDC minus fixed",
+          "documents": 58,
+          "language": "en",
+          "mean": -0.1424728015743696,
+          "metric": "recompute_fraction",
+          "pool": "common",
+          "seed": 20260911,
+          "unit": "original_document",
+          "unit_note": "fraction, not percentage points"
+        },
+        {
+          "bootstrap_replicates": 2000,
+          "ci95": [
+            -0.00574712643678161,
+            0.05316091954022988
+          ],
+          "contrast": "CDC minus fixed",
+          "documents": 58,
+          "language": "en",
+          "mean": 0.021551724137931036,
+          "metric": "evidence_recall",
+          "pool": "common",
+          "seed": 20260911,
+          "unit": "original_document",
+          "unit_note": "fraction, not percentage points"
+        },
+        {
+          "bootstrap_replicates": 2000,
+          "ci95": [
+            0.009024202005019393,
+            0.094355875271222
+          ],
+          "contrast": "CDC minus recursive",
+          "documents": 58,
+          "language": "en",
+          "mean": 0.049175462487320125,
+          "metric": "recompute_fraction",
+          "pool": "common",
+          "seed": 20260911,
+          "unit": "original_document",
+          "unit_note": "fraction, not percentage points"
+        },
+        {
+          "bootstrap_replicates": 2000,
+          "ci95": [
+            -0.04454022988505747,
+            0.0
+          ],
+          "contrast": "CDC minus recursive",
+          "documents": 58,
+          "language": "en",
+          "mean": -0.01867816091954023,
+          "metric": "evidence_recall",
+          "pool": "common",
+          "seed": 20260911,
+          "unit": "original_document",
+          "unit_note": "fraction, not percentage points"
+        },
+        {
+          "bootstrap_replicates": 2000,
+          "ci95": [
+            -0.2586416280034455,
+            -0.12481910612008836
+          ],
+          "contrast": "recursive minus fixed",
+          "documents": 58,
+          "language": "en",
+          "mean": -0.19164826406168972,
+          "metric": "recompute_fraction",
+          "pool": "common",
+          "seed": 20260911,
+          "unit": "original_document",
+          "unit_note": "fraction, not percentage points"
+        },
+        {
+          "bootstrap_replicates": 2000,
+          "ci95": [
+            0.008620689655172414,
+            0.08045977011494253
+          ],
+          "contrast": "recursive minus fixed",
+          "documents": 58,
+          "language": "en",
+          "mean": 0.040229885057471264,
+          "metric": "evidence_recall",
+          "pool": "common",
+          "seed": 20260911,
+          "unit": "original_document",
+          "unit_note": "fraction, not percentage points"
+        }
+      ],
+      "table_common": [
+        {
+          "chunk_failures": 0,
+          "documents": 62,
+          "documents_used": 58,
+          "language": "zh",
+          "mean_evidence_recall": 0.9741379310344828,
+          "mean_recompute_fraction": 0.696937515685184,
+          "median_chunk_p50": 304.0,
+          "method": "fixed",
+          "pool": "common",
+          "quality_documents": 58
+        },
+        {
+          "chunk_failures": 0,
+          "documents": 62,
+          "documents_used": 58,
+          "language": "zh",
+          "mean_evidence_recall": 0.9827586206896551,
+          "mean_recompute_fraction": 0.557324563673034,
+          "median_chunk_p50": 356.0,
+          "method": "recursive",
+          "pool": "common",
+          "quality_documents": 58
+        },
+        {
+          "chunk_failures": 4,
+          "documents": 62,
+          "documents_used": 58,
+          "language": "zh",
+          "mean_evidence_recall": 0.9827586206896551,
+          "mean_recompute_fraction": 0.5404310968995967,
+          "median_chunk_p50": 314.0,
+          "method": "steadlith_projected",
+          "pool": "common",
+          "quality_documents": 58
+        },
+        {
+          "chunk_failures": 0,
+          "documents": 58,
+          "documents_used": 58,
+          "language": "en",
+          "mean_evidence_recall": 0.9281609195402298,
+          "mean_recompute_fraction": 0.5704378599043267,
+          "median_chunk_p50": 304.0,
+          "method": "fixed",
+          "pool": "common",
+          "quality_documents": 58
+        },
+        {
+          "chunk_failures": 0,
+          "documents": 58,
+          "documents_used": 58,
+          "language": "en",
+          "mean_evidence_recall": 0.9683908045977011,
+          "mean_recompute_fraction": 0.37878959584263694,
+          "median_chunk_p50": 342.0,
+          "method": "recursive",
+          "pool": "common",
+          "quality_documents": 58
+        },
+        {
+          "chunk_failures": 0,
+          "documents": 58,
+          "documents_used": 58,
+          "language": "en",
+          "mean_evidence_recall": 0.9497126436781609,
+          "mean_recompute_fraction": 0.42796505832995707,
+          "median_chunk_p50": 291.25,
+          "method": "steadlith_projected",
+          "pool": "common",
+          "quality_documents": 58
+        }
+      ],
+      "target": 304,
+      "versus_frozen_fixed": {
+        "en": {
+          "articles_recall_changed": {
+            "down": 6,
+            "up": 0
+          },
+          "common_success_documents": 58,
+          "frozen_mean_recall": 0.9669540229885057,
+          "frozen_mean_recompute": 0.5744828611156547,
+          "full_new_input_ratio_overlap_vs_fixed": 1.2547915719619704,
+          "miss_input_ratio_overlap_vs_fixed": 1.2379612283467165,
+          "overlap_mean_recall": 0.9281609195402298,
+          "overlap_mean_recompute": 0.5704378599043267,
+          "paired_recall_overlap_minus_frozen": {
+            "bootstrap_replicates": 2000,
+            "ci95": [
+              -0.07183908045977012,
+              -0.01149425287356322
+            ],
+            "documents": 58,
+            "mean": -0.03879310344827586,
+            "seed": 20260911,
+            "unit": "original_document"
+          },
+          "paired_recompute_overlap_minus_frozen": {
+            "bootstrap_replicates": 2000,
+            "ci95": [
+              -0.020669234314128617,
+              0.01083292690761503
+            ],
+            "documents": 58,
+            "mean": -0.0040450012113280335,
+            "seed": 20260911,
+            "unit": "original_document"
+          },
+          "workload_documents": 58
+        },
+        "zh": {
+          "articles_recall_changed": {
+            "down": 1,
+            "up": 1
+          },
+          "common_success_documents": 58,
+          "frozen_mean_recall": 0.9741379310344828,
+          "frozen_mean_recompute": 0.6839914372822244,
+          "full_new_input_ratio_overlap_vs_fixed": 1.241698616774823,
+          "miss_input_ratio_overlap_vs_fixed": 1.2558851360485102,
+          "overlap_mean_recall": 0.9741379310344828,
+          "overlap_mean_recompute": 0.696937515685184,
+          "paired_recall_overlap_minus_frozen": {
+            "bootstrap_replicates": 2000,
+            "ci95": [
+              -0.02586206896551724,
+              0.02586206896551724
+            ],
+            "documents": 58,
+            "mean": 0.0,
+            "seed": 20260911,
+            "unit": "original_document"
+          },
+          "paired_recompute_overlap_minus_frozen": {
+            "bootstrap_replicates": 2000,
+            "ci95": [
+              -0.004301769939129844,
+              0.02893319765399541
+            ],
+            "documents": 58,
+            "mean": 0.012946078402959655,
+            "seed": 20260911,
+            "unit": "original_document"
+          },
+          "workload_documents": 62
+        }
+      }
+    }
+  },
+  "final_held_out_used": false,
+  "human_gold": false,
+  "labels_modified": false,
+  "labels_read": false,
+  "model_called": false,
+  "plan": "configs/review_sensitivity_002.json",
+  "plan_sha256": "ac4f4f2db53735fb60402ac98b91e22145a8dad0d6dcd92842b6c6b0b1a1c74e",
+  "retrieval_summary": "runs/review_sensitivity_retrieval_002_summary.json",
+  "retrieval_summary_sha256": "9601821e181473bbaf844304b612892c40caf4554c6fc1f6446d5ba743d387f8",
+  "schema": "review_overlap_report_v1",
+  "seed": 20260911
+}

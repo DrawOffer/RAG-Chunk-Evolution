@@ -1,0 +1,33 @@
+{
+  "schema": "paper_revision_v1",
+  "date": "2026-10-20",
+  "paper": "AIBDCC 2026-C060",
+  "status": "submitted by e-mail on 2026-10-20 (corrected attachments; D061)",
+  "base": {
+    "tag": "c060-submitted-2026-09-24",
+    "submitted_pdf_sha256": "b89657f39d228d9e8858528c555bf3d64b16a9ab919f5ec59363eb275aa53fc5",
+    "source_commit": "ba73fc3bcaef2dfadef5b44a1cfe01d8c9605705 (authors' local branch paper/supplied-pdf-title-cleanup-20260920)"
+  },
+  "pages": 6,
+  "clean_pdf": "paper/main.pdf",
+  "marked_pdf": "paper/main_marked.pdf",
+  "marking": "\\rev{} macro; \\def\\revmarked{1} colours added or revised text blue; deletions not shown (listed in the response letter)",
+  "decisions": "docs/decision_log.md D054-D060; process record docs/review_revision_record.md",
+  "sha256": {
+    "paper/main.tex": "b9521f70cb8bf3268329783cb1fc98ecc06c83146dd377471907991ae3ea8fdd",
+    "paper/main.pdf": "5b877787ba08f92ec693a30d646ef264fff850269c68799846f1598bffcd6132",
+    "paper/main_marked.pdf": "346b6eea4c4f3ab796a96cbb357dad494d001e7a0791a370f6d05abf9a56c69c",
+    "paper/IEEEtran.cls": "c972aca108fda004c3514d63658e02816da2e54d9a1451e870b9bd970e003f55",
+    "paper/refs.bib": "af0e773117d35deb36881668787998ecec591c0b5f005922d234e55c92f1f465",
+    "paper/snippets/kara.tex": "0cb724809892e52e79d0b4b4d2b316cf753192dbaf837a3f78ca8f236d375535",
+    "paper/tables/tab1_main.tex": "5afec61d87d3a2e5bbeb237448fb40caf84fde4a27a1b29755c3f15e087b7d88",
+    "paper/tables/tab2_paired.tex": "b7ca59470feef348db626c04a7334aa4b289156b5fdad790ef7fd303e0b0a8ff",
+    "paper/tables/tab3_bands.tex": "9cabdc4430a3739f86fbc143bd2be91a8828b4bb056907c9cf26447f18c90ce9",
+    "paper/figures/fig_edit_band_means_zh.pdf": "99c25c7ab6c2c0ba14548487f414e5af87afd7ef19c485b3159fb9fa1a5b6343",
+    "paper/figures/fig_edit_band_means_en.pdf": "8d8d08320d8cc6611e6ad0449bc6645e4e2fa8b7f6b36a250c93e9bd0e5d7b86",
+    "paper/figures/fig2_position.pdf": "968d4d8d2e339134351ef3e3cece603d60afce31b2223bc91534f246868d4c63",
+    "paper/figures_data.json": "4620f3ff9a5721727217c5e5e6cbcbaa738956e5f60636125397d22c954370b7",
+    "paper/response_to_reviewers_email.txt": "ab691c0e64638ceb84dbad04488073bc30d1e12ee59b1aa769f452d19ebc27d3",
+    "paper/response_to_reviewers.md": "f5166b9adac82ebfbcd3ee9290fedd7d19f9969a80eb4298deb55f63b0eb8f45"
+  }
+}
