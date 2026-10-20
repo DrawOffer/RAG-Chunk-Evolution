@@ -479,3 +479,8 @@ AIBDCC 2026-C060 的两位审稿人均为 Accept (need revision)。本次修订�
      - 图 2 图注："…58 English common-success primary articles, frozen parameters (Table III); counts below bands are articles per method. Descriptive only, with no interpolation between bands." → "…frozen parameters (Table III); descriptive only."（3 行→2 行）。
 - 曾试过、未保留：在不缩小空白时，需要另外压缩回复信引用的审稿新增文字（第四节分块规则、CDC 失败敏感性段、网格段、RQ3 重叠句与标签误差句、第六节交叉引用）并把图 1、图 2 图注压成一行；表 2 标题缩成三行对页数无效。用户改为允许缩小空白后，这些改动全部撤回，`scripts/paper_figures.py` 的表 2 标题与相应测试回到原样。
 - 结果：干净版与标色版均 6 页、0 Overfull、日志无警告、无未解析引用或文献，`pdftotext -layout` 文本逐字节一致；参考文献在末栏距底约 39pt 结束，在结论后再加 12pt 仍为 6 页、加 24pt 变 7 页。回复信邮件中的 58 个数值（统一负号与连接号、去掉 `$` 和 `\%` 后）全部出现在 `main.tex`、表 1 或表 2 中。全套测试 350 passed。交付件 `/home/ubuntu/C060_revision/`：clean sha256 `5b877787…`、marked `346b6eea…`。回复信“为保持 6 页”一句相应改为图 1–3 压低高度；作者块下方空白的缩小属于版面调整，信中未提。指标、协议、冻结参数、标签与表 1–3 数值均不变。
+
+### D061 — 修订稿已提交（2026-10-20）
+
+作者于 2026-10-20 通过邮件向 AIBDCC 2026 提交修订稿与对两位审稿人的回复。首封邮件误附了旧版本附件，随后发送更正邮件，附件为标签 `c060-revised-2026-10-20` 的标色版（sha256 `346b6eea…`）与纯净版（`5b877787…`），回复说明为作者在 `paper/response_to_reviewers_email.txt` 基础上润色的版本（内容核对见会话记录：所有数值与说法均与修订稿一致）。PR #28 合入 main；main 此后为修订稿。审稿修订期间的远端操作授权到此结束，之后的论文改动（如录用后的终稿要求）另行确认。
+
