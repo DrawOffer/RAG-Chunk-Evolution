@@ -290,9 +290,9 @@ def band_means_data(summary):
 
 
 def figure_band_means(data, path):
-    """One full-column grouped bar chart per language, using frozen band means (2.4 in tall since the C060 revision)."""
+    """One full-column grouped bar chart per language, using frozen band means (2.0 in tall since the C060 revision)."""
     for language in LANGUAGES:
-        fig, ax = plt.subplots(figsize=(COLUMN_WIDTH_IN, 2.4))
+        fig, ax = plt.subplots(figsize=(COLUMN_WIDTH_IN, 2.0))
         counts = [data["points"][f"{language}/{band}/{METHODS[0]}"]["documents"]
                   for band in SIZE_BANDS]
         ax.set_axisbelow(True)
@@ -317,14 +317,14 @@ def figure_band_means(data, path):
         ax.tick_params(axis="both", labelsize=8)
         ax.tick_params(axis="x", length=0, pad=6)
         ax.set_xlabel("Atom-level edit-size band", fontsize=9, labelpad=6)
-        fig.text(0.17, 0.958, LANG_TITLE[language], fontsize=10, va="top")
-        fig.text(0.98, 0.958, f"n = {sum(counts)} articles", fontsize=8,
+        fig.text(0.17, 0.95, LANG_TITLE[language], fontsize=10, va="top")
+        fig.text(0.98, 0.95, f"n = {sum(counts)} articles", fontsize=8,
                  color="#52514e", ha="right", va="top")
         handles, labels = ax.get_legend_handles_labels()
-        fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.56, 0.885),
+        fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.56, 0.862),
                    ncol=3, frameon=False, handletextpad=0.35, columnspacing=1.25,
                    borderaxespad=0, fontsize=8)
-        fig.subplots_adjust(left=0.17, right=0.98, bottom=0.35, top=0.764)
+        fig.subplots_adjust(left=0.17, right=0.98, bottom=0.35, top=0.717)
         target = path.with_name(f"{path.stem}_{language}{path.suffix}")
         fig.savefig(target, metadata=PDF_META if target.suffix == ".pdf" else None)
         plt.close(fig)
@@ -348,7 +348,7 @@ def figure2_data(coverage, fraction):
 
 
 def figure2(data, path, fraction):
-    fig, axes = plt.subplots(1, 2, figsize=(COLUMN_WIDTH_IN, 1.9), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(COLUMN_WIDTH_IN, 1.6), sharey=True)
     for ax, language in zip(axes, LANGUAGES):
         ax.set_title(LANG_TITLE[language], loc="left")
         ax.grid(True, axis="y")
@@ -362,7 +362,7 @@ def figure2(data, path, fraction):
     axes[0].set_ylabel("Recompute fraction")
     handles, labels = axes[1].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", ncol=3, frameon=False, handletextpad=0.3,
-               columnspacing=1.2, bbox_to_anchor=(0.55, 1.08))
+               columnspacing=1.2, bbox_to_anchor=(0.55, 1.095))
     fig.tight_layout(w_pad=0.6)
     save(fig, path)
 

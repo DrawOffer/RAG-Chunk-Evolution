@@ -36,7 +36,7 @@ The new Section V paragraph "CDC failure sensitivity" imputes the four failed Ch
 Comment 3 (label adjudication).
 The labels were not annotated by multiple annotators, so inter-annotator agreement is unavailable; the Limitations now state this and report an author's audit of 60 seeded, stratified labels, of which 57 agreed. All three disagreements were versions labelled unanswerable that did contain relevant information, which removes a label from every chunker's denominator. Section V (RQ3) now adds how residual errors could affect the recall differences: all three chunkers retrieved every scorable label in 105 of 116 articles, and one label carries 0.4–1.7 points of a language mean, so one or two errors could shift a difference by as much as observed; we therefore do not rank the chunkers by recall.
 
-To stay within six pages, a few sentences that repeated information given elsewhere were removed and Figures 1–2 were reduced in height; no result was removed.
+To stay within six pages, a few sentences and caption details that repeated information given elsewhere were removed and Figures 1–3 were reduced in height; no result was removed.
 
 Thank you again for the reviewers' time and helpful comments.
 
