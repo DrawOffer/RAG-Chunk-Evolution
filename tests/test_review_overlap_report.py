@@ -41,8 +41,8 @@ def test_render_mentions_conditions_and_controls():
                 "paired_recompute_overlap_minus_frozen": {"mean": 0.1, "ci95": [0.0, 0.2]},
                 "articles_recall_changed": {"down": 1, "up": 0}, "workload_documents": 3,
                 "full_new_input_ratio_overlap_vs_fixed": 1.1, "miss_input_ratio_overlap_vs_fixed": 1.2} for lang in ("zh", "en")}
-    paired = [{"language": l, "contrast": c, "metric": m, "mean": 0.0, "ci95": [-0.1, 0.1]}
-              for l in ("zh", "en") for c in ("recursive minus fixed", "CDC minus fixed", "CDC minus recursive")
+    paired = [{"language": lg, "contrast": c, "metric": m, "mean": 0.0, "ci95": [-0.1, 0.1]}
+              for lg in ("zh", "en") for c in ("recursive minus fixed", "CDC minus fixed", "CDC minus recursive")
               for m in ("recompute_fraction", "evidence_recall")]
     result["conditions"]["fixed_overlap_32"] = {
         "frozen_method_control": {"rows": 6, "recall_mismatches": []}, "versus_frozen_fixed": v,
