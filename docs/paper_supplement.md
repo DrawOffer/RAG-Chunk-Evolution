@@ -64,7 +64,7 @@ The arXivEdits check uses the first numerically consecutive version pair per pap
 
 ## S14. Reviewer-requested sensitivity checks (camera-ready revision)
 
-Numbers come from two reports. `reports/review_response_001.md/json` reads only frozen outputs (no model call, no new chunking or retrieval run, no label change); imputed values there are scenarios, not measurements. `reports/review_sensitivity_001.md/json` renders the full-cohort cost grid `runs/review_sensitivity_grid_001` (plan `configs/review_sensitivity_001.json`), which re-chunks the frozen texts of all 143 articles at new settings and measures recompute fraction only: no embedding model, retrieval or label is used, and at the frozen targets it reproduces all 429 per-article results of `paper_summary_002`. Its section 9 lists every grid number cited in the paper or the response letter with its JSON key.
+Numbers come from two reports. `reports/review_response_001.md/json` reads only frozen outputs (no model call, no new chunking or retrieval run, no label change); imputed values there are scenarios, not measurements. `reports/review_overlap_002.md/json` renders the overlap retrieval rerun (plan `configs/review_sensitivity_002.json`; the only new retrieval). `reports/review_sensitivity_001.md/json` renders the full-cohort cost grid `runs/review_sensitivity_grid_001` (plan `configs/review_sensitivity_001.json`), which re-chunks the frozen texts of all 143 articles at new settings and measures recompute fraction only: no embedding model, retrieval or label is used, and at the frozen targets it reproduces all 429 per-article results of `paper_summary_002`. Its section 9 lists every grid number cited in the paper or the response letter with its JSON key.
 
 **Recursive rules in practice.** On re-rendered snapshots of the 24 sensitivity-set revision pairs (48 versions; 46 match the frozen text hash), canonical texts contain no single line breaks, so the line-break level never fires. Inside blocks, 144 of 1,316 Chinese sentence terminators and 2,399 of 2,722 English terminators are followed by whitespace. Only 10 of 3,307 blocks exceed the 400-token recursive target, and 555 of 566 recursive chunks end at a block boundary.
 
@@ -117,7 +117,7 @@ CDC failures (whitespace-delimited unit longer than the maximum; fixed-size, rec
 | Primary Chinese | 15 | 6 | 4 | 4 | 3 | 2 | 15 |
 | Diagnostic Chinese | 3 | 0 | 0 | 0 | 0 | 0 | 3 |
 
-**Overlapping fixed-size windows (cost only; supplementary check, not in the manuscript; response R1-d).** Fixed-size 304-token windows with up to 64 tokens shared with the previous window; recursive and CDC at their frozen settings. Overlap − fixed and the two input ratios use all articles; recursive / CDC − overlap use the frozen common-success articles. Ratios are overlap over non-overlapping fixed-size totals of full new-version and of recomputed input tokens. Retrieval was not run for this variant (D057); the manuscript reports non-overlapping fixed-size windows only.
+**Overlapping fixed-size windows, cost from the grid (64-token overlap; response R1-d).** Fixed-size 304-token windows with up to 64 tokens shared with the previous window; recursive and CDC at their frozen settings. Overlap − fixed and the two input ratios use all articles; recursive / CDC − overlap use the frozen common-success articles. Ratios are overlap over non-overlapping fixed-size totals of full new-version and of recomputed input tokens.
 
 | Group | Articles | Fixed 304 (%) | Fixed 304 + overlap 64 (%) | Overlap − fixed [95% CI] | Full input ratio | Recomputed input ratio | Recursive − overlap [95% CI] | CDC − overlap [95% CI] |
 | --- | ---: | ---: | ---: | --- | ---: | ---: | --- | --- |
@@ -125,6 +125,30 @@ CDC failures (whitespace-delimited unit longer than the maximum; fixed-size, rec
 | Primary English | 58 | 57.4 | 57.0 | −0.4 [−2.1, +1.1] | 1.255 | 1.238 | −19.2 [−25.9, −12.5] (n = 58) | −14.2 [−20.3, −8.7] (n = 58) |
 | Diagnostic Chinese | 16 | 70.8 | 72.3 | +1.4 [−1.8, +5.0] | 1.247 | 1.253 | −9.9 [−20.4, −2.0] (n = 16) | −11.6 [−20.7, −3.6] (n = 16) |
 | Diagnostic English | 7 | 45.0 | 46.4 | +1.3 [−2.3, +5.4] | 1.249 | 1.271 | −11.1 [−36.2, +6.1] (n = 7) | −10.5 [−26.4, +1.5] (n = 7) |
+
+**Overlapping fixed-size windows, retrieval (paper Sec. V, RQ3; response R1-d; plan `configs/review_sensitivity_002.json`, report `reports/review_overlap_002.md`).** Frozen BGE-M3 retrieval rerun on the primary cohort for fixed-size 304-token windows sharing up to 32 or 64 tokens (about 10% and 20% of the window) with the previous window; recursive chunking and CDC at their frozen settings; same pools, labels, candidate cap and 2048-token budget, with overlapping text counted each time it is packed. The recursive and CDC rows reproduce the frozen per-label recall exactly (236 rows per condition, 0 mismatches), which checks the execution environment (Apple M4, MPS, float32). Paired over the 58 common-success articles per language (2,000 resamples, seed 20260911); input ratios over all fixed-size articles (62 Chinese, 58 English).
+
+| Overlap | Language | Recall overlap / non-overlap (%) | Δ recall [95% CI] | Articles down / up | Recompute overlap / non-overlap (%) | Δ recompute [95% CI] | Full input ratio | Recomputed input ratio |
+| --- | --- | --- | --- | --- | --- | --- | ---: | ---: |
+| 32 | Chinese | 96.6 / 97.4 | −0.9 [−4.3, +1.7] | 2 / 1 | 68.4 / 68.4 | +0.0 [−1.4, +1.4] | 1.106 | 1.104 |
+| 32 | English | 93.7 / 96.7 | −3.0 [−7.8, +0.7] | 5 / 1 | 57.3 / 57.4 | −0.2 [−1.3, +0.9] | 1.112 | 1.107 |
+| 64 | Chinese | 97.4 / 97.4 | +0.0 [−2.6, +2.6] | 1 / 1 | 69.7 / 68.4 | +1.3 [−0.4, +2.9] | 1.242 | 1.256 |
+| 64 | English | 92.8 / 96.7 | −3.9 [−7.2, −1.1] | 6 / 0 | 57.0 / 57.4 | −0.4 [−2.1, +1.1] | 1.255 | 1.238 |
+
+Within each overlap condition (paired, percentage points):
+
+| Overlap | Language | Contrast | Δ recompute [95% CI] | Δ recall [95% CI] |
+| --- | --- | --- | --- | --- |
+| 32 | Chinese | Recursive minus fixed+overlap | −12.7 [−19.7, −6.4] | +1.7 [−1.7, +5.2] |
+| 32 | Chinese | CDC minus fixed+overlap | −14.4 [−21.4, −7.8] | +1.7 [−1.7, +5.2] |
+| 32 | English | Recursive minus fixed+overlap | −19.4 [−26.2, −13.0] | +3.2 [+0.0, +7.8] |
+| 32 | English | CDC minus fixed+overlap | −14.5 [−20.5, −9.0] | +1.3 [−2.4, +6.2] |
+| 64 | Chinese | Recursive minus fixed+overlap | −14.0 [−20.8, −7.6] | +0.9 [−1.7, +4.3] |
+| 64 | Chinese | CDC minus fixed+overlap | −15.7 [−22.4, −9.4] | +0.9 [−1.7, +4.3] |
+| 64 | English | Recursive minus fixed+overlap | −19.2 [−25.9, −12.5] | +4.0 [+0.9, +8.0] |
+| 64 | English | CDC minus fixed+overlap | −14.2 [−20.3, −8.7] | +2.2 [−0.6, +5.3] |
+
+CDC minus recursive is unchanged from Table II (both are frozen rows). The paper reports the recompute band (within 1.3 points), the input growth (11–26%) and the English recall change (−3.0 and −3.9 points) in Sec. V; the lower English recall is consistent with duplicated text consuming the fixed budget, an interpretation rather than a measured mechanism. Overlap was varied for fixed-size windows only.
 
 **Development-sample grids (earlier, 24-article second-round set; retained, not replaced).** Two earlier grids cover this set: the byte-identical replay with four targets per chunker (`reports/basic_validation_001`, the source of the submitted Table II's last column; the revision replaces that column with the full-cohort ranges above, and `paper/figures_data.json` keeps both under `table2_sensitivity_ranges_pp` and `development_grid_ranges_pp`) and the re-rendered six-target grid below (`reports/basic_experiments_001`). Recursive chunks are the longest of the three, or tied for longest, in 51/58 Chinese and 50/58 English common-success articles. In the 6×6×6 re-rendered grid (12 English, 5 Chinese primary articles; summary hash-bound to `reports/basic_experiments_001.json`), fixed-size recomputation over its six targets spans 67.4–75.1% (English) and 47.7–56.8% (Chinese); recursive spans 34.1–61.9% and 32.8–43.7%; CDC spans 46.4–56.5% and 27.8–50.7%. Gates apply to the larger of the old- and new-version median ratios:
 

@@ -65,7 +65,8 @@ uv run --locked python scripts/label_spot_check.py sample \
 | 表 2 前两列 | `primary.table2_paired`（seed 20260911，2000 次） |
 | 表 2 末列（2026-10-20 起为全量网格 1.15 门槛下的范围，D058） | `reports/review_sensitivity_001.json` → `groups[cohort=primary].gates[gate=1.15].{recursive_minus_fixed,cdc_minus_fixed,cdc_minus_recursive}_range_pp`；早期开发网格范围（`basic_validation_001.json` → `groups[].ranges[condition_filter=aggregate_length_pass]`）只记录在 `figures_data.json` 的 `development_grid_ranges_pp` |
 | 第五节 The content-aware ranking is parameter-dependent、摘要、限制与结论的网格表述 | `reports/review_sensitivity_001.json` → `cited_values` 与 `groups[cohort=primary].by_target`（逐项来源键见该报告第 9 节；该节“使用位置”列写于 D057 收窄正文之前） |
-| 补充材料 S14 与回复信 1d 的 overlap 成本检查（不在正文） | `reports/review_sensitivity_001.json` → `overlap[cohort=primary]` 与 `cited_values` |
+| 第五节 RQ3 的重叠句、限制段与 S14 重叠检索表、回复信 1d | `reports/review_overlap_002.json` → `conditions[fixed_overlap_32|64].versus_frozen_fixed` 与 `paired_within_condition`（M4 检索，计划 `configs/review_sensitivity_002.json`） |
+| S14 的 overlap 64 成本表（网格） | `reports/review_sensitivity_001.json` → `overlap[cohort=primary]` 与 `cited_values` |
 | 表 3 | `primary.by_size_band` |
 | 正文表 4 | `reports/arxivedits_cost_check_001.md` 的外部检查；数值存于 `main.tex` |
 | 补充全量表 | `primary.table1_full` 与 `diagnostic.table_common` |
@@ -112,6 +113,18 @@ diff <(sed 1d /tmp/review_response_replay.md) <(sed 1d reports/review_response_0
 ```
 
 `--tokenizer` 来自同一 artifact 内 `basic_sources_001/assets.tar.gz`。脚本拒绝覆盖已有报告；“排除失败”规则必须逐位重现冻结表 2 的中文配对区间，否则报错。
+
+### 重叠检索报告（D058）
+
+`reports/review_overlap_002.md/json` 由下列命令生成，只读 M4 回传的检索目录经 `summarize` 得到的汇总、开发机准备的分块目录和冻结 `paper_summary_002`；不调用模型、不重新分块、不改标签，拒绝覆盖已有报告。M4 侧命令见 `docs/review_retrieval_m4.md`。
+
+```bash
+uv run --locked python scripts/review_sensitivity.py summarize --plan configs/review_sensitivity_002.json \
+  --chunks runs/review_sensitivity_chunks_002 --retrieval runs/review_sensitivity_retrieval_002 \
+  --output runs/review_sensitivity_retrieval_002_summary.json
+uv run --locked python scripts/review_overlap_report.py --output /tmp/review_overlap_replay
+cmp /tmp/review_overlap_replay.json reports/review_overlap_002.json
+```
 
 ### 全量成本网格与报告（D055）
 

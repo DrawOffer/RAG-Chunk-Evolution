@@ -1,6 +1,6 @@
 # 审稿修订检索：在 Apple M4 上运行（review_sensitivity_002）
 
-> **待执行（2026-10-20，D058）。** 只跑两个重叠条件 `fixed_overlap_32`、`fixed_overlap_64`。计划 001 的 `step_down`、`step_up` 检索条件已取消（D057），不运行；审稿人 1a 按澄清写法处理。
+> **已执行（2026-10-20，D058）。** 两个重叠条件已在 M4 上完成并回传核验（结果见 `reports/review_overlap_002.md`）；本文件保留为运行记录。只跑两个重叠条件 `fixed_overlap_32`、`fixed_overlap_64`。计划 001 的 `step_down`、`step_up` 检索条件已取消（D057），不运行；审稿人 1a 按澄清写法处理。
 
 目的：按 [`configs/review_sensitivity_002.json`](../configs/review_sensitivity_002.json) 的 `retrieval_conditions`，对 fixed 304 token 加 32 或 64 token 重叠的两个条件做冻结 BGE-M3 检索，然后把结果发回。recursive（400）与 CDC（176/352）用冻结设置。只跑主组三批（batch3_primary、comparison、supplement_primary），问题和标签沿用冻结版本，预算 2048（重叠文本每次打包都计入），候选上限 100。
 

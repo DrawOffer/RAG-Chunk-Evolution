@@ -11,7 +11,7 @@
 - [x] R2-1：第五节“The content-aware ranking is parameter-dependent”恢复原段结构，开发网格证据换成全量成本网格（中文 47/62 篇、英文 58 篇；1.15/1.10/1.05 门槛）；第四节说明 1.17 的来源；逐条件数字与事后逐篇子集放在 S14 与回复信
 - [x] 表 2 末列改为全量网格 1.15 门槛下的范围（2026-10-20，D058），标题与数值标色；摘要、限制、结论引用同一网格
 - [x] 第四节、第六节的“24-article sensitivity set”改为“24-article development subset”（第五节原定义句已随网格段替换，D058）
-- [ ] R1d 重叠检索（fixed 304 + 重叠 32 / 64，计划 `configs/review_sensitivity_002.json`）：开发机分块与参考索引已备，待 M4 运行后写入 RQ3 段、S14 与回复信 1d；图 1、图 2 已压至 2.4 英寸为其腾位
+- [x] R1d 重叠检索（fixed 304 + 重叠 32 / 64，计划 `configs/review_sensitivity_002.json`，M4 运行，`reports/review_overlap_002`）：RQ3 段一句、限制段改写、S14 两表、回复信 1d；图 1、图 2 压至 2.4 英寸腾位，仍 6 页
 - [x] 检索敏感性（step_down、step_up、fixed_overlap_64）：不运行（D057）；分块准备、计划与 M4 运行手册保留为未执行的预注册计划
 - [x] R2-3：无多标注者一致性；限制段报告 60 项作者抽查（57 同意），RQ3 讨论配对设计下单标签影响范围
 - [x] R2 表 IV：删除单行表，数字并入正文
