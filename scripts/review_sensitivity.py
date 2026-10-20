@@ -1,4 +1,5 @@
-"""Reviewer-requested sensitivity runs on the frozen paper articles (plan: review_sensitivity_001).
+"""Reviewer-requested sensitivity runs on the frozen paper articles (plans: review_sensitivity_001 for the
+cost grid; review_sensitivity_002 for the overlap retrieval conditions).
 
 grid       cost-only length grid and fixed-size overlap on all 143 paper articles; no model calls
 prepare    chunk folders for the preregistered retrieval conditions, in the comparison-run format
@@ -436,7 +437,7 @@ def summarize(plan_path, chunks, retrieval, output, conditions=None):
             name = key.split("/")[1]
             rows += load_batch(name, chunks / key, retrieval / key, "primary")
         control = None
-        if condition == "fixed_overlap_64":
+        if condition.startswith("fixed_overlap"):
             same = [r for r in rows if r["method"] != "fixed" and r["status"] == "success"]
             control = {"rows": len(same), "recall_mismatches": [
                 [r["document_id"], r["method"]] for r in same

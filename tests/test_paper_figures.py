@@ -78,8 +78,10 @@ def test_run_is_deterministic_and_traceable(tmp_path):
     low, high = first["figure1"]["x_limits"]
     assert all(low < x < high for points in first["figure1"]["points"].values() for x, _ in points)
     tab2 = (tmp_path / "out1/tables/tab2_paired.tex").read_text()
-    assert "Dev.-grid range" in tab2 and "CDC minus recursive" in tab2 and r"\begin{table*}" in tab2
-    assert r"\rev{an earlier development-sample grid (12 English, 5 Chinese articles;}" in tab2
+    assert "Grid range of" in tab2 and "CDC minus recursive" in tab2 and r"\begin{table*}" in tab2
+    assert r"\rev{the full-cohort cost grid of Sec.~\ref{sec:results} (15 Chinese, 14 English settings;}" in tab2
+    assert r"& \rev{-16.6 to -6.6} \\" in tab2 and r"& \rev{-2.4 to +6.2} \\" in tab2
+    assert [round(v, 1) for v in first["development_grid_ranges_pp"]["en"]["CDC minus fixed"]] == [-24.6, -11.0]
     tab3 = (tmp_path / "out1/tables/tab3_bands.tex").read_text()
     assert r"\label{tab:bands}" in tab3 and "extreme" in tab3
     tab4 = (tmp_path / "out1/tables/tab4_full.tex").read_text()

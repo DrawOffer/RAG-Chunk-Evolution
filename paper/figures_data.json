@@ -1,4 +1,30 @@
 {
+  "development_grid_ranges_pp": {
+    "en": {
+      "CDC minus fixed": [
+        -24.611482546418312,
+        -10.971621119834863
+      ],
+      "CDC minus recursive": [
+        -14.6165149996285,
+        14.15386657974827
+      ],
+      "conditions": 8,
+      "documents": 12
+    },
+    "zh": {
+      "CDC minus fixed": [
+        -11.398803716243044,
+        2.971820060274377
+      ],
+      "CDC minus recursive": [
+        -4.008348363104347,
+        9.166770150137005
+      ],
+      "conditions": 10,
+      "documents": 5
+    }
+  },
   "edit_band_means": {
     "bands": [
       "small",
@@ -1605,6 +1631,7 @@
     }
   },
   "inputs": {
+    "review_grid": "reports/review_sensitivity_001.json",
     "summary": "reports/paper_summary_002.json",
     "validation": "reports/basic_validation_001.json"
   },
@@ -1615,27 +1642,37 @@
   "table2_sensitivity_ranges_pp": {
     "en": {
       "CDC minus fixed": [
-        -24.611482546418312,
-        -10.971621119834863
+        -16.4,
+        -13.7
       ],
       "CDC minus recursive": [
-        -14.6165149996285,
-        14.15386657974827
+        -2.4,
+        6.2
       ],
-      "conditions": 8,
-      "documents": 12
+      "conditions": 14,
+      "documents": 58,
+      "gate": 1.15,
+      "recursive minus fixed": [
+        -20.8,
+        -12.5
+      ]
     },
     "zh": {
       "CDC minus fixed": [
-        -11.398803716243044,
-        2.971820060274377
+        -16.6,
+        -6.6
       ],
       "CDC minus recursive": [
-        -4.008348363104347,
-        9.166770150137005
+        -0.7,
+        5.5
       ],
-      "conditions": 10,
-      "documents": 5
+      "conditions": 15,
+      "documents": 47,
+      "gate": 1.15,
+      "recursive minus fixed": [
+        -16.4,
+        -5.9
+      ]
     }
   }
 }

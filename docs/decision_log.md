@@ -445,3 +445,14 @@ AIBDCC 2026-C060 的两位审稿人均为 Accept (need revision)。本次修订�
 - 网格代码核对：报告生成后 `scripts/review_sensitivity.py` 的 hash 由 `8bb736e3…` 变为 `871fa15c…`（按协调者核对，只改了 `prepare`）。用该代码中断的复跑 `runs/review_sensitivity_grid_002` 有 22 篇、402 个逐行文件，本次逐一核对与 `runs/review_sensitivity_grid_001/rows` 同名文件逐字节一致，因此该改动不影响网格；完整复跑未完成。
 - 两份修订稿：会议要求提交标色版与干净版。`main.tex` 定义 `\rev{}`（默认原样输出，预先定义 `\revmarked=1` 时为蓝色），只包住相对投稿版新增或改写的文字；表 1、表 2 的标记由 `scripts/paper_figures.py` 生成，相应测试已更新。构建命令见 `docs/paper_reproduction.md`。两份 PDF 均 6 页、0 Overfull、无未解析引用，`pdftotext -layout` 文本逐字节一致；去掉 `\rev{}` 后的源文件与标记前的版本相同，干净版文本与标记前构建逐字节一致。删除的文字不在标色版中显示，列在回复信末节。
 - 回复信改为逐条回应两份表格中的全部意见（含审稿人 2 对原创性、动机、篇幅、标题、摘要、数学表述和结论的评语以及表 IV 问题），1a 只作澄清，1d 只用一句话报告补充 overlap 成本检查，末节列出全部为页数所做的非审稿改动。指标 v0.2、协议 v0.9、冻结参数、标签与表 1–3 数值均不变。
+
+### D058 — 审稿修订补做重叠 fixed 的检索；表 2 末列改用全量网格；图表保留（2026-10-20）
+
+用户在复核后决定：审稿人 1a 维持澄清写法，不在其他块长目标下跑检索；审稿人 1d 补做带重叠 fixed 的检索，不只报告成本；第二名标注者仍不做；图 1、图 2 保留，不为腾版面删图。两处复核发现的问题一并处理。
+
+- 检索计划：新建 `configs/review_sensitivity_002.json`（sha256 `ac4f4f2d…`），在任何检索结果产生前写定。条件为 `fixed_overlap_32` 与 `fixed_overlap_64`（fixed 304 token、与前一窗口最多共享 32 或 64 token，约占窗口 10% 与 21%；recursive 400、CDC 176/352 为冻结设置），只用主组三批，沿用冻结问题、标签、BGE-M3 revision 5617a9f、预算 2048（重叠文本每次打包都计入）、候选上限 100。加 32 这一档是为了让结论不依赖单一重叠值。计划 001 不改（其 hash 已记入网格 manifest），其 step_down、step_up 与 fixed_overlap_64 检索条件由 002 取代，保持未执行。
+- 控制：两个条件下 recursive 与 CDC 的分块等于冻结分块，其检索行须复现冻结逐标签找回率（`summarize` 的环境检查由只认 `fixed_overlap_64` 改为所有 `fixed_overlap*` 条件）；`fixed_overlap_64` 的分块目录须与 `runs/review_sensitivity_chunks_001` 逐字节一致；证据覆盖按打包块 source span 的并集计算（`dense_retrieval.evidence_found`），重叠窗口不会重复计数或漏算。
+- 版面：试编表明在当前稿上加约 65 词即超页。图 1、图 2 的高度由 2.9 英寸改为 2.4 英寸（`scripts/paper_figures.py`，柱、数值标签、图例不变），之后可容纳约 40 词的重叠结果句；如仍不足，再把图 3 由 1.9 英寸压到 1.6 英寸（试编可容纳 65 词）。不删图、不删表。
+- 表 2 末列：投稿版与第一次修订保留的早期开发网格范围（12 英文、5 中文；中文 CDC−fixed 上界 +3.0）与摘要、结论"每个块长匹配条件下 fixed 最高"的全量网格结论并列时会显得矛盾。改为全量网格 1.15 门槛下主组的范围（`reports/review_sensitivity_001.json` → `gates[gate=1.15].*_range_pp`：中文 −16.4~−5.9 / −16.6~−6.6 / −0.7~+5.5，英文 −20.8~−12.5 / −16.4~−13.7 / −2.4~+6.2），标题指向第五节；标题与数值标色。表 2 前两列、表 1、表 3 不变。开发网格范围保留在 S14 与 `figures_data.json`。回复信开头与 2-1 相应改写。
+- 正文引用：第五节原"24-article second-round sensitivity set"定义句已在第一次修订中随网格段替换，第四节新句与第六节原句因此引用了无定义的集合；改为"a fixed 24-article development subset"（第四节）与"the 24-article development subset (Sec. IV)"（第六节，标色）。
+- 待办：在 Apple M4 上按 `docs/review_retrieval_m4.md` 运行两个条件的检索（分块已在开发机准备，参考索引 `configs/review_sensitivity_002_expected_chunks_index.json`）；回传后以 `summarize` 出结果，写入 RQ3 段、限制段（"只在冻结参数下测过检索"改为实际范围）、S14 与回复信 1d，重新编译两版并核对 6 页。结果出来前不写任何重叠检索结论。

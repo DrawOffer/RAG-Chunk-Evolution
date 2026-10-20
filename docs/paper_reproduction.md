@@ -63,7 +63,7 @@ uv run --locked python scripts/label_spot_check.py sample \
 | --- | --- |
 | 表 1 | `paper_summary_002.json` → `primary.table1_common` |
 | 表 2 前两列 | `primary.table2_paired`（seed 20260911，2000 次） |
-| 表 2 末列（早期开发样本网格，2026-10-19 起标题注明） | `basic_validation_001.json` → `groups[].ranges[condition_filter=aggregate_length_pass]` |
+| 表 2 末列（2026-10-20 起为全量网格 1.15 门槛下的范围，D058） | `reports/review_sensitivity_001.json` → `groups[cohort=primary].gates[gate=1.15].{recursive_minus_fixed,cdc_minus_fixed,cdc_minus_recursive}_range_pp`；早期开发网格范围（`basic_validation_001.json` → `groups[].ranges[condition_filter=aggregate_length_pass]`）只记录在 `figures_data.json` 的 `development_grid_ranges_pp` |
 | 第五节 The content-aware ranking is parameter-dependent、摘要、限制与结论的网格表述 | `reports/review_sensitivity_001.json` → `cited_values` 与 `groups[cohort=primary].by_target`（逐项来源键见该报告第 9 节；该节“使用位置”列写于 D057 收窄正文之前） |
 | 补充材料 S14 与回复信 1d 的 overlap 成本检查（不在正文） | `reports/review_sensitivity_001.json` → `overlap[cohort=primary]` 与 `cited_values` |
 | 表 3 | `primary.by_size_band` |
@@ -127,4 +127,4 @@ uv run --locked python scripts/review_sensitivity.py grid --output runs/review_s
 cmp runs/review_sensitivity_grid_001_replay/summary.json runs/review_sensitivity_grid_001/summary.json
 ```
 
-2026-10-19 报告重放与正式报告逐字节一致。网格运行时 `scripts/review_sensitivity.py` 的 sha256 为 manifest 记录的 `8bb736e3…`；此后该脚本已被修改（报告生成时为 `871fa15c…`），网格复跑结果只有在网格路径未变时才应与原 summary 一致。表 2 改标题后用 `scripts/paper_figures.py` 重新生成：除 `tab2_paired.tex` 的标题与末列表头外，其余表格、图和 `figures_data.json` 逐字节不变。D057 按投稿原文收窄表 1、表 2 标题并加入 `\rev{}` 标记后再次重新生成：只有 `tab1_main.tex` 与 `tab2_paired.tex` 变化，图和 `figures_data.json` 逐字节不变。D057 另核对：用当前代码中断的网格复跑 `runs/review_sensitivity_grid_002`（22 篇、402 个逐行文件）与 `runs/review_sensitivity_grid_001/rows` 的同名文件逐字节一致；完整复跑未做。
+2026-10-19 报告重放与正式报告逐字节一致。网格运行时 `scripts/review_sensitivity.py` 的 sha256 为 manifest 记录的 `8bb736e3…`；此后该脚本已被修改（报告生成时为 `871fa15c…`），网格复跑结果只有在网格路径未变时才应与原 summary 一致。表 2 改标题后用 `scripts/paper_figures.py` 重新生成：除 `tab2_paired.tex` 的标题与末列表头外，其余表格、图和 `figures_data.json` 逐字节不变。D057 按投稿原文收窄表 1、表 2 标题并加入 `\rev{}` 标记后再次重新生成：只有 `tab1_main.tex` 与 `tab2_paired.tex` 变化，图和 `figures_data.json` 逐字节不变。2026-10-20（D058）：表 2 末列改为全量网格范围并由 `scripts/paper_figures.py --review-grid` 生成；图 1、图 2 的高度由 2.9 英寸改为 2.4 英寸（`figure_band_means`），数值与图例不变。D057 另核对：用当前代码中断的网格复跑 `runs/review_sensitivity_grid_002`（22 篇、402 个逐行文件）与 `runs/review_sensitivity_grid_001/rows` 的同名文件逐字节一致；完整复跑未做。
