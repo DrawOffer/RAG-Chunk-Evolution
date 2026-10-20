@@ -1,9 +1,11 @@
-% AIBDCC 2026 — IEEE conference template (IEEEtran). Replace with the official template file if the venue ships its own class.
-% Page budget: 6 pages TOTAL including references. See docs/paper_plan.md §5 and paper/CHECKLIST.md.
+% AIBDCC 2026 — IEEE conference template supplied by the authors (2019-10-17).
+% Final manuscript confirmed on 2026-09-24: 6 pages including references.
+% Build instructions and the final artifact manifest: paper/README.md.
 % Load the encoding before IEEEtran selects Times: XeTeX's TU default otherwise
 % falls back to Latin Modern and silently loses the intended bold/italic faces.
 \RequirePackage[T1]{fontenc}
 \documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
 \usepackage{cite}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
@@ -17,17 +19,50 @@
 \begin{document}
 
 \title{Chunk Recomputation under Real Document Revisions:\\ Measuring Update Cost and Retrieval Quality of Fixed, Recursive, and Content-Defined Chunking}
-% Working title; ≤ 2 lines in IEEE format.
 
-% Author details confirmed for this submission on 2026-09-23.
-\author{%
-\IEEEauthorblockN{Yuning Bian\textsuperscript{*}, Lele Xu\textsuperscript{*}, Yifan Yuan\textsuperscript{*}, Xinyu Yin, Chengyan Zhan}
-\IEEEauthorblockA{School of Computer Science and Technology\\
-Anhui University of Technology\\
+% Named author version requested on 2026-09-24. Use \anonymoustrue when an
+% anonymous export is needed; the named export uses the supplied IEEE template.
+\newif\ifanonymous
+\anonymousfalse
+\ifanonymous
+\author{}
+\else
+\author{\IEEEauthorblockN{Yuning Bian\textsuperscript{*}}
+\IEEEauthorblockA{\textit{School of Computer Science}\\
+\textit{and Technology}\\
+\textit{Anhui University of Technology}\\
 Ma'anshan, China\\
-bianyuning@gmail.com, jixu0090@gmail.com, yyifan355@gmail.com\\
-Stressful0614@outlook.com, zhan82789@gmail.com\\
-\textsuperscript{*}~These authors are co-first authors.}}
+bianyuning@gmail.com}
+\and
+\IEEEauthorblockN{Lele Xu}
+\IEEEauthorblockA{\textit{School of Computer Science}\\
+\textit{and Technology}\\
+\textit{Anhui University of Technology}\\
+Ma'anshan, China\\
+jixu0090@gmail.com}
+\and
+\IEEEauthorblockN{Yifan Yuan}
+\IEEEauthorblockA{\textit{School of Computer Science}\\
+\textit{and Technology}\\
+\textit{Anhui University of Technology}\\
+Ma'anshan, China\\
+yyifan355@gmail.com}
+\and[\hfill\mbox{}\par\mbox{}\hfill]
+\IEEEauthorblockN{Xinyu Yin}
+\IEEEauthorblockA{\textit{School of Computer Science}\\
+\textit{and Technology}\\
+\textit{Anhui University of Technology}\\
+Ma'anshan, China\\
+Stressful0614@outlook.com}
+\and
+\IEEEauthorblockN{Chengyan Zhan}
+\IEEEauthorblockA{\textit{School of Computer Science}\\
+\textit{and Technology}\\
+\textit{Anhui University of Technology}\\
+Ma'anshan, China\\
+zhan82789@gmail.com}
+\thanks{\textsuperscript{*}Yuning Bian, Lele Xu, and Yifan Yuan contributed equally to this work and share first authorship.}}
+\fi
 
 \maketitle
 
@@ -35,7 +70,6 @@ Stressful0614@outlook.com, zhan82789@gmail.com\\
 Chunking strategies for retrieval-augmented generation are almost always evaluated on a static snapshot, yet the documents underlying a knowledge base continue to change. Because chunks are embedded independently, a boundary that moves after an edit forces unchanged text to be re-embedded. We measure this update cost on 120 pairs of adjacent Chinese and English Wikipedia revisions for three stateless chunkers (fixed-size, recursive paragraph-first, and content-defined chunking) under a strict byte-identical reuse rule and a frozen dense encoder. On the 116-article common-success pool, with frozen, length-calibrated parameters, fixed-size chunking recomputes 57--68\% of its full new-version embedding-input workload, recursive chunking 38--56\%, and content-defined chunking 43--54\%, while mean evidence recall under a fixed 2048-token retrieval budget differs by less than two percentage points within either language. A parameter grid on a fixed subset shows that the ranking of the two content-aware chunkers reverses with chunk-length settings, whereas fixed-size chunking has the highest recomputation cost in every length-matched English condition. Controlled edits and a verbatim-presence diagnostic support boundary drift as one contributor to recomputation of text already present in the previous version. Update cost is therefore a substantial, parameter-sensitive dimension that static retrieval evaluations do not expose and that should be reported alongside retrieval quality.
 \end{abstract}
 \begin{IEEEkeywords}
-\itshape
 retrieval-augmented generation, chunking, document revision, embedding reuse, incremental indexing
 \end{IEEEkeywords}
 
@@ -178,10 +212,7 @@ On real bilingual revisions, the choice of chunker changes the fraction of a doc
 The authors declare that there is no conflict of interest regarding the publication of this paper.
 
 \section*{Acknowledgment}
-The authors used ChatGPT and Claude for
-code development, manuscript revision, and methodological
-feedback. The authors made the final decisions and take
-responsibility for this work.
+The authors used ChatGPT and Claude for code development, manuscript revision, and methodological feedback. The authors made the final decisions and take responsibility for this work.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}

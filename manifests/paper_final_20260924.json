@@ -1,0 +1,43 @@
+{
+  "schema": "paper_final_v1",
+  "confirmed_date": "2026-09-24",
+  "status": "author_approved_final_manuscript",
+  "source": "paper/main.tex",
+  "pdf": "paper/main.pdf",
+  "pages": 6,
+  "author_name_asterisk": "Yuning Bian",
+  "co_first_authors": [
+    "Yuning Bian",
+    "Lele Xu",
+    "Yifan Yuan"
+  ],
+  "template": "Author-supplied AIBDCC Conference-LaTeX-template_10-17-19; IEEEtran V1.8b (unmodified)",
+  "sha256": {
+    "paper/main.tex": "60453829e1ecd838fb4e16b0056f788235913bfce4c6010c76ace47a372e75b0",
+    "paper/main.pdf": "b89657f39d228d9e8858528c555bf3d64b16a9ab919f5ec59363eb275aa53fc5",
+    "paper/IEEEtran.cls": "c972aca108fda004c3514d63658e02816da2e54d9a1451e870b9bd970e003f55",
+    "paper/refs.bib": "af0e773117d35deb36881668787998ecec591c0b5f005922d234e55c92f1f465",
+    "paper/snippets/kara.tex": "0cb724809892e52e79d0b4b4d2b316cf753192dbaf837a3f78ca8f236d375535",
+    "paper/tables/tab1_main.tex": "a3aa605a50475f62e18791e3b47af7d9ede3a2975843c8e6a1558883da18e469",
+    "paper/tables/tab2_paired.tex": "6ead4c3d0b5c1fbc365b8d871b706c59f84fadc914555341308f149f8499e01f",
+    "paper/tables/tab3_bands.tex": "9cabdc4430a3739f86fbc143bd2be91a8828b4bb056907c9cf26447f18c90ce9",
+    "paper/figures/fig_edit_band_means_zh.pdf": "d129969502341b7b90cbed1208bb94e87bb7dcbde70dad2ac9c676105bb618a6",
+    "paper/figures/fig_edit_band_means_en.pdf": "a1fa85efab9c1d5ec07ed62b00ea3615fbe6ce8030c9d1aea8c53cdac647a8bf",
+    "paper/figures/fig2_position.pdf": "ff191b3a88b96c2d2d368f18feb5aea94117ef41f80c63992199caef67c92e85",
+    "paper/figures_data.json": "974313caefd3925e8e5e507ac1294329552ae99dddf5232da968439f8bcc3fff"
+  },
+  "removed_redundant_files": [
+    "paper/CHECKLIST.md",
+    "paper/REVIEW_NOTES.md",
+    "paper/figures/fig1_edit_vs_recompute.pdf",
+    "paper/figures/fig1_edit_vs_recompute_zh.pdf",
+    "paper/figures/fig1_edit_vs_recompute_en.pdf",
+    "paper/tables/tab4_full.tex",
+    "paper/tables/tab_s_full.tex",
+    "paper/tables/tab_s_bands.tex",
+    "paper/tables/tab_s_diagnostic.tex",
+    "output/pdf/AIBDCC2026_Chunk_Recomputation_author_revised.pdf",
+    "output/pdf/AIBDCC2026_Chunk_Recomputation_LaTeX.zip"
+  ],
+  "scope": "Final manuscript designation and repository cleanup only; no experiment rerun or historical annotation-provenance change."
+}
