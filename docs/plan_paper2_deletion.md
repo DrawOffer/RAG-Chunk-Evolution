@@ -49,10 +49,6 @@ late chunking 和 contextual retrieval 让每个块的向量看过整篇文档�
 - 反演在块长度上本来就弱。应对：以实体与数字恢复率为指标，不追求精确恢复。
 - 安全会议会问威胁模型。应对：明确攻击者能查询索引但不能读原文，与 Ghost Vectors 的"读索引文件"威胁模型区分。
 
-## 8. 两篇共用的算力清单
+## 8. 算力与服务器
 
-- 单张 48 GB 或 80 GB 显卡（A6000、L40S、A100、H100 任一），第二篇的反演器训练是峰值需求；第一篇单张 24 GB 即可。
-- 磁盘 300 GB：模型缓存、反演器训练语料、修订原文、嵌入缓存。
-- 系统：Linux，CUDA 12，Python 3.12，uv；项目 `pyproject.toml` 的 `embedding` extra 锁定 torch 2.8.0 与 transformers 4.57.6。
-- 需要从这台机器同步 `runs/` 下未提交的修订原文与 scratch 产物（约数百 MB）。
-- 网络：Hugging Face 与 MediaWiki API 可达。
+两篇共用的服务器配置、开机后的实验顺序与算力估计见 `docs/plan_server_runs.md`（2026-10-27 起取代本节原清单；原清单的 300 GB 磁盘估计偏低）。
