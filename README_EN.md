@@ -6,6 +6,8 @@ Studying chunk stability, maintenance cost, and retrieval quality as documents e
 
 </div>
 
+> **Archived (2026-10-29)**: this repository is now only the archive and reproduction entry point for the C060 paper (AIBDCC 2026, arXiv 2610.31019). Further work continues in `ottercoconut/embeddings-under-edit` (private), which carries a full copy of these docs and a read-only snapshot of `configs/`, `manifests/`, `reports/` at commit `8f7e833`. See `docs/decision_log.md` D062 and D063 in the new repository. `runs/` was never committed here; the frozen C060 runs exist only on the authors' machine.
+
 <p align="center"><a href="./README.md">简体中文</a> · <b>English</b></p>
 
 **Previous development run: 26 Chinese and English Wikipedia articles, three chunkers, and actual frozen-model retrieval.** The cohort has 11 Chinese and 15 English articles, separate from six calibration articles. All 52 questions remain agent-authored drafts awaiting human validation. The earlier 402 cases from six exposed articles were rerun with frozen parameters. [Results and limits](./reports/comparison_001.md)
