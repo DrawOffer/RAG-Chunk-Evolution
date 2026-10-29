@@ -348,7 +348,7 @@ StartLux 论文里的 DecisionPivot 基准是"只差一个改变答案的细节"
 
 - **版权条款**：先查会议版的版权转让条款。一般都允许做实质性扩展后投期刊，但要确认。
 - **引用与差异说明**：期刊版必须引用会议版，投稿信里附一段"与会议版的差异说明"。一般要求至少三成新内容，按现有计划新内容远超这个比例，但文字不能复制，连方法和设置段落都要重写。审稿人会用查重工具。
-- **预印本**：会议版已于 2026-10-22 挂到 arXiv（2610.31019，cs.CL，交叉 cs.IR）。IP&M、KAIS、WWW Journal 都允许 arXiv 预印本。这个领域动得很快（第 6 节的两篇 2026 年分块评测论文就是例子），结果冻结就挂 arXiv，并且设一个每周的 arXiv 关键词提醒：chunking、incremental indexing、embedding reuse、document revision。
+- **预印本**：会议版已于 2026-10-22 挂到 arXiv（2610.31019，cs.CL，交叉 cs.IR）。IP&M、KAIS、WWW Journal 都允许 arXiv 预印本。这个领域动得很快（第 6 节的两篇 2026 年分块评测论文就是例子），结果冻结就挂 arXiv，并且设一个每周的 arXiv 关键词提醒：chunking、incremental indexing、embedding reuse、document revision。（2026-10-29 更正：IP&M 的作者指南写明一般不接受已在 arXiv 公开的相同或近乎相同稿件，"结果冻结就挂 arXiv"对投 IP&M 的稿件不适用，见 `plan_paper1_sensitivity.md` 第 2 节与 D062；关键词提醒照旧。）
 
 ### 12.2 方法学上能拉开差距的两件事
 
