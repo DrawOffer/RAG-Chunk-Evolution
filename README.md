@@ -6,6 +6,8 @@
 
 </div>
 
+> **封存说明（2026-10-29）**：本仓库此后只作 C060 论文（AIBDCC 2026，arXiv 2610.31019）的归档与复现入口，不再开发。后续工作在 `ottercoconut/embeddings-under-edit`（私有）进行；该仓库迁入了本仓库的全部文档以及 `configs/`、`manifests/`、`reports/` 的只读快照（提交 `8f7e833`）。决策见 `docs/decision_log.md` D062 与新仓库的 D063。本仓库 `runs/` 从未入库，C060 冻结运行只存在于作者本地。
+
 <p align="center"><b>简体中文</b> · <a href="./README_EN.md">English</a></p>
 
 ## 项目定位
